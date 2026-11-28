@@ -127,6 +127,8 @@ function jobTick(n,dt){const j=n.job;j.t+=dt;
 const RC_BOX=[80.2,54,91.2,98],RC_CAP=[80.9,76],RC_ME=[82.4,76];
 const RC_SLOTS=(()=>{const a=[];for(let r=0;r<3;r++)for(let f=0;f<7;f++){if(r===0&&f===3)continue;if(r===2&&(f===0||f===6))continue;a.push([82.4+r*2.4,76+(f-3)*5])}return a})();
 const RC_PMS=[80.9,78.6];let RC_PMN=null;function rcPM(){if(RC_PMN&&NP.includes(RC_PMN))return RC_PMN;return RC_PMN=NP.find(n=>/^ΑΣΡ Ritualist/.test(n.title||''))||null}
+/* V483 the pledgemaster never comes to get Danny while time is slowed for an event, or while Danny is off campus (the mountain, downtown, a trip) or in a building off campus */
+function rcAway(){try{if(typeof TSMUL!=='undefined'&&TSMUL<1)return 1;const x=P.inside?P.extX:P.x,z=P.inside?P.extZ:P.z;if(x!=null&&offCampus(x,z))return 1;if(typeof mtnNear==='function'&&mtnNear())return 1;if(P.inside&&INT[P.inside]&&INT[P.inside].off)return 1}catch(e){}return 0}
 function rollCallTick(dt){if(!S.pledged)return;const inRC=S.gt>=18&&S.gt<19&&S.day>=1;const cls=PCLASS.map(k=>NN[k]).filter(Boolean);
   if(inRC){const mates=cls.filter(m=>m!==NN.andre);cls.forEach((n,i)=>{if(n.follow||n.aggro||n.down)return;const sl=n===NN.andre?RC_CAP:RC_SLOTS[mates.indexOf(n)%RC_SLOTS.length];if(!n.atLine){if((n.int||null)!==null){if((P.inside||null)===(n.int||null)&&n.dp<14)return;n.int=null;n.path=null;const tx=sl[0]-2.2,tz=sl[1]+(rnd()-.5);if(freeAt(tx,tz,.34)){n.x=tx;n.z=tz}else{n.x=RC_CAP[0]-1;n.z=RC_CAP[1]}}n.atLine=1}
     // NPCs over 60 m from Danny aren't simulated, so far-away pledges would never arrive: bring them in while they're out of sight
@@ -137,7 +139,7 @@ function rollCallTick(dt){if(!S.pledged)return;const inRC=S.gt>=18&&S.gt<19&&S.d
       if(!pm.int&&pm.dp>55&&Math.hypot(pm.x-sl[0],pm.z-sl[1])>45){pm.path=null;pm.x=sl[0];pm.z=sl[1]}
       if(!pm.int&&!pm.grab&&(!pm.job||pm.job.type!=='line'))pm.job={type:'line',x:sl[0],z:sl[1],face:PI/2,t:0}
       /* V116: not inside the gold perimeter when roll call starts? the pledgemaster comes and gets you */
-      if(!GRAB.on&&mode==='play'&&!EV&&!P.kart&&!CINE&&S.rcDone!==S.day&&S.rcGrab!==S.day&&S.gt<18.5&&(P.inside||!(P.x>RC_BOX[0]&&P.x<RC_BOX[2]&&P.z>RC_BOX[1]&&P.z<RC_BOX[3]))){S.rcGrab=S.day;grabStart(pm)}}}
+      if(!GRAB.on&&mode==='play'&&!EV&&!P.kart&&!CINE&&!rcAway()&&S.rcDone!==S.day&&S.rcGrab!==S.day&&S.gt<18.5&&(P.inside||!(P.x>RC_BOX[0]&&P.x<RC_BOX[2]&&P.z>RC_BOX[1]&&P.z<RC_BOX[3]))){S.rcGrab=S.day;grabStart(pm)}}}
     const cap=NN.andre;if(S.rcDone!==S.day&&!P.inside&&cap&&cap.atLine&&S.rcHint!==S.day&&Math.hypot(P.x-RC_ME[0],P.z-RC_ME[1])<26){S.rcHint=S.day;toast('Fall in! Your spot is the gap in the middle of the front rank.',3200)}
     if(S.rcDone!==S.day&&!P.inside&&P.x>RC_BOX[0]&&P.x<RC_BOX[2]&&P.z>RC_BOX[1]&&P.z<RC_BOX[3]&&cap&&cap.atLine){S.rcDone=S.day;bubble(cap,'ROLL CALL! ...Kowalski?',2.6);setTimeout(()=>{S.spirit=clamp(S.spirit+8,0,100);stand(2);gainXP(10);toast('"Present!" Roll call complete. Class Spirit +8.',3200);sfx('ok')},900);setTimeout(prRollCall,3800)}}
   else{{const pm=RC_PMN;if(pm&&pm.rcHome){if(pm.dp>22&&!pm.follow&&!pm.aggro){pm.int=pm.rcHome.int;pm.x=pm.rcHome.x;pm.z=pm.rcHome.z;pm.path=null;pm.job=null;pm.rcHome=null}else if(pm.job&&pm.job.type==='line')pm.job=null}}
