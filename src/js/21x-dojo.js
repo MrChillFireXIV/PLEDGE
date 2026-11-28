@@ -162,14 +162,14 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
       c4Shot([RX+5.2,y+1.2,RZ+3.6],[RX,top-.6,RZ]);c4Shot([RX+4.6,y+1.4,RZ+3.2],[RX,top-.3,RZ],.12)});
     c1Sub('','On one foot, on top of a bamboo pole. The sensei holds the bottom. Some days.');await c4Wt(4.2);c1Sub(null);await c8Lines([[s,'Breathe from the belly.']]);C4.dan.post=null;C4.dan.y=null;s.pup.post=null;
     /* 4. handstand push-ups, counted out loud */
-    await c4Fade(async()=>{S.gt=17.4;try{lighting()}catch(e){}c4DanAt(x-.6,z+1.6,PI/2);s.x=s.pup.tx=x+1.4;s.z=s.pup.tz=z+2.2;s.pup.look=[x-.6,z+1.6];c4PupPlace(s,0);
+    await c4Fade(async()=>{S.gt=17.4;try{lighting()}catch(e){}SCENE=null;c4DanAt(x-.6,z+1.6,PI/2);s.x=s.pup.tx=x+1.4;s.z=s.pup.tz=z+2.2;s.pup.look=[x-.6,z+1.6];s.pup.face=Math.atan2(-2,-.6);c4PupPlace(s,0);
       c4Shot([x+.6,y+1.2,z+4.6],[x-.4,y+1,z+1.6]);c4Shot([x+.5,y+1.1,z+4.2],[x-.4,y+1,z+1.6],.12)});
     let hs=0;C4.dan.post=g=>{const q=g.P;if(!q||!q.aL)return;const b=(Math.sin(hs)+1)/2;g.rotation.x=PI;g.position.y=P.y+2.24-.16*b;q.aL.rotation.set(-PI+.1,0,.5+.35*b);q.aR.rotation.set(-PI+.1,0,-.5-.35*b);q.eL.rotation.set(0,0,-1.3*b);q.eR.rotation.set(0,0,1.3*b);q.lL.rotation.set(0,0,.05);q.lR.rotation.set(0,0,-.05);q.kL.rotation.set(0,0,0);q.kR.rotation.set(0,0,0)};
     /* he keeps pumping while the sensei counts, in the usual conversation boxes */let hsOn=1;(async()=>{const t0=TT;while(hsOn){hs=(TT-t0)/.85*TAU+PI/2;await new Promise(r=>requestAnimationFrame(r))}})();await c4Wt(1.7);
     for(const n of[989,990,991,992])await dojoSay(s,n+'…',.85);await dojoSay(s,'Nine hundred and ninety-three. Do not stop because I am counting slowly.',3);hsOn=0;C4.dan.post=null;
     /* 5. sparring: punches and blocks */
-    await c4Fade(async()=>{S.gt=18.1;try{lighting()}catch(e){}c4DanAt(x,z,PI/2);s.x=s.pup.tx=x+1.25;s.z=s.pup.tz=z;s.pup.face=-PI/2;s.pup.look=[x,z];c4PupPlace(s,0);C4.dan.look=[x+1.25,z];
-      c4Shot([x+.6,y+1.5,z+3.4],[x+.6,y+1.25,z]);c4Shot([x+.7,y+1.45,z+3],[x+.6,y+1.25,z],.12)});
+    await c4Fade(async()=>{S.gt=18.1;try{lighting()}catch(e){}SCENE=null;c4DanAt(x,z,PI/2);s.x=s.pup.tx=x+.82;s.z=s.pup.tz=z;s.pup.face=-PI/2;s.pup.look=[x,z];c4PupPlace(s,0);C4.dan.look=[x+.82,z];
+      c4Shot([x+.6,y+1.5,z+3.4],[x+.41,y+1.25,z]);c4Shot([x+.5,y+1.45,z+2.8],[x+.41,y+1.25,z],.12)});
     c1Sub('','Then he starts hitting back.');
     const block=g=>{const q=g.P;if(q&&q.aL){q.aL.rotation.set(-1.5,0,.2);q.aR.rotation.set(-1.7,0,-.25);q.eL.rotation.set(-1.9,0,0);q.eR.rotation.set(-1.7,0,0)}};
     const ex=async(att,mv)=>{if(att==='D')s.pup.post=block;else C4.dan.post=block;await dojoMove(att,mv,()=>sfx('hit'));s.pup.post=null;if(att!=='D')C4.dan.post=null;await c4Wt(.12)};
