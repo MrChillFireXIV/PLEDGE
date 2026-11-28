@@ -269,7 +269,18 @@ function navTo(n,tx,tz,spd,dt){const d=Math.hypot(tx-n.x,tz-n.z);if(d<2.5||losPW
   n.pathT=(n.pathT||0)-dt;if((!n.path||n.pathT<=0||Math.hypot(tx-(n.ptx||0),tz-(n.ptz||0))>2.5)&&navBudget>0){navBudget--;n.pathT=.8;n.ptx=tx;n.ptz=tz;const B=navBFS(n.x,n.z,tx,tz,null,0);if(B.found>=0){n.path=navPath(B,B.found,n.x,n.z);n.pi2=0}else n.path=null}
   if(n.path&&n.path.length){follow(n,spd,dt);return true}return moveTo(n,tx,tz,spd,dt)}
 function tgtPos(n){if(n.tgt==='P')return[P.x,P.z];if(n.tgt&&!n.tgt.down&&NP.includes(n.tgt))return[n.tgt.x,n.tgt.z];return null}
-function fightAI(n,dt){const tp=tgtPos(n);if(!tp){n.aggro=0;n.tgt=null;return}const d=Math.hypot(tp[0]-n.x,tp[1]-n.z);if(d>30&&!n.temp){n.aggro=0;n.tgt=null;return}if(d>1.45)navTo(n,tp[0],tp[1],3.3+n.lvl*.09,dt);else{n.sp=0;n.a=Math.atan2(tp[0]-n.x,tp[1]-n.z)}n.cd-=dt;if(d<1.75&&n.cd<=0){n.cd=1.05+rnd()*.5;n.punch=.22;if(n.tgt==='P')hitPlayer(n);else hitNPC(n.tgt,clamp(9*Math.pow(1.45,n.lvl-n.tgt.lvl),1,45),n)}}
+function fightAI(n,dt){const tp=tgtPos(n);if(!tp){n.aggro=0;n.tgt=null;return}const d=Math.hypot(tp[0]-n.x,tp[1]-n.z);if(d>30&&!n.temp){n.aggro=0;n.tgt=null;return}if(d>1.45)navTo(n,tp[0],tp[1],3.3+n.lvl*.09,dt);else{n.sp=0;n.a=Math.atan2(tp[0]-n.x,tp[1]-n.z)}n.cd-=dt;
+  /* V476 an attack is a wind-up (the fist or the leg drawn back, about a third of a second) and then the strike; each attacker then has a cooldown of his own,
+     and on Danny at most two can be winding up or striking at the same moment: the rest hold their guard just out of reach and circle until a slot frees up */
+  if(n.wind>0){n.wind-=dt;n.sp=0;if(n.wind<=0){n.wind=0;n.atkHold=TT+.35;const d2=tgtPos(n)?Math.hypot(tgtPos(n)[0]-n.x,tgtPos(n)[1]-n.z):9;if(n.wk)n.kick=.3;else n.punch=.22;if(d2<2.05){if(n.tgt==='P')hitPlayer(n);else hitNPC(n.tgt,clamp(9*Math.pow(1.45,n.lvl-n.tgt.lvl),1,45),n)}else try{sfx('whiff')}catch(e){}n.cd=1.5+rnd()*1.1}return}
+  if(d<1.75&&n.cd<=0){if(n.tgt==='P'&&atkBusy(n)>=2){n.cd=.25+rnd()*.35;n.circ=n.circ||(rnd()<.5?-1:1);const px=-(tp[1]-n.z)/d*n.circ,pz=(tp[0]-n.x)/d*n.circ,ox=(n.x-tp[0])/d,oz=(n.z-tp[1])/d,mx=n.x+(px*.9+ox*.5)*dt,mz=n.z+(pz*.9+oz*.5)*dt;if(typeof freeAt!=='function'||freeAt(mx,mz,.3)){n.x=mx;n.z=mz}return}
+    n.wind=.34+rnd()*.08;n.wk=rnd()<.3?1:0;n.atkHold=TT+.8}}
+/* how many others are winding up or striking at Danny right now */
+function atkBusy(self){let c=0;for(const m of NP)if(m!==self&&m.aggro&&m.tgt==='P'&&!m.down&&(m.wind>0||(m.atkHold||0)>TT))c++;return c}
+/* the wind-up and the kick, drawn over the guard / punch pose */
+function atkPoseN(n){const p=n.g&&n.g.P;if(!p||!p.aR)return;if(n.wind>0){const k=Math.min(1,(.42-n.wind)/.2);if(n.wk){p.lR.rotation.x=.55*k;p.kR.rotation.x=.9*k;p.aL.rotation.x=-1.2;p.aR.rotation.x=-.9;if(p.chest)p.chest.rotation.y=.25*k}
+    else{p.aR.rotation.set(.55*k,0,-.25*k);if(p.eR)p.eR.rotation.x=-2.1*k;p.aL.rotation.x=-1.35;if(p.chest)p.chest.rotation.y=.45*k}}
+  else if(n.kick>0){const k=Math.sin(Math.min(1,n.kick/.3)*PI);p.lR.rotation.x=-1.5*k;p.kR.rotation.x=.25*(1-k);p.aL.rotation.x=-1.2;p.aR.rotation.x=-.6;if(p.chest)p.chest.rotation.x=-.15*k}}
 const LVM=(a,d)=>Math.pow(1.32,a-d);
 // V98 follower slots: up to 3 per row behind the player (left, right, centre), rows 1.5 m apart, so a group never stacks on one spot
 let FOLT=-1,FOL=[];
@@ -310,7 +321,7 @@ function npcUpd(n,dt){if(n.grab)return;const dx=P.x-n.x,dz=P.z-n.z;n.dp=Math.hyp
   let st='',amb=0;
   if(n.def){if(EV&&EV.type==='football'&&EV.start<=0){const lx=P.x+P.vx*.45,lz=P.z+P.vz*.45;moveTo(n,lx,lz,4.35+n.lvl*.06,dt);if(n.dp<1.05&&P.roll<=0&&!EV.tag){EV.tag=1;sfx('whistle')}}st='guard'}
   else if(n.chase){navTo(n,P.x,P.z,(n.cl==='cops'?5.4:5.0),dt);st='guard';if(n.dp<1.3&&P.roll<=0){n.chase=0;busted()}}
-  else if(n.aggro){fightAI(n,dt);st=n.punch>0?'punch':'guard';n.punch-=dt}
+  else if(n.aggro){fightAI(n,dt);st=n.punch>0?'punch':'guard';n.punch-=dt;if(n.kick>0)n.kick-=dt}
   else if(n.rob===1){navTo(n,P.x,P.z,2.9,dt)}
   else if(n.nag){st=tgNagTick(n,dt)}
   else if(n.dance){st=hyDanceTick(n,dt)}
@@ -339,7 +350,7 @@ function npcUpd(n,dt){if(n.grab)return;const dx=P.x-n.x,dz=P.z-n.z;n.dp=Math.hyp
   if((n.follow||n.ally)&&!n.down&&bikeRiderTick(n)){st='sit'}else if((n.ally||n.follow)&&!n.down){n.hostCd-=dt;if(n.hostCd<=0){n.hostCd=.5;const foe=NP.filter(m=>(m.foe||(m.aggro&&m.tgt==='P')||(m===P.lastHit&&TT-P.lastHitT<6))&&!m.down&&!m.ally&&!m.follow&&(m.int||null)===(P.inside||null)&&Math.hypot(m.x-P.x,m.z-P.z)<20).sort((a,b)=>Math.hypot(a.x-n.x,a.z-n.z)-Math.hypot(b.x-n.x,b.z-n.z))[0];if(foe){n.aggro=1;n.tgt=foe}else{n.aggro=0;n.tgt=null}}if(!n.aggro&&n.ally&&allyLead(n,dt)){}else if(!n.aggro&&(n.follow||n.dp>3.2)){const[sx,sz]=folSlot(n),ds=Math.hypot(sx-n.x,sz-n.z);if(ds>.45)navTo(n,sx,sz,n.dp>7?6.4:ds>2.5?4.2:2.8,dt);else if(n.follow)n.a=P.face}}
   // authority
   if(n.auth&&!EV){const rng=(n.cl==='ra'?12:n.cl==='cops'?18:16)*(NIGHT>.6?.75:1)*(K.KeyC||toggles.KeyC?.7:1);if(n.dp<rng&&canSee(n,rng)){n.lastSeen=0;SEEN=1;if(OFFENSE){trouble(26*dt);if(rnd()<dt*.5&&(!n.bub||!n.bub.visible))bubble(n,'Curfew, kid!')}if(S.trouble>=25&&!n.chase){n.chase=1;bubble(n,'Stop right there!',2);sfx('whistle')}}else n.lastSeen+=dt;if(n.chase){CHASED=1;if(n.lastSeen>5||S.trouble<1){n.chase=0}}}
-  n.g.position.set(n.x,n.riding?PM.position.y-.04:terrH(n.x,n.z),n.z);n.g.rotation.y=n.a;animP(n.g,n.sp,n.t,st);if(n.dance)hyDancePose(n);if(n.eat)snEatPose(n);if(n.c3wired)c3WiredPose(n);if(n.c3guard)c3kGuardPose(n);if(amb)ambPose(n);else if(n.alPose||n.alProp){n.alPose=null;ambPose(n)}
+  n.g.position.set(n.x,n.riding?PM.position.y-.04:terrH(n.x,n.z),n.z);n.g.rotation.y=n.a;animP(n.g,n.sp,n.t,st);if(n.aggro&&(n.wind>0||n.kick>0))atkPoseN(n);if(n.dance)hyDancePose(n);if(n.eat)snEatPose(n);if(n.c3wired)c3WiredPose(n);if(n.c3guard)c3kGuardPose(n);if(amb)ambPose(n);else if(n.alPose||n.alProp){n.alPose=null;ambPose(n)}
   if(n.dp<30&&!n.mute){if(!n.tag)mkTag(n);else if(n.tagHp!==n.hp||n.tagLv!==S.lvl)drawTag(n);n.tag.visible=true}else if(n.tag){n.tag.visible=false;if(n.dp>60)tagDrop(n)}}
 let PRT=0,SEEN=0,CHASED=0,OFFENSE=null,NIGHT=0;
 
