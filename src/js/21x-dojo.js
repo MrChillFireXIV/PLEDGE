@@ -47,7 +47,7 @@ function dojoSensei(){if(DOJO.n&&NP.includes(DOJO.n))return DOJO.n;const[x,z]=do
 function dojoDummy(on){const d=DOJO.dummy;if(!on){if(d&&NP.includes(d)){C4.pups=C4.pups.filter(q=>q!==d);C4.mine=C4.mine.filter(q=>q!==d);despawn(d)}DOJO.dummy=null;return null}if(d&&NP.includes(d))return d;const[x,z]=dojoAt();
   const n=c4Pup('staff',x-1.4,z+.6,PI/2,{tag:'dojodum',int:null,name:'Training Dummy',title:'Wood and rope',lvl:1,shirt:0x9a6c3c,sleeve:0x9a6c3c,pants:0x7a5430,skin:0xa87844,hair:0x7a5430,cap:0,noLetters:1,fem:false,look:{cl2:'tee',fh:0,noMouth:1,shoe:0x7a5430,sole:0x5a3c20}});if(!n)return null;
   n.actor=0;n.dummy=1;n.temp=1;n.def=1;n.noTalk=1;n.hp=n.mhp=9999;n.pup.frozen=0;n.pup.sp=0;n.pup.arms=.04;n.pup.look=[x+3,z+.6];n.a=PI/2;if(AM)AM.temps.push(n);/* not one of the cutscene's own puppets: the clean-up after a cutscene must not take it away */C4.mine=C4.mine.filter(q=>q!==n);DOJO.dummy=n;return n}
-function dojoTick(dt){try{dojoBandTick()}catch(e){}try{dojoBossTick()}catch(e){}if(typeof mode==='undefined'||mode==='title'||mode==='loading'||!S)return;const d=DOJO.dummy;if(d&&d.pup&&d.pup.lean>0)d.pup.lean=Math.max(0,d.pup.lean-dt*1.4);
+function dojoTick(dt){try{dojoBandTick()}catch(e){}try{dojoBossTick(dt)}catch(e){}if(typeof mode==='undefined'||mode==='title'||mode==='loading'||!S)return;const d=DOJO.dummy;if(d&&d.pup&&d.pup.lean>0)d.pup.lean=Math.max(0,d.pup.lean-dt*1.4);
   /* cutscene clean-up hides every prop group: the mountain, the deck and the trail sign are put back every frame (the mountain only when Danny is on it) */
   const near=mtnNear(),on=dojoOpen();if(C4.props.dojomtn)C4.props.dojomtn.visible=near;if(C4.props.dojoyard)C4.props.dojoyard.visible=on&&near;if(C4.props.dojotrail)C4.props.dojotrail.visible=on&&!near;
   if((DOJO.t-=dt)>0)return;DOJO.t=.5;const un=on;if(!un&&!C4.props.dojoyard&&!C4.props.dojotrail)return;dojoTrail(un&&!near);if(near||C4.props.dojomtn){mtnGroup(near);dojoYard(un&&near)}
@@ -221,8 +221,9 @@ function dojoStudentsOff(){if(!AM)return;for(const n of AM.temps.slice())if(n.na
 function dojoBossBar(on,f,sub){let e=$('dojoboss');if(!on){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='dojoboss';e.style.cssText='position:fixed;left:50%;top:4.5%;transform:translateX(-50%);z-index:32;width:min(640px,88vw);pointer-events:none;font:800 15px Archivo,Arial,sans-serif;color:#fff4e0;text-align:center;text-shadow:0 1px 3px #000;letter-spacing:.08em';
     e.innerHTML='<div>SENSEI WALT AMBROSE</div><div style="height:14px;margin-top:5px;border-radius:8px;background:#1d140c;border:1px solid #e2b64c;overflow:hidden;box-shadow:0 0 14px #b0202a88"><div id="dojobf" style="height:100%;width:100%;background:linear-gradient(90deg,#8a1a22,#d8432f,#e2b64c);transition:width .2s"></div></div><div id="dojobs" style="margin-top:5px;font:700 13px Archivo,Arial,sans-serif;color:#e2b64c;letter-spacing:.03em"></div>';document.body.appendChild(e)}
   $('dojobf').style.width=Math.max(0,Math.min(1,f))*100+'%';$('dojobs').textContent=sub||''}
-function dojoBossTick(){const st=AM&&AM.m.id==='dojo'?curStep():null;const n=st&&st.dojoBoss&&st.foes_&&st.foes_[0];if(!n||mode==='title'){if($('dojoboss'))dojoBossBar(0);return}
-  const f=Math.max(0,n.hp)/n.mhp;dojoBossBar(1,f,f>.66?'The Open Hand · the final test':f>.33?'He is not even breathing hard':'He is smiling now');
+function dojoBossTick(dt){const st=AM&&AM.m.id==='dojo'?curStep():null;const n=st&&st.dojoBoss&&st.foes_&&st.foes_[0];if(!n||mode==='title'){if($('dojoboss'))dojoBossBar(0);if(DBF.fx.length||DBF.mv){dbClear()}return}
+  /* V478 no tag over his head, a title card to open, and the elements */if(!n.dbOn){n.dbOn=1;n.mute=1;if(n.tag)n.tag.visible=false;dbClear();dbTitle()}if(n.tag)n.tag.visible=false;try{dbBossAI(n,dt||0)}catch(e){console.warn('dbBossAI',e)}
+  const f=Math.max(0,n.hp)/n.mhp;dojoBossBar(1,f,DBF.sub||(f>.66?'Master of the four elements':f>.33?'He is not even breathing hard':'He is smiling now'));
   for(const[k,t,l]of[[.66,'b1','Good. Now I will stop being polite.'],[.33,'b2','There it is. That is three weeks, Daniel-san.']])if(f<k&&!n[t]){n[t]=1;bubble(n,l,2.2)}}
 const DOJOM=[{id:'dojo',ch:5,side:1,name:'Side: The Open Hand',at:DOJO_AT,pre:['c5fall'],steps:()=>{const[x,z]=dojoAt();return[
    {t:'cine',run:dojoIntro},
@@ -318,3 +319,96 @@ function dojoTrail(on){return c4Group('dojotrail',on,g=>{const[x,z]=DOJO_AT,y=te
 function mtnGo(up){sfx('ui');fadeTo(()=>{if(up){mtnGroup(1);dojoYard(1);goOut(MTN.x+.6,MTN.z+MTN.R-2.2);P.face=PI}else goOut(DOJO_AT[0]+.6,DOJO_AT[1]+1.4);try{if(GREAL)setGoal(GREAL[0],GREAL[1])}catch(e){}toast(up?'The mountain':'Back on campus',1600)})}
 const dojoUpOk=()=>!!(S&&S.done&&(S.done.dojo||(S.dojoUp&&AM&&AM.m.id==='dojo')));
 function dojoPrompts(add){if(P.inside||!dojoOpen())return;if(mtnNear())add(MTN.x,MTN.z+MTN.R-1,2.8,'Head back down the mountain',()=>mtnGo(0),2);else if(S.dojoUp||(S.done&&S.done.dojo)){const[x,z]=DOJO_AT;if(Math.hypot(P.x-x,P.z-z)<6)add(x,z-1,3,'Ride up the mountain',()=>mtnGo(1),2)}}
+
+// ================================================================ V478 THE SENSEI, MASTER OF THE FOUR ELEMENTS (user: a real boss fight)
+// Between ordinary exchanges the sensei stops and works an element. Each move has a wind-up you can read (and roll or jump through):
+//  FIRE   he traces a burning sign in the air, then throws three fireballs, or pushes both palms out in a fire beam
+//  WATER  he swells a bubble three times a man's size and rolls it at Danny, or sweeps a small tsunami across the summit
+//  AIR    he crosses his legs and rises on the wind and throws little tornadoes, or launches himself through the air at Danny
+//  EARTH  he kneels, touches the stone and a rock wall rises in front of him, or he stomps up a boulder three times his size and throws it
+// Only the boss bar shows (no tag over his head); a title card opens the fight.
+const DBF={fx:[],mv:null,cd:3.5,last:null,walls:[],wait:[]};
+const dbAdd=o=>{o.traverse&&o.traverse(c=>{c.userData.noMerge=1});sc.add(o);return o};
+const dbMat=(c,op,add)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op==null?1:op,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,side:THREE.DoubleSide});
+function dbFx(obj,tick){DBF.fx.push({o:obj,t:0,tick})}
+function dbClear(){DBF.abort=1;const w=DBF.wait;DBF.wait=[];w.forEach(r=>r());for(const f of DBF.fx)if(f.o&&f.o.parent)f.o.parent.remove(f.o);DBF.fx=[];DBF.walls=[];DBF.mv=null;DBF.cd=3.5}
+function dbHurt(frac,src){try{return c7Hurt(Math.max(4,Math.round(S.mhp*frac)),src)}catch(e){S.hp-=Math.round(S.mhp*frac);return 1}}
+const dbPY=()=>(P.y||0)+1;
+/* the fight card */
+function dbTitle(){let e=$('dbtitle');if(!e){e=document.createElement('div');e.id='dbtitle';e.style.cssText='position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:33;pointer-events:none;text-align:center;font-family:Graduate,Archivo,serif;color:#fff4e0;text-shadow:0 3px 10px #000,0 0 26px #b0202a;transition:opacity .6s;opacity:0';
+  e.innerHTML='<div style="font:800 15px Archivo,Arial;letter-spacing:.4em;color:#e2b64c">THE FINAL TEST</div><div style="font-size:min(64px,9vw);letter-spacing:.06em;margin:6px 0">SENSEI WALT AMBROSE</div><div style="font:700 16px Archivo,Arial;letter-spacing:.32em;color:#ffd6a0">MASTER OF THE FOUR ELEMENTS</div><div style="margin-top:10px;font:600 13px Archivo,Arial;letter-spacing:.2em;color:#d9c7a8">🔥 FIRE · 💧 WATER · 🌪 AIR · ⛰ EARTH</div>';document.body.appendChild(e)}
+  requestAnimationFrame(()=>e.style.opacity=1);sfx('lvl');setTimeout(()=>{e.style.opacity=0},3200);setTimeout(()=>{if(e.parentNode)e.remove()},4000)}
+/* poses (drawn after his own animation each frame while a move runs) */
+function dbPose(n,f){const g=n.g,q=g&&g.P;if(!q||!q.aL)return;g.position.set(n.x,terrH(n.x,n.z),n.z);g.rotation.set(0,n.a,0);try{animP(g,0,TT,'')}catch(e){}f(q,g)}
+const dbFace=(n)=>{n.a=Math.atan2(P.x-n.x,P.z-n.z);if(n.g)n.g.rotation.y=n.a};
+function dbHand(n,k){const v=new THREE.Vector3(),b=n.g&&n.g.P&&n.g.P[k];if(b)b.getWorldPosition(v);else v.set(n.x,1.3,n.z);return v}
+/* ---- FIRE: the burning sign drawn in the air in front of him */
+function dbSign(n,col){const g=new THREE.Group(),M=dbMat(col,.95,1);const ring=new THREE.Mesh(new THREE.TorusGeometry(.62,.035,6,40),M);g.add(ring);const pts=[];for(let i=0;i<5;i++){const a=i*TAU*2/5-PI/2;pts.push(new THREE.Vector3(Math.cos(a)*.6,Math.sin(a)*.6,0))}
+  for(let i=0;i<5;i++){const a=pts[i],b=pts[(i+1)%5],d=b.clone().sub(a),m=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,d.length(),5),M);m.position.copy(a.clone().add(b).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());g.add(m)}
+  g.position.set(n.x+Math.sin(n.a)*.8,1.45,n.z+Math.cos(n.a)*.8);g.rotation.y=n.a;g.scale.setScalar(.01);dbAdd(g);return g}
+function dbBall(r,col){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(r,14,10),dbMat(0xfff2c0,1)));g.add(new THREE.Mesh(new THREE.SphereGeometry(r*1.6,14,10),dbMat(col,.55,1)));g.add(new THREE.Mesh(new THREE.SphereGeometry(r*2.3,12,8),dbMat(col,.22,1)));return dbAdd(g)}
+const DBMOVES={
+ fireballs:{el:'FIRE',name:'Fireballs',run:async n=>{const sg=dbSign(n,0xff7a1a);await dbAnim(1.2,k=>{sg.scale.setScalar(Math.min(1,k*1.3));sg.rotation.z=k*2;dbPose(n,q=>{const w=Math.sin(k*TAU*2);q.aR.rotation.set(-1.9+w*.6,0,-.6+w*.5);q.aL.rotation.set(-1.7-w*.5,0,.6+w*.4);q.eR.rotation.set(-.4,0,0);q.eL.rotation.set(-.4,0,0)})});
+    for(let i=0;i<3;i++){dbFace(n);const h=dbHand(n,'hR'),b=dbBall(.22,0xff5a10),tx=P.x,tz=P.z,d=Math.hypot(tx-h.x,tz-h.z)||1,vx=(tx-h.x)/d*15,vz=(tz-h.z)/d*15;b.position.copy(h);sfx('whiff');
+      dbFx(b,(f,dt)=>{b.position.x+=vx*dt;b.position.z+=vz*dt;b.position.y+=(dbPY()-b.position.y)*Math.min(1,dt*3);b.rotation.y+=dt*9;if(Math.hypot(P.x-b.position.x,P.z-b.position.z)<.85&&Math.abs(dbPY()-b.position.y)<1.2){dbHurt(.1,[b.position.x,b.position.z]);dbBurst(b.position,0xff6a10);return 1}return f.t>2.4});
+      await dbAnim(.45,k=>dbPose(n,q=>{q.aR.rotation.set(-1.5+ (k<.3?-.8:0),0,-.2);q.eR.rotation.set(-.2,0,0);q.aL.rotation.set(-1.3,0,.3)}))}
+    dbFade(sg)}},
+ beam:{el:'FIRE',name:'Fire Beam',run:async n=>{const sg=dbSign(n,0xff3a10);dbFace(n);await dbAnim(.9,k=>{sg.scale.setScalar(Math.min(1,k*1.4));sg.rotation.z=-k*2;dbPose(n,q=>{const w=Math.sin(k*TAU*2);q.aR.rotation.set(-1.9+w*.6,0,-.6+w*.5);q.aL.rotation.set(-1.7-w*.5,0,.6+w*.4)})});dbFade(sg);
+    /* the charge: both hands at the hip, a ball of fire growing between them */const ch=dbBall(.05,0xff8a20);dbFace(n);const a=n.a;await dbAnim(1,k=>{dbPose(n,(q,g)=>{q.aR.rotation.set(.2,0,-.5);q.aL.rotation.set(.2,0,.5);q.eR.rotation.set(-1.6,0,0);q.eL.rotation.set(-1.6,0,0);if(q.chest)q.chest.rotation.y=.5});const h=dbHand(n,'hR');ch.position.set(h.x,h.y,h.z);ch.scale.setScalar(1+k*5)});
+    ch.parent&&ch.parent.remove(ch);const L=18,bm=new THREE.Group();bm.add(new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,L,14,1,true),dbMat(0xfff0b0,.95)));bm.add(new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,L,14,1,true),dbMat(0xff6a10,.5,1)));bm.children.forEach(c=>{c.rotation.x=PI/2;c.position.z=L/2});
+    const hx=n.x+Math.sin(a)*.7,hz=n.z+Math.cos(a)*.7;bm.position.set(hx,1.25,hz);bm.rotation.y=a;dbAdd(bm);sfx('bust');let tick=0;
+    await dbAnim(1.3,k=>{bm.scale.set(1+Math.sin(TT*40)*.08,1+Math.sin(TT*37)*.08,Math.min(1,k*6));dbPose(n,q=>{q.aR.rotation.set(-1.55,0,-.12);q.aL.rotation.set(-1.55,0,.12);q.eR.rotation.set(0,0,0);q.eL.rotation.set(0,0,0)});
+      const dx=P.x-hx,dz=P.z-hz,al=dx*Math.sin(a)+dz*Math.cos(a),pe=Math.abs(dx*Math.cos(a)-dz*Math.sin(a));if(al>0&&al<L*Math.min(1,k*6)&&pe<.95&&(tick-=1/30)<=0){tick=.3;dbHurt(.06,[hx,hz])}});dbFade(bm)}},
+ bubble:{el:'WATER',name:'Bubble',run:async n=>{dbFace(n);const R=2.6,b=new THREE.Mesh(new THREE.SphereGeometry(R,26,18),new THREE.MeshStandardMaterial({color:0x6ec3ff,transparent:true,opacity:.35,roughness:.05,metalness:.3,depthWrite:false,side:THREE.DoubleSide}));
+    const a=n.a,cx=n.x+Math.sin(a)*1.6,cz=n.z+Math.cos(a)*1.6;b.position.set(cx,R,cz);b.scale.setScalar(.05);dbAdd(b);
+    await dbAnim(1.4,k=>{b.scale.setScalar(.05+k*.95);b.rotation.y+=.05;dbPose(n,q=>{q.aR.rotation.set(-1.4,0,-.9*k);q.aL.rotation.set(-1.4,0,.9*k);q.eR.rotation.set(-.6,0,0);q.eL.rotation.set(-.6,0,0)})});
+    let caught=0;dbFx(b,(f,dt)=>{const dx=P.x-b.position.x,dz=P.z-b.position.z,d=Math.hypot(dx,dz)||1;if(!caught){b.position.x+=dx/d*4.2*dt;b.position.z+=dz/d*4.2*dt;b.rotation.y+=dt*.6;b.scale.setScalar(1+Math.sin(f.t*5)*.04);if(d<R*.8){caught=f.t;sfx('bad');dbHurt(.12,null)}}
+      else{P.vx=P.vz=0;P.x+=(b.position.x-P.x)*Math.min(1,dt*6);P.z+=(b.position.z-P.z)*Math.min(1,dt*6);if(f.t-caught>1.6){dbBurst(b.position,0x8ad4ff,2);dbHurt(.06,null);return 1}}return f.t>7})}},
+ tsunami:{el:'WATER',name:'Tsunami',run:async n=>{dbFace(n);const a=n.a;await dbAnim(.9,k=>dbPose(n,q=>{q.aR.rotation.set(.4-k*2.4,0,-.4);q.aL.rotation.set(.4-k*2.4,0,.4);if(q.chest)q.chest.rotation.x=-.2*k}));
+    const w=new THREE.Group(),W=7,H=2.6;const shp=new THREE.Shape();shp.moveTo(-W/2,0);shp.lineTo(-W/2,H*.7);shp.quadraticCurveTo(0,H*1.15,W/2,H*.7);shp.lineTo(W/2,0);const wm=new THREE.Mesh(new THREE.ExtrudeGeometry(shp,{depth:1.4,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:0x2a8ad8,transparent:true,opacity:.7,roughness:.1,depthWrite:false}));wm.position.z=-.7;w.add(wm);
+    const foam=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,W*.95,8),dbMat(0xeaf8ff,.9));foam.rotation.z=PI/2;foam.position.set(0,H*.86,.5);w.add(foam);let x=n.x+Math.sin(a)*1.2,z=n.z+Math.cos(a)*1.2;w.position.set(x,0,z);w.rotation.y=a;w.scale.y=.05;dbAdd(w);sfx('bust');let hit=0;
+    dbPose(n,q=>{q.aR.rotation.set(-1.6,0,-.3);q.aL.rotation.set(-1.6,0,.3)});
+    dbFx(w,(f,dt)=>{w.scale.y=Math.min(1,f.t*3);x+=Math.sin(a)*9*dt;z+=Math.cos(a)*9*dt;w.position.set(x,0,z);const dx=P.x-x,dz=P.z-z,al=dx*Math.sin(a)+dz*Math.cos(a),pe=Math.abs(dx*Math.cos(a)-dz*Math.sin(a));
+      if(!hit&&Math.abs(al)<.9&&pe<W/2&&!(P.jy>1.2)){hit=1;dbHurt(.13,null);P.vx+=Math.sin(a)*9;P.vz+=Math.cos(a)*9}if(f.t>1.6)w.scale.y=Math.max(0,1-(f.t-1.6)*3);return f.t>1.95})}},
+ tornado:{el:'AIR',name:'Tornadoes',run:async n=>{const y0=terrH(n.x,n.z),rings=[];for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.9+i*.25,.03,5,30),dbMat(0xeaf4ff,.55,1));r.rotation.x=PI/2;dbAdd(r);rings.push(r)}
+    await dbAnim(1.2,k=>{dbPose(n,(q,g)=>{g.position.y=y0+1.4*k;q.lL.rotation.set(-1.5,-1.3,.7);q.lR.rotation.set(-1.5,1.3,-.7);q.kL.rotation.set(2.3,0,0);q.kR.rotation.set(2.3,0,0);q.aL.rotation.set(-.3,0,1.2);q.aR.rotation.set(-.3,0,-1.2)});rings.forEach((r,i)=>{r.position.set(n.x,y0+.3+i*.5+1.4*k,n.z);r.rotation.z+=.2+i*.05})});
+    for(let i=0;i<3;i++){dbFace(n);const t=new THREE.Group();for(let j=0;j<5;j++){const c=new THREE.Mesh(new THREE.ConeGeometry(.25+j*.17,.55,14,1,true),dbMat(0xdfe9f2,.45));c.rotation.x=PI;c.position.y=.3+j*.42;t.add(c)}t.position.set(n.x,0,n.z);dbAdd(t);
+      let tx=P.x,tz=P.z;const sp=6.5,wob=rnd()*6;dbFx(t,(f,dt)=>{if(f.t<1.2){tx=P.x;tz=P.z}const dx=tx-t.position.x,dz=tz-t.position.z,d=Math.hypot(dx,dz)||1;t.position.x+=(dx/d*sp+Math.cos(f.t*3+wob)*2)*dt;t.position.z+=(dz/d*sp+Math.sin(f.t*3+wob)*2)*dt;t.rotation.y+=dt*14;
+        if(Math.hypot(P.x-t.position.x,P.z-t.position.z)<.9){dbHurt(.09,[t.position.x,t.position.z]);P.jv=Math.max(P.jv||0,6);return 1}return f.t>4.2});
+      await dbAnim(.55,k=>{rings.forEach((r,j)=>{r.rotation.z+=.25});dbPose(n,(q,g)=>{g.position.y=y0+1.4;q.lL.rotation.set(-1.5,-1.3,.7);q.lR.rotation.set(-1.5,1.3,-.7);q.kL.rotation.set(2.3,0,0);q.kR.rotation.set(2.3,0,0);q.aR.rotation.set(-1.6+(k<.3?-1:0),0,-.3);q.aL.rotation.set(-.3,0,1.2)})})}
+    await dbAnim(.5,k=>{dbPose(n,(q,g)=>{g.position.y=y0+1.4*(1-k)})});rings.forEach(r=>r.parent&&r.parent.remove(r))}},
+ soar:{el:'AIR',name:'Soaring Strike',run:async n=>{await dbAnim(.55,k=>dbPose(n,(q,g)=>{g.position.y-=.3*k;q.kL.rotation.set(1.2*k,0,0);q.kR.rotation.set(1.2*k,0,0);q.lL.rotation.set(-.7*k,0,0);q.lR.rotation.set(-.7*k,0,0);q.aL.rotation.set(.6,0,.3);q.aR.rotation.set(.6,0,-.3)}));
+    dbFace(n);const x0=n.x,z0=n.z,tx=P.x,tz=P.z,y0=terrH(x0,z0);let hit=0;sfx('whiff');const trail=[];
+    await dbAnim(.75,k=>{const e=k;n.x=x0+(tx-x0)*e;n.z=z0+(tz-z0)*e;dbPose(n,(q,g)=>{g.position.set(n.x,y0+Math.sin(k*PI)*3,n.z);g.rotation.x=.9*Math.sin(k*PI);q.lR.rotation.set(-1.4,0,0);q.kR.rotation.set(.1,0,0);q.lL.rotation.set(.3,0,0);q.kL.rotation.set(1.2,0,0);q.aL.rotation.set(-.4,0,1.2);q.aR.rotation.set(-.4,0,-1.2)});
+      if(!hit&&k>.55&&Math.hypot(P.x-n.x,P.z-n.z)<1.3){hit=1;dbHurt(.15,[n.x,n.z])}if(rnd()<.6){const s=new THREE.Mesh(new THREE.SphereGeometry(.12,6,4),dbMat(0xffffff,.5,1));s.position.set(n.x,n.g.position.y+1,n.z);dbAdd(s);dbFx(s,(f,dt)=>{s.scale.multiplyScalar(1-dt*3);return f.t>.5})}});
+    n.g.rotation.x=0;n.hx=n.x;n.hz=n.z;if(typeof freeAt==='function'&&!freeAt(n.x,n.z,.3)){const f=nearFree(n.x,n.z,.5);n.x=f[0];n.z=f[1]}sfx('hit')}},
+ wall:{el:'EARTH',name:'Rock Wall',run:async n=>{dbFace(n);await dbAnim(.8,k=>dbPose(n,(q,g)=>{g.position.y-=.43*Math.min(1,k*2);q.lL.rotation.set(-1.5,0,.08);q.kL.rotation.set(1.55,0,0);q.lR.rotation.set(.2,0,-.05);q.kR.rotation.set(1.6,0,0);q.aR.rotation.set(-.6,0,-.1);q.eR.rotation.set(-.2,0,0);if(q.spine)q.spine.rotation.x=.4}));
+    const a=n.a,W=4.2,H=2.6,D=.7,wx=n.x+Math.sin(a)*1.6,wz=n.z+Math.cos(a)*1.6,w=new THREE.Mesh(new THREE.DodecahedronGeometry(1,1),mt(0x7a6e60,.95));w.scale.set(W/2,H/2,D/2);w.position.set(wx,-H/2,wz);w.rotation.y=a;dbAdd(w);w.castShadow=true;sfx('bust');
+    const wall={x:wx,z:wz,a,W,D,on:1};DBF.walls.push(wall);
+    await dbAnim(.6,k=>{w.position.y=-H/2+H*.9*k;dbPose(n,(q,g)=>{g.position.y-=.43;q.lL.rotation.set(-1.5,0,.08);q.kL.rotation.set(1.55,0,0);q.lR.rotation.set(.2,0,-.05);q.kR.rotation.set(1.6,0,0);q.aR.rotation.set(-.6,0,-.1);if(q.spine)q.spine.rotation.x=.4})});
+    dbFx(w,(f,dt)=>{if(f.t>6){w.position.y-=dt*3;if(f.t>7){wall.on=0;return 1}}return 0})}},
+ boulder:{el:'EARTH',name:'Boulder',run:async n=>{dbFace(n);await dbAnim(.5,k=>dbPose(n,q=>{q.lR.rotation.set(-1.4*Math.sin(k*PI),0,0);q.kR.rotation.set(1.2*Math.sin(k*PI),0,0);q.aL.rotation.set(-.5,0,.6);q.aR.rotation.set(-.5,0,-.6)}));sfx('bust');try{shake(.5)}catch(e){}
+    const R=1.6,r=new THREE.Mesh(new THREE.DodecahedronGeometry(R,1),mt(0x6f6458,.95));r.castShadow=true;dbAdd(r);const bx=n.x+Math.sin(n.a)*1.1,bz=n.z+Math.cos(n.a)*1.1;
+    await dbAnim(.7,k=>{r.position.set(bx,-R+(R+.2)*k,bz);r.rotation.y+=.05;dbPose(n,q=>{q.aL.rotation.set(-1.2*k,0,.3);q.aR.rotation.set(-1.2*k,0,-.3)})});
+    await dbAnim(.6,k=>{r.position.set(n.x,2.4+R*.7*k,n.z);dbPose(n,q=>{q.aL.rotation.set(-2.9,0,.35);q.aR.rotation.set(-2.9,0,-.35);q.eL.rotation.set(-.3,0,0);q.eR.rotation.set(-.3,0,0)})});
+    dbFace(n);const x0=n.x,z0=n.z,y0=r.position.y,tx=P.x,tz=P.z;const mk=new THREE.Mesh(new THREE.RingGeometry(2,2.3,32),dbMat(0xff2020,.7));mk.rotation.x=-PI/2;mk.position.set(tx,terrH(tx,tz)+.05,tz);dbAdd(mk);sfx('whiff');
+    dbPose(n,q=>{q.aL.rotation.set(-1.5,0,.2);q.aR.rotation.set(-1.5,0,-.2)});
+    dbFx(r,(f,dt)=>{const k=Math.min(1,f.t/1.1),gy=terrH(tx,tz);r.position.set(x0+(tx-x0)*k,y0+(gy+R-y0)*k+Math.sin(k*PI)*5,z0+(tz-z0)*k);r.rotation.x+=dt*4;mk.material.opacity=.4+.4*Math.sin(f.t*20);
+      if(k>=1&&!f.land){f.land=1;mk.parent&&mk.parent.remove(mk);sfx('hit');try{shake(.7)}catch(e){}dbBurst(r.position,0x8a7a66,1.6);if(Math.hypot(P.x-tx,P.z-tz)<2.4)dbHurt(.2,[tx,tz])}return f.t>2.2})}}};
+/* dust or sparks bursting out from a point */
+function dbBurst(p,col,s){s=s||1;for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.12*s,6,4),dbMat(col,.8,col!==0x8a7a66));m.position.copy(p);dbAdd(m);const v=new THREE.Vector3(rnd()-.5,rnd()*.8,rnd()-.5).multiplyScalar(6*s);dbFx(m,(f,dt)=>{m.position.addScaledVector(v,dt);v.y-=9*dt;m.material.opacity*=1-dt*2.5;return f.t>.8})}}
+function dbFade(o){dbFx(o,(f,dt)=>{o.traverse(c=>{if(c.material)c.material.opacity=Math.max(0,(c.material.opacity||1)-dt*3)});o.scale.multiplyScalar(1+dt);return f.t>.4})}
+/* a wait that also runs a per-frame pose/effect function */
+async function dbAnim(secs,fn){const t0=TT;let k=0;while(k<1){k=Math.min(1,(TT-t0)/secs);try{fn(k)}catch(e){}await new Promise(r=>DBF.wait.push(r));if(DBF.abort)throw'abort'}}
+/* the walls push Danny back out */
+function dbWalls(){for(const w of DBF.walls){if(!w.on)continue;const dx=P.x-w.x,dz=P.z-w.z,c=Math.cos(w.a),s=Math.sin(w.a),lx=dx*c-dz*s,lz=dx*s+dz*c;if(Math.abs(lx)<w.W/2+.25&&Math.abs(lz)<w.D/2+.35){const nz=(lz<0?-1:1)*(w.D/2+.36);P.x=w.x+lx*c+nz*s;P.z=w.z-lx*s+nz*c}}}
+function dbFxTick(dt){{const w=DBF.wait;DBF.wait=[];w.forEach(r=>r())}for(let i=DBF.fx.length-1;i>=0;i--){const f=DBF.fx[i];f.t+=dt;let done=0;try{done=f.tick(f,dt)}catch(e){done=1}if(done){if(f.o&&f.o.parent)f.o.parent.remove(f.o);DBF.fx.splice(i,1)}}dbWalls()}
+function dbBossAI(n,dt){if(mode!=='play'){return}dbFxTick(dt);if(DBF.mv||n.down>0||!(n.hp>0))return;if((DBF.cd-=dt)>0)return;
+  const keys=Object.keys(DBMOVES).filter(k=>k!==DBF.last),k=pick(keys),m=DBMOVES[k];DBF.last=k;DBF.mv=k;DBF.abort=0;n.grab=1;n.sp=0;n.aggro=1;const sub=$('dojobs');DBF.sub={FIRE:'🔥 FIRE',WATER:'💧 WATER',AIR:'🌪 AIR',EARTH:'⛰ EARTH'}[m.el]+' · '+m.name;
+  bubble(n,{fireballs:'Fire!',beam:'Feel the sun, Daniel-san!',bubble:'Water has patience.',tsunami:'The tide comes in.',tornado:'The wind is not your friend.',soar:'Up!',wall:'The mountain protects me.',boulder:'Catch.'}[k],1.4);
+  (async()=>{try{await m.run(n)}catch(e){}n.grab=0;n.g&&(n.g.rotation.x=0);DBF.mv=null;DBF.sub=null;DBF.cd=3+rnd()*2.5})()}
+/* every fighter keeps his own space: overlapping fighters (and a fighter inside Danny) slide apart */
+function foeSep(){const L=[];for(const n of NP){if(!n.aggro||n.down>0||!n.g||n.grab||n.pup||(n.int||null)!==(P.inside||null))continue;if(Math.abs(n.x-P.x)>25||Math.abs(n.z-P.z)>25)continue;L.push(n)}if(L.length<1)return;
+  const R=.95;for(let i=0;i<L.length;i++){const a=L[i];for(let j=i+1;j<L.length;j++){const b=L[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d<R){const ux=d>.001?dx/d:Math.cos(i+j),uz=d>.001?dz/d:Math.sin(i+j),o=(R-d)/2;
+      if(freeAt(a.x-ux*o,a.z-uz*o,.25)){a.x-=ux*o;a.z-=uz*o}if(freeAt(b.x+ux*o,b.z+uz*o,.25)){b.x+=ux*o;b.z+=uz*o}}}
+    const dx=a.x-P.x,dz=a.z-P.z,d=Math.hypot(dx,dz);if(d<.85&&d>.001){const o=.85-d;if(freeAt(a.x+dx/d*o,a.z+dz/d*o,.25)){a.x+=dx/d*o;a.z+=dz/d*o}}}}
