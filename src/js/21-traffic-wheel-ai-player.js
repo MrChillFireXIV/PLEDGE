@@ -323,6 +323,7 @@ function npcUpd(n,dt){if(n.grab)return;const dx=P.x-n.x,dz=P.z-n.z;n.dp=Math.hyp
   let st='',amb=0;
   if(n.def){if(EV&&EV.type==='football'&&EV.start<=0){const lx=P.x+P.vx*.45,lz=P.z+P.vz*.45;moveTo(n,lx,lz,4.35+n.lvl*.06,dt);if(n.dp<1.05&&P.roll<=0&&!EV.tag){EV.tag=1;sfx('whistle')}}st='guard'}
   else if(n.chase){navTo(n,P.x,P.z,(n.cl==='cops'?5.4:5.0),dt);st='guard';if(n.dp<1.3&&P.roll<=0){n.chase=0;busted()}}
+  else if(n.aggro&&n.dbOn&&typeof dbKeep==='function'){/* V480 the sensei boss fights only with the elements */try{dbKeep(n,dt)}catch(e){}st='guard'}
   else if(n.aggro){fightAI(n,dt);st=n.punch>0?'punch':'guard';n.punch-=dt;if(n.kick>0)n.kick-=dt}
   else if(n.rob===1){navTo(n,P.x,P.z,2.9,dt)}
   else if(n.nag){st=tgNagTick(n,dt)}
