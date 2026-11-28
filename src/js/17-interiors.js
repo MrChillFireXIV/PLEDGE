@@ -280,7 +280,7 @@ function showInt(id){intLazyShow(id);for(const k in INT){const g=INT[k].g;g.visi
   if(typeof c3StairOK==='function'&&c3StairOK()&&INT.asr_top&&INT.asr_up&&(id==='asr_up'||id==='asr_top')){const A=INT[id],O=INT[id==='asr_up'?'asr_top':'asr_up'];O.g.visible=true;O.g.position.set(A.x0-O.x0,id==='asr_up'?C3SH:-C3SH,A.z0-O.z0);setCast(O.g,0)}}
 function bringFollowers(){for(const n of NP){if(!n.follow||n.down)continue;n.int=P.inside||null}FOLT=-1;for(const n of NP){if(!n.follow||n.down)continue;const[x,z]=folSlot(n);n.x=x;n.z=z;n.path=null;n.aggro=0;n.tgt=null}}
 function zoneAt(x,z){if(P.inside)return P.inside;for(const k of['greek','quad','ath','down','lake','ave'])if(inR(x,z,ZN[k]))return k;return'quad'}
-function goIn(id,rx,rz){const I=INT[id];P.inside=id;showInt(id);P.x=I.x0+(rx!=null?rx:I.dX);P.z=I.z0+(rz!=null?rz:I.d-2.8);P.vx=P.vz=0;P.bike=0;P.face=PI;yaw=0;camT=3;bringFollowers()}
+function goIn(id,rx,rz){const I=INT[id];/* V483 where he was outside when he went in (roll call asks whether that building is on campus) */if(!P.inside){P.extX=P.x;P.extZ=P.z}P.inside=id;showInt(id);P.x=I.x0+(rx!=null?rx:I.dX);P.z=I.z0+(rz!=null?rz:I.d-2.8);P.vx=P.vz=0;P.bike=0;P.face=PI;yaw=0;camT=3;bringFollowers()}
 function lakeGo(into){sfx('ui');fadeTo(()=>{goOut(70,into?LZ+551:696);P.face=into?0:PI;if(GREAL)setGoal(GREAL[0],GREAL[1]);toast(into?'The Lake District':'Back on campus',1600)})}
 function goOut(x,z){if(P.inside){P.inside=null;showInt(null)}P.x=x;P.z=z;P.vx=P.vz=0;bringFollowers()}
 function fadeTo(fn){if(P.tp)return;P.tp=1;$('fade').style.opacity=1;setTimeout(()=>{fn();P.tp=0;$('fade').style.opacity=0},240)}
