@@ -116,7 +116,7 @@ function turfTake(t,instant){if(t.f==='asr')return;const old=(t.crew||[]).slice(
   if(instant)swap();else{for(const m of old)if(NP.includes(m))bubble(m,pick(['Fine. It\'s yours.','Whatever. Take it.','We\'ll be back for this.','This isn\'t over.']),2.4);setTimeout(swap,2600)}}
 // V162: you can have FOLMAX (5) followers; taking turf needs a full squad, and every one of them an ΑΣΡ brother (not a pledge)
 const FOLMAX=5;
-const isASRbro=m=>m.house==='asr'&&!m.pledge&&!m.pclass&&!m.prop&&!m.fem;
+/* V479 the maroon 'brothers' walking around campus with no house of their own are ΑΣΡ brothers too (every other fraternity's members carry a house) */const isASRbro=m=>(m.house==='asr'||(m.cl==='brothers'&&!m.house))&&!m.pledge&&!m.pclass&&!m.prop&&!m.fem;
 function turfBlock(t){if(t.f==='asr')return'Already ΑΣΡ turf';const fl=NP.filter(m=>m.follow&&!m.down);if(fl.length<FOLMAX)return'You need '+FOLMAX+' ΑΣΡ brothers following you ('+fl.length+' now).';if(!fl.every(isASRbro))return'All '+FOLMAX+' people following you must be ΑΣΡ brothers.';return''}
 function turfTalk(n,ch,reply){if(!n.tg||!n.td)return;const t=n.td;ch.push(['"This is ΑΣΡ turf now." (take over '+t.n+')',()=>{if(turfBlock(t))return;turfTake(t,0);toast('ΑΣΡ now holds '+t.n+'.',3500)},turfBlock(t),'task'])}
 // V157: anyone on campus who isn't a frat guy cheers for whoever holds the turf they're standing on
