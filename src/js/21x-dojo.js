@@ -85,10 +85,10 @@ async function dojoIntro(done){const[cx,cz]=dojoCamp(),cy=terrH(cx,cz),[x,z]=doj
       [s,'The war is over and you are still walking around with your fists closed. That is how the next one starts. Open your hand, Daniel-san.'],async()=>{SCENE=null;await dojoMove('D','palmD');await c4Wt(.2)},[DANNY,'Like this?'],[s,'Worse than I thought. Good. Then there is plenty to do.'],
       [DANNY,'So we train here? On the plaza?'],[s,'Here there are leaf blowers and people with opinions. Not here. Up.'],[DANNY,'Up where?'],[s,'Get in the truck, Daniel-san.']]);
     /* the mountain: stone pillars standing in a sea of cloud */
-    await c4Fade(async()=>{S.dojoUp=1;mtnGroup(1);dojoYard(1);dojoTrail(0);
+    await c4Fade(async()=>{big('THE MOUNTAIN',2600);S.dojoUp=1;mtnGroup(1);dojoYard(1);dojoTrail(0);
       const W=mtnPath(),a=W.at(.3),b=W.at(2.3);c4DanAt(a[0],a[1],0);C4.dan.y=mtnStairY(a[0],a[1]);s.x=s.pup.tx=b[0];s.z=s.pup.tz=b[1];s.pup.y=mtnStairY(b[0],b[1]);c4PupPlace(s,0);
       c4Shot([x+95,30,z+120],[x,-12,z]);c4Shot([x+70,22,z+92],[x,-6,z],.12)});
-    big('THE MOUNTAIN',2000);c1Sub('','Two hours north, past the end of the last bus line, the road gives out at the foot of a stone stair. He does not say how many steps there are. He does not have to.');await c4Wt(5.2);c1Sub(null);
+    c1Sub('','Two hours north, past the end of the last bus line, the road gives out at the foot of a stone stair. He does not say how many steps there are. He does not have to.');await c4Wt(5.2);c1Sub(null);
     /* up the last of the stairs, the camera out over the drop */
     const W=mtnPath(),half=W.len-13;
     await dojoClimb(s,.3,half,7.5,k=>{const a=Math.atan2(P.z-MTN.z,P.x-MTN.x),r=31-4*k;c4Shot([MTN.x+Math.cos(a+.18)*r,(C4.dan.y||0)+4.5-k,MTN.z+Math.sin(a+.18)*r],[P.x,(C4.dan.y||0)+1.1,P.z],2.2)});
@@ -121,6 +121,12 @@ function dojoBand(g,on,dark){const h=g&&g.P&&g.P.head;if(!h)return;const k=dark?
   for(const sx of[-1,1]){const t=new THREE.Mesh(bgeo(.04,.18,.008),M);t.position.set(sx*.03,-.09,-.215);t.rotation.set(.3,0,sx*.22);b.add(t)}b.position.set(0,dark?.135:.18,.006);h.add(b);h.userData[k]=b}
 /* worn on the mountain once he has it */
 function dojoBandTick(){if(!PM)return;const want=!!(S&&S.dojoBand&&mtnNear());const h=PM.P&&PM.P.head;if(!h)return;if(want&&!h.userData.dojoBand)dojoBand(PM,1);else if(!want&&h.userData.dojoBand)dojoBand(PM,0)}
+/* V475 a line that plays by itself: the same speech balloon as the conversation box (name, line, tail), over the speaker's head, gone after secs; no Continue, the scene keeps moving */
+async function dojoSay(n,text,secs){let e=$('sayb');if(!e){e=document.createElement('div');e.id='sayb';e.innerHTML='<div class="sayn"></div><div class="sayl"></div>';document.body.appendChild(e)}
+  e.querySelector('.sayn').textContent=n===DANNY?'Danny Kowalski':[n.name,n.title].filter(Boolean).join(' · ');e.querySelector('.sayl').textContent=text;e.hidden=false;
+  const v=new THREE.Vector3(),pos=()=>{const g=n===DANNY?PM:n.g;const h=g&&g.P&&g.P.head;if(h){h.getWorldPosition(v);v.y+=.45}else v.set(n.x,(g?g.position.y:0)+2.1,n.z);v.project(cam);
+    const W=innerWidth,H=innerHeight,x=clamp((v.x+1)/2*W,e.offsetWidth/2+8,W-e.offsetWidth/2-8),y=clamp((1-v.y)/2*H-16,e.offsetHeight+10,H-20);e.style.left=x+'px';e.style.top=y+'px'};
+  const t0=performance.now();let tt=TT;while((TT-tt)<secs&&performance.now()-t0<secs*1000+4000&&!(CINE&&CINE.skipped)){pos();await(CINE?c4Wt(.033):new Promise(r=>setTimeout(r,33)))}e.hidden=true}
 async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[];let stick=null;const add=m=>{m.userData.noMerge=1;sc.add(m);tmp.push(m);return m};
   await c6Cine(async()=>{const s=dojoPup(1);/* C4.dan is replaced by every c4DanAt, so always reach for the current one */
     /* 0. the headband */
@@ -152,7 +158,7 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
       c4DanAt(RX,RZ,PI*.5);C4.dan.y=top;s.x=s.pup.tx=RX-.42;s.z=s.pup.tz=RZ;s.pup.face=PI/2;s.pup.look=null;c4PupPlace(s,0);
       s.pup.post=g=>{const q=g.P;if(q&&q.aL){q.aL.rotation.set(-1.25,0,-.1);q.aR.rotation.set(-1.15,0,.1);q.eL.rotation.set(-.35,0,0);q.eR.rotation.set(-.45,0,0)}};
       C4.dan.post=g=>{const q=g.P;if(!q||!q.lL)return;const w=Math.sin(TT*1.6)*.05,w2=Math.sin(TT*2.3)*.04;g.rotation.x=.28+w2;g.rotation.z=w;q.lR.rotation.set(-.28,0,0);q.kR.rotation.set(.1,0,0);q.lL.rotation.set(1.25,0,.05);q.kL.rotation.set(.15,0,0);
-        q.aL.rotation.set(-.1,0,1.45+w);q.aR.rotation.set(-.1,0,-1.45+w);q.eL.rotation.set(0,0,0);q.eR.rotation.set(0,0,0)};
+        q.aL.rotation.set(-.1,0,1.45+w);q.aR.rotation.set(-.1,0,-1.45+w);q.eL.rotation.set(0,0,0);q.eR.rotation.set(0,0,0);/* V475 then slide him so the standing foot is right on the cap */if(q.fR){g.updateMatrixWorld(true);const v=q.fR.getWorldPosition(new THREE.Vector3());g.position.x+=RX-v.x;g.position.z+=RZ-v.z;g.position.y+=top+.085-v.y}};
       c4Shot([RX+5.2,y+1.2,RZ+3.6],[RX,top-.6,RZ]);c4Shot([RX+4.6,y+1.4,RZ+3.2],[RX,top-.3,RZ],.12)});
     c1Sub('','On one foot, on top of a bamboo pole. The sensei holds the bottom. Some days.');await c4Wt(4.2);c1Sub(null);await c8Lines([[s,'Breathe from the belly.']]);C4.dan.post=null;C4.dan.y=null;s.pup.post=null;
     /* 4. handstand push-ups, counted out loud */
@@ -160,7 +166,7 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
       c4Shot([x+.6,y+1.2,z+4.6],[x-.4,y+1,z+1.6]);c4Shot([x+.5,y+1.1,z+4.2],[x-.4,y+1,z+1.6],.12)});
     let hs=0;C4.dan.post=g=>{const q=g.P;if(!q||!q.aL)return;const b=(Math.sin(hs)+1)/2;g.rotation.x=PI;g.position.y=P.y+2.24-.16*b;q.aL.rotation.set(-PI+.1,0,.5+.35*b);q.aR.rotation.set(-PI+.1,0,-.5-.35*b);q.eL.rotation.set(0,0,-1.3*b);q.eR.rotation.set(0,0,1.3*b);q.lL.rotation.set(0,0,.05);q.lR.rotation.set(0,0,-.05);q.kL.rotation.set(0,0,0);q.kR.rotation.set(0,0,0)};
     /* he keeps pumping while the sensei counts, in the usual conversation boxes */let hsOn=1;(async()=>{const t0=TT;while(hsOn){hs=(TT-t0)/.85*TAU+PI/2;await new Promise(r=>requestAnimationFrame(r))}})();await c4Wt(1.7);
-    await c8Lines([[s,'989…'],[s,'990…'],[s,'991…'],[s,'992…'],[s,'Nine hundred and ninety-three. Do not stop because I am counting slowly.']]);hsOn=0;C4.dan.post=null;
+    for(const n of[989,990,991,992])await dojoSay(s,n+'…',.85);await dojoSay(s,'Nine hundred and ninety-three. Do not stop because I am counting slowly.',3);hsOn=0;C4.dan.post=null;
     /* 5. sparring: punches and blocks */
     await c4Fade(async()=>{S.gt=18.1;try{lighting()}catch(e){}c4DanAt(x,z,PI/2);s.x=s.pup.tx=x+1.25;s.z=s.pup.tz=z;s.pup.face=-PI/2;s.pup.look=[x,z];c4PupPlace(s,0);C4.dan.look=[x+1.25,z];
       c4Shot([x+.6,y+1.5,z+3.4],[x+.6,y+1.25,z]);c4Shot([x+.7,y+1.45,z+3],[x+.6,y+1.25,z],.12)});
