@@ -46,7 +46,7 @@ function dojoSensei(){if(DOJO.n&&NP.includes(DOJO.n))return DOJO.n;const[x,z]=do
 /* the wooden training dummy: a puppet that can be hit (hitNPC stops at n.dummy) */
 function dojoDummy(on){const d=DOJO.dummy;if(!on){if(d&&NP.includes(d)){C4.pups=C4.pups.filter(q=>q!==d);C4.mine=C4.mine.filter(q=>q!==d);despawn(d)}DOJO.dummy=null;return null}if(d&&NP.includes(d))return d;const[x,z]=dojoAt();
   const n=c4Pup('staff',x-1.4,z+.6,PI/2,{tag:'dojodum',int:null,name:'Training Dummy',title:'Wood and rope',lvl:1,shirt:0x9a6c3c,sleeve:0x9a6c3c,pants:0x7a5430,skin:0xa87844,hair:0x7a5430,cap:0,noLetters:1,fem:false,look:{cl2:'tee',fh:0,noMouth:1,shoe:0x7a5430,sole:0x5a3c20}});if(!n)return null;
-  n.actor=0;n.dummy=1;n.temp=1;n.def=1;n.noTalk=1;n.hp=n.mhp=9999;n.pup.frozen=0;n.pup.sp=0;n.pup.arms=1.35;n.pup.look=[x+3,z+.6];n.a=PI/2;if(AM)AM.temps.push(n);/* not one of the cutscene's own puppets: the clean-up after a cutscene must not take it away */C4.mine=C4.mine.filter(q=>q!==n);DOJO.dummy=n;return n}
+  n.actor=0;n.dummy=1;n.temp=1;n.def=1;n.noTalk=1;n.hp=n.mhp=9999;n.pup.frozen=0;n.pup.sp=0;n.pup.arms=.04;n.pup.look=[x+3,z+.6];n.a=PI/2;if(AM)AM.temps.push(n);/* not one of the cutscene's own puppets: the clean-up after a cutscene must not take it away */C4.mine=C4.mine.filter(q=>q!==n);DOJO.dummy=n;return n}
 function dojoTick(dt){try{dojoBandTick()}catch(e){}try{dojoBossTick()}catch(e){}if(typeof mode==='undefined'||mode==='title'||mode==='loading'||!S)return;const d=DOJO.dummy;if(d&&d.pup&&d.pup.lean>0)d.pup.lean=Math.max(0,d.pup.lean-dt*1.4);
   /* cutscene clean-up hides every prop group: the mountain, the deck and the trail sign are put back every frame (the mountain only when Danny is on it) */
   const near=mtnNear(),on=dojoOpen();if(C4.props.dojomtn)C4.props.dojomtn.visible=near;if(C4.props.dojoyard)C4.props.dojoyard.visible=on&&near;if(C4.props.dojotrail)C4.props.dojotrail.visible=on&&!near;
@@ -73,16 +73,16 @@ function mtnPath(){const P_=[];for(let i=22;i>=0;i-=.5){const q=mtnStep(i);P_.pu
   return{len:L[L.length-1],at:d=>{d=Math.max(0,Math.min(L[L.length-1],d));let k=1;while(k<L.length-1&&L[k]<d)k++;const t=(d-L[k-1])/Math.max(1e-6,L[k]-L[k-1]);return[P_[k-1][0]+(P_[k][0]-P_[k-1][0])*t,P_[k-1][1]+(P_[k][1]-P_[k-1][1])*t]}}}
 /* V469 both walk the path at one steady speed (the path's own pace), each chasing a point a little ahead on it, so the stride is even and they face along the stairs;
    it used to hand them a target only 45 cm ahead, which they kept reaching and stopping at: feet flickering, and facing snapping about */
-async function dojoClimb(s,from,to,secs,camF){const W=mtnPath(),D=C4.dan,v=Math.abs(to-from)/secs;let t=0;s.pup.look=null;D.look=null;s.pup.v=D.v=v*1.04;
+async function dojoClimb(s,from,to,secs,camF){const W=mtnPath(),D=C4.dan;secs=Math.max(secs,Math.abs(to-from)/1.45);/* V473 a walking pace (it was nearly a jog, legs a blur) */const v=Math.abs(to-from)/secs;let t=0;s.pup.look=null;D.look=null;s.pup.v=D.v=v;
   while(t<secs&&!(CINE&&CINE.skipped)){const k=t/secs,d=from+(to-from)*k;const a=W.at(d+1.1),b=W.at(d+3.1);D.tx=a[0];D.tz=a[1];s.pup.tx=b[0];s.pup.tz=b[1];D.y=mtnStairY(P.x,P.z);s.pup.y=mtnStairY(s.x,s.z);if(camF)camF(k);await c4Wt(.033);t+=.033}
   if(CINE&&CINE.skipped){const a=W.at(to),b=W.at(Math.min(W.len,to+2));P.x=D.tx=a[0];P.z=D.tz=a[1];s.x=s.pup.tx=b[0];s.z=s.pup.tz=b[1]}}
 async function dojoIntro(done){const[cx,cz]=dojoCamp(),cy=terrH(cx,cz),[x,z]=dojoAt();await c6Cine(async()=>{const s=dojoPup(1);
     c4Shot([cx+7.5,cy+2.6,cz+6.5],[cx,cy+1,cz-.5]);c4Shot([cx+6,cy+2.2,cz+5.2],[cx,cy+1.1,cz-.5],.3);
     await c8Lines([[null,'Six in the morning. On the brick plaza by the Rec Center, under a wooden trail sign nobody has ever read, a small old man in a white uniform and a wide straw hat is waiting like he has been waiting a while. His grey mustache hangs down past his chin.',4.4]]);
     c4Shot([cx+3.4,cy+1.7,cz+2.4],[s.x,cy+1.4,s.z]);
-    await c8Lines([[s,'You are the boy from the Hughes footage. Daniel.'],[DANNY,'It\'s Danny.'],[s,'Daniel-san.'],[DANNY,'…We won that, you know.'],[s,'You survived that. I watched it four times. You throw a punch like you are trying to get rid of your own arm.'],[DANNY,'…Who are you?'],
+    await c8Lines([[s,'You are the boy from the Hughes footage. Daniel.'],[DANNY,'It\'s Danny.'],[s,'No. I shall call you Daniel-san.'],[DANNY,'…We won that, you know.'],[s,'You survived that. I watched it four times. You throw a punch like you are trying to get rid of your own arm.'],[DANNY,'…Who are you?'],
       [s,'Walt Ambrose. Thirty-one years I mopped that building. Fifth-degree black belt for twenty-nine of them. Nobody ever asks the custodian.'],
-      [s,'The war is over and you are still walking around with your fists closed. That is how the next one starts. Open your hand, Daniel-san.'],[DANNY,'Like this?'],[s,'Worse than I thought. Good. Then there is plenty to do.'],
+      [s,'The war is over and you are still walking around with your fists closed. That is how the next one starts. Open your hand, Daniel-san.'],async()=>{SCENE=null;await dojoMove('D','palmD');await c4Wt(.2)},[DANNY,'Like this?'],[s,'Worse than I thought. Good. Then there is plenty to do.'],
       [DANNY,'So we train here? On the plaza?'],[s,'Here there are leaf blowers and people with opinions. Not here. Up.'],[DANNY,'Up where?'],[s,'Get in the truck, Daniel-san.']]);
     /* the mountain: stone pillars standing in a sea of cloud */
     await c4Fade(async()=>{S.dojoUp=1;mtnGroup(1);dojoYard(1);dojoTrail(0);
@@ -143,7 +143,7 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
       while(t<T){const k=t/T,sw=k<.45?k/.45:k<.62?1:1-(k-.62)/.38;s.pup.post=g=>{const q=g.P;if(q&&q.aR){q.aR.rotation.set(-2.9+sw*2.1,0,-.15);q.eR.rotation.set(-.2,0,0)}};
         const dg=Math.max(0,Math.min(1,(k-.28)/.2))*(k<.8?1:1-(k-.8)/.2);C4.dan.post=g=>{const q=g.P;g.position.x+=Math.cos(P.face)*side*.32*dg;g.position.z-=Math.sin(P.face)*side*.32*dg;if(!side){g.position.y-=.45*dg;g.rotation.x=.35*dg}else g.rotation.z=-side*.22*dg;if(q&&q.aL){q.aL.rotation.set(-.6,0,.4);q.aR.rotation.set(-.6,0,-.4)}};
         if(k>.44&&k<.48)try{maWhoosh(.05)}catch(e){}await c4Wt(.033);t+=.033}await c4Wt(.15)}
-    s.pup.post=null;C4.dan.post=null;c1Sub(null);bubble(s,'Good. You heard it.',1.6);await c4Wt(1.4);
+    s.pup.post=null;C4.dan.post=null;c1Sub(null);await c8Lines([[s,'Good. You heard it.']]);
     /* 3. V472 balanced on top of a tall bamboo pole that the sensei holds steady at the bottom: one leg out behind, arms out like wings */
     await c4Fade(async()=>{S.gt=13.2;try{lighting()}catch(e){}dojoBand(PM,0,1);if(stick){stick.parent&&stick.parent.remove(stick);stick=null}
       const RX=x-2.6,RZ=z-1.4,PH=4.6,BM=new THREE.MeshStandardMaterial({color:0xc9a24a,roughness:.55}),BN=new THREE.MeshStandardMaterial({color:0x9a7a32,roughness:.6});
@@ -154,13 +154,13 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
       C4.dan.post=g=>{const q=g.P;if(!q||!q.lL)return;const w=Math.sin(TT*1.6)*.05,w2=Math.sin(TT*2.3)*.04;g.rotation.x=.28+w2;g.rotation.z=w;q.lR.rotation.set(-.28,0,0);q.kR.rotation.set(.1,0,0);q.lL.rotation.set(1.25,0,.05);q.kL.rotation.set(.15,0,0);
         q.aL.rotation.set(-.1,0,1.45+w);q.aR.rotation.set(-.1,0,-1.45+w);q.eL.rotation.set(0,0,0);q.eR.rotation.set(0,0,0)};
       c4Shot([RX+5.2,y+1.2,RZ+3.6],[RX,top-.6,RZ]);c4Shot([RX+4.6,y+1.4,RZ+3.2],[RX,top-.3,RZ],.12)});
-    c1Sub('','On one foot, on top of a bamboo pole. The sensei holds the bottom. Some days.');await c4Wt(4.2);c1Sub(null);bubble(s,'Breathe from the belly.',1.8);await c4Wt(1.8);C4.dan.post=null;C4.dan.y=null;s.pup.post=null;
+    c1Sub('','On one foot, on top of a bamboo pole. The sensei holds the bottom. Some days.');await c4Wt(4.2);c1Sub(null);await c8Lines([[s,'Breathe from the belly.']]);C4.dan.post=null;C4.dan.y=null;s.pup.post=null;
     /* 4. handstand push-ups, counted out loud */
     await c4Fade(async()=>{S.gt=17.4;try{lighting()}catch(e){}c4DanAt(x-.6,z+1.6,PI/2);s.x=s.pup.tx=x+1.4;s.z=s.pup.tz=z+2.2;s.pup.look=[x-.6,z+1.6];c4PupPlace(s,0);
       c4Shot([x+.6,y+1.2,z+4.6],[x-.4,y+1,z+1.6]);c4Shot([x+.5,y+1.1,z+4.2],[x-.4,y+1,z+1.6],.12)});
     let hs=0;C4.dan.post=g=>{const q=g.P;if(!q||!q.aL)return;const b=(Math.sin(hs)+1)/2;g.rotation.x=PI;g.position.y=P.y+2.24-.16*b;q.aL.rotation.set(-PI+.1,0,.5+.35*b);q.aR.rotation.set(-PI+.1,0,-.5-.35*b);q.eL.rotation.set(0,0,-1.3*b);q.eR.rotation.set(0,0,1.3*b);q.lL.rotation.set(0,0,.05);q.lR.rotation.set(0,0,-.05);q.kL.rotation.set(0,0,0);q.kR.rotation.set(0,0,0)};
-    for(const n of[989,990,991,992]){const t0=TT;while(TT-t0<.85){hs=(TT-t0)/.85*TAU+PI/2;await c4Wt(.033)}c1Say(s,n+'…',.8)}
-    c1Say(s,'Nine hundred and ninety-three. Do not stop because I am counting slowly.',2.4);{const t0=TT;while(TT-t0<2.4){hs=(TT-t0)/.85*TAU+PI/2;await c4Wt(.033)}}C4.dan.post=null;
+    /* he keeps pumping while the sensei counts, in the usual conversation boxes */let hsOn=1;(async()=>{const t0=TT;while(hsOn){hs=(TT-t0)/.85*TAU+PI/2;await new Promise(r=>requestAnimationFrame(r))}})();await c4Wt(1.7);
+    await c8Lines([[s,'989…'],[s,'990…'],[s,'991…'],[s,'992…'],[s,'Nine hundred and ninety-three. Do not stop because I am counting slowly.']]);hsOn=0;C4.dan.post=null;
     /* 5. sparring: punches and blocks */
     await c4Fade(async()=>{S.gt=18.1;try{lighting()}catch(e){}c4DanAt(x,z,PI/2);s.x=s.pup.tx=x+1.25;s.z=s.pup.tz=z;s.pup.face=-PI/2;s.pup.look=[x,z];c4PupPlace(s,0);C4.dan.look=[x+1.25,z];
       c4Shot([x+.6,y+1.5,z+3.4],[x+.6,y+1.25,z]);c4Shot([x+.7,y+1.45,z+3],[x+.6,y+1.25,z],.12)});
@@ -188,7 +188,7 @@ function dojoNinja(n){if(!n||!n.g)return n;try{c3Hood(n)}catch(e){}const h=n.g.P
     const b=new THREE.Mesh(new THREE.TorusGeometry(.215,.022,6,24),new THREE.MeshStandardMaterial({color:0x8a1a22,roughness:.8}));b.rotation.x=PI/2;b.scale.set(1,1.1,1);b.position.set(0,.2,0);b.userData.noMerge=1;h.add(b);h.userData.nwrap=1}return n}
 function dojoNinjaSpot(i){const[x,z]=dojoAt(),a=i/10*TAU+.3,r=3.4+(i%2)*.9;return[x+.6+Math.cos(a)*r,z+.2+Math.sin(a)*r*.8]}
 async function dojoNinjaCine(done){const[x,z]=dojoAt(),y=terrH(x,z),ppl=[];await c6Cine(async()=>{const s=dojoPup(1);
-    c4Shot([x+.6,y+2.4,z+7.5],[x+.6,y+2.2,z]);await c4Wt(.6);bubble(s,'Students!',1.4);await c4Wt(.8);
+    c4Shot([x+.6,y+2.4,z+7.5],[x+.6,y+2.2,z]);await c4Wt(.6);await c8Lines([[s,'Students!']]);
     /* they come down out of the sky, spinning, one after another */
     for(let i=0;i<10;i++){const[a,b]=dojoNinjaSpot(i);const n=c4Pup('townies',a,b,Math.atan2(s.x-a,s.z-b),Object.assign({tag:'dojoN',int:null,name:'Student',title:'The Open Hand',lvl:5},NINJAO));if(!n)continue;dojoNinja(n);n.pup.y=y+14;n.pup.look=[s.x,s.z];ppl.push(n);
       (async()=>{let t=0;const T=.75;while(t<T){const k=t/T;n.pup.y=y+14*(1-k*k);n.pup.post=g=>{g.rotation.x=k*TAU*1.5;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.2,0,0);q.lR.rotation.set(-1.2,0,0);q.kL.rotation.set(1.8,0,0);q.kR.rotation.set(1.8,0,0)}};await c4Wt(.033);t+=.033}
