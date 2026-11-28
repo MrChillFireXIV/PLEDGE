@@ -116,9 +116,9 @@ async function dojoDemo(done,i){const[x,z]=dojoAt(),y=terrH(x,z),L=DOJOL[i],T=DO
 /* three weeks of mornings: the two of them side by side, the same form, at dawn, at noon, at dusk */
 /* V470 the headband: a white cloth band tied round Danny's head (two short tails at the back); and a dark blindfold for the stick drill */
 function dojoBand(g,on,dark){const h=g&&g.P&&g.P.head;if(!h)return;const k=dark?'dojoBlind':'dojoBand';if(h.userData[k]){h.remove(h.userData[k]);h.userData[k]=null}if(!on)return;
-  const M=new THREE.MeshStandardMaterial({color:dark?0x15161a:0xf4f1ea,roughness:.85}),b=new THREE.Group();b.userData.noMerge=1;const r=new THREE.Mesh(new THREE.TorusGeometry(.205,dark?.03:.026,8,28),M);r.rotation.x=PI/2;r.scale.set(1,1.1,dark?1.6:1.3);b.add(r);
-  if(!dark){const red=new THREE.Mesh(new THREE.CircleGeometry(.04,16),new THREE.MeshStandardMaterial({color:0xb0202a,roughness:.8}));red.position.set(0,0,.232);b.add(red)}
-  for(const sx of[-1,1]){const t=new THREE.Mesh(bgeo(.045,.2,.012),M);t.position.set(sx*.03,-.1,-.22);t.rotation.set(.35,0,sx*.25);b.add(t)}b.position.set(0,dark?.135:.205,.005);h.add(b);h.userData[k]=b}
+  const M=new THREE.MeshStandardMaterial({color:dark?0x15161a:0xf4f1ea,roughness:.85,side:THREE.DoubleSide}),b=new THREE.Group();b.userData.noMerge=1;/* V472 a flat cloth band hugging the forehead (an open, slightly tapered ring), not a rolled tube */const r=new THREE.Mesh(new THREE.CylinderGeometry(.2,.205,dark?.07:.058,32,1,true),M);r.scale.set(.88,1,1.04);b.add(r);
+  if(!dark){const red=new THREE.Mesh(new THREE.CircleGeometry(.024,16),new THREE.MeshStandardMaterial({color:0xb0202a,roughness:.8}));red.position.set(0,0,.2155);b.add(red)}
+  for(const sx of[-1,1]){const t=new THREE.Mesh(bgeo(.04,.18,.008),M);t.position.set(sx*.03,-.09,-.215);t.rotation.set(.3,0,sx*.22);b.add(t)}b.position.set(0,dark?.135:.18,.006);h.add(b);h.userData[k]=b}
 /* worn on the mountain once he has it */
 function dojoBandTick(){if(!PM)return;const want=!!(S&&S.dojoBand&&mtnNear());const h=PM.P&&PM.P.head;if(!h)return;if(want&&!h.userData.dojoBand)dojoBand(PM,1);else if(!want&&h.userData.dojoBand)dojoBand(PM,0)}
 async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[];let stick=null;const add=m=>{m.userData.noMerge=1;sc.add(m);tmp.push(m);return m};
@@ -144,18 +144,21 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
         const dg=Math.max(0,Math.min(1,(k-.28)/.2))*(k<.8?1:1-(k-.8)/.2);C4.dan.post=g=>{const q=g.P;g.position.x+=Math.cos(P.face)*side*.32*dg;g.position.z-=Math.sin(P.face)*side*.32*dg;if(!side){g.position.y-=.45*dg;g.rotation.x=.35*dg}else g.rotation.z=-side*.22*dg;if(q&&q.aL){q.aL.rotation.set(-.6,0,.4);q.aR.rotation.set(-.6,0,-.4)}};
         if(k>.44&&k<.48)try{maWhoosh(.05)}catch(e){}await c4Wt(.033);t+=.033}await c4Wt(.15)}
     s.pup.post=null;C4.dan.post=null;c1Sub(null);bubble(s,'Good. You heard it.',1.6);await c4Wt(1.4);
-    /* 3. cross-legged on a stack of stones */
+    /* 3. V472 balanced on top of a tall bamboo pole that the sensei holds steady at the bottom: one leg out behind, arms out like wings */
     await c4Fade(async()=>{S.gt=13.2;try{lighting()}catch(e){}dojoBand(PM,0,1);if(stick){stick.parent&&stick.parent.remove(stick);stick=null}
-      const RX=x-3.4,RZ=z-1.2,RM=mt(0x8d8f8a,.95);let hy=y;for(const[w,h,ry]of[[.95,.34,.2],[.78,.3,.9],[.62,.26,.3],[.5,.22,1.4]]){const m=add(new THREE.Mesh(new THREE.CylinderGeometry(w/2,w/2*1.08,h,9),RM));m.position.set(RX+(rnd()-.5)*.06,hy+h/2,RZ);m.rotation.y=ry;m.rotation.z=(rnd()-.5)*.08;hy+=h}
-      c4DanAt(RX,RZ,PI*.15);C4.dan.y=hy-.8;s.x=s.pup.tx=RX-1.8;s.z=s.pup.tz=RZ+.9;s.pup.look=[RX,RZ];c4PupPlace(s,0);
-      C4.dan.post=g=>{const q=g.P;if(!q||!q.lL)return;const w=Math.sin(TT*1.7)*.035;g.rotation.z=w;q.lL.rotation.set(-1.5,-1.3,.7);q.lR.rotation.set(-1.5,1.3,-.7);q.kL.rotation.set(2.3,0,0);q.kR.rotation.set(2.3,0,0);if(q.fL){q.fL.rotation.set(0,0,0);q.fR.rotation.set(0,0,0)}
-        q.aL.rotation.set(-.55,0,.35);q.aR.rotation.set(-.55,0,-.35);q.eL.rotation.set(-.9,0,0);q.eR.rotation.set(-.9,0,0)};
-      c4Shot([RX+3.2,hy+.7,RZ+2.6],[RX,hy+.1,RZ]);c4Shot([RX+2.6,hy+.55,RZ+2.2],[RX,hy+.15,RZ],.15)});
-    c1Sub('','Legs crossed, on four stones stacked by hand. An hour without falling off. Then two.');await c4Wt(4.2);c1Sub(null);bubble(s,'Breathe from the belly.',1.8);await c4Wt(1.8);C4.dan.post=null;C4.dan.y=null;
+      const RX=x-2.6,RZ=z-1.4,PH=4.6,BM=new THREE.MeshStandardMaterial({color:0xc9a24a,roughness:.55}),BN=new THREE.MeshStandardMaterial({color:0x9a7a32,roughness:.6});
+      const pole=add(new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,PH,10),BM));pole.position.set(RX,y+PH/2,RZ);for(let h=.5;h<PH;h+=.55){const nd=add(new THREE.Mesh(new THREE.CylinderGeometry(.058,.058,.035,10),BN));nd.position.set(RX,y+h,RZ)}
+      const cap=add(new THREE.Mesh(new THREE.CylinderGeometry(.11,.08,.05,12),BN));cap.position.set(RX,y+PH+.025,RZ);const top=y+PH+.05;
+      c4DanAt(RX,RZ,PI*.5);C4.dan.y=top;s.x=s.pup.tx=RX-.42;s.z=s.pup.tz=RZ;s.pup.face=PI/2;s.pup.look=null;c4PupPlace(s,0);
+      s.pup.post=g=>{const q=g.P;if(q&&q.aL){q.aL.rotation.set(-1.25,0,-.1);q.aR.rotation.set(-1.15,0,.1);q.eL.rotation.set(-.35,0,0);q.eR.rotation.set(-.45,0,0)}};
+      C4.dan.post=g=>{const q=g.P;if(!q||!q.lL)return;const w=Math.sin(TT*1.6)*.05,w2=Math.sin(TT*2.3)*.04;g.rotation.x=.28+w2;g.rotation.z=w;q.lR.rotation.set(-.28,0,0);q.kR.rotation.set(.1,0,0);q.lL.rotation.set(1.25,0,.05);q.kL.rotation.set(.15,0,0);
+        q.aL.rotation.set(-.1,0,1.45+w);q.aR.rotation.set(-.1,0,-1.45+w);q.eL.rotation.set(0,0,0);q.eR.rotation.set(0,0,0)};
+      c4Shot([RX+5.2,y+1.2,RZ+3.6],[RX,top-.6,RZ]);c4Shot([RX+4.6,y+1.4,RZ+3.2],[RX,top-.3,RZ],.12)});
+    c1Sub('','On one foot, on top of a bamboo pole. The sensei holds the bottom. Some days.');await c4Wt(4.2);c1Sub(null);bubble(s,'Breathe from the belly.',1.8);await c4Wt(1.8);C4.dan.post=null;C4.dan.y=null;s.pup.post=null;
     /* 4. handstand push-ups, counted out loud */
     await c4Fade(async()=>{S.gt=17.4;try{lighting()}catch(e){}c4DanAt(x-.6,z+1.6,PI/2);s.x=s.pup.tx=x+1.4;s.z=s.pup.tz=z+2.2;s.pup.look=[x-.6,z+1.6];c4PupPlace(s,0);
       c4Shot([x+.6,y+1.2,z+4.6],[x-.4,y+1,z+1.6]);c4Shot([x+.5,y+1.1,z+4.2],[x-.4,y+1,z+1.6],.12)});
-    let hs=0;C4.dan.post=g=>{const q=g.P;if(!q||!q.aL)return;const b=(Math.sin(hs)+1)/2;g.rotation.x=PI;g.position.y=P.y+2.04-.16*b;q.aL.rotation.set(-PI+.1,0,.5+.35*b);q.aR.rotation.set(-PI+.1,0,-.5-.35*b);q.eL.rotation.set(0,0,-1.3*b);q.eR.rotation.set(0,0,1.3*b);q.lL.rotation.set(0,0,.05);q.lR.rotation.set(0,0,-.05);q.kL.rotation.set(0,0,0);q.kR.rotation.set(0,0,0)};
+    let hs=0;C4.dan.post=g=>{const q=g.P;if(!q||!q.aL)return;const b=(Math.sin(hs)+1)/2;g.rotation.x=PI;g.position.y=P.y+2.24-.16*b;q.aL.rotation.set(-PI+.1,0,.5+.35*b);q.aR.rotation.set(-PI+.1,0,-.5-.35*b);q.eL.rotation.set(0,0,-1.3*b);q.eR.rotation.set(0,0,1.3*b);q.lL.rotation.set(0,0,.05);q.lR.rotation.set(0,0,-.05);q.kL.rotation.set(0,0,0);q.kR.rotation.set(0,0,0)};
     for(const n of[989,990,991,992]){const t0=TT;while(TT-t0<.85){hs=(TT-t0)/.85*TAU+PI/2;await c4Wt(.033)}c1Say(s,n+'…',.8)}
     c1Say(s,'Nine hundred and ninety-three. Do not stop because I am counting slowly.',2.4);{const t0=TT;while(TT-t0<2.4){hs=(TT-t0)/.85*TAU+PI/2;await c4Wt(.033)}}C4.dan.post=null;
     /* 5. sparring: punches and blocks */
