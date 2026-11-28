@@ -187,13 +187,17 @@ const NINJAO={shirt:0x121216,sleeve:0x121216,pants:0x121216,hair:0x0c0c0e,cap:0,
 function dojoNinja(n){if(!n||!n.g)return n;try{c3Hood(n)}catch(e){}const h=n.g.P&&n.g.P.head;if(h&&!h.userData.nwrap){const M=new THREE.MeshStandardMaterial({color:0x0e0e11,roughness:.95}),w=new THREE.Mesh(new THREE.SphereGeometry(.232,18,10,0,TAU,0,PI*.5),M);w.position.set(0,.13,-.01);w.scale.set(1,1.05,1.08);w.userData.noMerge=1;h.add(w);
     const b=new THREE.Mesh(new THREE.TorusGeometry(.215,.022,6,24),new THREE.MeshStandardMaterial({color:0x8a1a22,roughness:.8}));b.rotation.x=PI/2;b.scale.set(1,1.1,1);b.position.set(0,.2,0);b.userData.noMerge=1;h.add(b);h.userData.nwrap=1}return n}
 function dojoNinjaSpot(i){const[x,z]=dojoAt(),a=i/10*TAU+.3,r=3.4+(i%2)*.9;return[x+.6+Math.cos(a)*r,z+.2+Math.sin(a)*r*.8]}
+/* V474 kneeling: left foot planted forward, right knee on the ground, right forearm on the raised knee, back and head bowed */
+function dojoKneel(g){const q=g.P;if(!q||!q.lL)return;g.position.y-=.43;q.lL.rotation.set(-1.5,0,.08);q.kL.rotation.set(1.55,0,0);q.lR.rotation.set(.2,0,-.05);q.kR.rotation.set(1.6,0,0);
+  if(q.fL){q.fL.rotation.set(0,0,0);q.fR.rotation.set(-.7,0,0)}if(q.spine)q.spine.rotation.x=.28;if(q.chest)q.chest.rotation.x=.12;if(q.head)q.head.rotation.x=.38;
+  if(q.aL){q.aL.rotation.set(-.15,0,.12);q.eL.rotation.set(-.2,0,0);q.aR.rotation.set(-.75,0,-.05);q.eR.rotation.set(-.9,0,0)}}
 async function dojoNinjaCine(done){const[x,z]=dojoAt(),y=terrH(x,z),ppl=[];await c6Cine(async()=>{const s=dojoPup(1);
     c4Shot([x+.6,y+2.4,z+7.5],[x+.6,y+2.2,z]);await c4Wt(.6);await c8Lines([[s,'Students!']]);
     /* they come down out of the sky, spinning, one after another */
     for(let i=0;i<10;i++){const[a,b]=dojoNinjaSpot(i);const n=c4Pup('townies',a,b,Math.atan2(s.x-a,s.z-b),Object.assign({tag:'dojoN',int:null,name:'Student',title:'The Open Hand',lvl:5},NINJAO));if(!n)continue;dojoNinja(n);n.pup.y=y+14;n.pup.look=[s.x,s.z];ppl.push(n);
       (async()=>{let t=0;const T=.75;while(t<T){const k=t/T;n.pup.y=y+14*(1-k*k);n.pup.post=g=>{g.rotation.x=k*TAU*1.5;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.2,0,0);q.lR.rotation.set(-1.2,0,0);q.kL.rotation.set(1.8,0,0);q.kR.rotation.set(1.8,0,0)}};await c4Wt(.033);t+=.033}
         n.pup.y=null;sfx('hit');n.pup.post=g=>{g.position.y-=.35;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.1,0,.15);q.lR.rotation.set(-.3,0,-.15);q.kL.rotation.set(1.9,0,0);q.kR.rotation.set(1.3,0,0);q.aR.rotation.set(-.4,0,-.5)}};await c4Wt(.6);
-        /* and bow to their teacher */n.pup.post=g=>{g.rotation.x=.55;const q=g.P;if(q&&q.aL){q.aL.rotation.set(.1,0,.1);q.aR.rotation.set(.1,0,-.1)}}})();
+        /* and bow to their teacher: V474 down on one knee, head bowed (it was the whole body tipped forward) */n.pup.post=dojoKneel})();
       if(i===2)c4Shot([x+6.5,y+3.2,z+6.5],[x+.6,y+1.2,z],.3);await c4Wt(.28)}
     await c4Wt(1.6);c4Shot([x+3.2,y+1.8,z+3.6],[x+.6,y+1.4,z+.2],.8);
     await c8Lines([[DANNY,'Where did they COME from?'],[s,'These are my students. I have trained each of them for twenty years.'],[DANNY,'Each of them? Twenty years? You\'re seventy.'],[s,'I do not sleep much. Students. Show him.']]);
