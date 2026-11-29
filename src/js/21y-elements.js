@@ -104,6 +104,22 @@ function cenTex(){if(CENTX)return CENTX;
   return CENTX={torso:M(torso),scale:M(scale,{bumpScale:.05}),horse:M(horse),leg:M(leg),skin:new THREE.MeshStandardMaterial({color:0x5a3221,roughness:.65}),hoof:new THREE.MeshStandardMaterial({color:0x14100e,roughness:.35,metalness:.15}),
     hair:new THREE.MeshStandardMaterial({color:0x0d0b0b,roughness:.55}),cloth:new THREE.MeshStandardMaterial({color:0x0e0e11,roughness:.95}),sash:new THREE.MeshStandardMaterial({color:0x8a1018,roughness:.8}),bone:new THREE.MeshStandardMaterial({color:0xd8ccb0,roughness:.5}),
     horn:new THREE.MeshStandardMaterial({color:0xc9b48e,roughness:.45}),eye:new THREE.MeshBasicMaterial({color:0xff3a1a})}}
+/* V488 the centaur's face: a sphere shaped point by point. off pushes the surface out (hair, beard); the theta/phi range picks a patch (the scalp,
+   the beard); tilt moves the hairline back; beard=1 lets it hang below the chin */
+function cenHeadGeo(off,t0,tl,p0,pl,tilt,beard){const g=new THREE.SphereGeometry(1,56,42,p0==null?0:p0,pl==null?TAU:pl,t0||0,tl==null?PI:tl),P=g.attributes.position,G=(x,y,cx,cy,sx,sy)=>Math.exp(-((x-cx)*(x-cx)/(sx*sx)+(y-cy)*(y-cy)/(sy*sy))),cl=v=>Math.max(0,Math.min(1,v));
+  for(let i=0;i<P.count;i++){let nx=P.getX(i),ny=P.getY(i),nz=P.getZ(i);if(tilt){const c=Math.cos(tilt),s=Math.sin(tilt),y2=ny*c-nz*s,z2=ny*s+nz*c;ny=y2;nz=z2}
+    let x=nx*.2,y=ny*.26,z=nz*.23;
+    /* jaw: wide at the hinge, narrowing to a square chin */x*=1+.14*G(0,y,0,-.12,1,.07);if(y<-.15)x*=1-.3*cl((-.15-y)/.11);
+    const f=cl(nz/.35);let d=0;
+    d+=.034*G(x,y,0,.066,.15,.024);/* brow ridge */d-=.032*G(Math.abs(x),y,.075,.024,.042,.03);/* eye sockets */
+    d+=.03*G(x,y,0,.005,.02,.055)+.062*G(x,y,0,-.048,.028,.03)+.026*G(Math.abs(x),y,.03,-.064,.018,.014);/* nose: bridge, tip, nostril wings */
+    d+=.026*G(Math.abs(x),y,.105,-.02,.04,.03);/* cheekbones */d-=.012*G(Math.abs(x),y,.06,-.075,.03,.035);/* under the cheekbones */
+    d+=.016*G(x,y,0,-.103,.048,.012)+.019*G(x,y,0,-.13,.044,.013)-.01*G(x,y,0,-.116,.05,.005);/* lips and the line between */
+    d+=.042*G(x,y,0,-.205,.075,.05);/* chin */z+=f*d;
+    if(off){const L=Math.hypot(x,y,z)||1;x+=x/L*off;y+=y/L*off;z+=z/L*off}
+    if(beard&&y<-.14){y-=.09*cl((-.14-y)/.1)*G(x,0,0,0,.12,1);z+=.02}
+    P.setXYZ(i,x,y,z)}
+  g.computeVertexNormals();return g}
 function cenBuild(){const X=cenTex(),root=new THREE.Group(),rear=new THREE.Group(),m=new THREE.Group();root.add(rear);rear.position.z=-1.25;m.position.z=1.25;rear.add(m);
   const add=(p,geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x||0,y||0,z||0);o.castShadow=true;p.add(o);return o};
   /* the horse: rump, flank, belly, deep chest */
@@ -123,16 +139,22 @@ function cenBuild(){const X=cenTex(),root=new THREE.Group(),rear=new THREE.Group
   add(T,cenLoft([{y:-.45,w:.5,f:.42,b:.42},{y:-.15,w:.5,f:.37,b:.37},{y:.1,w:.52,f:.36,b:.35},{y:.35,w:.58,f:.39,b:.36},{y:.6,w:.7,f:.45,b:.41},{y:.84,w:.78,f:.49,b:.43},{y:1.02,w:.8,f:.42,b:.43},{y:1.14,w:.6,f:.32,b:.38},{y:1.24,w:.3,f:.22,b:.25},{y:1.38,w:.21,f:.2,b:.2},{y:1.46,w:.2,f:.19,b:.19}],32,'y'),X.torso);
   const sash=add(T,new THREE.TorusGeometry(.53,.07,8,28),X.sash,0,-.08,0);sash.rotation.x=PI/2;sash.scale.set(1,.76,1);for(const[x,l]of[[.18,.5],[.28,.42]]){const s=add(T,new THREE.BoxGeometry(.11,l,.02),X.sash,x,-.1-l/2,.42);s.rotation.x=-.12}
   for(const s of[-1,1])add(T,new THREE.SphereGeometry(.3,16,12),X.scale,s*.72,1.02,0).scale.set(.95,1,1.05);
-  /* the head: skull, heavy brow, nose, a beard and the black cloth over his mouth, burning eyes, swept-back horns, long braids with bone beads */
-  const head=new THREE.Group();head.position.set(0,1.62,.02);T.add(head);
-  add(head,new THREE.SphereGeometry(.25,20,16),X.skin,0,.02,0).scale.set(.88,1.12,.98);add(head,new THREE.BoxGeometry(.36,.06,.1),X.skin,0,.09,.2).rotation.x=-.2;
-  add(head,new THREE.ConeGeometry(.045,.12,6),X.skin,0,.02,.26).rotation.x=PI/2+.3;add(head,new THREE.SphereGeometry(.24,18,10,0,TAU,0,PI*.42),X.hair,0,.04,-.025).scale.set(.93,1.1,1.02);
-  const beard=add(head,new THREE.ConeGeometry(.12,.32,10),X.hair,0,-.3,.12);beard.rotation.x=PI+.25;
-  add(head,new THREE.CylinderGeometry(.205,.19,.12,18,1,true,-PI*.5,PI),X.cloth,0,-.15,.02).scale.z=1.08;
-  for(const s of[-1,1]){add(head,new THREE.SphereGeometry(.022,8,6),X.eye,s*.08,.045,.222);const br=add(head,new THREE.BoxGeometry(.11,.025,.03),X.hair,s*.085,.1,.225);br.rotation.z=s*.35;
-    let p=new THREE.Vector3(s*.17,.17,-.02),dir=new THREE.Vector3(s*.5,.55,-.65).normalize();for(let i=0;i<7;i++){const r=.075*(1-i/7)+.01,L=.11,c=add(head,new THREE.CylinderGeometry(r*.85,r,L,8),X.horn);c.position.copy(p).addScaledVector(dir,L/2);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);p.addScaledVector(dir,L);dir.add(new THREE.Vector3(0,-.12,-.08)).normalize()}}
-  for(let i=0;i<9;i++){const a=-PI*.85+i/8*PI*.7,x0=Math.sin(a)*.2,z0=Math.cos(a)*.2-.02,pts=[new THREE.Vector3(x0,.14,z0),new THREE.Vector3(x0*1.25,-.1,z0-.08),new THREE.Vector3(x0*1.4+(rnd()-.5)*.05,-.55,z0-.18),new THREE.Vector3(x0*1.3+(rnd()-.5)*.1,-1.05-rnd()*.25,z0-.22)];
-    const cv=new THREE.CatmullRomCurve3(pts);add(head,new THREE.TubeGeometry(cv,18,.032,6,false),X.hair);const e=cv.getPoint(.9);add(head,new THREE.CylinderGeometry(.04,.04,.05,8),X.bone,e.x,e.y,e.z)}
+  /* V488 the head, sculpted (user: "a better face, it still looks blocky"): one surface pushed and pulled into a face (jaw and chin, cheekbones, brow
+     ridge, eye sockets, a broad nose with nostrils, lips), eyes sunk in the sockets under heavy lids and angry brows, ears, a mustache and a full beard,
+     the black cloth pulled down round his neck, swept-back horns and long braids with bone beads */
+  const head=new THREE.Group();head.position.set(0,1.64,.02);head.scale.setScalar(1.12);T.add(head);
+  add(head,cenHeadGeo(0),X.skin);add(head,cenHeadGeo(.014,0,PI*.5,0,TAU,-.55),X.hair);/* tilted: the hairline stays high at the front and the hair comes low at the back */
+  const bd=add(head,cenHeadGeo(.02,PI*.665,PI*.335,.2,PI-.4,0,1),X.hair);/* starts under the lower lip */
+  for(const s of[-1,1]){/* eyes: a dark ball with a burning iris, a heavy upper lid */const ex=s*.074,ey=.026,ez=.172;add(head,new THREE.SphereGeometry(.027,12,10),X.cloth,ex,ey,ez);add(head,new THREE.SphereGeometry(.015,10,8),X.eye,ex,ey,ez+.02);
+    const lid=add(head,new THREE.SphereGeometry(.031,12,8,0,TAU,0,PI*.5),X.skin,ex,ey+.006,ez+.001);lid.rotation.set(-.35,0,-s*.3);/* only the top of the eye: a glare */
+    const bc=new THREE.CatmullRomCurve3([new THREE.Vector3(s*.025,.056,.215),new THREE.Vector3(s*.07,.072,.212),new THREE.Vector3(s*.125,.088,.18)]);add(head,new THREE.TubeGeometry(bc,8,.013,6,false),X.hair);
+    const mc=new THREE.CatmullRomCurve3([new THREE.Vector3(s*.006,-.083,.245),new THREE.Vector3(s*.045,-.095,.232),new THREE.Vector3(s*.072,-.135,.205)]);add(head,new THREE.TubeGeometry(mc,8,.012,6,false),X.hair);
+    const ear=add(head,new THREE.SphereGeometry(.045,10,8),X.skin,s*.198,-.005,-.01);ear.scale.set(.35,1,.7);ear.rotation.y=s*.3;
+    let p=new THREE.Vector3(s*.15,.19,-.04),dir=new THREE.Vector3(s*.5,.55,-.65).normalize();for(let i=0;i<7;i++){const r=.06*(1-i/7)+.008,L=.075,c=add(head,new THREE.CylinderGeometry(r*.85,r,L,8),X.horn);c.position.copy(p).addScaledVector(dir,L/2);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);p.addScaledVector(dir,L);dir.add(new THREE.Vector3(0,-.12,-.08)).normalize()}}
+  const tip=add(head,new THREE.ConeGeometry(.05,.14,8),X.hair,0,-.33,.13);tip.rotation.x=PI+.35;
+  const scarf=add(head,new THREE.TorusGeometry(.17,.045,8,22),X.cloth,0,-.33,-.01);scarf.rotation.x=PI/2-.15;scarf.scale.set(1.05,1,.9);
+  for(let i=0;i<9;i++){const a=-PI*.85+i/8*PI*.7,x0=Math.sin(a)*.19,z0=Math.cos(a)*.19-.03,u=(i-4)/4,pts=[new THREE.Vector3(u*.12,.2,.125),new THREE.Vector3(u*.15,.262,0),new THREE.Vector3(u*.17,.2,-.17),new THREE.Vector3(x0,.05,z0-.02),new THREE.Vector3(x0*1.25,-.1,z0-.08),new THREE.Vector3(x0*1.4+(rnd()-.5)*.05,-.55,z0-.18),new THREE.Vector3(x0*1.3+(rnd()-.5)*.1,-1.05-rnd()*.25,z0-.22)];
+    const cv=new THREE.CatmullRomCurve3(pts);add(head,new THREE.TubeGeometry(cv,30,.028,6,false),X.hair);const e=cv.getPoint(.93);add(head,new THREE.CylinderGeometry(.038,.038,.05,8),X.bone,e.x,e.y,e.z)}
   /* arms: a big deltoid, biceps, forearms, heavy fists with knuckles; scaled like the shoulders */
   const arms=[];for(const s of[-1,1]){const sh=new THREE.Group();sh.position.set(s*.76,1.0,0);T.add(sh);
     add(sh,cenLoft([{y:-.74,w:.12,f:.12,b:.12},{y:-.55,w:.15,f:.18,b:.15},{y:-.34,w:.16,f:.21,b:.16},{y:-.12,w:.17,f:.17,b:.17},{y:.06,w:.15,f:.15,b:.15}],16,'y'),X.scale);
