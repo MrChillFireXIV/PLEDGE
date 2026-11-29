@@ -12,10 +12,15 @@
 //   tools/lv setup FILE|-     JS re-run after every start/reload (e.g. "get to the boss fight"), so a reload lands you back there. '-' clears it.
 //   tools/lv grid OUT a b c…  tile shots/live/{a,b,c}.png (labelled) into shots/live/OUT.png, 3 per row (LV_COLS=n)
 //   tools/lv reload           rebuild + reload the page in the same browser (~15 s), then the setup script
+//   Story testing: see 'tools/lv film' above and LT.play/line/next/say/transcript/who/facing in tools/live-helpers.js.
 //   In the page, tools/live-helpers.js adds LT: LT.quest('dojo',11) jumps to quest step 11 and returns once it is playable,
 //   LT.clear() skips cutscenes/closes cards until play, LT.adv(frames), LT.until(fn,frames), LT.at(x,z), LT.st() (state summary).
 //   tools/lv shot NAME [x,y,z,lx,ly,lz]   3D view only → shots/live/NAME.png (camera from window.__cam when no numbers or '-')
 //   tools/lv shotui NAME [cam|-]          same plus the HTML UI (cards, HUD); a page screenshot, which can crash on busy outdoor frames
+//   tools/lv film NAME <<'EOF' JS EOF   STORY TESTING (V513): run JS that starts a scene (e.g. await LT.play('dojo',12)), then play it live.
+//                             At every new conversation line / subtitle / title card: finish the typing, screenshot the game camera,
+//                             answer with the first reply. Writes shots/live/NAME.txt (transcript: who, line, replies, positions)
+//                             and shots/live/NAME.png (contact sheet, each frame captioned with its line). tools/lv film NAME 20 [all] = at most 20 lines (default 60); 'all' keeps filming after the quest ends.
 //   tools/lv step N           advance the game N frames (the clock is frozen otherwise; deterministic like run.js)
 //   tools/lv errors           page errors since the last call
 //   tools/lv stop
@@ -124,6 +129,31 @@ async function shot(name, cam, ui) {
   return f;
 }
 
+// film: play a scene, one captioned frame per line (see header)
+async function film(arg) {
+  const nl = arg.indexOf('\n'), [name0, max0, all0] = (nl < 0 ? arg : arg.slice(0, nl)).trim().split(/\s+/), name = name0 || 'film', js = nl < 0 ? '' : arg.slice(nl + 1);
+  const dir = path.join(OUT, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  let start = ''; if (js.trim()) start = String(await page.evaluate(async js => { const v = await (0, eval)("(async()=>{" + js + "\n})()"); try { return JSON.stringify(v); } catch (e) { return String(v); } }, js));
+  const lines = [], max = +max0 || 60, q0 = await page.evaluate(() => AM ? AM.m.id : '');
+  for (let k = 0; k < max; k++) {
+    let l; try { l = await page.evaluate(() => LT.next()); } catch (e) { lines.push({ note: 'renderer crashed: ' + e.message.split('\n')[0] }); page = null; crashed = true; break; }
+    if (l.ended || l.timeout) { lines.push({ note: l.ended ? 'scene ended' : 'timed out (nothing new for 3000 frames)' }); break; }
+    if (q0 && l.text && await page.evaluate(q => !AM || AM.m.id !== q, q0)) { lines.push({ note: 'quest ' + q0 + ' finished (the next lines belong to another scene; add all to keep going)' }); if (all0 !== 'all') break; }
+    const info = await page.evaluate(() => { const d = new THREE.Vector3(); cam.getWorldDirection(d); const c = [...cam.position.toArray(), ...cam.position.clone().addScaledVector(d, 10).toArray(), cam.fov];
+      const who = (typeof C4 !== 'undefined' && C4.pups || []).concat(NP.filter(n => n.actor || n.temp || n.dbOn)).filter(n => n && n.g && n.g.visible && n.name && Math.hypot(n.x - P.x, n.z - P.z) < 30).slice(0, 6).map(n => n.name.split(' ')[0] + '@' + n.x.toFixed(1) + ',' + n.z.toFixed(1) + (LT.facing(n, 'D') < 30 ? '→D' : ''));
+      return { cam: c, at: 'D@' + P.x.toFixed(1) + ',' + P.z.toFixed(1) + ' ' + who.join(' ') + ' | ' + LT.st() }; });
+    const f = path.join(dir, String(k).padStart(2, '0') + '.png');
+    try { const png = await page.evaluate(c => RT.shot(...c).png, info.cam); fs.writeFileSync(f, Buffer.from(png.split(',')[1], 'base64')); } catch (e) { lines.push({ note: 'renderer crashed on a frame: ' + e.message.split('\n')[0] }); page = null; crashed = true; break; }
+    lines.push(Object.assign(l, { file: f, at: info.at }));
+    if (l.text) await page.evaluate(async () => { LT.tap(); RT.step(2); await LT.W(3); });
+  }
+  const txt = lines.map((l, i) => l.note ? `-- ${l.note}` : `${String(i).padStart(2, '0')} ` + (l.text ? `${l.who || '?'}: ${l.text}` + (l.replies && l.replies.length ? `   [reply: ${l.replies.join(' / ')}]` : '') : l.card ? `[TITLE CARD] ${l.card}` : l.big ? `[TITLE] ${l.big}` : `(narration) ${l.sub}`) + `\n     ${l.at}`).join('\n');
+  fs.writeFileSync(path.join(OUT, name + '.txt'), (start ? 'start: ' + start + '\n' : '') + txt + '\n');
+  fs.writeFileSync(path.join(dir, 'captions.json'), JSON.stringify(lines.filter(l => l.file).map(l => ({ f: l.file, c: l.text ? `${l.who || '?'}: ${l.text}` + (l.replies && l.replies.length ? `  [${l.replies.join(' / ')}]` : '') : l.card ? 'TITLE CARD: ' + l.card : l.big ? 'TITLE: ' + l.big : '(narration) ' + l.sub }))));
+  const py = cp.spawnSync('python3', [path.join(__dirname, 'filmsheet.py'), dir, path.join(OUT, name + '.png')], { encoding: 'utf8' });
+  return (start ? 'start: ' + start + '\n' : '') + txt + '\n' + (py.stdout || py.stderr).trim();
+}
+
 async function run(cmd, arg) {
   arg = arg || '';
   if (cmd === 'ping') return page ? 'ready' : 'up, no page yet';
@@ -135,6 +165,7 @@ async function run(cmd, arg) {
   if (cmd === 'swap') return await swap();
   if (cmd === 'step') { await page.evaluate(n => RT.step(n), +arg || 1); return 'stepped ' + (+arg || 1); }
   if (cmd === 'shot' || cmd === 'shotui') { const [n, c] = (arg || '').split(/\s+/); return await shot(n, c, cmd === 'shotui'); }
+  if (cmd === 'film') return await film(arg);
   if (cmd === 'errors') { const e = errs; errs = []; return e.length ? e.join('\n') : 'no errors'; }
   return 'unknown command ' + cmd;
 }
