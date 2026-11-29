@@ -15,7 +15,7 @@ python3 build.py --check | tail -1
 git add -A
 git commit -q -m "$V: $TITLE" -m "$(cat .git/ship-trailer 2>/dev/null)"
 git log --oneline -1
-git -c push.negotiate=true push -q origin next 2>&1 | grep -v "negotiation\|acknowledg\|^remote: *$" || true
+git -c push.negotiate=true push -q origin next 2>&1 | grep -v "negotiation\|acknowledg\|moved\|new location\|^remote: *$\|remote:   https" || true
 tools/preview.sh 2>&1 | tail -1
 [ -n "$SKIP_CONSOLE" ] || tools/mergecons.sh "$V" 2>&1 | tail -3
 [ "$(git branch --show-current)" = next ] || git checkout -q next

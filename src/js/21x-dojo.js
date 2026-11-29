@@ -51,7 +51,7 @@ function dojoTick(dt){try{dojoBandTick()}catch(e){}try{dojoBossTick(dt)}catch(e)
   /* cutscene clean-up hides every prop group: the mountain, the deck and the trail sign are put back every frame (the mountain only when Danny is on it) */
   const near=mtnNear(),on=dojoOpen();if(C4.props.dojomtn)C4.props.dojomtn.visible=near;if(C4.props.dojoyard)C4.props.dojoyard.visible=on&&near;if(C4.props.dojotrail)C4.props.dojotrail.visible=on&&!near;
   if((DOJO.t-=dt)>0)return;DOJO.t=.5;const un=on;if(!un&&!C4.props.dojoyard&&!C4.props.dojotrail)return;dojoTrail(un&&!near);if(near||C4.props.dojomtn){mtnGroup(near);dojoYard(un&&near)}
-  if(!un||DOJO.hide){if(DOJO.n&&NP.includes(DOJO.n)&&!DOJO.n.pup)despawn(DOJO.n);if(!un)DOJO.n=null;dojoBelt();return}
+  if(!un||DOJO.hide||S.dojoGone){/* V485 after the belt the sensei has gone home to deal with Ren */if(DOJO.n&&NP.includes(DOJO.n)&&!DOJO.n.pup)despawn(DOJO.n);if(!un)DOJO.n=null;dojoBelt();return}
   {const n=dojoSensei();/* he lives where he is needed: far from home and not in a scene, he is simply there */if(n&&!n.pup){const[hx,hz]=dojoHome();n.hx=hx;n.hz=hz;if(Math.hypot(n.x-hx,n.z-hz)>60){n.x=hx;n.z=hz;n.vx=n.vz=0;if(n.g)n.g.position.set(hx,terrH(hx,hz),hz)}}}dojoBelt();if(!(AM&&AM.m.id==='dojo')){DOJO.teach=null;if(DOJO.dummy)dojoDummy(0)}
   else{const st=curStep();if(st&&st.dojoL!=null&&mode==='play'){/* a lesson always has its dummy, standing where it belongs and still a live puppet */const q=dojoDummy(1);if(q){if(!C4.pups.includes(q))C4.pups.push(q);const[x,z]=dojoAt();q.x=q.pup.tx=x-1.4;q.z=q.pup.tz=z+.6}}}}
 /* a hit Danny landed: in a lesson, the right move on the dummy counts */
@@ -180,13 +180,45 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
     await c8Lines([[s,'Three weeks, Daniel-san. You are no longer embarrassing. That is not the same as good.'],[DANNY,'What\'s left?'],[s,'A small test. Stand in the middle of the deck.']])},done,
     {fade:async()=>{dojoDummy(0);const s=dojoPup(1);s.x=x+1.4;s.z=z;s.pup.tx=s.x;s.pup.tz=s.z;s.pup.look=null;s.pup.face=-PI/2;c4PupPlace(s,0);c4DanAt(x+.3,z,PI/2)},
      after:()=>{if(stick&&stick.parent)stick.parent.remove(stick);for(const m of tmp)m.parent&&m.parent.remove(m);dojoBand(PM,0,1);if(C4.dan){C4.dan.post=null;C4.dan.y=null;C4.dan.look=null}if(PM){PM.rotation.x=0;PM.rotation.z=0}dojoPup(0);S.gt=6.2;try{lighting()}catch(e){}S.dojoBand=1}})}
-async function dojoBeltCine(done){const[x,z]=dojoAt(),y=terrH(x,z);await c6Cine(async()=>{const s=dojoPup(1);
+/* V485 after the boss fight: Danny asks about the fire, the water, the wind and the rock. One day, the sensei says. Then a student drops out of the sky
+   with news from his dojo: his top student, Ren, has gone rogue and is killing the others. The training stops today. He ties the black belt on Danny,
+   leaps off the mountain with the messenger, and Danny walks back down to the campus plaza where they met. */
+async function dojoBeltCine(done){const[x,z]=dojoAt(),y=terrH(x,z),[cx,cz]=dojoCamp();let msg=null;await c6Cine(async()=>{const s=dojoPup(1);
     c4Shot([x+3.2,y+1.6,z+3],[x+.4,y+1.25,z]);
-    await c8Lines([[s,'Hm. Thirty-one years, and a pledge in a propeller hat puts me on my own mat.'],[DANNY,'Are you okay?'],[s,'I am seventy. Nothing is okay. Stand still.']]);
+    await c8Lines([[s,'Hm. Thirty-one years, and a pledge in a propeller hat puts me on my own mat.'],[DANNY,'Are you okay?'],[s,'I am seventy. Nothing is okay.']]);
+    /* the question */
+    c4Shot([x-1.6,y+1.55,z+1.7],[x+.5,y+1.3,z],.6);
+    await c8Lines([[DANNY,'Hold on. Back up. You threw FIRE at me. Out of your hands.'],[DANNY,'A wave. A tornado. A rock the size of a car. How is any of that real?'],
+      [s,'Fire, water, air, earth. The open hand holds all four. Most people only ever open it halfway.'],[DANNY,'Teach me that. Right now. Please.'],
+      [s,'One day, Daniel-san. You will learn it. Your hands are not ready, and neither is your head.'],[DANNY,'So when?']]);
+    /* a student drops out of the sky with bad news */
+    const ma=x+4.2,mz=z+.4;msg=c4Pup('townies',ma,mz,Math.atan2(s.x-ma,s.z-mz),Object.assign({tag:'dojoMsg',int:null,name:'Student',title:'The Open Hand',lvl:5},NINJAO));
+    if(msg){dojoNinja(msg);msg.pup.y=y+14;msg.pup.look=[s.x,s.z];c4Shot([x+2.4,y+2.6,z+5.4],[x+3.4,y+2.2,z+.4],.3);
+      let t=0;const T=.75;while(t<T){const k=t/T;msg.pup.y=y+14*(1-k*k);msg.pup.post=g=>{g.rotation.x=k*TAU*1.5;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.2,0,0);q.lR.rotation.set(-1.2,0,0);q.kL.rotation.set(1.8,0,0);q.kR.rotation.set(1.8,0,0)}};await c4Wt(.033);t+=.033}
+      msg.pup.y=null;sfx('hit');msg.pup.post=g=>{g.position.y-=.35;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.1,0,.15);q.lR.rotation.set(-.3,0,-.15);q.kL.rotation.set(1.9,0,0);q.kR.rotation.set(1.3,0,0);q.aR.rotation.set(-.4,0,-.5)}};await c4Wt(.5);msg.pup.post=dojoKneel;s.pup.look=[ma,mz];C4.dan.look=[ma,mz]}
+    c4Shot([x+1.2,y+1.5,z+3.6],[x+2.6,y+1,z+.2],.6);
+    await c8Lines([[msg||s,'Sensei. Forgive me. I ran the whole way.'],[s,'Breathe. Then speak.'],[msg||s,'It is Ren. He has gone rogue.'],
+      [msg||s,'He is taking out the other students, one by one. Not to win. To kill. Three are already gone.'],[s,'...Ren. My best.'],[msg||s,'He says he is waiting for you.']]);
+    c4Shot([x+3,y+1.5,z+2.4],[x+.5,y+1.35,z],.6);s.pup.look=[P.x,P.z];C4.dan.look=[s.x,s.z];
+    await c8Lines([[s,'Then the training stops today, Daniel-san.'],[DANNY,'Today? I just got here. What about the fire?'],[s,'You will learn it. Not from me, and not this year. Stand still.']]);
+    /* the belt */
     c4Shot([x+1.6,y+1.25,z+1.9],[x+.35,y+1,z]);c1Sub('','He ties a black belt round his waist, twice, and pulls the knot hard enough to hurt.');S.belt=1;dojoBelt();sfx('lvl');await c4Wt(3.4);c1Sub(null);big('BLACK BELT',2200);
     c4Shot([x+3,y+1.6,z+2.6],[x+.4,y+1.3,z]);
-    await c8Lines([[s,'A belt holds up your pants. What you learned holds up everything else.'],[s,'Do not start fights, Daniel-san. Finish them. And come back up at six tomorrow. Somebody has to carry the water.']])},done,
-    {fade:async()=>{DOJO.hide=0;const st=curStep();for(const n of AM?AM.temps.slice():[])if(n.dojoFoe&&NP.includes(n)){despawn(n)}const s=dojoPup(1);s.x=x+.9;s.z=z;s.pup.tx=s.x;s.pup.tz=s.z;s.pup.face=-PI/2;c4PupPlace(s,0);c4DanAt(x-.3,z,PI/2);s.pup.look=[P.x,P.z]},after:()=>{dojoPup(0)}})}
+    await c8Lines([[s,'A belt holds up your pants. What you learned holds up everything else.'],[s,'Do not start fights. Finish them. And do not follow me.'],[DANNY,'Will I see you again?'],[s,'When you are ready to open the hand all the way.']]);
+    /* he goes: a bow, a crouch, and up off the mountain into the cloud with his student */
+    s.pup.post=g=>{const q=g.P;if(q&&q.spine)q.spine.rotation.x=.55};await c4Wt(.9);s.pup.post=g=>{g.position.y-=.25;const q=g.P;if(q&&q.lL){q.kL.rotation.set(1.2,0,0);q.kR.rotation.set(1.2,0,0);q.lL.rotation.set(-.6,0,0);q.lR.rotation.set(-.6,0,0)}};await c4Wt(.4);
+    c4Shot([x-1.2,y+1.2,z+4.2],[x+1.5,y+5,z],.4);sfx('whiff');
+    {let t=0;const T=1.4;const sy=y,a0=s.x,b0=s.z;while(t<T){const k=t/T;s.pup.y=sy+18*k*k+3*k;s.pup.post=g=>{const q=g.P;if(q&&q.aL){q.aL.rotation.set(-2.9,0,-.2);q.aR.rotation.set(-2.9,0,.2)}};if(msg){msg.pup.y=sy+18*k*k+3*k;msg.pup.post=null}
+      {const dx=k*6;s.x=s.pup.tx=a0+dx;if(msg){msg.x=msg.pup.tx=ma+dx}}await c4Wt(.033);t+=.033}}
+    c4Off('dojoMsg');msg=null;s.pup.y=null;s.pup.post=null;dojoPup(0);C4.dan.look=null;
+    c4Shot([x-2.2,y+1.6,z+3],[x+2,y+3,z-2],.8);c1Sub('','Then nothing up there but the wind.');await c4Wt(2.6);c1Sub(null);
+    /* back down to the plaza where it started */
+    await c4Fade(async()=>{S.dojoGone=1;DOJO.hide=1;goOut(cx+6,cz+5);c4DanAt(cx+6,cz+5,Math.atan2(-6,-5));C4.dan.v=1.45;C4.dan.tx=cx+1.2;C4.dan.tz=cz+.9;c4Shot([cx-2,terrH(cx,cz)+3.2,cz-2],[cx+3.5,terrH(cx,cz)+1,cz+3])/* V485 clear of the lamp posts; he walks toward the camera */});
+    big('BACK ON CAMPUS',2200);await c4Wt(4.2);C4.dan.tx=P.x;C4.dan.tz=P.z;
+    c4Shot([cx+2.6,terrH(cx,cz)+1.6,cz+2.8],[cx+1,terrH(cx,cz)+1.2,cz+.6],.6);
+    await c8Lines([[DANNY,'Right here. This is where he found me.'],[DANNY,'Black belt. Somewhere a guy named Ren is hunting his classmates. And I have a nine a.m.'],[null,'Danny keeps the headband in his pocket.',3]])},done,
+    {fade:async()=>{DOJO.hide=0;for(const n of AM?AM.temps.slice():[])if(n.dojoFoe&&NP.includes(n)){despawn(n)}const s=dojoPup(1);s.x=x+.9;s.z=z;s.pup.tx=s.x;s.pup.tz=s.z;s.pup.face=-PI/2;c4PupPlace(s,0);c4DanAt(x-.3,z,PI/2);s.pup.look=[P.x,P.z]},
+     after:()=>{try{c4Off('dojoMsg')}catch(e){}dojoPup(0);S.dojoGone=1;DOJO.hide=1;if(mtnNear()){const[a,b]=dojoCamp();goOut(a+1.2,b+.9)}}})}
 /* V471 THE STUDENTS AND THE BOSS FIGHT. Ten of the sensei's students (black gi, black head wrap, the mouth-and-nose mask cut from their own heads)
    drop out of the sky onto the summit, land crouched, bow to him, and fight Danny together. Then the sensei himself, as a boss: a health bar across the
    top of the screen, three times his normal health, and a line from him at each third */
