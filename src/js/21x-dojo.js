@@ -7,7 +7,7 @@ const DOJO={n:null,dummy:null,teach:null,bias:.7,hits:0,need:0,hide:0,t:0,at:nul
 const DOJO_AT=[450.6,233];
 const DOJOL=[{t:'The Open Hand',mv:['palmD','chop'],need:6,nm:'palm strikes or knife-hand chops'},{t:'The Wheel',mv:['kRound','kSpin'],need:5,nm:'roundhouse or spinning back kicks'},{t:'The Bicycle',mv:['kBike','knee'],need:4,nm:'bicycle kicks or flying knees'}];
 const DOJOALL=['palmD','chop','kRound','kSpin','kBike','knee'];
-const DOJOGI={shirt:0xf1eee4,sleeve:0xf1eee4,pants:0xf1eee4,hair:0xd4d4d8,skin:0xe2b48e,cap:0,noLetters:1,fem:false,look:{cl2:'tee',fh:0,shoe:0xe9e4d6,sole:0xcfc8b6}};
+const DOJOGI={shirt:0xf1eee4,sleeve:0xf1eee4,pants:0xf1eee4,hair:0xd4d4d8,skin:0xe2b48e,cap:0,noLetters:1,fem:false,look:{cl2:'tee',hs2:'buzz',fh:0,shoe:0xe9e4d6,sole:0xcfc8b6}};
 /* V458 the training spot is the deck on the mountain summit (flat, at ground height); the campus spot is the trail sign on the plaza */
 function dojoAt(){return DOJO.at||(DOJO.at=[MTN.x,MTN.z-2])}
 function dojoCamp(){if(!DOJO.cp)DOJO.cp=c3Free(DOJO_AT[0],DOJO_AT[1]+.6,.6);return DOJO.cp}
@@ -19,14 +19,23 @@ function dojoBeltMesh(col){const g=new THREE.Group(),m=mt(col,.85);g.userData.no
 function dojoGi(n){if(!n||!n.g)return n;try{bodyBuild(n.g)}catch(e){}const h=n.g.P&&n.g.P.hips;if(h&&!h.getObjectByName('dojobelt')){const b=dojoBeltMesh(0x121214);b.name='dojobelt';h.add(b)}dojoFace(n);return n}
 /* V425 the sensei's face and hat: a long grey mustache drooping down past the chin in two tapered strands, bushy brows, and a wide woven straw hat */
 function dojoStraw(){return GC.dojoStraw||(GC.dojoStraw=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.fillStyle='#d9b56a';q.fillRect(0,0,128,128);for(let i=0;i<128;i+=4){q.fillStyle=i%8?'rgba(140,100,40,.28)':'rgba(255,240,190,.22)';q.fillRect(0,i,128,2)}for(let i=0;i<128;i+=8){q.fillStyle='rgba(120,84,30,.18)';q.fillRect(i,0,1,128)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,1);return t})())}
-function dojoFace(n){const hd=n&&n.g&&n.g.P&&n.g.P.head;if(!hd||hd.getObjectByName('dojoface'))return;const g=new THREE.Group();g.name='dojoface';hd.add(g);const hm=new THREE.MeshStandardMaterial({color:0xe2e2e4,roughness:.9}),Y=1.78-(typeof BP!=='undefined'&&BP.head?BP.head[1]:1.78);
-  for(const sx of[-1,1]){/* the strand: a short bar under the nose, then a long tapered tube that curves out and down */const top=new THREE.Mesh(new THREE.CylinderGeometry(.024,.02,.11,8),hm);top.rotation.z=sx*1.25;top.position.set(sx*.05,Y-.055,.195);g.add(top);
-    const pts=[];for(let i=0;i<=8;i++){const t=i/8;pts.push(new THREE.Vector3(sx*(.09+.05*Math.sin(t*1.6)),Y-.07-t*.34,.19-.06*t*t))}const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),16,.017,7,false),hm);g.add(tb);
-    const tip=new THREE.Mesh(new THREE.ConeGeometry(.017,.07,7),hm);tip.position.copy(pts[8]).add(new THREE.Vector3(0,-.03,-.004));tip.rotation.x=PI;g.add(tip);
-    const br=new THREE.Mesh(bgeo(.08,.024,.03),hm);br.position.set(sx*.074,Y+.085,.19);br.rotation.z=-sx*.18;g.add(br)}
+/* V503 how far forward the skin of n's head is at (x,y) in head space (null where there is no face there) */
+function dojoFaceZ(n){try{const m=n.g.P.torso;if(!m||!m.isSkinnedMesh)return null;const sk=m.skeleton,hb=sk.bones.indexOf(n.g.P.head),A=m.geometry.attributes,M=new THREE.Matrix4().multiplyMatrices(sk.boneInverses[hb],m.bindMatrix),v=new THREE.Vector3(),ws=A.skinWeight.normalized?1/255:1,pts=[];
+  for(let i=0;i<A.position.count;i++){let w=0;for(let j=0;j<4;j++)if(A.skinIndex.array[i*4+j]===hb)w+=A.skinWeight.array[i*4+j]*ws;if(w<.5)continue;if(A.pid&&typeof PS!=='undefined'&&A.pid.getX(i)===PS.hair)continue;v.fromBufferAttribute(A.position,i).applyMatrix4(M);if(v.z>0)pts.push(v.x,v.y,v.z)}
+  return(x,y)=>{let z=null;for(let r=.012;r<=.03&&z==null;r+=.009)for(let i=0;i<pts.length;i+=3)if(Math.abs(Math.abs(pts[i])-x)<r&&Math.abs(pts[i+1]-y)<r&&(z==null||pts[i+2]>z))z=pts[i+2];return z}}catch(e){return null}}
+function dojoFace(n){try{bodyBuild(n.g)}catch(e){}const hd=n&&n.g&&n.g.P&&n.g.P.head;if(!hd||hd.getObjectByName('dojoface'))return;const g=new THREE.Group();g.name='dojoface';hd.add(g);const hm=new THREE.MeshStandardMaterial({color:0xe2e2e4,roughness:.9}),Y=1.78-(typeof BP!=='undefined'&&BP.head?BP.head[1]:1.78);
+  /* V503 the mustache and brows lie on his real face: the head's skin is sampled for how far forward it is at each height, and every point is set
+     just off that surface (they floated in front of the chin before, with the brows down at the nose). Each strand starts under the nose, runs
+     along the upper lip, past the corner of the mouth down the cheek, then hangs free below the chin */
+  const fz=dojoFaceZ(n);
+  for(const sx of[-1,1]){const P_=[[.012,.066],[.032,.06],[.052,.048],[.066,.028],[.074,0],[.078,-.03],[.08,-.065],[.082,-.12],[.08,-.19],[.076,-.27],[.07,-.34]],pts=[];let lz=.15;
+    for(const[x,y]of P_){let z=fz?fz(x,y):null;if(z==null)z=lz-.015;else z+=.013;lz=z;pts.push(new THREE.Vector3(sx*x,Y+y,z))}
+    const cv=new THREE.CatmullRomCurve3(pts),N=60,geo=new THREE.TubeGeometry(cv,N,.018,8,false),pa=geo.attributes.position;
+    /* taper toward the tip */for(let i=0;i<pa.count;i++){const ring=Math.floor(i/9),t=ring/N,c=cv.getPoint(Math.min(1,t)),k=1-.75*Math.max(0,t-.35)/.65;pa.setXYZ(i,c.x+(pa.getX(i)-c.x)*k,c.y+(pa.getY(i)-c.y)*k,c.z+(pa.getZ(i)-c.z)*k)}geo.computeVertexNormals();g.add(new THREE.Mesh(geo,hm));
+    const bp=[[.03,.198],[.07,.212],[.11,.205]].map(([x,y])=>new THREE.Vector3(sx*x,Y+y,(fz&&fz(x,y)!=null?fz(x,y):.17)+.012));g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bp),10,.014,6,false),hm))}
   /* a wide straw hat with a low round crown, tied under the chin */const S_=new THREE.MeshStandardMaterial({color:0xd8a850,map:dojoStraw(),roughness:.95,side:THREE.DoubleSide});
   const brim=new THREE.Mesh(new THREE.CylinderGeometry(.38,.47,.07,28,1,true),S_);brim.position.y=Y+.2;g.add(brim);const top=new THREE.Mesh(new THREE.RingGeometry(.19,.385,28),S_);top.rotation.x=-PI/2;top.position.y=Y+.234;g.add(top);
-  const cr=new THREE.Mesh(new THREE.SphereGeometry(.205,20,10,0,TAU,0,PI/2),S_);cr.scale.set(1,.62,1);cr.position.y=Y+.225;g.add(cr);const und=new THREE.Mesh(new THREE.RingGeometry(.2,.47,28),S_);und.rotation.x=PI/2;und.position.y=Y+.165;g.add(und);
+  const cr=new THREE.Mesh(new THREE.SphereGeometry(.205,20,10,0,TAU,0,PI/2),S_);cr.scale.set(1,.78,1);/* V503 taller crown: no hair through the top */cr.position.y=Y+.225;g.add(cr);const und=new THREE.Mesh(new THREE.RingGeometry(.2,.47,28),S_);und.rotation.x=PI/2;und.position.y=Y+.165;g.add(und);
   const band=new THREE.Mesh(new THREE.CylinderGeometry(.207,.207,.035,20,1,true),new THREE.MeshStandardMaterial({color:0x5a2a1c,roughness:.8,side:THREE.DoubleSide}));band.position.y=Y+.245;g.add(band);
   for(const sx of[-1,1]){const st=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.3,4),new THREE.MeshStandardMaterial({color:0x5a2a1c}));st.position.set(sx*.15,Y+.03,.04);st.rotation.z=-sx*.42;g.add(st)}
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.userData.noMerge=1}});
