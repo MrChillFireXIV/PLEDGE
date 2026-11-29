@@ -186,13 +186,11 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
    with news from his dojo: his top student, Ren, has gone rogue and is killing the others. The training stops today. He ties the black belt on Danny,
    leaps off the mountain with the messenger, and Danny walks back down to the campus plaza where they met. */
 async function dojoBeltCine(done){const[x,z]=dojoAt(),y=terrH(x,z),[cx,cz]=dojoCamp();let msg=null;await c6Cine(async()=>{const s=dojoPup(1);
-    c4Shot([x+3.2,y+1.6,z+3],[x+.4,y+1.25,z]);
-    await c8Lines([[s,'Hm. Thirty-one years, and a pledge in a propeller hat puts me on my own mat.'],[DANNY,'Are you okay?'],[s,'I am seventy. Nothing is okay.']]);
-    /* the question */
-    c4Shot([x-1.6,y+1.55,z+1.7],[x+.5,y+1.3,z],.6);
+    /* V496 the first thing Danny says is the question */
+    c4Shot([x-1.6,y+1.55,z+1.7],[x+.5,y+1.3,z]);
     await c8Lines([[DANNY,'Hold on. Back up. You threw FIRE at me. Out of your hands.'],[DANNY,'A wave. A tornado. A rock the size of a car. How is any of that real?'],
       [s,'Fire, water, air, earth. The open hand holds all four. Most people only ever open it halfway.'],[DANNY,'Teach me that. Right now. Please.'],
-      [s,'One day, Daniel-san. You will learn it. Your hands are not ready, and neither is your head.'],[DANNY,'So when?']]);
+      [s,'You are ready to begin, Daniel-san. That was the next lesson. Tomorrow, at dawn, we start with fire.'],[DANNY,'Tomorrow. Yes. Finally.']]);
     /* a student drops out of the sky with bad news */
     const ma=x+4.2,mz=z+.4;msg=c4Pup('townies',ma,mz,Math.atan2(s.x-ma,s.z-mz),Object.assign({tag:'dojoMsg',int:null,name:'Student',title:'The Open Hand',lvl:5},NINJAO));
     if(msg){dojoNinja(msg);msg.pup.y=y+14;msg.pup.look=[s.x,s.z];c4Shot([x+2.4,y+2.6,z+5.4],[x+3.4,y+2.2,z+.4],.3);
@@ -202,7 +200,7 @@ async function dojoBeltCine(done){const[x,z]=dojoAt(),y=terrH(x,z),[cx,cz]=dojoC
     await c8Lines([[msg||s,'Sensei. Forgive me. I ran the whole way.'],[s,'Breathe. Then speak.'],[msg||s,'It is Ren. He has gone rogue.'],
       [msg||s,'He is taking out the other students, one by one. Not to win. To kill. Three are already gone.'],[s,'...Ren. My best.'],[msg||s,'He says he is waiting for you.']]);
     c4Shot([x+3,y+1.5,z+2.4],[x+.5,y+1.35,z],.6);s.pup.look=[P.x,P.z];C4.dan.look=[s.x,s.z];
-    await c8Lines([[s,'Then the training stops today, Daniel-san.'],[DANNY,'Today? I just got here. What about the fire?'],[s,'You will learn it. Not from me, and not this year. Stand still.']]);
+    await c8Lines([[s,'Then the training stops today, Daniel-san. Not because of you. Because of him.'],[DANNY,'Today? What about the fire? You said tomorrow.'],[s,'I know what I said. Ren comes first. When this is over, I will teach you the rest. Stand still.']]);
     /* the belt */
     c4Shot([x+1.6,y+1.25,z+1.9],[x+.35,y+1,z]);c1Sub('','He ties a black belt round his waist, twice, and pulls the knot hard enough to hurt.');S.belt=1;dojoBelt();sfx('lvl');await c4Wt(3.4);c1Sub(null);big('BLACK BELT',2200);
     c4Shot([x+3,y+1.6,z+2.6],[x+.4,y+1.3,z]);
@@ -225,8 +223,22 @@ async function dojoBeltCine(done){const[x,z]=dojoAt(),y=terrH(x,z),[cx,cz]=dojoC
    drop out of the sky onto the summit, land crouched, bow to him, and fight Danny together. Then the sensei himself, as a boss: a health bar across the
    top of the screen, three times his normal health, and a line from him at each third */
 const NINJAO={shirt:0x121216,sleeve:0x121216,pants:0x121216,hair:0x0c0c0e,cap:0,noLetters:1,fem:false,look:{cl2:'tee',hs2:'short',fh:0,shoe:0x0c0c0e,sole:0x060608}};
-function dojoNinja(n){if(!n||!n.g)return n;try{c3Hood(n)}catch(e){}const h=n.g.P&&n.g.P.head;if(h&&!h.userData.nwrap){const M=new THREE.MeshStandardMaterial({color:0x0e0e11,roughness:.95}),w=new THREE.Mesh(new THREE.SphereGeometry(.232,18,10,0,TAU,0,PI*.5),M);w.position.set(0,.13,-.01);w.scale.set(1,1.05,1.08);w.userData.noMerge=1;h.add(w);
-    const b=new THREE.Mesh(new THREE.TorusGeometry(.215,.022,6,24),new THREE.MeshStandardMaterial({color:0x8a1a22,roughness:.8}));b.rotation.x=PI/2;b.scale.set(1,1.1,1);b.position.set(0,.2,0);b.userData.noMerge=1;h.add(b);h.userData.nwrap=1}return n}
+/* V496 a real ninja hood (user: "better masks"): cloth cut from the head's own surface, everything except a slit across the eyes, lifted 1 cm off
+   the skin so it follows the skull, brow, cheeks and chin like wrapped cloth; a thin dark-red band across the forehead and two knot tails at the back.
+   (The old one was a half-sphere cap with a ring on it. It also called c3Hood, which renamed every student 'Unknown'.) */
+function dojoHoodGeo(n,yLo,yHi,lift){try{const m=n.g.P.torso;if(!m||!m.isSkinnedMesh||!m.skeleton)return null;const sk=m.skeleton,hb=sk.bones.indexOf(n.g.P.head);if(hb<0)return null;
+  const g=m.geometry,A=g.attributes,SI=A.skinIndex.array,SW=A.skinWeight.array,Pp=A.position,N=A.normal,ws=A.skinWeight.normalized?1/255:1,ns=N.normalized?(N.array instanceof Int8Array?1/127:1/32767):1;
+  const M=new THREE.Matrix4().multiplyMatrices(sk.boneInverses[hb],m.bindMatrix),NM=new THREE.Matrix3().getNormalMatrix(M),cnt=Pp.count,ok=new Uint8Array(cnt),L=new Float32Array(cnt*3),LN=new Float32Array(cnt*3),v=new THREE.Vector3(),nv=new THREE.Vector3();
+  for(let i=0;i<cnt;i++){let w=0;for(let j=0;j<4;j++)if(SI[i*4+j]===hb)w+=SW[i*4+j]*ws;if(w<.35)continue;v.fromBufferAttribute(Pp,i).applyMatrix4(M);nv.set(N.array[i*N.itemSize]*ns,N.array[i*N.itemSize+1]*ns,N.array[i*N.itemSize+2]*ns).applyMatrix3(NM).normalize();
+    if(yLo!=null&&(v.y<yLo||v.y>yHi))continue;if(yLo==null&&v.z>.06&&v.y>.12&&v.y<.19&&Math.abs(v.x)<.14)continue;/* the eye slit */
+    ok[i]=1;L[i*3]=v.x+nv.x*lift;L[i*3+1]=v.y+nv.y*lift;L[i*3+2]=v.z+nv.z*lift;LN[i*3]=nv.x;LN[i*3+1]=nv.y;LN[i*3+2]=nv.z}
+  const I=g.index?g.index.array:null,T=I?I.length:cnt,pos=[],nor=[];for(let t=0;t<T;t+=3){const a=I?I[t]:t,b=I?I[t+1]:t+1,c=I?I[t+2]:t+2;if(!ok[a]||!ok[b]||!ok[c])continue;for(const k of[a,b,c]){pos.push(L[k*3],L[k*3+1],L[k*3+2]);nor.push(LN[k*3],LN[k*3+1],LN[k*3+2])}}
+  if(pos.length<90)return null;const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return G}catch(e){console.warn('dojoHoodGeo',e);return null}}
+function dojoNinja(n){if(!n||!n.g)return n;try{bodyBuild(n.g)}catch(e){}const h=n.g.P&&n.g.P.head;if(!h||h.userData.nwrap)return n;h.userData.nwrap=1;
+  const C=new THREE.MeshStandardMaterial({color:0x101014,roughness:.92,side:THREE.DoubleSide}),R=new THREE.MeshStandardMaterial({color:0x7a1018,roughness:.85,side:THREE.DoubleSide}),add=(geo,mat)=>{const o=new THREE.Mesh(geo,mat);o.userData.noMerge=1;h.add(o);return o};
+  const hg=dojoHoodGeo(n,null,null,.011);if(hg){add(hg,C);const bg=dojoHoodGeo(n,.195,.225,.016);if(bg)add(bg,R)}
+  else{const w=add(new THREE.SphereGeometry(.232,18,10,0,TAU,0,PI*.5),C);w.position.set(0,.13,-.01);w.scale.set(1,1.05,1.08)}
+  for(const sx of[-1,1]){const t=add(new THREE.BoxGeometry(.045,.2,.008),R);t.position.set(sx*.035,.13,-.225);t.rotation.set(.35,0,sx*.25)}const k=add(new THREE.SphereGeometry(.03,8,6),R);k.position.set(0,.21,-.215);return n}
 function dojoNinjaSpot(i){const[x,z]=dojoAt(),a=i/10*TAU+.3,r=3.4+(i%2)*.9;return[x+.6+Math.cos(a)*r,z+.2+Math.sin(a)*r*.8]}
 /* V474 kneeling: left foot planted forward, right knee on the ground, right forearm on the raised knee, back and head bowed */
 function dojoKneel(g){const q=g.P;if(!q||!q.lL)return;g.position.y-=.43;q.lL.rotation.set(-1.5,0,.08);q.kL.rotation.set(1.55,0,0);q.lR.rotation.set(.2,0,-.05);q.kR.rotation.set(1.6,0,0);
@@ -255,9 +267,9 @@ function dojoStudentsOff(){if(!AM)return;for(const n of AM.temps.slice())if(n.na
 /* the boss bar: across the top of the screen while the sensei is the opponent */
 /* V490 the boss bar sits at the bottom (user), fitted into the gap between the health panel (bottom left) and the item slots (bottom right) */
 function dojoBarFit(e){if((e.fitT=(e.fitT||0)-1)>0)return;e.fitT=20;const W=innerWidth,H=innerHeight;let L=0,R=W;for(const[id,side]of[['bl',0],['slots',1]]){const o=$(id);if(!o||o.hidden)continue;const b=o.getBoundingClientRect();if(!b.width||b.bottom<H*.75)continue;if(side===0)L=Math.max(L,b.right+10);else R=Math.min(R,b.left-10)}
-  const w=Math.min(640,R-L,W*.92);if(w<240){e.style.left='50%';e.style.bottom=Math.round(H*.27)+'px';e.style.width=Math.min(640,W*.88)+'px'}else{e.style.left=Math.round((L+R)/2)+'px';e.style.bottom='2.5%';e.style.width=Math.round(w)+'px'}}
-function dojoBossBar(on,f,sub){let e=$('dojoboss');if(!on){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='dojoboss';e.style.cssText='position:fixed;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:32;width:min(640px,88vw);pointer-events:none;font:800 15px Archivo,Arial,sans-serif;color:#fff4e0;text-align:center;text-shadow:0 1px 3px #000;letter-spacing:.08em';
-    e.innerHTML='<div>SENSEI WALT AMBROSE</div><div style="height:14px;margin-top:5px;border-radius:8px;background:#1d140c;border:1px solid #e2b64c;overflow:hidden;box-shadow:0 0 14px #b0202a88"><div id="dojobf" style="height:100%;width:100%;background:linear-gradient(90deg,#8a1a22,#d8432f,#e2b64c);transition:width .2s"></div></div><div id="dojobs" style="margin-top:5px;font:700 13px Archivo,Arial,sans-serif;color:#e2b64c;letter-spacing:.03em"></div>';document.body.appendChild(e)}
+  const w=Math.min(900,R-L,W*.94);if(w<300){e.style.left='50%';e.style.bottom=Math.round(H*.27)+'px';e.style.width=Math.min(900,W*.92)+'px'}else{e.style.left=Math.round((L+R)/2)+'px';e.style.bottom='2.5%';e.style.width=Math.round(w)+'px'}}
+function dojoBossBar(on,f,sub){let e=$('dojoboss');if(!on){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='dojoboss';e.style.cssText='position:fixed;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:32;width:min(900px,92vw);pointer-events:none;font:800 21px Archivo,Arial,sans-serif;color:#fff4e0;text-align:center;text-shadow:0 1px 3px #000;letter-spacing:.08em';
+    e.innerHTML='<div>SENSEI WALT AMBROSE</div><div style="height:24px;margin-top:6px;border-radius:10px;background:#1d140c;border:2px solid #e2b64c;overflow:hidden;box-shadow:0 0 14px #b0202a88"><div id="dojobf" style="height:100%;width:100%;background:linear-gradient(90deg,#8a1a22,#d8432f,#e2b64c);transition:width .2s"></div></div><div id="dojobs" style="margin-top:6px;font:700 16px Archivo,Arial,sans-serif;color:#e2b64c;letter-spacing:.03em"></div>';document.body.appendChild(e)}
   $('dojobf').style.width=Math.max(0,Math.min(1,f))*100+'%';$('dojobs').textContent=sub||'';try{dojoBarFit(e)}catch(x){}}
 function dojoBossTick(dt){const st=AM&&AM.m.id==='dojo'?curStep():null;const n=st&&st.dojoBoss&&st.foes_&&st.foes_[0];if(!n||mode==='title'){if($('dojoboss')&&!(AM&&AM.m.id==='dojo2'))dojoBossBar(0);/* V486 outside the sensei boss fight the effects still play out (the elements, Ren) */if(DBF.mv)dbClear();else if(DBF.fx.length&&mode!=='title')dbFxTick(dt||0);return}
   /* V478 no tag over his head, a title card to open, and the elements */if(!n.dbOn){n.dbOn=1;/* V482 not muted: a muted NPC can't be hit (hitNPC and the punch target both skip .mute); the tag is hidden every frame instead */n.mute=0;if(n.tag)n.tag.visible=false;dbClear();dbTitle()}n.mute=0;if(n.tag)n.tag.visible=false;try{dbBossAI(n,dt||0)}catch(e){console.warn('dbBossAI',e)}
@@ -479,7 +491,7 @@ const DBMOVES={
    for(let i=0;i<10;i++){const d=1.3+i*.9,px=n.x+sx*d+(rnd()-.5)*.5,pz=n.z+cz*d+(rnd()-.5)*.5,h=1.1+rnd()*.8,c=dbRock(1,0,.35,new THREE.ConeGeometry(.5,1,6,3));c.scale.set(.75+rnd()*.3,h,.75+rnd()*.3);c.rotation.set((rnd()-.5)*.35,rnd()*3,(rnd()-.5)*.35);c.userData={t0:i*.07,h,y0:terrH(px,pz),x:px,z:pz};c.position.set(px,c.userData.y0-h,pz);g.add(c)}
    dbFx(g,(f,dt)=>{for(const c of g.children){const u=c.userData,k=Math.max(0,Math.min(1,(f.t-u.t0)/.1)),dn=f.t>1.7?Math.min(1,(f.t-1.7)*2.5):0;if(k>0&&!u.up){u.up=1;dbBurst(new THREE.Vector3(u.x,u.y0+.1,u.z),0x8a7a66,.45);if(!hit&&Math.hypot(P.x-u.x,P.z-u.z)<.85){hit=1;dbHurt(.1,[n.x,n.z]);P.jv=Math.max(P.jv||0,5)}}c.position.y=u.y0-u.h/2+u.h*(k*(1-dn))-.1}return f.t>2.2})}}};
 /* V480 between moves he keeps his distance and circles, facing Danny: no punches or kicks, only the elements */
-function dbKeep(n,dt){dbFace(n);const d=Math.hypot(P.x-n.x,P.z-n.z)||1,ux=(P.x-n.x)/d,uz=(P.z-n.z)/d;if((n.circT=(n.circT||0)-dt)<=0){n.circT=2+rnd()*2;n.circ=rnd()<.5?-1:1}const c=n.circ||1,fw=d>6.5?1.7:d<3?-1.2:0,mx=n.x+(ux*fw-uz*c*.8)*dt,mz=n.z+(uz*fw+ux*c*.8)*dt;if(freeAt(mx,mz,.3)){n.x=mx;n.z=mz}n.sp=Math.hypot(fw,.8)}
+function dbKeep(n,dt){dbFace(n);const d=Math.hypot(P.x-n.x,P.z-n.z)||1,ux=(P.x-n.x)/d,uz=(P.z-n.z)/d;if((n.circT=(n.circT||0)-dt)<=0){n.circT=2+rnd()*2;n.circ=rnd()<.5?-1:1}const c=n.circ||1,fw=d>6.5?1.7:d<3?-1.2:0;let mx=n.x+(ux*fw-uz*c*.8)*dt,mz=n.z+(uz*fw+ux*c*.8)*dt;/* V496 stays on the deck (he backed off the summit, behind the fence and into the pavilion, and seemed to vanish) */const[ax,az]=dojoAt(),cx=ax+.6,cz=az+.2,dd=Math.hypot(mx-cx,mz-cz);if(dd>6.5){mx=cx+(mx-cx)/dd*6.5;mz=cz+(mz-cz)/dd*6.5;n.circ=-c}if(freeAt(mx,mz,.3)||dd>6.5){n.x=mx;n.z=mz}n.sp=Math.hypot(fw,.8)}
 /* dust or sparks bursting out from a point */
 function dbBurst(p,col,s){s=s||1;if(col===0x8a7a66){dbRubble(p,s);return}for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.12*s,6,4),dbMat(col,.8,col!==0x8a7a66));m.position.copy(p);dbAdd(m);const v=new THREE.Vector3(rnd()-.5,rnd()*.8,rnd()-.5).multiplyScalar(6*s);dbFx(m,(f,dt)=>{m.position.addScaledVector(v,dt);v.y-=9*dt;m.material.opacity*=1-dt*2.5;return f.t>.8})}}
 function dbFade(o){dbFx(o,(f,dt)=>{o.traverse(c=>{if(c.material)c.material.opacity=Math.max(0,(c.material.opacity||1)-dt*3)});o.scale.multiplyScalar(1+dt);return f.t>.4})}
