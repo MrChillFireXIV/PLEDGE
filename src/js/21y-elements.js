@@ -1,5 +1,5 @@
 // ================================================================ V486 SIDE STORY: THE OPEN HAND, PART 2 (the four elements)
-// Opens after chapter 7 (c7vincent) once The Open Hand is done. Sensei Ambrose is back on the plaza by the trail sign: Ren, his top student, has
+// Opens after chapter 7 (c7vincent) once The Open Hand is done. Sensei Pong is back on the plaza by the trail sign: Ren, his top student, has
 // killed his way through the dojo and is coming for Danny next. Up the mountain, one element at a time: the sensei shows it, Danny gets it
 // (keys 1 fire, 2 water, 3 air, 4 earth, or the element buttons), and breaks three targets with it. Then Ren arrives, challenges Danny, and turns into
 // a giant centaur. Fists do nothing to him; only the elements hurt him. When he falls, Danny and the sensei fuse all four elements into one beam,
