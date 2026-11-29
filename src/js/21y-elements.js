@@ -30,7 +30,7 @@ addEventListener('pointerdown',e=>{if(!elModeOn()||e.pointerType!=='mouse'||!e.t
   e.preventDefault();e.stopImmediatePropagation();try{if(document.pointerLockElement!==R.domElement)lockMouse()}catch(x){}if(elHas(k))elCast(k);else try{toast(ELN[k]+' is not learned yet',1400)}catch(x){}},true);
 for(const ev of['mouseup','auxclick','pointerup'])addEventListener(ev,e=>{if(EL.mode&&(e.button===3||e.button===4)){e.preventDefault();e.stopImmediatePropagation()}},true);
 /* the crosshair, and the hint under it */
-function elCross(){let e=$('elcross');const on=elModeOn();if(!on){if(e)e.hidden=true;return}if(!e){e=document.createElement('div');e.id='elcross';e.style.cssText='position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;text-align:center';
+function elCross(){let e=$('elcross');const on=elModeOn();if(!on){if(e)e.hidden=true;return}if(!e){e=document.createElement('div');e.id='elcross';e.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-23px);z-index:6;pointer-events:none;text-align:center';/* V512 the circle's centre is the exact screen centre (where the camera ray goes) */
     e.innerHTML='<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="13" fill="none" stroke="rgba(255,244,224,.75)" stroke-width="1.5"/><circle cx="23" cy="23" r="2" fill="#fff4e0"/><path d="M23 4v7M23 35v7M4 23h7M35 23h7" stroke="#fff4e0" stroke-width="2"/><path d="M14 14l3 3" stroke="#ff7a2a" stroke-width="2.5"/><path d="M32 14l-3 3" stroke="#4fb3ff" stroke-width="2.5"/><path d="M14 32l3-3" stroke="#e4eef6" stroke-width="2.5"/><path d="M32 32l-3-3" stroke="#b8925f" stroke-width="2.5"/></svg><div style="margin-top:4px;font:700 11px Archivo,Arial;letter-spacing:.12em;color:#fff4e0;text-shadow:0 1px 3px #000">ELEMENTAL · F to leave</div>';document.body.appendChild(e)}e.hidden=false}
 /* his stance in the mode: squared up to the aim, both forearms raised, palms open and turned up; fire in the left hand, water round the right */
 function elPose(){if(!elModeOn()||!PM||!PM.P)return;const a=yaw+PI;P.face=a;PM.rotation.y=a;if(P.atk)return;const q=PM.P;if(q.aL){q.aL.rotation.set(-.95,0,-.32);q.aR.rotation.set(-.95,0,.32);q.eL.rotation.set(-1.25,0,0);q.eR.rotation.set(-1.25,0,0)}if(q.hL)q.hL.rotation.set(0,0,0);if(q.hR)q.hR.rotation.set(0,0,0)}
@@ -47,9 +47,17 @@ function elHit(x,z,r,dmg,k,seen,push){let hit=0;
 /* aim: the nearest thing worth hitting in front of Danny (the centaur first), else straight ahead */
 function elAim(){let best=null,bs=1e9;const f=P.face;const cand=[];if(EL.cen&&EL.cen.hp>0)cand.push(EL.cen);for(const t of EL.tg)cand.push(t);for(const n of NP)if((n.aggro||n.foe)&&!n.down&&!n.hidden&&!n.mute&&(n.int||null)===(P.inside||null))cand.push(n);
   for(const c of cand){const dx=c.x-P.x,dz=c.z-P.z,d=Math.hypot(dx,dz);if(d>22||d<.3)continue;let da=Math.abs(Math.atan2(dx,dz)-f);if(da>PI)da=TAU-da;const s=d+da*6-(c===EL.cen?4:0);if(da<1.3&&s<bs){bs=s;best=c}}return best?Math.atan2(best.x-P.x,best.z-P.z):f}
+/* V512 where the crosshair really points: a ray from the camera through the screen centre; the first lesson target, Ren or enemy it passes,
+   else where it comes down to chest height, else 25 m out. Danny casts from his own spot toward that point, so it lands under the crosshair */
+function elAimRay(){const o=cam.position.clone(),d=new THREE.Vector3();cam.getWorldDirection(d);const cy=(P.y||0)+terrH(P.x,P.z)+1.25;let best=null,bt=40;
+  const test=(x,z,y,r)=>{const c=new THREE.Vector3(x,y,z),t=c.clone().sub(o).dot(d);if(t<1||t>bt)return;const q=o.clone().addScaledVector(d,t);if(q.distanceTo(c)<r){bt=t;best=c}};
+  for(const t of EL.tg)test(t.x,t.z,terrH(t.x,t.z)+1.2,t.r+.35);if(EL.cen&&EL.cen.hp>0)test(EL.cen.x,EL.cen.z,terrH(EL.cen.x,EL.cen.z)+2.5,EL.cen.R+.6);
+  for(const n of NP)if((n.aggro||n.foe)&&!n.down&&!n.hidden&&!n.mute&&(n.int||null)===(P.inside||null))test(n.x,n.z,terrH(n.x,n.z)+1.1,.7);
+  let pt=best;if(!pt){if(d.y<-.02){const t=(cy-o.y)/d.y;pt=o.clone().addScaledVector(d,Math.min(Math.max(t,2),25))}else pt=o.clone().addScaledVector(d,25)}
+  if(Math.hypot(pt.x-P.x,pt.z-P.z)<.6)return yaw+PI;return Math.atan2(pt.x-P.x,pt.z-P.z)}
 /* aim at the crosshair, nudged onto a target within about 7 degrees of it */
 function elAimAt(a){let best=a,bd=.12;const cand=[];if(EL.cen&&EL.cen.hp>0)cand.push(EL.cen);for(const t of EL.tg)cand.push(t);for(const n of NP)if((n.aggro||n.foe)&&!n.down&&!n.hidden&&!n.mute)cand.push(n);for(const c of cand){const d=Math.hypot(c.x-P.x,c.z-P.z);if(d>24||d<.3)continue;let da=Math.atan2(c.x-P.x,c.z-P.z)-a;while(da>PI)da-=TAU;while(da<-PI)da+=TAU;if(Math.abs(da)<bd){bd=Math.abs(da);best=a+da}}return best}
-function elCast(k){if(!elHas(k)||mode!=='play'||EL.cd[k]>0||P.bike)return;EL.cd[k]=ELCD[k];const a=EL.mode?elAimAt(yaw+PI):elAim();P.face=a;P.atk={ty:'palmD',t:0,d:.44};const y=(P.y||0)+terrH(P.x,P.z);
+function elCast(k){if(!elHas(k)||mode!=='play'||EL.cd[k]>0||P.bike)return;EL.cd[k]=ELCD[k];const a=EL.mode?elAimRay():elAim();P.face=a;P.atk={ty:'palmD',t:0,d:.44};const y=(P.y||0)+terrH(P.x,P.z);
   ({fire:elFire,water:elWater,air:elAir,earth:elEarth})[k]({x:P.x,z:P.z,y,a},1)}
 function elTick(dt){for(const k of ELK)EL.cd[k]=Math.max(0,EL.cd[k]-dt);try{elHud()}catch(e){}try{elCross();elIdleFx()}catch(e){}try{cenTick(dt)}catch(e){console.warn('cenTick',e)}for(const t of EL.tg)if(t.tick)try{t.tick(dt)}catch(e){}try{cenBar()}catch(e){}}
 
