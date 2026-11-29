@@ -374,8 +374,7 @@ async function el2RenCine(done){const[x,z]=dojoAt(),y=terrH(x,z);let r=null;awai
       r.pup.y=null;sfx('bust');try{shake(.4)}catch(e){}dbRubble(new THREE.Vector3(x,y,z+5.5),1.2);r.pup.post=g=>{g.position.y-=.35;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.1,0,.15);q.kL.rotation.set(1.9,0,0);q.kR.rotation.set(1.3,0,0)}};await c4Wt(.7);r.pup.post=null}
     s.pup.look=[x,z+5.5];C4.dan.look=[x,z+5.5];c4Shot([x+1.6,y+1.6,z-3.2],[x-.4,y+1.4,z+4]);
     await c8Lines([[r||s,'Sensei. You found a replacement. In a propeller hat.'],[s,'Ren. It is not too late to stop.'],[r||s,'It was too late when you gave him my belt.'],[r||s,'You. Pledge. You and me, here, now. Nobody helps you. Not even him.']]);
-    await c1Card(r||s,'Ren','First Student · The Open Hand','"Fight me."',[['Accept: "Fine. Let\'s go."',()=>{try{S.rel=S.rel||{}}catch(e){}}]]);
-    await c8Lines([[DANNY,'Fine. Let\'s go.'],[r||s,'Good. I want you to see what the open hand really is.']]);
+    await c8Lines([[r||s,'Fight me.'],[DANNY,'Fine. Let\'s go.'],[r||s,'Good. I want you to see what the open hand really is.']]);/* V514: Danny's answer is the reply button, said once */
     /* he changes: smoke, fire, and something enormous where he stood */
     c4Shot([x+4.5,y+2.2,z-4.5],[x,y+3,z+5.5],.5);c1Sub('','Ren opens both hands. Black smoke pours out of the mask.');
     for(let i=0;i<50;i++){dbPart(x+(rnd()-.5)*1.5,y+.5+rnd()*2.5,z+5.5+(rnd()-.5)*1.5,{col:0x1a1418,norm:1,op:.7,s:.8+rnd()*.6,life:1.4,v:[(rnd()-.5)*2,1.5+rnd()*2,(rnd()-.5)*2],grow:2.5});if(i%3==0)dbFlame(x+(rnd()-.5)*1.2,y+.4,z+5.5+(rnd()-.5)*1.2,1.4);await c4Wt(.04)}
