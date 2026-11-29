@@ -74,18 +74,73 @@ function elLab(k){const i=ELK.indexOf(k);return `${ELN[k]}: break the three ${({
 // ---------------------------------------------------------------- REN, THE CENTAUR
 // A giant: the hips of a black horse, the chest, arms and horned, masked head of Ren on top, eyes burning. Built from simple parts with pivots so it
 // can gallop, rear up and swing. Not an NPC: punches pass through it; only elHit (the elements) damages it.
-function cenBuild(){const root=new THREE.Group(),rear=new THREE.Group(),m=new THREE.Group();root.add(rear);rear.position.z=-1.25;m.position.z=1.25;rear.add(m);
-  const sk=new THREE.MeshStandardMaterial({color:0x2b2326,roughness:.85}),dk=new THREE.MeshStandardMaterial({color:0x121012,roughness:.95}),hf=new THREE.MeshStandardMaterial({color:0x0b0a0a,roughness:.5}),red=new THREE.MeshStandardMaterial({color:0x8a1018,emissive:0x3a0408,roughness:.7}),eye=new THREE.MeshBasicMaterial({color:0xff3a1a});
-  const add=(p,geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o};
-  const body=add(m,new THREE.SphereGeometry(1,18,12),sk,0,1.6,-.35);body.scale.set(.66,.6,1.3);add(m,new THREE.SphereGeometry(.62,14,10),sk,0,1.62,-1.15);add(m,new THREE.SphereGeometry(.6,14,10),sk,0,1.7,.5);
-  const legs=[];for(const[x,z,fr]of[[-.34,.62,1],[.34,.62,1],[-.36,-1.22,0],[.36,-1.22,0]]){const up=new THREE.Group();up.position.set(x,1.45,z);m.add(up);add(up,new THREE.CylinderGeometry(.22,.13,.78,8),sk,0,-.38,0);const kn=new THREE.Group();kn.position.y=-.76;up.add(kn);add(kn,new THREE.CylinderGeometry(.11,.09,.62,8),sk,0,-.31,0);add(kn,new THREE.CylinderGeometry(.14,.16,.15,8),hf,0,-.66,0);legs.push({up,kn,fr})}
-  const tail=new THREE.Group();tail.position.set(0,1.85,-1.65);m.add(tail);for(let i=0;i<5;i++){const c=add(tail,new THREE.ConeGeometry(.07,1.1,5),dk,(i-2)*.05,-.5,-.1);c.rotation.x=.5+(rnd()-.5)*.3}
-  /* the man on top */const T=new THREE.Group();T.position.set(0,2.05,.72);m.add(T);add(T,new THREE.TorusGeometry(.48,.09,8,20),red,0,0,0).rotation.x=PI/2;
-  const torso=add(T,new THREE.CylinderGeometry(.62,.45,1.15,12),sk,0,.6,0);torso.scale.z=.72;add(T,new THREE.SphereGeometry(.34,10,8),sk,-.6,1.05,0);add(T,new THREE.SphereGeometry(.34,10,8),sk,.6,1.05,0);
-  const head=new THREE.Group();head.position.set(0,1.5,.02);T.add(head);add(head,new THREE.SphereGeometry(.3,14,10),sk,0,0,0).scale.set(.9,1.05,.95);const band=add(head,new THREE.CylinderGeometry(.285,.3,.2,14,1,true),dk,0,-.08,.0);band.scale.z=1.02;
-  add(head,new THREE.SphereGeometry(.05,8,6),eye,-.1,.06,.26);add(head,new THREE.SphereGeometry(.05,8,6),eye,.1,.06,.26);for(const s of[-1,1]){const h=add(head,new THREE.ConeGeometry(.08,.6,6),dk,s*.2,.32,-.02);h.rotation.z=-s*.6;h.rotation.x=-.3}
-  const arms=[];for(const s of[-1,1]){const sh=new THREE.Group();sh.position.set(s*.72,1.05,0);T.add(sh);add(sh,new THREE.CylinderGeometry(.17,.14,.7,8),sk,0,-.35,0);const el=new THREE.Group();el.position.y=-.7;sh.add(el);add(el,new THREE.CylinderGeometry(.14,.12,.62,8),sk,0,-.31,0);add(el,new THREE.SphereGeometry(.2,10,8),sk,0,-.68,0);sh.rotation.z=s*.25;arms.push({sh,el,s})}
+/* V487 a detailed centaur (user: "looks very blocky; detailed like a painted centaur, scaly skin"). Smooth lofted shapes instead of spheres and
+   cylinders, and painted textures with relief (bump maps): a V-shaped human torso with pecs and a six-pack in brown skin, slate scales over the
+   shoulders, arms and back, a dark horse body with pale streaks and fine scales, real horse legs (forearm, knee, cannon, fetlock, pastern, flared
+   hoof, a tuft at the fetlock), heavy fists with knuckles, a bearded, masked head with swept-back horns and long braids with bone beads, a red sash,
+   and a long flowing tail. The rig (rear / legs up+kn / arms sh+el / T / head / tail) is unchanged, so every move still animates. */
+/* a loft of super-elliptic rings. axis 'y' rings {y,x,z,w,f,b} (half-width, front +z, back -z); axis 'z' rings {z,x,y,w,u,d} (half-width, up, down). u runs round, v along */
+function cenLoft(R,seg,axis,e){e=e||2.4;const pos=[],uv=[],ix=[],N=R.length;
+  for(let i=0;i<N;i++){const r=R[i];for(let k=0;k<=seg;k++){const a=k/seg*TAU,c=Math.cos(a),s=Math.sin(a),sx=Math.sign(c)*Math.pow(Math.abs(c),2/e),sy=Math.sign(s)*Math.pow(Math.abs(s),2/e);
+    if(axis==='z')pos.push((r.x||0)+sx*r.w,r.y+sy*(s>0?r.u:r.d),r.z);else pos.push((r.x||0)+sx*r.w,r.y,(r.z||0)+sy*(s>0?r.f:r.b));uv.push(k/seg,i/(N-1))}}
+  for(let i=0;i<N-1;i++)for(let k=0;k<seg;k++){const a=i*(seg+1)+k,b=a+seg+1;if(axis==='z')ix.push(a,a+1,b,b,a+1,b+1);else ix.push(a,b,a+1,b,b+1,a+1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g}
+/* painted skins, made once: each is a colour map plus a matching relief map */
+let CENTX=null;
+function cenScales(q,x0,y0,x1,y1,s,fill,rim,edge){for(let row=0,y=y0;y<y1+s;y+=s*.62,row++)for(let x=x0+(row%2?s/2:0)-s;x<x1+s;x+=s){q.beginPath();q.moveTo(x-s/2,y);q.quadraticCurveTo(x-s/2,y+s*.85,x,y+s*.9);q.quadraticCurveTo(x+s/2,y+s*.85,x+s/2,y);q.closePath();
+    const g=q.createRadialGradient(x,y+s*.3,1,x,y+s*.4,s*.7);g.addColorStop(0,rim);g.addColorStop(1,fill);q.fillStyle=g;q.fill();q.strokeStyle=edge;q.lineWidth=Math.max(1,s*.08);q.stroke()}}
+function cenTexMake(draw,rep){const mk=bump=>{const c=document.createElement('canvas');c.width=c.height=512;const q=c.getContext('2d');draw(q,bump);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(rep[0],rep[1]);return t};return{map:mk(0),bump:mk(1)}}
+function cenTex(){if(CENTX)return CENTX;
+  const torso=cenTexMake((q,B)=>{const base=B?'#7a7a7a':'#5a3221',dk=B?'#262626':'#2a140b',lt=B?'#d6d6d6':'#764531';/* darker than they look here: the mountain light is strong */q.fillStyle=base;q.fillRect(0,0,512,512);
+    /* slate scales over the back and sides, and across the top of the shoulders */q.save();q.beginPath();q.rect(200,0,312,512);q.rect(0,0,512,110);q.clip();cenScales(q,0,0,512,512,34,B?'#4a4a4a':'#27222c',B?'#f0f0f0':'#6a6176',B?'#000':'#0a080c');q.restore();
+    /* pecs */for(const cx of[96,160]){const g=q.createRadialGradient(cx,150,6,cx,150,70);g.addColorStop(0,lt);g.addColorStop(1,base);q.fillStyle=g;q.beginPath();q.ellipse(cx,150,58,44,0,0,TAU);q.fill()}q.strokeStyle=dk;q.lineWidth=5;q.beginPath();q.moveTo(40,185);q.quadraticCurveTo(96,215,128,180);q.quadraticCurveTo(160,215,216,185);q.stroke();
+    /* the six-pack, the line down the middle and the obliques */for(let r=0;r<3;r++)for(const cx of[106,150]){const y=240+r*62,g=q.createRadialGradient(cx,y+24,4,cx,y+24,40);g.addColorStop(0,lt);g.addColorStop(1,base);q.fillStyle=g;q.beginPath();q.roundRect?q.roundRect(cx-22,y,44,52,14):q.rect(cx-22,y,44,52);q.fill();q.lineWidth=4;q.stroke()}
+    q.lineWidth=5;q.beginPath();q.moveTo(128,190);q.lineTo(128,440);q.stroke();for(const s of[-1,1]){q.beginPath();q.moveTo(128+s*62,230);q.quadraticCurveTo(128+s*80,340,128+s*52,460);q.stroke()}},null);
+  const scale=cenTexMake((q,B)=>{q.fillStyle=B?'#555':'#1e1a22';q.fillRect(0,0,512,512);cenScales(q,0,0,512,512,46,B?'#4a4a4a':'#27222c',B?'#f0f0f0':'#6a6176',B?'#000':'#0a080c')},[2,1.4]);
+  const horse=cenTexMake((q,B)=>{q.fillStyle=B?'#606060':'#1a120f';q.fillRect(0,0,512,512);cenScales(q,0,0,512,512,22,B?'#5e5e5e':'#1a120f',B?'#9a9a9a':'#221814',B?'#4a4a4a':'#120b09');/* faint: a hide, not chainmail */
+    /* pale streaks */q.strokeStyle=B?'#9a9a9a':'rgba(150,128,104,.5)';q.lineCap='round';for(let i=0;i<14;i++){const x=rnd()*512,y=rnd()*512;q.lineWidth=5+rnd()*7;q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(x+40,y+15+rnd()*20,x+90+rnd()*60,y+8);q.stroke()}},[1,1]);
+  const leg=cenTexMake((q,B)=>{q.fillStyle=B?'#606060':'#1a120f';q.fillRect(0,0,512,512);cenScales(q,0,0,512,512,18,B?'#5e5e5e':'#1a120f',B?'#9a9a9a':'#221814',B?'#4a4a4a':'#120b09');q.fillStyle=B?'#8a8a8a':'rgba(150,128,104,.5)';for(const y of[150,330])q.fillRect(0,y,512,14)},[2,1]);
+  const M=(t,o)=>new THREE.MeshStandardMaterial(Object.assign({map:t.map,bumpMap:t.bump,bumpScale:.035,roughness:.72,metalness:.04},o||{}));
+  return CENTX={torso:M(torso),scale:M(scale,{bumpScale:.05}),horse:M(horse),leg:M(leg),skin:new THREE.MeshStandardMaterial({color:0x5a3221,roughness:.65}),hoof:new THREE.MeshStandardMaterial({color:0x14100e,roughness:.35,metalness:.15}),
+    hair:new THREE.MeshStandardMaterial({color:0x0d0b0b,roughness:.55}),cloth:new THREE.MeshStandardMaterial({color:0x0e0e11,roughness:.95}),sash:new THREE.MeshStandardMaterial({color:0x8a1018,roughness:.8}),bone:new THREE.MeshStandardMaterial({color:0xd8ccb0,roughness:.5}),
+    horn:new THREE.MeshStandardMaterial({color:0xc9b48e,roughness:.45}),eye:new THREE.MeshBasicMaterial({color:0xff3a1a})}}
+function cenBuild(){const X=cenTex(),root=new THREE.Group(),rear=new THREE.Group(),m=new THREE.Group();root.add(rear);rear.position.z=-1.25;m.position.z=1.25;rear.add(m);
+  const add=(p,geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x||0,y||0,z||0);o.castShadow=true;p.add(o);return o};
+  /* the horse: rump, flank, belly, deep chest */
+  add(m,cenLoft([{z:-1.8,y:1.66,w:0.049,u:0.046,d:0.046},{z:-1.74,y:1.66,w:0.366,u:0.322,d:0.345},{z:-1.6,y:1.68,w:0.610,u:0.506,d:0.529},{z:-1.35,y:1.68,w:0.732,u:0.575,d:0.598},{z:-1.05,y:1.65,w:0.708,u:0.529,d:0.644},{z:-.65,y:1.6,w:0.671,u:0.483,d:0.690},{z:-.2,y:1.58,w:0.683,u:0.483,d:0.713},{z:.2,y:1.6,w:0.708,u:0.517,d:0.713},{z:.5,y:1.66,w:0.695,u:0.598,d:0.690},{z:.75,y:1.74,w:0.610,u:0.575,d:0.598},{z:.9,y:1.82,w:0.366,u:0.345,d:0.368},{z:.95,y:1.84,w:0.049,u:0.046,d:0.046}],28,'z'),X.horse);
+  /* legs: front = forearm then knee, cannon, fetlock, pastern, hoof; back = gaskin then hock */
+  const legs=[];for(const[x,z,fr]of[[-.4,.52,1],[.4,.52,1],[-.44,-1.3,0],[.44,-1.3,0]]){const up=new THREE.Group();up.position.set(x,1.5,z);m.add(up);
+    add(up,cenLoft(fr?[{y:-.8,w:0.111,f:0.117,b:0.117},{y:-.62,w:0.130,f:0.143,b:0.130},{y:-.38,w:0.182,f:0.221,b:0.182},{y:-.12,w:0.247,f:0.286,b:0.260},{y:.12,w:0.299,f:0.325,b:0.312},{y:.25,w:0.234,f:0.260,b:0.260}]:[{y:-.8,w:0.117,f:0.104,b:0.169},{y:-.62,w:0.143,f:0.130,b:0.195},{y:-.4,w:0.195,f:0.195,b:0.260},{y:-.12,w:0.299,f:0.312,b:0.377},{y:.12,w:0.351,f:0.390,b:0.429},{y:.25,w:0.260,f:0.312,b:0.338}],16,'y'),X.leg);
+    const kn=new THREE.Group();kn.position.y=-.78;up.add(kn);add(kn,new THREE.SphereGeometry(.1,10,8),X.leg,0,0,0).scale.set(1,1.1,1.05);
+    add(kn,cenLoft([{y:-.6,w:0.098,f:0.104,b:0.098},{y:-.52,w:0.111,f:0.111,b:0.130},{y:-.44,w:0.098,f:0.091,b:0.111},{y:-.25,w:0.085,f:0.085,b:0.091},{y:-.05,w:0.098,f:0.098,b:0.104},{y:.02,w:0.104,f:0.104,b:0.104}],14,'y'),X.leg);
+    const pas=add(kn,cenLoft([{y:-.72,w:.15,f:.17,b:.12},{y:-.66,w:.14,f:.155,b:.11},{y:-.6,w:.11,f:.12,b:.09},{y:-.59,w:.08,f:.085,b:.075}],14,'y'),X.hoof);pas.position.z=.03;
+    for(let i=0;i<6;i++){const t=add(kn,new THREE.ConeGeometry(.05,.22,5),X.hair,(rnd()-.5)*.12,-.6,-.07+(rnd()-.5)*.06);t.rotation.x=PI-.5+(rnd()-.5)*.4}legs.push({up,kn,fr})}
+  /* tail: a thick dock and long flowing strands */
+  const tail=new THREE.Group();tail.position.set(0,1.98,-1.72);m.add(tail);add(tail,cenLoft([{y:-.3,w:.07,f:.07,b:.07},{y:0,w:.1,f:.1,b:.1}],10,'y'),X.hair).rotation.x=.9;
+  for(let i=0;i<14;i++){const a=(rnd()-.5)*.5,pts=[new THREE.Vector3(0,0,0),new THREE.Vector3(a*.4,-.2,-.35),new THREE.Vector3(a*.7,-.7,-.55-rnd()*.15),new THREE.Vector3(a,-1.3-rnd()*.3,-.45-rnd()*.3)];add(tail,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),12,.035+rnd()*.02,5,false),X.hair)}
+  /* the man on top: a V-shaped torso rising out of the horse's chest */
+  const T=new THREE.Group();T.position.set(0,2.08,.72);T.scale.setScalar(.84);m.add(T);
+  add(T,cenLoft([{y:-.45,w:.5,f:.42,b:.42},{y:-.15,w:.5,f:.37,b:.37},{y:.1,w:.52,f:.36,b:.35},{y:.35,w:.58,f:.39,b:.36},{y:.6,w:.7,f:.45,b:.41},{y:.84,w:.78,f:.49,b:.43},{y:1.02,w:.8,f:.42,b:.43},{y:1.14,w:.6,f:.32,b:.38},{y:1.24,w:.3,f:.22,b:.25},{y:1.38,w:.21,f:.2,b:.2},{y:1.46,w:.2,f:.19,b:.19}],32,'y'),X.torso);
+  const sash=add(T,new THREE.TorusGeometry(.53,.07,8,28),X.sash,0,-.08,0);sash.rotation.x=PI/2;sash.scale.set(1,.76,1);for(const[x,l]of[[.18,.5],[.28,.42]]){const s=add(T,new THREE.BoxGeometry(.11,l,.02),X.sash,x,-.1-l/2,.42);s.rotation.x=-.12}
+  for(const s of[-1,1])add(T,new THREE.SphereGeometry(.3,16,12),X.scale,s*.72,1.02,0).scale.set(.95,1,1.05);
+  /* the head: skull, heavy brow, nose, a beard and the black cloth over his mouth, burning eyes, swept-back horns, long braids with bone beads */
+  const head=new THREE.Group();head.position.set(0,1.62,.02);T.add(head);
+  add(head,new THREE.SphereGeometry(.25,20,16),X.skin,0,.02,0).scale.set(.88,1.12,.98);add(head,new THREE.BoxGeometry(.36,.06,.1),X.skin,0,.09,.2).rotation.x=-.2;
+  add(head,new THREE.ConeGeometry(.045,.12,6),X.skin,0,.02,.26).rotation.x=PI/2+.3;add(head,new THREE.SphereGeometry(.24,18,10,0,TAU,0,PI*.42),X.hair,0,.04,-.025).scale.set(.93,1.1,1.02);
+  const beard=add(head,new THREE.ConeGeometry(.12,.32,10),X.hair,0,-.3,.12);beard.rotation.x=PI+.25;
+  add(head,new THREE.CylinderGeometry(.205,.19,.12,18,1,true,-PI*.5,PI),X.cloth,0,-.15,.02).scale.z=1.08;
+  for(const s of[-1,1]){add(head,new THREE.SphereGeometry(.022,8,6),X.eye,s*.08,.045,.222);const br=add(head,new THREE.BoxGeometry(.11,.025,.03),X.hair,s*.085,.1,.225);br.rotation.z=s*.35;
+    let p=new THREE.Vector3(s*.17,.17,-.02),dir=new THREE.Vector3(s*.5,.55,-.65).normalize();for(let i=0;i<7;i++){const r=.075*(1-i/7)+.01,L=.11,c=add(head,new THREE.CylinderGeometry(r*.85,r,L,8),X.horn);c.position.copy(p).addScaledVector(dir,L/2);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);p.addScaledVector(dir,L);dir.add(new THREE.Vector3(0,-.12,-.08)).normalize()}}
+  for(let i=0;i<9;i++){const a=-PI*.85+i/8*PI*.7,x0=Math.sin(a)*.2,z0=Math.cos(a)*.2-.02,pts=[new THREE.Vector3(x0,.14,z0),new THREE.Vector3(x0*1.25,-.1,z0-.08),new THREE.Vector3(x0*1.4+(rnd()-.5)*.05,-.55,z0-.18),new THREE.Vector3(x0*1.3+(rnd()-.5)*.1,-1.05-rnd()*.25,z0-.22)];
+    const cv=new THREE.CatmullRomCurve3(pts);add(head,new THREE.TubeGeometry(cv,18,.032,6,false),X.hair);const e=cv.getPoint(.9);add(head,new THREE.CylinderGeometry(.04,.04,.05,8),X.bone,e.x,e.y,e.z)}
+  /* arms: a big deltoid, biceps, forearms, heavy fists with knuckles; scaled like the shoulders */
+  const arms=[];for(const s of[-1,1]){const sh=new THREE.Group();sh.position.set(s*.76,1.0,0);T.add(sh);
+    add(sh,cenLoft([{y:-.74,w:.12,f:.12,b:.12},{y:-.55,w:.15,f:.18,b:.15},{y:-.34,w:.16,f:.21,b:.16},{y:-.12,w:.17,f:.17,b:.17},{y:.06,w:.15,f:.15,b:.15}],16,'y'),X.scale);
+    const el=new THREE.Group();el.position.y=-.72;sh.add(el);add(el,new THREE.SphereGeometry(.12,10,8),X.scale);
+    add(el,cenLoft([{y:-.62,w:.09,f:.08,b:.08},{y:-.48,w:.11,f:.1,b:.1},{y:-.24,w:.15,f:.15,b:.13},{y:-.04,w:.13,f:.13,b:.12},{y:.04,w:.11,f:.11,b:.11}],16,'y'),X.scale);
+    const fist=add(el,new THREE.SphereGeometry(.15,14,10),X.skin,0,-.72,.01);fist.scale.set(.95,1.1,.85);for(let k=0;k<4;k++)add(el,new THREE.SphereGeometry(.04,8,6),X.skin,(k-1.5)*.055,-.8,.11);sh.rotation.z=s*.22;arms.push({sh,el,s})}
   root.traverse(o=>{o.userData.noMerge=1});root.scale.setScalar(1.5);return{root,rear,legs,tail,T,head,arms}}
+
 /* the centaur's state; R is how near something must be to touch him (he is big) */
 function cenMake(x,z){cenOff();const b=cenBuild(),c={x,z,a:0,hp:640,mhp:640,R:2.1,b,ph:0,gait:0,mv:null,mt:0,cd:2,st:0,burn:0,sub:'The first student of the Open Hand'};b.root.position.set(x,terrH(x,z),z);sc.add(b.root);EL.cen=c;return c}
 function cenOff(){const c=EL.cen;if(c&&c.b.root.parent)c.b.root.parent.remove(c.b.root);EL.cen=null}
