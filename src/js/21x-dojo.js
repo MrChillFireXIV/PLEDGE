@@ -283,9 +283,45 @@ function dojoStudentsOff(){if(!AM)return;for(const n of AM.temps.slice())if(n.na
 /* V490 the boss bar sits at the bottom (user), fitted into the gap between the health panel (bottom left) and the item slots (bottom right) */
 function dojoBarFit(e){if((e.fitT=(e.fitT||0)-1)>0)return;e.fitT=20;const W=innerWidth,H=innerHeight;let L=0,R=W;for(const[id,side]of[['bl',0],['slots',1]]){const o=$(id);if(!o||o.hidden)continue;const b=o.getBoundingClientRect();if(!b.width||b.bottom<H*.75)continue;if(side===0)L=Math.max(L,b.right+10);else R=Math.min(R,b.left-10)}
   const w=Math.min(900,R-L,W*.94);if(w<300){e.style.left='50%';e.style.bottom=Math.round(H*.27)+'px';e.style.width=Math.min(900,W*.92)+'px'}else{e.style.left=Math.round((L+R)/2)+'px';e.style.bottom='2.5%';e.style.width=Math.round(w)+'px'}}
-function dojoBossBar(on,f,sub){let e=$('dojoboss');if(!on){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='dojoboss';e.style.cssText='position:fixed;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:32;width:min(900px,92vw);pointer-events:none;font:800 21px Archivo,Arial,sans-serif;color:#fff4e0;text-align:center;text-shadow:0 1px 3px #000;letter-spacing:.08em';
-    e.innerHTML='<div>SENSEI BEI YE PONG</div><div style="height:24px;margin-top:6px;border-radius:10px;background:#1d140c;border:2px solid #e2b64c;overflow:hidden;box-shadow:0 0 14px #b0202a88"><div id="dojobf" style="height:100%;width:100%;background:linear-gradient(90deg,#8a1a22,#d8432f,#e2b64c);transition:width .2s"></div></div><div id="dojobs" style="margin-top:6px;font:700 16px Archivo,Arial,sans-serif;color:#e2b64c;letter-spacing:.03em"></div>';document.body.appendChild(e)}
-  $('dojobf').style.width=Math.max(0,Math.min(1,f))*100+'%';$('dojobs').textContent=sub||'';try{dojoBarFit(e)}catch(x){}}
+/* V501 a cinematic boss bar (user: "more detailed and cinematic"): the name in the display face between gold rules and diamonds, an ornate dark frame
+   with gold trim and corner diamonds, a dark ribbed track with quarter marks, a red-to-gold fill with a sheen sweeping across it, a pale damage trail
+   that holds for a moment and then drains, and the whole frame pulses red below a quarter. Shared by the sensei and Ren (name argument) */
+function bossCSS(){if($('bosscss'))return;const st=document.createElement('style');st.id='bosscss';st.textContent=`
+#dojoboss{position:fixed;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:32;width:min(900px,92vw);pointer-events:none;text-align:center;color:#fff4e0}
+#dojoboss .bbn{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--fd,Georgia,serif);font-size:clamp(15px,2.4vw,24px);letter-spacing:.16em;text-shadow:0 2px 6px #000,0 0 18px rgba(176,32,42,.7);margin-bottom:6px}
+#dojoboss .bbn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a24a);max-width:160px}#dojoboss .bbn i:last-child{background:linear-gradient(270deg,transparent,#c9a24a)}
+#dojoboss .bbn b{display:inline-block;width:7px;height:7px;background:#e2b64c;transform:rotate(45deg);box-shadow:0 0 8px #e2b64c}
+#dojoboss .bbf{position:relative;padding:4px;background:linear-gradient(#21140c,#0b0705);border:1px solid #c9a24a;border-radius:2px;box-shadow:inset 0 0 0 1px #3a2a14,0 0 20px rgba(176,32,42,.45),0 6px 22px #000}
+#dojoboss .bbf:before,#dojoboss .bbf:after{content:'';position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;background:#1a0f08;border:1px solid #e2b64c;transform:rotate(45deg);box-shadow:0 0 10px rgba(226,182,76,.6)}
+#dojoboss .bbf:before{left:-8px}#dojoboss .bbf:after{right:-8px}
+#dojoboss .bbt{position:relative;height:clamp(14px,2.2vw,22px);overflow:hidden;background:repeating-linear-gradient(90deg,#150b07 0 5px,#1d110b 5px 10px);box-shadow:inset 0 2px 6px #000}
+#dojoboss .bbd{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#fff1cf,#e8c98a);opacity:.85;transition:width .9s cubic-bezier(.4,0,.6,1) .5s}
+#dojoboss #dojobf{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 45%,rgba(0,0,0,.25)),linear-gradient(90deg,#5a0a10,#a8182a 35%,#dc4a32 70%,#f2b05a);transition:width .12s;box-shadow:0 0 12px rgba(220,74,50,.7);overflow:hidden}
+#dojoboss #dojobf:after{content:'';position:absolute;top:0;bottom:0;width:120px;left:-140px;background:linear-gradient(90deg,transparent,rgba(255,240,200,.45),transparent);animation:bbsheen 2.6s linear infinite}
+@keyframes bbsheen{to{left:110%}}
+#dojoboss .bbk{position:absolute;top:0;bottom:0;width:1px;background:rgba(226,182,76,.45)}
+#dojoboss #dojobs{margin-top:7px;font:italic 600 clamp(12px,1.6vw,16px) var(--fb,Archivo,Arial,sans-serif);color:#e2b64c;letter-spacing:.04em;text-shadow:0 1px 4px #000}
+#dojoboss.low .bbf{animation:bblow .9s ease-in-out infinite}@keyframes bblow{50%{box-shadow:inset 0 0 0 1px #3a2a14,0 0 30px rgba(230,40,40,.9),0 6px 22px #000}}
+#dbtitle{position:fixed;inset:0;z-index:33;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .5s}
+#dbtitle.on{opacity:1}#dbtitle .lb{position:absolute;left:0;right:0;height:0;background:#000;transition:height .7s cubic-bezier(.2,.8,.2,1)}#dbtitle .lb.t{top:0}#dbtitle .lb.b{bottom:0}#dbtitle.on .lb{height:12vh}
+#dbtitle .vg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.55))}
+#dbtitle .cc{position:relative;text-align:center;color:#fff4e0}
+#dbtitle .kk{font:800 clamp(11px,1.6vw,15px) var(--fb,Archivo,Arial);letter-spacing:.5em;color:#e2b64c;opacity:0;transform:translateY(-8px);transition:all .6s .35s}
+#dbtitle .rl{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0}#dbtitle .rl i{height:1px;width:0;background:linear-gradient(90deg,transparent,#e2b64c);transition:width .9s .25s}#dbtitle .rl i:last-child{background:linear-gradient(270deg,transparent,#e2b64c)}
+#dbtitle.on .rl i{width:min(260px,28vw)}#dbtitle .rl b{width:9px;height:9px;background:#e2b64c;transform:rotate(45deg);box-shadow:0 0 12px #e2b64c}
+#dbtitle .nm{font-family:var(--fd,Georgia,serif);font-size:clamp(34px,8.5vw,92px);line-height:1;letter-spacing:.5em;opacity:0;filter:blur(6px);text-shadow:0 4px 14px #000,0 0 34px rgba(176,32,42,.9);transition:letter-spacing 1.6s cubic-bezier(.2,.8,.2,1) .2s,opacity .9s .2s,filter .9s .2s}
+#dbtitle.on .nm{letter-spacing:.06em;opacity:1;filter:none}#dbtitle.on .kk,#dbtitle.on .ep,#dbtitle.on .ln{opacity:1;transform:none}
+#dbtitle .ep{font:700 clamp(12px,1.9vw,18px) var(--fb,Archivo,Arial);letter-spacing:.34em;color:#ffd6a0;opacity:0;transform:translateY(8px);transition:all .7s .8s;text-shadow:0 2px 8px #000}
+#dbtitle .ln{margin-top:12px;font:600 clamp(10px,1.5vw,14px) var(--fb,Archivo,Arial);letter-spacing:.2em;color:#d9c7a8;opacity:0;transition:opacity .7s 1.2s;text-shadow:0 2px 6px #000}`;document.head.appendChild(st)}
+function dojoBossBar(on,f,sub,name){let e=$('dojoboss');if(!on){if(e)e.remove();return}bossCSS();name=name||'SENSEI BEI YE PONG';
+  if(!e){e=document.createElement('div');e.id='dojoboss';e.innerHTML=`<div class="bbn"><i></i><b></b><span></span><b></b><i></i></div><div class="bbf"><div class="bbt"><div class="bbd"></div><div id="dojobf"></div>${[25,50,75].map(p=>`<div class="bbk" style="left:${p}%"></div>`).join('')}</div></div><div id="dojobs"></div>`;document.body.appendChild(e)}
+  const nm=e.querySelector('.bbn span');if(nm.textContent!==name)nm.textContent=name;const w=Math.max(0,Math.min(1,f))*100+'%';$('dojobf').style.width=w;const d=e.querySelector('.bbd');if(d.style.width!==w)d.style.width=w;
+  e.classList.toggle('low',f<.25);$('dojobs').textContent=sub||'';try{dojoBarFit(e)}catch(x){}}
+/* V501 the cinematic title card: the screen darkens at the edges, black letterbox bars slide in, gold rules draw outward from a diamond, the name
+   settles in from wide spacing and a blur, the epithet and a last line rise in after it, and it all fades away. Shared by the sensei and Ren */
+function bossCard(o){bossCSS();let e=$('dbtitle');if(e)e.remove();e=document.createElement('div');e.id='dbtitle';
+  e.innerHTML=`<div class="vg"></div><div class="lb t"></div><div class="lb b"></div><div class="cc">${o.kicker?`<div class="kk">${o.kicker}</div>`:''}<div class="rl"><i></i><b></b><i></i></div><div class="nm">${o.name}</div><div class="rl"><i></i><b></b><i></i></div>${o.epithet?`<div class="ep">${o.epithet}</div>`:''}${o.line?`<div class="ln">${o.line}</div>`:''}</div>`;
+  document.body.appendChild(e);void e.offsetWidth;setTimeout(()=>e.classList.add('on'),30);try{sfx('lvl')}catch(x){}const T=o.ms||3600;setTimeout(()=>e.classList.remove('on'),T);setTimeout(()=>{if(e.parentNode)e.remove()},T+800)}
 function dojoBossTick(dt){const st=AM&&AM.m.id==='dojo'?curStep():null;const n=st&&st.dojoBoss&&st.foes_&&st.foes_[0];if(!n||mode==='title'){if($('dojoboss')&&!(AM&&AM.m.id==='dojo2'))dojoBossBar(0);/* V486 outside the sensei boss fight the effects still play out (the elements, Ren) */if(DBF.mv)dbClear();else if(DBF.fx.length&&mode!=='title')dbFxTick(dt||0);return}
   /* V478 no tag over his head, a title card to open, and the elements */if(!n.dbOn){n.dbOn=1;/* V482 not muted: a muted NPC can't be hit (hitNPC and the punch target both skip .mute); the tag is hidden every frame instead */n.mute=0;if(n.tag)n.tag.visible=false;dbClear();dbTitle()}n.mute=0;if(n.tag)n.tag.visible=false;try{dbBossAI(n,dt||0)}catch(e){console.warn('dbBossAI',e)}
   const f=Math.max(0,n.hp)/n.mhp;dojoBossBar(1,f,DBF.sub||(f>.66?'Master of the four elements':f>.33?'He is not even breathing hard':'He is smiling now'));
@@ -400,9 +436,7 @@ function dbClear(){DBF.abort=1;const w=DBF.wait;DBF.wait=[];w.forEach(r=>r());fo
 function dbHurt(frac,src){try{return c7Hurt(Math.max(4,Math.round(S.mhp*frac)),src)}catch(e){S.hp-=Math.round(S.mhp*frac);return 1}}
 const dbPY=()=>(P.y||0)+1;
 /* the fight card */
-function dbTitle(){let e=$('dbtitle');if(!e){e=document.createElement('div');e.id='dbtitle';e.style.cssText='position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:33;pointer-events:none;text-align:center;font-family:Graduate,Archivo,serif;color:#fff4e0;text-shadow:0 3px 10px #000,0 0 26px #b0202a;transition:opacity .6s;opacity:0';
-  e.innerHTML='<div style="font:800 15px Archivo,Arial;letter-spacing:.4em;color:#e2b64c">THE FINAL TEST</div><div style="font-size:min(64px,9vw);letter-spacing:.06em;margin:6px 0">SENSEI BEI YE PONG</div><div style="font:700 16px Archivo,Arial;letter-spacing:.32em;color:#ffd6a0">MASTER OF THE FOUR ELEMENTS</div><div style="margin-top:10px;font:600 13px Archivo,Arial;letter-spacing:.2em;color:#d9c7a8">🔥 FIRE · 💧 WATER · 🌪 AIR · ⛰ EARTH</div>';document.body.appendChild(e)}
-  requestAnimationFrame(()=>e.style.opacity=1);sfx('lvl');setTimeout(()=>{e.style.opacity=0},3200);setTimeout(()=>{if(e.parentNode)e.remove()},4000)}
+function dbTitle(){bossCard({kicker:'THE FINAL TEST',name:'SENSEI BEI YE PONG',epithet:'MASTER OF THE FOUR ELEMENTS',line:'🔥 FIRE · 💧 WATER · 🌪 AIR · ⛰ EARTH'})}
 /* poses (drawn after his own animation each frame while a move runs) */
 function dbPose(n,f){const g=n.g,q=g&&g.P;if(!q||!q.aL)return;g.position.set(n.x,terrH(n.x,n.z),n.z);g.rotation.set(0,n.a,0);try{animP(g,0,TT,'')}catch(e){}f(q,g)}
 const dbFace=(n)=>{n.a=Math.atan2(P.x-n.x,P.z-n.z);if(n.g)n.g.rotation.y=n.a};

@@ -308,7 +308,7 @@ function cenEnd(c,cd){c.mv=null;c.cd=cd||1}
 function cenRing(x,z){const y=terrH(x,z),r=new THREE.Mesh(new THREE.TorusGeometry(1,.18,6,30),new THREE.MeshStandardMaterial({color:0x6a5a48,roughness:1,flatShading:true}));r.rotation.x=PI/2;r.position.set(x,y+.1,z);dbAdd(r);
   for(let i=0;i<10;i++){const a=i/10*TAU;dbRubble(new THREE.Vector3(x+Math.cos(a)*1.5,y,z+Math.sin(a)*1.5),.35)}dbFx(r,(f,dt)=>{r.scale.setScalar(1+f.t*9);r.material.opacity=1;return f.t>.5})}
 /* the boss bar: reuses the dojo one with Ren's name */
-function cenBar(){const c=EL.cen;if(!c||c.fight!==1){if($('dojoboss')&&AM&&AM.m.id==='dojo2')dojoBossBar(0);return}dojoBossBar(1,c.hp/c.mhp,c.sub);const e=$('dojoboss');if(e&&e.firstChild&&e.firstChild.textContent!=='REN · THE BEAST OF THE OPEN HAND')e.firstChild.textContent='REN · THE BEAST OF THE OPEN HAND'}
+function cenBar(){const c=EL.cen;if(!c||c.fight!==1){if($('dojoboss')&&AM&&AM.m.id==='dojo2')dojoBossBar(0);return}dojoBossBar(1,c.hp/c.mhp,c.sub,'REN · THE BEAST OF THE OPEN HAND')}
 /* knocked out by the centaur: back up, full health, the fight starts over */
 function el2KO(){const c=EL.cen,[x,z]=dojoAt();mtnGroup(1);dojoYard(1);goOut(x-.6,z-2);S.hp=S.mhp;if(c){c.hp=c.mhp;c.mv=null;c.next=null;c.st=0;c.stag=0;c.poise=100;c.cd=2.5;c.b.rear.rotation.x=0;c.b.T.rotation.set(0,0,0);c.x=x;c.z=z+5;c.b1=c.b2=c.b3=0;c.sub='The first student of the Open Hand'}toast('Back on your feet. The fight starts over.',2600)}
 
@@ -349,9 +349,9 @@ async function el2RenCine(done){const[x,z]=dojoAt(),y=terrH(x,z);let r=null;awai
     c4Off('ren');r=null;const c=cenMake(x,z+5.5);c.b.root.scale.setScalar(.2);sfx('bust');try{shake(.7)}catch(e){}
     for(let t=0;t<1.4;t+=.033){c.b.root.scale.setScalar(.2+1.3*Math.min(1,t/1.2));for(let j=0;j<2;j++)dbPart(x+(rnd()-.5)*3,y+rnd()*4,z+5.5+(rnd()-.5)*3,{col:0x1a1418,norm:1,op:.6,s:1.2,life:1.2,v:[(rnd()-.5)*3,1,(rnd()-.5)*3],grow:2});cenPose(c,.033);await c4Wt(.033)}
     c1Sub(null);c4Shot([x-.5,y+2.4,z-6],[x,y+4,z+5.5],.6);/* he rears and lifts the axe over his head */for(let t=0;t<1.2;t+=.033){const q=Math.sin(Math.min(1,t/1.2)*PI);c.b.rear.rotation.x=-.7*q;c.axT={p:.1,t:-.55+2.6*q};cenPose(c,.033);await c4Wt(.033)}c.b.rear.rotation.x=0;try{shake(.5)}catch(e){}
-    el2Title('REN','THE BEAST OF THE OPEN HAND');await c4Wt(2.4);
+    bossCard({kicker:'FIRST STUDENT OF THE OPEN HAND',name:'REN',epithet:'THE BEAST OF THE OPEN HAND',line:'FISTS PASS THROUGH HIM · ONLY THE ELEMENTS HURT'});await c4Wt(2.4);
     await c8Lines([[s,'Daniel-san! Your fists are nothing to that. Only the elements!'],[DANNY,'Yeah. I got that from the horse part.']])},done,{after:()=>{c4Off('ren');const s=dojoPup(0);if(s){s.x=x+7;s.z=z-3;DOJO.hide=0}}})}
-function el2Title(a,b){let e=$('dbtitle');if(!e){try{dbTitle()}catch(x){}e=$('dbtitle')}if(!e)return big(a,2400,1);e.innerHTML=`<div style="font-size:52px;letter-spacing:.12em">${a}</div><div style="font:800 16px Archivo,Arial,sans-serif;letter-spacing:.3em;color:#e2b64c;margin-top:6px">${b}</div>`;e.style.opacity=1;setTimeout(()=>{e.style.opacity=0},2600)}
+function el2Title(a,b){bossCard({name:a,epithet:b,ms:2800})}
 /* the fusion: all four elements from both of them, one beam, a portal behind him, and purgatory */
 async function el2Fusion(done){const[x,z]=dojoAt(),y=terrH(x,z),c=EL.cen;await c6Cine(async()=>{dojoBossBar(0);if(c){c.x=x;c.z=z+6}/* V498 the beast kneels at the front of the deck */const cx=c?c.x:x,czz=c?c.z:z+6;if(c){c.fight=2;c.mv=null;c.st=0;c.b.rear.rotation.x=.3;c.b.T.rotation.set(.35,0,0);c.axT={p:.4,t:-1.1};cenPose(c,.1);c.a=Math.atan2(x-cx,z-2-czz)}
     const s=dojoPup(1),dx=x-.9,dz=z-2.4,sx2=x+.9;c4DanAt(dx,dz,Math.atan2(cx-dx,czz-dz));s.x=sx2;s.z=dz;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);s.pup.face=Math.atan2(cx-sx2,czz-dz);s.pup.look=[cx,czz];C4.dan.look=[cx,czz];
