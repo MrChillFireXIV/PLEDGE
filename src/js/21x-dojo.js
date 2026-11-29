@@ -222,7 +222,7 @@ async function dojoBeltCine(done){const[x,z]=dojoAt(),y=terrH(x,z),[cx,cz]=dojoC
 /* V471 THE STUDENTS AND THE BOSS FIGHT. Ten of the sensei's students (black gi, black head wrap, the mouth-and-nose mask cut from their own heads)
    drop out of the sky onto the summit, land crouched, bow to him, and fight Danny together. Then the sensei himself, as a boss: a health bar across the
    top of the screen, three times his normal health, and a line from him at each third */
-const NINJAO={shirt:0x121216,sleeve:0x121216,pants:0x121216,hair:0x0c0c0e,cap:0,noLetters:1,fem:false,look:{cl2:'tee',hs2:'short',fh:0,shoe:0x0c0c0e,sole:0x060608}};
+const NINJAO={shirt:0x121216,sleeve:0x121216,pants:0x121216,hair:0x0c0c0e,cap:0,noLetters:1,fem:false,look:{cl2:'tee',hs2:'buzz'/* V497 no hair under the hood */,fh:0,shoe:0x0c0c0e,sole:0x060608}};
 /* V496 a real ninja hood (user: "better masks"): cloth cut from the head's own surface, everything except a slit across the eyes, lifted 1 cm off
    the skin so it follows the skull, brow, cheeks and chin like wrapped cloth; a thin dark-red band across the forehead and two knot tails at the back.
    (The old one was a half-sphere cap with a ring on it. It also called c3Hood, which renamed every student 'Unknown'.) */
