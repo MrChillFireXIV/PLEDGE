@@ -74,7 +74,7 @@ function mtnPath(){const P_=[];for(let i=22;i>=0;i-=.5){const q=mtnStep(i);P_.pu
 /* V469 both walk the path at one steady speed (the path's own pace), each chasing a point a little ahead on it, so the stride is even and they face along the stairs;
    it used to hand them a target only 45 cm ahead, which they kept reaching and stopping at: feet flickering, and facing snapping about */
 async function dojoClimb(s,from,to,secs,camF){const W=mtnPath(),D=C4.dan;secs=Math.max(secs,Math.abs(to-from)/1.45);/* V473 a walking pace (it was nearly a jog, legs a blur) */const v=Math.abs(to-from)/secs;let t=0;s.pup.look=null;D.look=null;s.pup.v=D.v=v;
-  while(t<secs&&!(CINE&&CINE.skipped)){const k=t/secs,d=from+(to-from)*k;const a=W.at(d+1.1),b=W.at(d+3.1);D.tx=a[0];D.tz=a[1];s.pup.tx=b[0];s.pup.tz=b[1];D.y=mtnStairY(P.x,P.z);s.pup.y=mtnStairY(s.x,s.z);if(camF)camF(k);await c4Wt(.033);t+=.033}
+  while(t<secs&&!(CINE&&CINE.skipped)){const k=t/secs,d=from+(to-from)*k;/* V494 near the top both targets ran off the end of the path and became the same point: Danny walked into the sensei and they merged. Keep him 2 m behind */const b=W.at(Math.min(W.len,d+3.1)),a=W.at(Math.min(W.len-2.1,d+1.1));D.tx=a[0];D.tz=a[1];s.pup.tx=b[0];s.pup.tz=b[1];D.y=mtnStairY(P.x,P.z);s.pup.y=mtnStairY(s.x,s.z);if(camF)camF(k);await c4Wt(.033);t+=.033}
   if(CINE&&CINE.skipped){const a=W.at(to),b=W.at(Math.min(W.len,to+2));P.x=D.tx=a[0];P.z=D.tz=a[1];s.x=s.pup.tx=b[0];s.z=s.pup.tz=b[1]}}
 async function dojoIntro(done){const[cx,cz]=dojoCamp(),cy=terrH(cx,cz),[x,z]=dojoAt();await c6Cine(async()=>{const s=dojoPup(1);
     c4Shot([cx+7.5,cy+2.6,cz+6.5],[cx,cy+1,cz-.5]);c4Shot([cx+6,cy+2.2,cz+5.2],[cx,cy+1.1,cz-.5],.3);
@@ -150,7 +150,7 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
       while(t<T){const k=t/T,sw=k<.45?k/.45:k<.62?1:1-(k-.62)/.38;s.pup.post=g=>{const q=g.P;if(q&&q.aR){q.aR.rotation.set(-2.9+sw*2.1,0,-.15);q.eR.rotation.set(-.2,0,0)}};
         const dg=Math.max(0,Math.min(1,(k-.28)/.2))*(k<.8?1:1-(k-.8)/.2);C4.dan.post=g=>{const q=g.P;g.position.x+=Math.cos(P.face)*side*.32*dg;g.position.z-=Math.sin(P.face)*side*.32*dg;if(!side){g.position.y-=.45*dg;g.rotation.x=.35*dg}else g.rotation.z=-side*.22*dg;if(q&&q.aL){q.aL.rotation.set(-.6,0,.4);q.aR.rotation.set(-.6,0,-.4)}};
         if(k>.44&&k<.48)try{maWhoosh(.05)}catch(e){}await c4Wt(.033);t+=.033}await c4Wt(.15)}
-    s.pup.post=null;C4.dan.post=null;c1Sub(null);await c8Lines([[s,'Good. You heard it.']]);
+    s.pup.post=null;C4.dan.post=null;c1Sub(null);await dojoSay(s,'Good. You heard it.',2.2);
     /* 3. V472 balanced on top of a tall bamboo pole that the sensei holds steady at the bottom: one leg out behind, arms out like wings */
     await c4Fade(async()=>{S.gt=13.2;try{lighting()}catch(e){}dojoBand(PM,0,1);if(stick){stick.parent&&stick.parent.remove(stick);stick=null}
       const RX=x-2.6,RZ=z-1.4,PH=4.6,BM=new THREE.MeshStandardMaterial({color:0xc9a24a,roughness:.55}),BN=new THREE.MeshStandardMaterial({color:0x9a7a32,roughness:.6});
@@ -161,7 +161,7 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
       C4.dan.post=g=>{const q=g.P;if(!q||!q.lL)return;const w=Math.sin(TT*1.6)*.05,w2=Math.sin(TT*2.3)*.04;g.rotation.x=.28+w2;g.rotation.z=w;q.lR.rotation.set(-.28,0,0);q.kR.rotation.set(.1,0,0);q.lL.rotation.set(1.25,0,.05);q.kL.rotation.set(.15,0,0);
         /* V481 arms out to the sides for balance (the sign had them folded into his chest) */q.aL.rotation.set(-.1,0,-1.45+w);q.aR.rotation.set(-.1,0,1.45+w);q.eL.rotation.set(0,0,0);q.eR.rotation.set(0,0,0);/* V475 then slide him so the standing foot is right on the cap */if(q.fR){g.updateMatrixWorld(true);const v=q.fR.getWorldPosition(new THREE.Vector3());g.position.x+=RX-v.x;g.position.z+=RZ-v.z;g.position.y+=top+.085-v.y}};
       c4Shot([RX+5.2,y+1.2,RZ+3.6],[RX,top-.6,RZ]);c4Shot([RX+4.6,y+1.4,RZ+3.2],[RX,top-.3,RZ],.12)});
-    c1Sub('','On one foot, on top of a bamboo pole. The sensei holds the bottom. Some days.');await c4Wt(4.2);c1Sub(null);await c8Lines([[s,'Breathe from the belly.']]);C4.dan.post=null;C4.dan.y=null;s.pup.post=null;
+    c1Sub('','On one foot, on top of a bamboo pole. The sensei holds the bottom. Some days.');await c4Wt(4.2);c1Sub(null);await dojoSay(s,'Breathe from the belly.',2.4);C4.dan.post=null;C4.dan.y=null;s.pup.post=null;
     /* 4. handstand push-ups, counted out loud */
     await c4Fade(async()=>{S.gt=17.4;try{lighting()}catch(e){}SCENE=null;c4DanAt(x-.6,z+1.6,PI/2);s.x=s.pup.tx=x+1.4;s.z=s.pup.tz=z+2.2;s.pup.look=[x-.6,z+1.6];s.pup.face=Math.atan2(-2,-.6);c4PupPlace(s,0);
       c4Shot([x+.6,y+1.2,z+4.6],[x-.4,y+1,z+1.6]);c4Shot([x+.5,y+1.1,z+4.2],[x-.4,y+1,z+1.6],.12)});
