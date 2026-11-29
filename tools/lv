@@ -1,6 +1,6 @@
 #!/bin/bash
 # Client for tools/live.js (see its header).
-#   tools/lv start | eval 'JS' | js FILE|- | setup FILE|- | swap | reload | shot/shotui NAME [x,y,z,lx,ly,lz] | grid OUT a b c… | step N | errors | stop
+#   tools/lv film NAME <<EOF JS EOF (story scene → captioned frames) | start | eval 'JS' | js FILE|- | setup FILE|- | swap | reload | shot/shotui NAME [x,y,z,lx,ly,lz] | grid OUT a b c… | step N | errors | stop
 cd "$(dirname "$0")/.."
 P=${LV_PORT:-8411}; C=$1; shift
 up(){ curl -s -o /dev/null --noproxy '*' "http://127.0.0.1:$P/ping" -X POST --max-time 2; }
@@ -25,6 +25,11 @@ if [ "$C" = start ]; then
   post start ""; exit
 fi
 up || { echo "test server not running: tools/lv start"; exit 1; }
+if [ "$C" = film ]; then   # tools/lv film NAME <<'EOF' …JS that starts the scene… EOF   (or film NAME FILE)
+  N=$1; shift; while [[ $1 =~ ^[0-9]+$|^all$ ]]; do N="$N $1"; shift; done; F=${1:--}; if [ "$F" = - ]; then [ -t 0 ] && BODY="" || BODY=$(cat); else BODY=$(cat "$F"); fi
+  post film "$N
+$BODY"; exit
+fi
 if [ "$C" = js ] || [ "$C" = setup ]; then   # JS from a file or stdin: no shell quoting
   F=${1:--}; if [ "$F" = - ] && [ "$C" = setup ] && [ -t 0 ]; then post setup -; exit; fi
   if [ "$F" = - ]; then BODY=$(cat); else BODY=$(cat "$F"); fi
