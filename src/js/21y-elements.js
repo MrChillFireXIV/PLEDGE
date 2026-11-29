@@ -17,7 +17,25 @@ function elHud(){let e=$('elhud');const on=elShow();if(!on){if(e)e.hidden=true;r
     ELK.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.id='elb_'+k;b.style.cssText=`position:relative;overflow:hidden;width:74px;padding:7px 0;border-radius:10px;border:2px solid ${ELCOL[k]};background:rgba(14,16,24,.85);color:#f6efe0;font:800 12px Archivo,Arial,sans-serif;letter-spacing:.06em;touch-action:manipulation;cursor:pointer`;
       b.innerHTML=`<span style="position:relative;z-index:1">${i+1} ${ELN[k]}</span><i style="position:absolute;left:0;bottom:0;height:100%;width:0;background:${ELCOL[k]}55"></i>`;b.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();elCast(k)};e.appendChild(b)})}
   e.hidden=false;for(const k of ELK){const b=$('elb_'+k);if(!b)continue;b.style.display=elHas(k)?'':'none';const f=b.querySelector('i');if(f)f.style.width=Math.round(100*Math.max(0,EL.cd[k])/ELCD[k])+'%'}}
-addEventListener('keydown',e=>{if(mode!=='play'||e.repeat)return;const i=['Digit1','Digit2','Digit3','Digit4'].indexOf(e.code);if(i<0||!elHas(ELK[i])||!elShow())return;e.preventDefault();elCast(ELK[i])});
+/* V508 ELEMENTAL MODE (user): F toggles it once Danny has an element (before that F still punches). In it: a crosshair in the middle of the screen,
+   Danny squares up facing where the camera aims, fire curling from his left hand and water swirling round his right; left click = fire, right click
+   = water, mouse button 4 = air, mouse button 5 = earth (the browser's back/forward are blocked meanwhile), and 1-4 still cast (only in this mode,
+   so they no longer clash with the item slots). Touch players keep the element buttons. */
+function elModeOn(){return !!(EL.mode&&mode==='play'&&elAny()&&!P.bike&&!P.inside)}
+function elToggle(on){EL.mode=on==null?!EL.mode:!!on;if(EL.mode){EL.mode=elAny()?1:0}try{toast(EL.mode?'Elemental mode · left click FIRE · right click WATER · mouse 4 AIR · mouse 5 EARTH · F to leave':'Elemental mode off',EL.mode?3600:1400)}catch(e){}sfx('ui')}
+addEventListener('keydown',e=>{if(mode!=='play'||e.repeat)return;
+  if(e.code==='KeyF'&&elAny()&&!P.bike){e.preventDefault();e.stopImmediatePropagation();elToggle();return}
+  const i=['Digit1','Digit2','Digit3','Digit4'].indexOf(e.code);if(i<0||!elModeOn()||!elHas(ELK[i]))return;e.preventDefault();e.stopImmediatePropagation();elCast(ELK[i])},true);
+addEventListener('pointerdown',e=>{if(!elModeOn()||e.pointerType!=='mouse'||!e.target||e.target.tagName!=='CANVAS')return;const k=({0:'fire',2:'water',3:'air',4:'earth'})[e.button];if(!k)return;
+  e.preventDefault();e.stopImmediatePropagation();try{if(document.pointerLockElement!==R.domElement)lockMouse()}catch(x){}if(elHas(k))elCast(k);else try{toast(ELN[k]+' is not learned yet',1400)}catch(x){}},true);
+for(const ev of['mouseup','auxclick','pointerup'])addEventListener(ev,e=>{if(EL.mode&&(e.button===3||e.button===4)){e.preventDefault();e.stopImmediatePropagation()}},true);
+/* the crosshair, and the hint under it */
+function elCross(){let e=$('elcross');const on=elModeOn();if(!on){if(e)e.hidden=true;return}if(!e){e=document.createElement('div');e.id='elcross';e.style.cssText='position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;text-align:center';
+    e.innerHTML='<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="13" fill="none" stroke="rgba(255,244,224,.75)" stroke-width="1.5"/><circle cx="23" cy="23" r="2" fill="#fff4e0"/><path d="M23 4v7M23 35v7M4 23h7M35 23h7" stroke="#fff4e0" stroke-width="2"/><path d="M14 14l3 3" stroke="#ff7a2a" stroke-width="2.5"/><path d="M32 14l-3 3" stroke="#4fb3ff" stroke-width="2.5"/><path d="M14 32l3-3" stroke="#e4eef6" stroke-width="2.5"/><path d="M32 32l-3-3" stroke="#b8925f" stroke-width="2.5"/></svg><div style="margin-top:4px;font:700 11px Archivo,Arial;letter-spacing:.12em;color:#fff4e0;text-shadow:0 1px 3px #000">ELEMENTAL · F to leave</div>';document.body.appendChild(e)}e.hidden=false}
+/* his stance in the mode: squared up to the aim, both forearms raised, palms open and turned up; fire in the left hand, water round the right */
+function elPose(){if(!elModeOn()||!PM||!PM.P)return;const a=yaw+PI;P.face=a;PM.rotation.y=a;if(P.atk)return;const q=PM.P;if(q.aL){q.aL.rotation.set(-.95,0,-.32);q.aR.rotation.set(-.95,0,.32);q.eL.rotation.set(-1.25,0,0);q.eR.rotation.set(-1.25,0,0)}if(q.hL)q.hL.rotation.set(0,0,0);if(q.hR)q.hR.rotation.set(0,0,0)}
+function elIdleFx(){if(!elModeOn()||!PM||!PM.P||P.atk)return;const L=new THREE.Vector3(),Rr=new THREE.Vector3();try{PM.updateMatrixWorld(true);(PM.P.hL||PM.P.eL).getWorldPosition(L);(PM.P.hR||PM.P.eR).getWorldPosition(Rr)}catch(e){return}
+  if(elHas('fire')&&rnd()<.8)dbFlame(L.x,L.y+.08,L.z,.32,[0,.2,0]);if(elHas('water')){const t=TT*7;for(let j=0;j<2;j++){const an=t+j*PI;dbPart(Rr.x+Math.cos(an)*.12,Rr.y+.1+Math.sin(t*1.3+j)*.04,Rr.z+Math.sin(an)*.12,{col:j?0x8ad4ff:0x2f8ee0,norm:1,op:.85,s:.07,life:.35,v:[-Math.sin(an)*.6,.15,Math.cos(an)*.6]})}}}
 
 /* what an element can hit near (x,z): lesson targets, the centaur, and anyone fighting Danny */
 function elHit(x,z,r,dmg,k,seen,push){let hit=0;
@@ -29,9 +47,11 @@ function elHit(x,z,r,dmg,k,seen,push){let hit=0;
 /* aim: the nearest thing worth hitting in front of Danny (the centaur first), else straight ahead */
 function elAim(){let best=null,bs=1e9;const f=P.face;const cand=[];if(EL.cen&&EL.cen.hp>0)cand.push(EL.cen);for(const t of EL.tg)cand.push(t);for(const n of NP)if((n.aggro||n.foe)&&!n.down&&!n.hidden&&!n.mute&&(n.int||null)===(P.inside||null))cand.push(n);
   for(const c of cand){const dx=c.x-P.x,dz=c.z-P.z,d=Math.hypot(dx,dz);if(d>22||d<.3)continue;let da=Math.abs(Math.atan2(dx,dz)-f);if(da>PI)da=TAU-da;const s=d+da*6-(c===EL.cen?4:0);if(da<1.3&&s<bs){bs=s;best=c}}return best?Math.atan2(best.x-P.x,best.z-P.z):f}
-function elCast(k){if(!elHas(k)||mode!=='play'||EL.cd[k]>0||P.bike)return;EL.cd[k]=ELCD[k];const a=elAim();P.face=a;P.atk={ty:'palmD',t:0,d:.44};const y=(P.y||0)+terrH(P.x,P.z);
+/* aim at the crosshair, nudged onto a target within about 7 degrees of it */
+function elAimAt(a){let best=a,bd=.12;const cand=[];if(EL.cen&&EL.cen.hp>0)cand.push(EL.cen);for(const t of EL.tg)cand.push(t);for(const n of NP)if((n.aggro||n.foe)&&!n.down&&!n.hidden&&!n.mute)cand.push(n);for(const c of cand){const d=Math.hypot(c.x-P.x,c.z-P.z);if(d>24||d<.3)continue;let da=Math.atan2(c.x-P.x,c.z-P.z)-a;while(da>PI)da-=TAU;while(da<-PI)da+=TAU;if(Math.abs(da)<bd){bd=Math.abs(da);best=a+da}}return best}
+function elCast(k){if(!elHas(k)||mode!=='play'||EL.cd[k]>0||P.bike)return;EL.cd[k]=ELCD[k];const a=EL.mode?elAimAt(yaw+PI):elAim();P.face=a;P.atk={ty:'palmD',t:0,d:.44};const y=(P.y||0)+terrH(P.x,P.z);
   ({fire:elFire,water:elWater,air:elAir,earth:elEarth})[k]({x:P.x,z:P.z,y,a},1)}
-function elTick(dt){for(const k of ELK)EL.cd[k]=Math.max(0,EL.cd[k]-dt);try{elHud()}catch(e){}try{cenTick(dt)}catch(e){console.warn('cenTick',e)}for(const t of EL.tg)if(t.tick)try{t.tick(dt)}catch(e){}try{cenBar()}catch(e){}}
+function elTick(dt){for(const k of ELK)EL.cd[k]=Math.max(0,EL.cd[k]-dt);try{elHud()}catch(e){}try{elCross();elIdleFx()}catch(e){}try{cenTick(dt)}catch(e){console.warn('cenTick',e)}for(const t of EL.tg)if(t.tick)try{t.tick(dt)}catch(e){}try{cenBar()}catch(e){}}
 
 /* --- the four casts (o = {x,z,y,a}: where from and which way; pl = Danny is casting, so it hits things) --- */
 function elFire(o,pl){const sx=Math.sin(o.a),cz=Math.cos(o.a),b=dbBall(.24,0xff7a1a);let x=o.x+sx*.8,z=o.z+cz*.8,y=o.y+1.25;b.position.set(x,y,z);sfx('whiff');
@@ -72,7 +92,7 @@ function elTgHit(t,k){if(t.k!==k){try{dmgNum(t.x,2,t.z,'needs '+ELN[t.k],'#e2b64
   else{dbRubble(new THREE.Vector3(t.x,y+.6,t.z),1.4);g.parent&&g.parent.remove(g)}
   if(!EL.tg.some(q=>q.k===k))try{dmgNum(t.x,2.4,t.z,'ALL DOWN','#ffe9a8')}catch(e){}}
 function elTgClear(){for(const t of EL.tg)t.g.parent&&t.g.parent.remove(t.g);EL.tg=[];EL.lesson=null}
-function elLab(k){const i=ELK.indexOf(k);return `${ELN[k]}: break the three ${({fire:'training dummies (burn them)',water:'braziers (put them out)',air:'paper lanterns (blow them away)',earth:'stone blocks'})[k]} · press ${i+1} or tap ${ELN[k]}`}
+function elLab(k){const i=ELK.indexOf(k);return `${ELN[k]}: F for elemental mode, then ${['left click','right click','mouse button 4','mouse button 5'][i]} (or tap ${ELN[k]}) · break the three ${({fire:'training dummies (burn them)',water:'braziers (put them out)',air:'paper lanterns (blow them away)',earth:'stone blocks'})[k]}`}
 
 // ---------------------------------------------------------------- REN, THE CENTAUR
 // A giant: the hips of a black horse, the chest, arms and horned, masked head of Ren on top, eyes burning. Built from simple parts with pivots so it

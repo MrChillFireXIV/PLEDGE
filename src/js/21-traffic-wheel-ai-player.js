@@ -446,7 +446,7 @@ function playerUpd(dt){CIRC_OFF=0;P.blocking=0;if(P.flatT>0&&carFlat(dt))return;
   else{PM.rotation.x=0;PM.scale.set(PHS,PHS*(cr?.82:1),PHS);PM.position.set(P.x,P.y+P.jy+(P.bike?.12:0),P.z)}
   dustTick(dt);
   bikeM.visible=!!P.bike;try{const rd=bikeRider();bikeM.userData.rack.visible=!!rd;if(rd&&rd.g){const fx=Math.sin(P.face),fz=Math.cos(P.face);rd.g.position.set(P.x-fx*.54,PM.position.y-.04,P.z-fz*.54);rd.g.rotation.y=P.face}}catch(e){}ramC.visible=carry;lanternM.visible=!!(curStep()&&curStep().lantern);
-  animP(PM,prSk()?0:spd,TT,P.bike?'bike':carry?'carry':P.atk?'':P.punch>0?'punch':(NP.some(n=>n.aggro&&n.tgt==='P'&&n.dp<5)?'guard':''));if(P.bike){if(!PM.P.kL)PM.P.lL.position.y=PM.P.lR.position.y=.88}prPose(dt);if(P.atk)atkPose(PM,P.atk.ty,P.atk.t/P.atk.d);else{PM.HPA=null;if(PM.P)fistSet(PM.P,null)}if(P.blk>.001&&!P.atk)blockPose(PM,P.blk,Math.max(0,P.blkHitT||0)/.22);try{snKnee()}catch(e){}
+  animP(PM,prSk()?0:spd,TT,P.bike?'bike':carry?'carry':P.atk?'':P.punch>0?'punch':(NP.some(n=>n.aggro&&n.tgt==='P'&&n.dp<5)?'guard':''));if(P.bike){if(!PM.P.kL)PM.P.lL.position.y=PM.P.lR.position.y=.88}prPose(dt);try{elPose()}catch(e){}if(P.atk)atkPose(PM,P.atk.ty,P.atk.t/P.atk.d);else{PM.HPA=null;if(PM.P)fistSet(PM.P,null)}if(P.blk>.001&&!P.atk)blockPose(PM,P.blk,Math.max(0,P.blkHitT||0)/.22);try{snKnee()}catch(e){}
   if(ru>0){const q=PM.P,t=Math.sin(PI*Math.min(1,ru*1.15));q.lL.rotation.x=q.lR.rotation.x=-1.55*t;q.aL.rotation.x=q.aR.rotation.x=-2.3*t}
   prDribble(dt,spd,ru>0||cr||P.bike||carry||P.punch>0||P.jy>.05);
 }
