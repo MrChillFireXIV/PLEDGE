@@ -92,7 +92,7 @@ async function dojoIntro(done){const[cx,cz]=dojoCamp(),cy=terrH(cx,cz),[x,z]=doj
     await c8Lines([[s,'You are the boy from the Hughes footage. Daniel.'],[DANNY,'It\'s Danny.'],[s,'No. I shall call you Daniel-san.'],[DANNY,'…We won that, you know.'],[s,'You survived that. I watched it four times. You throw a punch like you are trying to get rid of your own arm.'],[DANNY,'…Who are you?'],
       [s,'Bei Ye Pong. Thirty-one years I mopped that building. Fifth-degree black belt for twenty-nine of them. Nobody ever asks the custodian.'],
       [s,'The war is over and you are still walking around with your fists closed. That is how the next one starts. Open your hand, Daniel-san.'],async()=>{SCENE=null;await dojoMove('D','palmD');await c4Wt(.2)},[DANNY,'Like this?'],[s,'Worse than I thought. Good. Then there is plenty to do.'],
-      [DANNY,'So we train here? On the plaza?'],[s,'Here there are leaf blowers and people with opinions. Not here. Up.'],[DANNY,'Up where?'],[s,'Get in the truck, Daniel-san.']]);
+      [DANNY,'So we train here? On the plaza?'],[s,'Here there are leaf blowers and people with opinions. Not here. Up.'],[DANNY,'Up where?'],[s,'Let us take a walk, Daniel-san.']]);
     /* the mountain: stone pillars standing in a sea of cloud */
     /* V480 the title goes up the moment the mountain is first on screen (big() without 'now' queued it until the cutscene ended) */await c4Fade(async()=>{big('THE MOUNTAIN',4200,1);S.dojoUp=1;mtnGroup(1);dojoYard(1);dojoTrail(0);
       const W=mtnPath(),a=W.at(.3),b=W.at(2.3);c4DanAt(a[0],a[1],0);C4.dan.y=mtnStairY(a[0],a[1]);s.x=s.pup.tx=b[0];s.z=s.pup.tz=b[1];s.pup.y=mtnStairY(b[0],b[1]);c4PupPlace(s,0);
