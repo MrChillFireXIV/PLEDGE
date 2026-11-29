@@ -366,7 +366,7 @@ async function el2RenCine(done){const[x,z]=dojoAt(),y=terrH(x,z);let r=null;awai
     /* he changes: smoke, fire, and something enormous where he stood */
     c4Shot([x+4.5,y+2.2,z-4.5],[x,y+3,z+5.5],.5);c1Sub('','Ren opens both hands. Black smoke pours out of the mask.');
     for(let i=0;i<50;i++){dbPart(x+(rnd()-.5)*1.5,y+.5+rnd()*2.5,z+5.5+(rnd()-.5)*1.5,{col:0x1a1418,norm:1,op:.7,s:.8+rnd()*.6,life:1.4,v:[(rnd()-.5)*2,1.5+rnd()*2,(rnd()-.5)*2],grow:2.5});if(i%3==0)dbFlame(x+(rnd()-.5)*1.2,y+.4,z+5.5+(rnd()-.5)*1.2,1.4);await c4Wt(.04)}
-    c4Off('ren');r=null;const c=cenMake(x,z+5.5);c.b.root.scale.setScalar(.2);sfx('bust');try{shake(.7)}catch(e){}
+    c4Off('ren');r=null;const c=cenMake(x,z+5.5);c.a=Math.atan2(P.x-c.x,P.z-c.z);/* V509 facing Danny (the mirrored scene left him facing away) */cenPose(c,0);c.b.root.scale.setScalar(.2);sfx('bust');try{shake(.7)}catch(e){}
     for(let t=0;t<1.4;t+=.033){c.b.root.scale.setScalar(.2+1.3*Math.min(1,t/1.2));for(let j=0;j<2;j++)dbPart(x+(rnd()-.5)*3,y+rnd()*4,z+5.5+(rnd()-.5)*3,{col:0x1a1418,norm:1,op:.6,s:1.2,life:1.2,v:[(rnd()-.5)*3,1,(rnd()-.5)*3],grow:2});cenPose(c,.033);await c4Wt(.033)}
     c1Sub(null);c4Shot([x-.5,y+2.4,z-6],[x,y+4,z+5.5],.6);/* he rears and lifts the axe over his head */for(let t=0;t<1.2;t+=.033){const q=Math.sin(Math.min(1,t/1.2)*PI);c.b.rear.rotation.x=-.7*q;c.axT={p:.1,t:-.55+2.6*q};cenPose(c,.033);await c4Wt(.033)}c.b.rear.rotation.x=0;try{shake(.5)}catch(e){}
     bossCard({kicker:'FIRST STUDENT OF THE OPEN HAND',name:'REN',epithet:'THE BEAST OF THE OPEN HAND',line:'FISTS PASS THROUGH HIM · ONLY THE ELEMENTS HURT'});await c4Wt(2.4);
@@ -398,7 +398,7 @@ const EL2M=[{id:'dojo2',ch:7,side:1,name:'Side: The Open Hand, Part 2',at:DOJO_A
    {t:'cine',run:el2Intro},
    ...ELK.flatMap(k=>[{t:'cine',run:d=>el2Demo(k,d)},{t:'cond',lab:()=>elLab(k),ok:()=>EL.lesson===k&&!EL.tg.some(t=>t.k===k),start:()=>elTargets(k),goal}]),
    {t:'cine',run:el2RenCine},
-   {t:'cond',cenF:1,lab:()=>'Defeat Ren with the elements · 1 fire · 2 water · 3 air · 4 earth',ok:()=>!!(EL.cen&&EL.cen.hp<=0),start:()=>{S.elem={fire:1,water:1,air:1,earth:1};/* never an unwinnable fight */const c=EL.cen||cenMake(x,z+5.5);c.fight=1;c.cd=2},goal},
+   {t:'cond',cenF:1,lab:()=>'Defeat Ren with the elements · 1 fire · 2 water · 3 air · 4 earth',ok:()=>!!(EL.cen&&EL.cen.hp<=0),start:()=>{S.elem={fire:1,water:1,air:1,earth:1};/* never an unwinnable fight */const c=EL.cen||cenMake(x,z+5.5);c.a=Math.atan2(P.x-c.x,P.z-c.z);c.fight=1;c.cd=2},goal},
    {t:'cine',run:el2Fusion}]},
   fin:()=>{S.elemAll=1;elTgClear();cenOff();dojoBossBar(0);rep('athletes',10);big('SIDE STORY COMPLETE',1800);toast('The four elements are yours in every fight: 1 fire, 2 water, 3 air, 4 earth (or the element buttons).',8000);try{saveGame()}catch(e){}},
   reset:()=>{elTgClear();cenOff();dojoBossBar(0);if(DOJO.n&&DOJO.n.pup)dojoPup(0)}}];
