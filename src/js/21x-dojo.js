@@ -115,8 +115,23 @@ async function dojoDemo(done,i){const[x,z]=dojoAt(),y=terrH(x,z),L=DOJOL[i],T=DO
      after:()=>{const s=dojoPup(0),[x2,z2]=dojoAt();s.x=x2+2.6;s.z=z2-1.8;s.hx=s.x;s.hz=s.z;s.a=-.6;if(s.g){s.g.position.set(s.x,terrH(s.x,s.z),s.z);s.g.rotation.y=s.a}}})}
 /* three weeks of mornings: the two of them side by side, the same form, at dawn, at noon, at dusk */
 /* V470 the headband: a white cloth band tied round Danny's head (two short tails at the back); and a dark blindfold for the stick drill */
+/* V500 a smooth ring round the head between heights lo and hi: at each angle it sits just outside the outermost surface there (hair or skin), so it
+   wraps the forehead and goes over the hair without spikes poking through */
+function dojoBandRing(g,lo,hi){const H=dojoHoodGeo({g},lo-.02,hi+.02,0);if(!H)return null;const P_=H.attributes.position,NB=48,R=new Float32Array(NB);
+  for(let i=0;i<P_.count;i++){const x=P_.getX(i),z=P_.getZ(i),b=((Math.round(Math.atan2(x,z)/TAU*NB)%NB)+NB)%NB,r=Math.hypot(x,z);if(r>R[b])R[b]=r}
+  for(let it=0;it<NB;it++){if(!R[it]){let a=1;while(!R[(it+a)%NB]&&a<NB)a++;R[it]=R[(it+a)%NB]}}const S2=[];for(let i=0;i<NB;i++)S2.push((R[(i+NB-1)%NB]+2*R[i]+R[(i+1)%NB])/4+.007);
+  const pos=[],nor=[],ix=[];for(let i=0;i<=NB;i++){const a=i/NB*TAU,r=S2[i%NB],sx=Math.sin(a),cz=Math.cos(a);pos.push(sx*r,hi,cz*r,sx*(r+.004),lo,cz*(r+.004));nor.push(sx,0,cz,sx,0,cz)}
+  for(let i=0;i<NB;i++){const q=i*2;ix.push(q,q+1,q+2,q+1,q+3,q+2)}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G.setIndex(ix);return G}
 function dojoBand(g,on,dark){const h=g&&g.P&&g.P.head;if(!h)return;const k=dark?'dojoBlind':'dojoBand';if(h.userData[k]){h.remove(h.userData[k]);h.userData[k]=null}if(!on)return;
-  const M=new THREE.MeshStandardMaterial({color:dark?0x15161a:0xf4f1ea,roughness:.85,side:THREE.DoubleSide}),b=new THREE.Group();b.userData.noMerge=1;/* V472 a flat cloth band hugging the forehead (an open, slightly tapered ring), not a rolled tube */const r=new THREE.Mesh(new THREE.CylinderGeometry(.2,.205,dark?.07:.058,32,1,true),M);r.scale.set(.88,1,1.04);b.add(r);
+  const M=new THREE.MeshStandardMaterial({color:dark?0x15161a:0xf4f1ea,roughness:.85,side:THREE.DoubleSide}),b=new THREE.Group();b.userData.noMerge=1;
+  /* V500 the band is cut from his own head (skin and hair both, lifted 6-8 mm), just above the brows (the blindfold across the eyes), so it wraps the
+     forehead and goes over the hair at the sides and back like real cloth; the red sun sits dead centre on its front. Old ring as a fallback */
+  const lo=dark?.112:.192,hi=dark?.182:.242,G=dojoBandRing(g,lo,hi);
+  if(G){b.add(new THREE.Mesh(G,M));if(!dark){const P_=G.attributes.position,N_=G.attributes.normal;let bi=-1,bz=-9;for(let i=0;i<P_.count;i++){if(Math.abs(P_.getX(i))<.03&&P_.getZ(i)>bz){bz=P_.getZ(i);bi=i}}
+      if(bi>=0){const red=new THREE.Mesh(new THREE.CircleGeometry(.022,18),new THREE.MeshStandardMaterial({color:0xb0202a,roughness:.8}));const nn=new THREE.Vector3(N_.getX(bi),N_.getY(bi),N_.getZ(bi)).normalize();red.position.set(0,(lo+hi)/2,P_.getZ(bi)+.003);red.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),nn);b.add(red)}}
+    let bz=0;{const P_=G.attributes.position;for(let i=0;i<P_.count;i++)if(Math.abs(P_.getX(i))<.03&&P_.getZ(i)<bz)bz=P_.getZ(i)}
+    for(const sx of[-1,1]){const t=new THREE.Mesh(bgeo(.035,.17,.006),M);t.position.set(sx*.025,(lo+hi)/2-.085,bz-.012);t.rotation.set(.3,0,sx*.22);b.add(t)}h.add(b);h.userData[k]=b;return}
+  const r=new THREE.Mesh(new THREE.CylinderGeometry(.2,.205,dark?.07:.058,32,1,true),M);r.scale.set(.88,1,1.04);b.add(r);
   if(!dark){const red=new THREE.Mesh(new THREE.CircleGeometry(.024,16),new THREE.MeshStandardMaterial({color:0xb0202a,roughness:.8}));red.position.set(0,0,.2155);b.add(red)}
   for(const sx of[-1,1]){const t=new THREE.Mesh(bgeo(.04,.18,.008),M);t.position.set(sx*.03,-.09,-.215);t.rotation.set(.3,0,sx*.22);b.add(t)}b.position.set(0,dark?.135:.18,.006);h.add(b);h.userData[k]=b}
 /* worn on the mountain once he has it */
