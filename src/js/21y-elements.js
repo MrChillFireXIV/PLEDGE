@@ -120,6 +120,31 @@ function cenHeadGeo(off,t0,tl,p0,pl,tilt,beard){const g=new THREE.SphereGeometry
     if(beard&&y<-.14){y-=.09*cl((-.14-y)/.1)*G(x,0,0,0,.12,1);z+=.02}
     P.setXYZ(i,x,y,z)}
   g.computeVertexNormals();return g}
+/* V489 detailed eyes for the centaur (user: "make his eyes better and more detailed"): a bloodshot eyeball, a painted iris (gold at the pupil burning
+   out to red, fibres, a dark rim) with a vertical slit pupil and a glow behind it, a clear glossy cornea with a catch-light, shaped upper and lower
+   lids, a lash line, the pink inner corner and a crease under the eye */
+let CENEYE=null;
+function cenEyeTex(){if(CENEYE)return CENEYE;const C=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)};
+  const iris=C(256,256,(q)=>{const g=q.createRadialGradient(128,128,8,128,128,128);g.addColorStop(0,'#ffcf3a');g.addColorStop(.3,'#ff9a14');g.addColorStop(.6,'#e8420c');g.addColorStop(.86,'#8a0c06');g.addColorStop(1,'#1a0202');q.fillStyle=g;q.beginPath();q.arc(128,128,128,0,TAU);q.fill();
+    for(let i=0;i<140;i++){const a=rnd()*TAU,r0=26+rnd()*20,r1=70+rnd()*50;q.strokeStyle=rnd()<.5?'rgba(255,230,120,.45)':'rgba(120,10,0,.45)';q.lineWidth=1+rnd()*2;q.beginPath();q.moveTo(128+Math.cos(a)*r0,128+Math.sin(a)*r0);q.lineTo(128+Math.cos(a+(rnd()-.5)*.2)*r1,128+Math.sin(a+(rnd()-.5)*.2)*r1);q.stroke()}
+    q.strokeStyle='rgba(20,0,0,.9)';q.lineWidth=10;q.beginPath();q.arc(128,128,122,0,TAU);q.stroke();
+    q.fillStyle='#050000';q.beginPath();q.ellipse(128,128,22,74,0,0,TAU);q.fill();q.fillStyle='rgba(255,160,40,.5)';q.beginPath();q.ellipse(128,128,32,84,0,0,TAU);q.globalCompositeOperation='destination-over';q.fill()});
+  const sclera=C(256,128,(q,w,h)=>{q.fillStyle='#e9dccb';q.fillRect(0,0,w,h);for(let i=0;i<40;i++){let x=rnd()*w,y=rnd()<.5?rnd()*30:h-rnd()*30;q.strokeStyle=`rgba(170,${20+rnd()*30|0},20,${.35+rnd()*.4})`;q.lineWidth=.6+rnd();q.beginPath();q.moveTo(x,y);for(let k=0;k<5;k++){x+=(rnd()-.5)*18;y+=(y<h/2?1:-1)*(4+rnd()*8);q.lineTo(x,y)}q.stroke()}
+    const g=q.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(150,40,30,.35)');g.addColorStop(.3,'rgba(0,0,0,0)');g.addColorStop(.7,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(150,40,30,.35)');q.fillStyle=g;q.fillRect(0,0,w,h)});
+  return CENEYE={iris:new THREE.MeshBasicMaterial({map:iris,transparent:true}),sclera:new THREE.MeshStandardMaterial({map:sclera,roughness:.35}),cornea:new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.18,roughness:.02,metalness:.1,depthWrite:false}),
+    lash:new THREE.MeshStandardMaterial({color:0x080606,roughness:.8}),pink:new THREE.MeshStandardMaterial({color:0xb4605a,roughness:.5}),shine:new THREE.MeshBasicMaterial({color:0xffffff}),
+    glow:new THREE.SpriteMaterial({map:dbTex(),color:0xff5a10,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending})}}
+function cenEye(head,s,X){const E=cenEyeTex(),g=new THREE.Group(),R=.028;g.position.set(s*.074,.026,.17);g.rotation.y=s*.12;head.add(g);const add=(geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x||0,y||0,z||0);g.add(o);return o};
+  add(new THREE.SphereGeometry(R,24,18),E.sclera).rotation.y=PI/2;/* the eyeball (texture's pole-to-pole veins run top and bottom) */
+  /* the iris is a curved cap lying on the eyeball (a flat disc had the white bulging through the pupil), mapped flat from the front */
+  {const ka=Math.asin(.62),cg=new THREE.SphereGeometry(R*1.004,28,10,0,TAU,0,ka),P=cg.attributes.position,U=cg.attributes.uv;for(let i=0;i<P.count;i++)U.setXY(i,P.getX(i)/(R*.62)*.5+.5,-P.getZ(i)/(R*.62)*.5+.5);const ir=add(cg,E.iris);ir.rotation.x=PI/2}
+  add(new THREE.SphereGeometry(R*1.04,24,14,0,TAU,0,PI*.32),E.cornea).rotation.x=PI/2;add(new THREE.SphereGeometry(R*.09,8,6),E.shine,R*.22,R*.25,R*1.03);
+  /* lids: the upper one comes down over the top of the iris and slants down toward the nose (a glare), with the lash line on its edge; the lower one sits just under the iris */
+  const ul=new THREE.Group();ul.rotation.set(-.04,0,s*.26);g.add(ul);const a0=PI*.42,Ru=R*1.09;{const o=new THREE.Mesh(new THREE.SphereGeometry(Ru,24,10,0,TAU,0,a0),X.skin);ul.add(o);const la=new THREE.Mesh(new THREE.TorusGeometry(Ru*Math.sin(a0),R*.075,5,24,PI),E.lash);la.rotation.x=PI/2;la.position.y=Ru*Math.cos(a0);ul.add(la)}
+  const ll=new THREE.Group();ll.rotation.set(-.12,0,0);g.add(ll);{const b0=PI*.7,o=new THREE.Mesh(new THREE.SphereGeometry(R*1.07,24,8,0,TAU,b0,PI-b0),X.skin);ll.add(o);const la=new THREE.Mesh(new THREE.TorusGeometry(R*1.07*Math.sin(b0),R*.04,4,24,PI),E.lash);la.rotation.x=PI/2;la.position.y=R*1.07*Math.cos(b0);ll.add(la)}
+  add(new THREE.SphereGeometry(R*.22,8,6),E.pink,-s*R*.98,-R*.12,R*.35);
+  const cr=new THREE.Mesh(new THREE.TorusGeometry(R*1.35,R*.06,4,18,PI*.7),E.lash);cr.position.set(0,-R*.3,R*.1);cr.rotation.set(-1.25,0,PI+PI*.15);cr.material=new THREE.MeshStandardMaterial({color:0x2a160e,roughness:.9});g.add(cr);
+  g.traverse(o=>{o.userData.noMerge=1});return g}
 function cenBuild(){const X=cenTex(),root=new THREE.Group(),rear=new THREE.Group(),m=new THREE.Group();root.add(rear);rear.position.z=-1.25;m.position.z=1.25;rear.add(m);
   const add=(p,geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x||0,y||0,z||0);o.castShadow=true;p.add(o);return o};
   /* the horse: rump, flank, belly, deep chest */
@@ -145,8 +170,8 @@ function cenBuild(){const X=cenTex(),root=new THREE.Group(),rear=new THREE.Group
   const head=new THREE.Group();head.position.set(0,1.64,.02);head.scale.setScalar(1.12);T.add(head);
   add(head,cenHeadGeo(0),X.skin);add(head,cenHeadGeo(.014,0,PI*.5,0,TAU,-.55),X.hair);/* tilted: the hairline stays high at the front and the hair comes low at the back */
   const bd=add(head,cenHeadGeo(.02,PI*.665,PI*.335,.2,PI-.4,0,1),X.hair);/* starts under the lower lip */
-  for(const s of[-1,1]){/* eyes: a dark ball with a burning iris, a heavy upper lid */const ex=s*.074,ey=.026,ez=.172;add(head,new THREE.SphereGeometry(.027,12,10),X.cloth,ex,ey,ez);add(head,new THREE.SphereGeometry(.015,10,8),X.eye,ex,ey,ez+.02);
-    const lid=add(head,new THREE.SphereGeometry(.031,12,8,0,TAU,0,PI*.5),X.skin,ex,ey+.006,ez+.001);lid.rotation.set(-.35,0,-s*.3);/* only the top of the eye: a glare */
+  for(const s of[-1,1]){/* eyes (V489: cenEye) */cenEye(head,s,X);
+    
     const bc=new THREE.CatmullRomCurve3([new THREE.Vector3(s*.025,.056,.215),new THREE.Vector3(s*.07,.072,.212),new THREE.Vector3(s*.125,.088,.18)]);add(head,new THREE.TubeGeometry(bc,8,.013,6,false),X.hair);
     const mc=new THREE.CatmullRomCurve3([new THREE.Vector3(s*.006,-.083,.245),new THREE.Vector3(s*.045,-.095,.232),new THREE.Vector3(s*.072,-.135,.205)]);add(head,new THREE.TubeGeometry(mc,8,.012,6,false),X.hair);
     const ear=add(head,new THREE.SphereGeometry(.045,10,8),X.skin,s*.198,-.005,-.01);ear.scale.set(.35,1,.7);ear.rotation.y=s*.3;
