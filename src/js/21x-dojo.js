@@ -286,7 +286,8 @@ function dojoBarFit(e){if((e.fitT=(e.fitT||0)-1)>0)return;e.fitT=20;const W=inne
 /* V501 a cinematic boss bar (user: "more detailed and cinematic"): the name in the display face between gold rules and diamonds, an ornate dark frame
    with gold trim and corner diamonds, a dark ribbed track with quarter marks, a red-to-gold fill with a sheen sweeping across it, a pale damage trail
    that holds for a moment and then drains, and the whole frame pulses red below a quarter. Shared by the sensei and Ren (name argument) */
-function bossCSS(){if($('bosscss'))return;const st=document.createElement('style');st.id='bosscss';st.textContent=`
+function bossCSS(){if($('bosscss'))return;/* V502 the menus (planner, settings, saving, title, minigames) sit above the boss UI: it hides whenever the game is not in play, a cutscene or a conversation */
+  setInterval(()=>{let ok=['play','cine','card','wheel'].includes(typeof mode!=='undefined'?mode:'play');const pl=$('planner');if(pl&&!pl.hidden&&getComputedStyle(pl).display!=='none'&&pl.offsetParent!==null)ok=false;for(const id of['dojoboss','dbtitle','elhud']){const e=$(id);if(e)e.style.visibility=ok?'':'hidden'}},120);const st=document.createElement('style');st.id='bosscss';st.textContent=`
 #dojoboss{position:fixed;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:32;width:min(900px,92vw);pointer-events:none;text-align:center;color:#fff4e0}
 #dojoboss .bbn{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--fd,Georgia,serif);font-size:clamp(15px,2.4vw,24px);letter-spacing:.16em;text-shadow:0 2px 6px #000,0 0 18px rgba(176,32,42,.7);margin-bottom:6px}
 #dojoboss .bbn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a24a);max-width:160px}#dojoboss .bbn i:last-child{background:linear-gradient(270deg,transparent,#c9a24a)}
