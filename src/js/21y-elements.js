@@ -188,36 +188,82 @@ function cenBuild(){const X=cenTex(),root=new THREE.Group(),rear=new THREE.Group
     const fist=add(el,new THREE.SphereGeometry(.15,14,10),X.skin,0,-.72,.01);fist.scale.set(.95,1.1,.85);for(let k=0;k<4;k++)add(el,new THREE.SphereGeometry(.04,8,6),X.skin,(k-1.5)*.055,-.8,.11);sh.rotation.z=s*.22;arms.push({sh,el,s})}
   root.traverse(o=>{o.userData.noMerge=1});root.scale.setScalar(1.5);return{root,rear,legs,tail,T,head,arms}}
 
-/* the centaur's state; R is how near something must be to touch him (he is big) */
-function cenMake(x,z){cenOff();const b=cenBuild(),c={x,z,a:0,hp:640,mhp:640,R:2.1,b,ph:0,gait:0,mv:null,mt:0,cd:2,st:0,burn:0,sub:'The first student of the Open Hand'};b.root.position.set(x,terrH(x,z),z);sc.add(b.root);EL.cen=c;return c}
+/* V490 THE AXE AND A SOULS-LIKE FIGHT (user: "a giant battle axe he swings around; time your roll; the boss winds back so you know when it's coming").
+   The axe is held in both hands from a pivot at his chest: its direction (c.ax = yaw p, pitch t, eased toward c.axT) drives everything; each arm is
+   aimed so its fist lands on the haft (solved every frame), and the blade turns its edge into the swing. Every attack has three phases: a long,
+   readable wind-up (he tracks Danny while winding; some wind-ups hold a beat longer to bait an early roll), a red glint on the blade a moment before
+   it lands, a short fast active window (the only time it hurts; a roll or a high jump goes clean through), then a recovery window to punish him.
+   Elements chip his poise; when it breaks he buckles to his knees for a couple of seconds. */
+function cenAxe(){const X=cenTex(),g=new THREE.Group(),wood=new THREE.MeshStandardMaterial({color:0x3a2416,roughness:.85}),wrap=new THREE.MeshStandardMaterial({color:0x1a0e0a,roughness:.95}),iron=new THREE.MeshStandardMaterial({color:0x3c3f46,roughness:.38,metalness:.85}),
+    edge=new THREE.MeshStandardMaterial({color:0xb8bcc4,roughness:.2,metalness:.9,emissive:0x5a0804,emissiveIntensity:.6});
+  const add=(geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x||0,y||0,z||0);o.castShadow=true;g.add(o);return o};
+  add(new THREE.CylinderGeometry(.06,.07,3.9,10),wood,0,2.35,0);for(const y of[1.05,1.3,1.55,1.8])add(new THREE.CylinderGeometry(.078,.078,.12,10),wrap,0,y,0);
+  add(new THREE.ConeGeometry(.09,.32,8),iron,0,.25,0).rotation.x=PI;add(new THREE.SphereGeometry(.1,10,8),iron,0,.42,0);add(new THREE.CylinderGeometry(.11,.11,.5,8),iron,0,3.75,0);
+  /* the head: one huge crescent with a bright, red-hot edge, a back spike and a top spike */
+  const sh=new THREE.Shape();sh.moveTo(0,.32);sh.quadraticCurveTo(.5,.42,1.0,.98);sh.quadraticCurveTo(1.5,0,1.0,-.98);sh.quadraticCurveTo(.5,-.42,0,-.32);sh.lineTo(0,.32);
+  const bl=add(new THREE.ExtrudeGeometry(sh,{depth:.07,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:2,curveSegments:16}),iron,.08,3.7,-.035);
+  const es=new THREE.Shape();es.moveTo(1.0,.98);es.quadraticCurveTo(1.5,0,1.0,-.98);es.quadraticCurveTo(1.38,0,1.0,.98);add(new THREE.ExtrudeGeometry(es,{depth:.1,bevelEnabled:false,curveSegments:16}),edge,.08,3.7,-.05);
+  const bs=new THREE.Shape();bs.moveTo(0,.18);bs.lineTo(-.6,0);bs.lineTo(0,-.18);bs.lineTo(0,.18);add(new THREE.ExtrudeGeometry(bs,{depth:.06,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:1}),iron,-.07,3.7,-.03);
+  add(new THREE.ConeGeometry(.08,.45,6),iron,0,4.2,0);
+  /* the glint that warns a swing is about to land */const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:dbTex(),color:0xff3a1a,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));gl.position.set(1.15,3.7,0);gl.scale.setScalar(1.6);g.add(gl);
+  g.userData.glint=gl;g.traverse(o=>{o.userData.noMerge=1});return g}
+const CEN_O=new THREE.Vector3(0,1.0,.35),CEN_AL=1.44;
+/* where the axe points (in the torso's space) */function cenU(p,t){return new THREE.Vector3(Math.sin(p)*Math.cos(t),Math.sin(t),Math.cos(p)*Math.cos(t))}
+function cenMake(x,z){cenOff();const b=cenBuild(),c={x,z,a:0,hp:640,mhp:640,R:2.1,b,ph:0,gait:0,mv:null,cd:2,st:0,burn:0,poise:100,ax:{p:.5,t:-.55},axT:{p:.5,t:-.55},axE:new THREE.Vector3(0,0,1),sub:'The first student of the Open Hand'};
+  b.axe=cenAxe();b.T.add(b.axe);b.root.position.set(x,terrH(x,z),z);sc.add(b.root);EL.cen=c;cenPose(c,0);return c}
 function cenOff(){const c=EL.cen;if(c&&c.b.root.parent)c.b.root.parent.remove(c.b.root);EL.cen=null}
 function cenHurt(d,k,x,z){const c=EL.cen;if(!c||c.hp<=0||c.fight!==1)return;c.hp=Math.max(0,c.hp-d);try{dmgNum(c.x,5.4,c.z,'-'+d,ELCOL[k]||'#fff')}catch(e){}sfx('hit');
-  if(k==='fire')c.burn=2.5;if((k==='water'||k==='air')&&c.mv!=='charge'){c.mv=null;c.st=k==='air'?1.1:.6;const dx=c.x-P.x,dz=c.z-P.z,dd=Math.hypot(dx,dz)||1;cenMove(c,dx/dd*1.6,dz/dd*1.6)}if(k==='earth')c.st=Math.max(c.st,.5);
+  if(k==='fire')c.burn=2.5;if(c.st<=0){c.poise-=({fire:10,water:30,air:26,earth:34})[k]||10;if(c.poise<=0){c.poise=100;c.mv=null;c.st=2.4;c.stag=1;sfx('bust');try{dmgNum(c.x,6,c.z,'STAGGERED','#ffe9a8')}catch(e){}}}
   const f=c.hp/c.mhp;for(const[q,t,l]of[[.66,'b1','Is that all he taught you?'],[.33,'b2','You are burning me, pledge. I will remember that in hell.'],[.1,'b3','No... not like this...']])if(f<q&&!c[t]){c[t]=1;c.sub=l}}
 function cenMove(c,dx,dz){const[mx,mz]=[MTN.x,MTN.z];let nx=c.x+dx,nz=c.z+dz;const d=Math.hypot(nx-mx,nz-mz),lim=MTN.R-3;if(d>lim){nx=mx+(nx-mx)/d*lim;nz=mz+(nz-mz)/d*lim}c.x=nx;c.z=nz}
-function cenPose(c,dt){const b=c.b,sp=c.gait;c.ph+=dt*(3+sp*5);for(const L of b.legs){const off=(L.fr?0:PI)+(L.up.position.x<0?0:PI*.5),s=Math.sin(c.ph+off);L.up.rotation.x=s*.55*Math.min(1,sp);L.kn.rotation.x=Math.max(0,-s)*.9*Math.min(1,sp)}b.tail.rotation.x=Math.sin(c.ph*.7)*.2;b.root.position.set(c.x,terrH(c.x,c.z)+Math.abs(Math.sin(c.ph))*.12*Math.min(1,sp),c.z);b.root.rotation.y=c.a;
-  if(!c.pose){b.rear.rotation.x=0;b.T.rotation.x=0;for(const A of b.arms){A.sh.rotation.x=Math.sin(c.ph*.5+A.s)*.15;A.el.rotation.x=-.4}}}
-function cenTick(dt){const c=EL.cen;if(!c)return;if(c.fight!==1||mode!=='play'){c.gait*=.9;cenPose(c,dt);return}
+/* hands on the haft: aim each arm from its shoulder at the point on the haft one arm's length away */
+function cenGrip(A,u){const S=A.sh.position,w=CEN_O.clone().sub(S),uw=u.dot(w),t=-uw+Math.sqrt(Math.max(0,uw*uw-w.lengthSq()+CEN_AL*CEN_AL)),gp=CEN_O.clone().addScaledVector(u,t),d=gp.sub(S).normalize();A.sh.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),d);A.el.rotation.set(0,0,0)}
+function cenPose(c,dt){const b=c.b,sp=c.gait;c.ph+=dt*(3+sp*5);for(const L of b.legs){const off=(L.fr?0:PI)+(L.up.position.x<0?0:PI*.5),s=Math.sin(c.ph+off);L.up.rotation.x=s*.55*Math.min(1,sp);L.kn.rotation.x=Math.max(0,-s)*.9*Math.min(1,sp)}b.tail.rotation.x=Math.sin(c.ph*.7)*.2;
+  b.root.position.set(c.x,terrH(c.x,c.z)+Math.abs(Math.sin(c.ph))*.12*Math.min(1,sp),c.z);b.root.rotation.y=c.a;
+  /* the axe eases toward its target (fast during an active swing) */const k=Math.min(1,dt*(c.fast?30:7));c.ax.p+=(c.axT.p-c.ax.p)*k;c.ax.t+=(c.axT.t-c.ax.t)*k;const u=cenU(c.ax.p,c.ax.t);
+  if(c.uPrev){const mv=u.clone().sub(c.uPrev);mv.addScaledVector(u,-mv.dot(u));if(mv.lengthSq()>1e-6)c.axE.copy(mv.normalize())}c.uPrev=u.clone();
+  let e=c.axE.clone().addScaledVector(u,-c.axE.dot(u));if(e.lengthSq()<1e-6)e.set(1,0,0).addScaledVector(u,-u.x);e.normalize();const zz=new THREE.Vector3().crossVectors(e,u);
+  const ax=b.axe;if(ax){ax.matrix.makeBasis(e,u,zz);ax.quaternion.setFromRotationMatrix(ax.matrix);ax.position.copy(CEN_O).addScaledVector(u,-.6)}for(const A of b.arms)cenGrip(A,u);
+  if(!c.mv&&!(c.st>0)){b.rear.rotation.x*=.9;b.T.rotation.x*=.9}}
+/* the blade's middle, in the world */function cenBlade(c){c.b.root.updateMatrixWorld(true);const v=new THREE.Vector3(1,3.7,0);c.b.axe.localToWorld(v);return v}
+function cenDanger(c){/* the active swing: blade (and the end of the haft) against Danny's body */const p=cenBlade(c),q=new THREE.Vector3(.1,1.9,0);c.b.axe.localToWorld(q);const dy=terrH(P.x,P.z)+(P.jy||0)+1;
+  const near=(a,b)=>{for(let i=0;i<=4;i++){const x=a.x+(b.x-a.x)*i/4,y=a.y+(b.y-a.y)*i/4,z=a.z+(b.z-a.z)*i/4;if(Math.hypot(P.x-x,dy-y,P.z-z)<1.45)return 1}return 0};const hit=near(c.bPrev||p,p)||near(q,p);c.bPrev=p;return hit}
+function cenGlint(c,on){const g=c.b.axe&&c.b.axe.userData.glint;if(g){g.material.opacity=on;g.scale.setScalar(1.2+on*1.4)}}
+function cenFace(c,dt,r){const ta=Math.atan2(P.x-c.x,P.z-c.z);let da=ta-c.a;while(da>PI)da-=TAU;while(da<-PI)da+=TAU;c.a+=Math.sign(da)*Math.min(Math.abs(da),dt*r)}
+/* the attacks: w = wind-up (seconds, before random delay), a = active, r = recovery; pose(c,phase,k) sets the axe and body for each phase */
+const CENMV={
+ slam:{w:1.05,dl:.6,a:.22,r:1.35,dmg:.22,pose:(c,ph,k)=>{const b=c.b;if(ph==='w'){c.axT={p:.15,t:-.55+2.85*Math.min(1,k*1.4)};b.rear.rotation.x=-.18*Math.min(1,k*1.4);b.T.rotation.x=-.25*Math.min(1,k*1.4)}
+   else if(ph==='a'){c.axT={p:.1,t:-.95};b.rear.rotation.x=.06;b.T.rotation.x=.35}else{c.axT={p:.1,t:-.95+.4*k};b.T.rotation.x=.35*(1-k)}},land:c=>{const p=cenBlade(c);cenRing(p.x,p.z);sfx('bust');try{shake(.5)}catch(e){}if(Math.hypot(P.x-p.x,P.z-p.z)<2.4&&!c.hit){c.hit=1;cenHit(c,.16)}}},
+ sweep:{w:.85,dl:.35,a:.32,r:.95,dmg:.16,next:.4,pose:(c,ph,k)=>{const b=c.b;if(ph==='w'){c.axT={p:.5+1.55*Math.min(1,k*1.3),t:-.5};b.T.rotation.y=.5*Math.min(1,k*1.3)}else if(ph==='a'){c.axT={p:2.05-4.1*k,t:-.9};b.T.rotation.y=.5-1.1*k;b.T.rotation.x=.22}else{c.axT={p:-2.05+2.55*k,t:-.6};b.T.rotation.y=-.6*(1-k)}}},
+ back:{w:.5,dl:.3,a:.32,r:1.3,dmg:.16,pose:(c,ph,k)=>{const b=c.b;if(ph==='w'){c.axT={p:-2.05,t:-.35};b.T.rotation.y=-.6}else if(ph==='a'){c.axT={p:-2.05+4.1*k,t:-.9};b.T.rotation.y=-.6+1.1*k;b.T.rotation.x=.22}else{c.axT={p:2.05-1.55*k,t:-.55};b.T.rotation.y=.5*(1-k)}}},
+ spin:{w:1.1,dl:.3,a:1.15,r:1.7,dmg:.14,multi:1,pose:(c,ph,k,dt)=>{const b=c.b;if(ph==='w'){c.axT={p:1.9,t:-.5};b.T.rotation.y=.6*k;c.gait=.15}else if(ph==='a'){c.axT={p:1.35,t:-.85};b.T.rotation.x=.2;c.a+=dt*TAU*1.9;c.gait=1}else{c.axT={p:.5,t:-.55};b.T.rotation.y=.6*(1-k);c.gait*=.9}}},
+ stomp:{w:.85,dl:.25,a:.12,r:1.1,pose:(c,ph,k)=>{const b=c.b;if(ph==='w'){b.rear.rotation.x=-.75*Math.sin(Math.min(1,k)*PI/2);c.axT={p:.3,t:.4}}else if(ph==='a'){b.rear.rotation.x=.05}else{b.rear.rotation.x*=.9;c.axT={p:.5,t:-.55}}},
+   land:c=>{const fx=c.x+Math.sin(c.a)*2.6,fz=c.z+Math.cos(c.a)*2.6;sfx('bust');try{shake(.5)}catch(e){}cenRing(fx,fz);if(Math.hypot(P.x-fx,P.z-fz)<4.6&&!c.hit){c.hit=1;cenHit(c,.14)}}},
+ charge:{w:.9,dl:.2,a:1.4,r:1.2,dmg:.18,body:1,pose:(c,ph,k,dt)=>{const b=c.b;if(ph==='w'){c.gait=.2;b.rear.rotation.x=-.12*Math.sin(k*30);c.axT={p:1,t:-.25}}else if(ph==='a'){b.rear.rotation.x=0;c.gait=2;const s=17*dt;cenMove(c,Math.sin(c.a)*s,Math.cos(c.a)*s);if(rnd()<.7)dbPart(c.x,terrH(c.x,c.z)+.3,c.z,{col:0x9a8a74,norm:1,op:.5,s:.8,life:.9,v:[(rnd()-.5)*2,1,(rnd()-.5)*2],grow:1.5})}else c.gait*=.9}},
+ leap:{w:.8,dl:.2,a:.85,r:1.4,dmg:.2,pose:(c,ph,k,dt)=>{const b=c.b;if(ph==='w'){b.rear.rotation.x=.15;c.axT={p:.1,t:1.2+1.1*k};c.lx=P.x;c.lz=P.z;c.l0=[c.x,c.z]}else if(ph==='a'){const[x0,z0]=c.l0,tx=c.lx-Math.sin(c.a)*3.2,tz=c.lz-Math.cos(c.a)*3.2;c.x=x0+(tx-x0)*k;c.z=z0+(tz-z0)*k;b.root.position.y=terrH(c.x,c.z)+Math.sin(k*PI)*4.5;c.axT=k<.75?{p:.1,t:2.3}:{p:.1,t:-.95};c.fast=k>=.75;b.rear.rotation.x=-.3*Math.sin(k*PI)}else{c.axT={p:.1,t:-.95+.4*k};b.rear.rotation.x*=.9}},
+   land:c=>{const p=cenBlade(c);cenRing(p.x,p.z);sfx('bust');try{shake(.6)}catch(e){}if(Math.hypot(P.x-p.x,P.z-p.z)<2.6&&!c.hit){c.hit=1;cenHit(c,.2)}}}};
+function cenHit(c,f){const r=dbHurt(f,[c.x,c.z]);if(r){const dx=P.x-c.x,dz=P.z-c.z,d=Math.hypot(dx,dz)||1;P.vx=(P.vx||0)+dx/d*10;P.vz=(P.vz||0)+dz/d*10;P.jv=Math.max(P.jv||0,4);try{shake(.35)}catch(e){}}return r}
+function cenPick(c,d){const half=c.hp<c.mhp*.5,L=[];if(d>9)L.push('leap','charge','leap');else if(d>6)L.push('charge','leap','slam');else{L.push('slam','sweep','sweep');if(d<4.2)L.push('stomp');if(half)L.push('spin','spin')}const k=pick(L.filter(k=>k!==c.last)||L);return k||'slam'}
+function cenTick(dt){const c=EL.cen;if(!c)return;if(c.fight!==1||mode!=='play'){c.gait*=.9;cenGlint(c,0);cenPose(c,dt);return}
   if(c.burn>0){c.burn-=dt;if(rnd()<.5)dbFlame(c.x+(rnd()-.5)*1.5,terrH(c.x,c.z)+2+rnd()*2.5,c.z+(rnd()-.5)*1.5,1.1);if((c.bt=(c.bt||0)-dt)<=0){c.bt=.5;c.hp=Math.max(0,c.hp-4)}}
-  const dx=P.x-c.x,dz=P.z-c.z,d=Math.hypot(dx,dz);if(c.st>0){c.st-=dt;c.gait*=.9;cenPose(c,dt);return}
-  if(!c.mv){const ta=Math.atan2(dx,dz);let da=ta-c.a;while(da>PI)da-=TAU;while(da<-PI)da+=TAU;c.a+=Math.sign(da)*Math.min(Math.abs(da),dt*2.4);const w=d>8?3.2:d<5?-1.2:0;cenMove(c,Math.sin(c.a)*w*dt,Math.cos(c.a)*w*dt);c.gait=Math.abs(w)/3;cenPose(c,dt);
-    if((c.cd-=dt)<=0){c.mv=d>7?(rnd()<.6?'charge':'hurl'):d<4.6?(rnd()<.55?'swipe':'stomp'):pick(['stomp','charge','hurl']);c.mt=0;c.hit=0}return}
-  c.mt+=dt;const t=c.mt,b=c.b;c.pose=1;
-  if(c.mv==='charge'){/* paws the ground, then gallops through where Danny was */if(t<.7){c.gait=.2;b.rear.rotation.x=-.12*Math.sin(t*9);c.tx=P.x;c.tz=P.z;c.a=Math.atan2(c.tx-c.x,c.tz-c.z)}else{b.rear.rotation.x=0;c.gait=2;const s=17*dt;cenMove(c,Math.sin(c.a)*s,Math.cos(c.a)*s);if(rnd()<.7)dbPart(c.x,terrH(c.x,c.z)+.3,c.z,{col:0x9a8a74,norm:1,op:.5,s:.8,life:.9,v:[(rnd()-.5)*2,1,(rnd()-.5)*2],grow:1.5});
-      if(!c.hit&&Math.hypot(P.x-c.x,P.z-c.z)<2.4){c.hit=1;dbHurt(.18,[c.x,c.z]);P.vx=(P.vx||0)+Math.sin(c.a)*14;P.vz=(P.vz||0)+Math.cos(c.a)*14;P.jv=Math.max(P.jv||0,6);try{shake(.4)}catch(e){}}if(t>1.9)cenEnd(c,1.6)}}
-  else if(c.mv==='stomp'){/* rears up on his hind legs and brings both front hooves down: a ring of broken ground */if(t<.8){b.rear.rotation.x=-.75*Math.sin(Math.min(1,t/.8)*PI/2);for(const A of c.b.arms)A.sh.rotation.x=-2.4*Math.min(1,t/.8)}else if(!c.hit){c.hit=1;b.rear.rotation.x=.05;sfx('bust');try{shake(.5)}catch(e){}const fx=c.x+Math.sin(c.a)*2.6,fz=c.z+Math.cos(c.a)*2.6;cenRing(fx,fz);if(Math.hypot(P.x-fx,P.z-fz)<4.6&&!((P.y||0)>.35))dbHurt(.14,[fx,fz])}else if(t>1.6)cenEnd(c,1.4);else b.rear.rotation.x*=.9}
-  else if(c.mv==='swipe'){/* a huge backhand */const A=c.b.arms[1];if(t<.5){A.sh.rotation.set(-.6,0,1.6*t/.5)}else if(t<.75){const k=(t-.5)/.25;A.sh.rotation.set(-1.3,0,1.6-3.2*k);if(!c.hit&&k>.4){const ang=Math.abs(((Math.atan2(P.x-c.x,P.z-c.z)-c.a+PI*3)%TAU)-PI);if(d<5&&ang<1.2){c.hit=1;dbHurt(.11,[c.x,c.z]);P.vx=(P.vx||0)+(P.x-c.x)/d*9;P.vz=(P.vz||0)+(P.z-c.z)/d*9}}sfx('whiff')}else if(t>1.2)cenEnd(c,1.1)}
-  else if(c.mv==='hurl'){/* rips a slab out of the mountain and throws it */const A=c.b.arms[0];if(!c.rock){c.rock=dbRock(.9,1,.4);dbAdd(c.rock);dbRubble(new THREE.Vector3(c.x+Math.sin(c.a)*2,terrH(c.x,c.z),c.z+Math.cos(c.a)*2),1)}
-    if(t<.9){A.sh.rotation.set(-2.9*t/.9,0,-.3);const h=new THREE.Vector3();A.el.getWorldPosition(h);c.rock.position.copy(h);c.rock.position.y+=.6;c.tx=P.x;c.tz=P.z}
-    else{if(!c.thrown){c.thrown=1;sfx('whiff');const r=c.rock,p0=r.position.clone(),tx=c.tx,tz=c.tz,ty=terrH(tx,tz)+.6;c.rock=null;dbFx(r,(f,dt)=>{const k=Math.min(1,f.t/.75);r.position.set(p0.x+(tx-p0.x)*k,p0.y+(ty-p0.y)*k+Math.sin(k*PI)*3,p0.z+(tz-p0.z)*k);r.rotation.x+=dt*6;if(k>=1){dbRubble(r.position,1.4);sfx('bust');if(Math.hypot(P.x-tx,P.z-tz)<2.2)dbHurt(.13,[tx,tz]);return 1}return 0})}A.sh.rotation.x=Math.min(0,A.sh.rotation.x+dt*6);if(t>1.6)cenEnd(c,1.3)}}
-  cenPose(c,dt)}
-function cenEnd(c,cd){c.mv=null;c.pose=0;c.thrown=0;if(c.rock){c.rock.parent&&c.rock.parent.remove(c.rock);c.rock=null}c.cd=cd+rnd()*.8;c.b.rear.rotation.x=0}
+  const dx=P.x-c.x,dz=P.z-c.z,d=Math.hypot(dx,dz),b=c.b;c.fast=0;
+  if(c.st>0){/* staggered: down on his front knees, the axe dragging */c.st-=dt;cenGlint(c,0);c.gait*=.85;b.rear.rotation.x+=((c.stag?.32:0)-b.rear.rotation.x)*Math.min(1,dt*6);b.T.rotation.x+=((c.stag?.4:0)-b.T.rotation.x)*Math.min(1,dt*6);c.axT={p:.4,t:-1.05};if(c.st<=0){c.stag=0;c.cd=.6}cenPose(c,dt);return}
+  if(!c.mv){cenFace(c,dt,2.2);const w=d>7?3:d<3.2?-1.4:.4;cenMove(c,Math.sin(c.a)*w*dt,Math.cos(c.a)*w*dt);c.gait=Math.abs(w)/3;c.axT={p:.5,t:-.55+Math.sin(c.ph*.3)*.06};b.T.rotation.y*=.9;cenGlint(c,0);
+    if((c.cd-=dt)<=0){const k=c.next||cenPick(c,d);c.next=null;const M=CENMV[k];c.mv={k,t:0,w:M.w+rnd()*M.dl,M};c.last=k;c.hit=0;c.bPrev=null;c.landed=0}cenPose(c,dt);return}
+  const m=c.mv,M=m.M;m.t+=dt;const W=m.w,A=W+M.a,Rr=A+M.r;let ph,k;if(m.t<W){ph='w';k=m.t/W}else if(m.t<A){ph='a';k=(m.t-W)/M.a}else{ph='r';k=(m.t-A)/M.r}
+  if(ph==='w'&&m.k!=='leap')cenFace(c,dt,m.t<W*.75?2.4:.6);/* tracks Danny while winding, then commits */
+  cenGlint(c,ph==='w'&&m.t>W-.32?Math.min(1,(m.t-(W-.32))/.12):ph==='a'?.6:0);if(ph==='w'&&m.t>W-.32&&!m.gl){m.gl=1;sfx('ui')}
+  c.fast=ph==='a';M.pose(c,ph,k,dt);cenPose(c,dt);
+  if(ph==='a'){if(M.body){if(!c.hit&&d<2.6){c.hit=1;cenHit(c,M.dmg)}}else if(M.dmg&&!M.land&&(M.multi||!c.hit)&&cenDanger(c)){if(!c.hitT||c.hitT<=0){c.hit=1;c.hitT=.35;cenHit(c,M.dmg)}}}
+  if(c.hitT>0)c.hitT-=dt;if(ph!=='w'&&M.land&&!m.landed&&(ph==='r'||k>.92)){m.landed=1;M.land(c)}
+  if(m.t>=Rr){c.mv=null;if(M.next&&rnd()<M.next&&d<7)c.next='back';c.cd=c.next?.05:.35+rnd()*.5}}
+function cenEnd(c,cd){c.mv=null;c.cd=cd||1}
 function cenRing(x,z){const y=terrH(x,z),r=new THREE.Mesh(new THREE.TorusGeometry(1,.18,6,30),new THREE.MeshStandardMaterial({color:0x6a5a48,roughness:1,flatShading:true}));r.rotation.x=PI/2;r.position.set(x,y+.1,z);dbAdd(r);
   for(let i=0;i<10;i++){const a=i/10*TAU;dbRubble(new THREE.Vector3(x+Math.cos(a)*1.5,y,z+Math.sin(a)*1.5),.35)}dbFx(r,(f,dt)=>{r.scale.setScalar(1+f.t*9);r.material.opacity=1;return f.t>.5})}
 /* the boss bar: reuses the dojo one with Ren's name */
 function cenBar(){const c=EL.cen;if(!c||c.fight!==1){if($('dojoboss')&&AM&&AM.m.id==='dojo2')dojoBossBar(0);return}dojoBossBar(1,c.hp/c.mhp,c.sub);const e=$('dojoboss');if(e&&e.firstChild&&e.firstChild.textContent!=='REN · THE BEAST OF THE OPEN HAND')e.firstChild.textContent='REN · THE BEAST OF THE OPEN HAND'}
 /* knocked out by the centaur: back up, full health, the fight starts over */
-function el2KO(){const c=EL.cen,[x,z]=dojoAt();mtnGroup(1);dojoYard(1);goOut(x-.6,z+6);S.hp=S.mhp;if(c){c.hp=c.mhp;c.mv=null;c.st=0;c.cd=2.5;c.x=x;c.z=z-5;c.b1=c.b2=c.b3=0;c.sub='The first student of the Open Hand'}toast('Back on your feet. The fight starts over.',2600)}
+function el2KO(){const c=EL.cen,[x,z]=dojoAt();mtnGroup(1);dojoYard(1);goOut(x-.6,z+6);S.hp=S.mhp;if(c){c.hp=c.mhp;c.mv=null;c.next=null;c.st=0;c.stag=0;c.poise=100;c.cd=2.5;c.b.rear.rotation.x=0;c.b.T.rotation.set(0,0,0);c.x=x;c.z=z-5;c.b1=c.b2=c.b3=0;c.sub='The first student of the Open Hand'}toast('Back on your feet. The fight starts over.',2600)}
 
 // ---------------------------------------------------------------- the scenes
 function el2Ren(x,z,a){const n=c4Pup('townies',x,z,a,Object.assign({tag:'ren',int:null,name:'Ren',title:'First Student · The Open Hand',lvl:30},NINJAO));if(n){dojoNinja(n);try{const h=n.g.P&&n.g.P.hips;if(h){const b=dojoBeltMesh(0x9a1018);h.add(b)}}catch(e){}}return n}
@@ -254,12 +300,12 @@ async function el2RenCine(done){const[x,z]=dojoAt(),y=terrH(x,z);let r=null;awai
     for(let i=0;i<50;i++){dbPart(x+(rnd()-.5)*1.5,y+.5+rnd()*2.5,z-5.5+(rnd()-.5)*1.5,{col:0x1a1418,norm:1,op:.7,s:.8+rnd()*.6,life:1.4,v:[(rnd()-.5)*2,1.5+rnd()*2,(rnd()-.5)*2],grow:2.5});if(i%3==0)dbFlame(x+(rnd()-.5)*1.2,y+.4,z-5.5+(rnd()-.5)*1.2,1.4);await c4Wt(.04)}
     c4Off('ren');r=null;const c=cenMake(x,z-5.5);c.b.root.scale.setScalar(.2);sfx('bust');try{shake(.7)}catch(e){}
     for(let t=0;t<1.4;t+=.033){c.b.root.scale.setScalar(.2+1.3*Math.min(1,t/1.2));for(let j=0;j<2;j++)dbPart(x+(rnd()-.5)*3,y+rnd()*4,z-5.5+(rnd()-.5)*3,{col:0x1a1418,norm:1,op:.6,s:1.2,life:1.2,v:[(rnd()-.5)*3,1,(rnd()-.5)*3],grow:2});cenPose(c,.033);await c4Wt(.033)}
-    c1Sub(null);c.pose=1;c4Shot([x-.5,y+2.4,z+6],[x,y+4,z-5.5],.6);for(let t=0;t<1;t+=.033){c.b.rear.rotation.x=-.7*Math.sin(t*PI);c.b.arms.forEach(A=>A.sh.rotation.x=-2.6*Math.sin(t*PI));await c4Wt(.033)}c.pose=0;try{shake(.5)}catch(e){}
+    c1Sub(null);c4Shot([x-.5,y+2.4,z+6],[x,y+4,z-5.5],.6);/* he rears and lifts the axe over his head */for(let t=0;t<1.2;t+=.033){const q=Math.sin(Math.min(1,t/1.2)*PI);c.b.rear.rotation.x=-.7*q;c.axT={p:.1,t:-.55+2.6*q};cenPose(c,.033);await c4Wt(.033)}c.b.rear.rotation.x=0;try{shake(.5)}catch(e){}
     el2Title('REN','THE BEAST OF THE OPEN HAND');await c4Wt(2.4);
     await c8Lines([[s,'Daniel-san! Your fists are nothing to that. Only the elements!'],[DANNY,'Yeah. I got that from the horse part.']])},done,{after:()=>{c4Off('ren');const s=dojoPup(0);if(s){s.x=x+7;s.z=z+3;DOJO.hide=0}}})}
 function el2Title(a,b){let e=$('dbtitle');if(!e){try{dbTitle()}catch(x){}e=$('dbtitle')}if(!e)return big(a,2400,1);e.innerHTML=`<div style="font-size:52px;letter-spacing:.12em">${a}</div><div style="font:800 16px Archivo,Arial,sans-serif;letter-spacing:.3em;color:#e2b64c;margin-top:6px">${b}</div>`;e.style.opacity=1;setTimeout(()=>{e.style.opacity=0},2600)}
 /* the fusion: all four elements from both of them, one beam, a portal behind him, and purgatory */
-async function el2Fusion(done){const[x,z]=dojoAt(),y=terrH(x,z),c=EL.cen;await c6Cine(async()=>{dojoBossBar(0);const cx=c?c.x:x,czz=c?c.z:z-5.5;if(c){c.fight=2;c.mv=null;c.pose=1;c.b.rear.rotation.x=.18;c.b.arms.forEach(A=>A.sh.rotation.x=.2);c.a=Math.atan2(x-cx,z+2-czz)}
+async function el2Fusion(done){const[x,z]=dojoAt(),y=terrH(x,z),c=EL.cen;await c6Cine(async()=>{dojoBossBar(0);const cx=c?c.x:x,czz=c?c.z:z-5.5;if(c){c.fight=2;c.mv=null;c.st=0;c.b.rear.rotation.x=.3;c.b.T.rotation.set(.35,0,0);c.axT={p:.4,t:-1.1};cenPose(c,.1);c.a=Math.atan2(x-cx,z+2-czz)}
     const s=dojoPup(1),dx=x-.9,dz=z+2.4,sx2=x+.9;c4DanAt(dx,dz,Math.atan2(cx-dx,czz-dz));s.x=sx2;s.z=dz;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);s.pup.face=Math.atan2(cx-sx2,czz-dz);s.pup.look=[cx,czz];C4.dan.look=[cx,czz];
     c4Shot([x+4,y+2,z+6],[cx,y+2.5,czz]);await c8Lines([[null,'The beast goes down on its front knees. It is still breathing.',2.6],[s,'Now, Daniel-san. Together. All four. Open the hand all the way.'],[DANNY,'Together. Got it.']]);
     const pose=g=>{const q=g.P;if(q&&q.aR){q.aR.rotation.set(-1.5,0,-.08);q.aL.rotation.set(-1.5,0,.08);q.eR.rotation.set(0,0,0);q.eL.rotation.set(0,0,0)}};C4.dan.post=pose;s.pup.post=pose;
