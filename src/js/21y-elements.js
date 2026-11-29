@@ -113,27 +113,39 @@ function cenLoft(R,seg,axis,e,disp,n){e=e||2.4;R=cenRings(R,n);const pos=[],uv=[
 let CENTX=null;
 function cenScales(q,x0,y0,x1,y1,s,fill,rim,edge){for(let row=0,y=y0;y<y1+s;y+=s*.62,row++)for(let x=x0+(row%2?s/2:0)-s;x<x1+s;x+=s){q.beginPath();q.moveTo(x-s/2,y);q.quadraticCurveTo(x-s/2,y+s*.85,x,y+s*.9);q.quadraticCurveTo(x+s/2,y+s*.85,x+s/2,y);q.closePath();
     const g=q.createRadialGradient(x,y+s*.3,1,x,y+s*.4,s*.7);g.addColorStop(0,rim);g.addColorStop(1,fill);q.fillStyle=g;q.fill();q.strokeStyle=edge;q.lineWidth=Math.max(1,s*.08);q.stroke()}}
+/* V493 realistic scales: a tiling cell pattern (jittered hex grid, Worley distances) instead of brick rows. Each scale is its own cell: dark crevices
+   at the borders, raised toward its lower free edge (it overlaps the one below and shades the top of the next), a faint keel down the middle, a
+   lighter rim where the light catches the edge, and its own shade. sample(x,y) gives the colour factor and the height for one pixel. */
+function cenScaleField(N,nx,ny){const cx=N/nx,cy=N/ny,pts=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){pts.push({x:(i+.5+(j%2)*.5+(rnd()-.5)*.55)*cx,y:(j+.5+(rnd()-.5)*.45)*cy,b:.82+rnd()*.32,t:rnd()})}
+  const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+  return{cx,cy,pts,sample(x,y){const i0=Math.floor(x/cx),j0=Math.floor(y/cy);let f1=9,f2=9,best=null,bdx=0,bdy=0;
+    for(let j=j0-1;j<=j0+1;j++)for(let i=i0-2;i<=i0+2;i++){const jj=((j%ny)+ny)%ny,ii=((i%nx)+nx)%nx,p=pts[jj*nx+ii];let dx=(x-p.x)/cx,dy=(y-p.y)/cy;dx-=Math.round(dx*cx/N)*N/cx;dy-=Math.round(dy*cy/N)*N/cy;const d=Math.hypot(dx,dy);if(d<f1){f2=f1;f1=d;best=p;bdx=dx;bdy=dy}else if(d<f2)f2=d}
+    const e=f2-f1,inner=sm(0,.22,e),h=inner*(.3+.7*sm(-.7,.42,bdy))+.12*inner*Math.exp(-bdx*bdx/.012),shade=(.42+.58*sm(-.62,-.08,bdy))*(.12+.88*sm(.01,.1,e)),rim=.38*sm(.2,.44,bdy)*sm(.04,.12,e);
+    return{p:best,h,shade,rim,e}}}}
+/* one scale pixel: slate violet-grey, darker in the crevices, lighter on the rim; per-scale variation */
+function cenScalePx(r){const b=r.p.b,k=r.shade*b,g=r.p.t;return[(30+40*r.h+62*r.rim+8*g)*k,(27+36*r.h+56*r.rim+4*g)*k,(35+44*r.h+64*r.rim)*k,25+215*r.h]}
 function cenTexMake(draw,rep){const mk=bump=>{const c=document.createElement('canvas');c.width=c.height=512;const q=c.getContext('2d');draw(q,bump);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(rep[0],rep[1]);return t};return{map:mk(0),bump:mk(1)}}
 function cenTex(){if(CENTX)return CENTX;
   /* V492 the torso skin is computed from the muscle map itself, so light and shadow sit exactly on the sculpted muscles: raised muscle lighter, grooves
      darker, fine pores and pec fibres in the relief, nipples on the pecs, and scales over the sides and back (symmetric) and the tops of the shoulders */
   const torso=(()=>{const RY=[-.45,-.15,.1,.35,.6,.84,1.02,1.14,1.24,1.38,1.46],HV=v=>{const f=v*(RY.length-1),i=Math.min(RY.length-2,Math.floor(f));return RY[i]+(RY[i+1]-RY[i])*(f-i)},N=512;
     const cm=document.createElement('canvas'),cb=document.createElement('canvas');cm.width=cm.height=cb.width=cb.height=N;const qm=cm.getContext('2d'),qb=cb.getContext('2d'),im=qm.createImageData(N,N),ib=qb.createImageData(N,N);
-    for(let y=0;y<N;y++){const h=HV(1-y/(N-1));for(let x=0;x<N;x++){const a=x/N*TAU,d=CENMUS.torso(a,h),o=(y*N+x)*4,n=(rnd()-.5)*.05,l=Math.max(.5,Math.min(1.5,.74+d*7+n));
+    const SF=cenScaleField(N,36,20);for(const pt of SF.pts){const pa=pt.x/N*TAU,ph=HV(1-pt.y/(N-1));let dx=pa-PI/2;while(dx>PI)dx-=TAU;while(dx<-PI)dx+=TAU;pt.on=Math.abs(dx)>1.22+(pt.t-.5)*.3||ph>1.04+(pt.t-.5)*.08}
+    for(let y=0;y<N;y++){const h=HV(1-y/(N-1));for(let x=0;x<N;x++){const sr=SF.sample(x,y);if(sr.p.on){const[R,G,B,H]=cenScalePx(sr),o=(y*N+x)*4;im.data[o]=R;im.data[o+1]=G;im.data[o+2]=B;im.data[o+3]=255;ib.data[o]=ib.data[o+1]=ib.data[o+2]=H;ib.data[o+3]=255;continue}const a=x/N*TAU,d=CENMUS.torso(a,h),o=(y*N+x)*4,n=(rnd()-.5)*.05,l=Math.max(.5,Math.min(1.5,.74+d*7+n));
       im.data[o]=90*l;im.data[o+1]=51*l;im.data[o+2]=34*l;im.data[o+3]=255;const bv=Math.max(0,Math.min(255,128+d*1100+(rnd()-.5)*14));ib.data[o]=ib.data[o+1]=ib.data[o+2]=bv;ib.data[o+3]=255}}
     qm.putImageData(im,0,0);qb.putImageData(ib,0,0);
     const vOf=h=>{for(let i=0;i<RY.length-1;i++)if(h>=RY[i]&&h<=RY[i+1])return(i+(h-RY[i])/(RY[i+1]-RY[i]))/(RY.length-1);return .5};
     for(const sd of[-1,1]){const px=(PI/2+sd*.5)/TAU*N,py=(1-vOf(.74))*N;qm.fillStyle='rgba(48,24,16,.9)';qm.beginPath();qm.ellipse(px,py,5,8,0,0,TAU);qm.fill();qm.fillStyle='rgba(30,14,9,1)';qm.beginPath();qm.ellipse(px,py,2,3.5,0,0,TAU);qm.fill()}
-    /* scales: everywhere more than ~75 degrees from the front, and the tops of the shoulders */
-    for(const[q,B]of[[qm,0],[qb,1]]){q.save();q.beginPath();const x0=(PI/2+1.3)/TAU*N,x1=(PI/2-1.3+TAU)/TAU*N;q.rect(x0,0,x1-x0,N);q.rect(0,0,(PI/2-1.3)/TAU*N,N);q.rect(0,0,N,(1-vOf(1.06))*N);q.clip();
-      cenScales(q,0,0,N,N,34,B?'#4a4a4a':'#27222c',B?'#f0f0f0':'#6a6176',B?'#000':'#0a080c');q.restore()}
+
     const mk=(c,b)=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};return{map:mk(cm),bump:mk(cb)}})();
-  const scale=cenTexMake((q,B)=>{q.fillStyle=B?'#555':'#1e1a22';q.fillRect(0,0,512,512);cenScales(q,0,0,512,512,46,B?'#4a4a4a':'#27222c',B?'#f0f0f0':'#6a6176',B?'#000':'#0a080c')},[2,1.4]);
+  const scale=(()=>{const N=512,F=cenScaleField(N,14,14),cm=document.createElement('canvas'),cb=document.createElement('canvas');cm.width=cm.height=cb.width=cb.height=N;const qm=cm.getContext('2d'),qb=cb.getContext('2d'),im=qm.createImageData(N,N),ib=qb.createImageData(N,N);
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const r=F.sample(x,y),[R,G,B,H]=cenScalePx(r),o=(y*N+x)*4;im.data[o]=R;im.data[o+1]=G;im.data[o+2]=B;im.data[o+3]=255;ib.data[o]=ib.data[o+1]=ib.data[o+2]=H;ib.data[o+3]=255}
+    qm.putImageData(im,0,0);qb.putImageData(ib,0,0);const mk=c=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,1.4);return t};return{map:mk(cm),bump:mk(cb)}})();
   const horse=cenTexMake((q,B)=>{q.fillStyle=B?'#606060':'#1c1310';q.fillRect(0,0,512,512);/* V491 hide: soft mottling in colour; the scales only as faint relief */if(B)cenScales(q,0,0,512,512,26,'#5c5c5c','#7a7a7a','#4e4e4e');else for(let i=0;i<260;i++){q.fillStyle=`rgba(${rnd()<.5?'60,42,34':'8,5,4'},${.06+rnd()*.08})`;q.beginPath();q.ellipse(rnd()*512,rnd()*512,10+rnd()*40,6+rnd()*22,rnd()*3,0,TAU);q.fill()}
     /* pale streaks */q.strokeStyle=B?'#9a9a9a':'rgba(150,128,104,.5)';q.lineCap='round';for(let i=0;i<14;i++){const x=rnd()*512,y=rnd()*512;q.lineWidth=5+rnd()*7;q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(x+40,y+15+rnd()*20,x+90+rnd()*60,y+8);q.stroke()}},[1,1]);
   const leg=cenTexMake((q,B)=>{q.fillStyle=B?'#606060':'#1c1310';q.fillRect(0,0,512,512);if(B)cenScales(q,0,0,512,512,20,'#5c5c5c','#7a7a7a','#4e4e4e');else for(let i=0;i<200;i++){q.fillStyle=`rgba(${rnd()<.5?'60,42,34':'8,5,4'},${.06+rnd()*.08})`;q.beginPath();q.ellipse(rnd()*512,rnd()*512,8+rnd()*30,5+rnd()*16,rnd()*3,0,TAU);q.fill()}q.fillStyle=B?'#8a8a8a':'rgba(150,128,104,.5)';for(const y of[150,330])q.fillRect(0,y,512,14)},[2,1]);
   const M=(t,o)=>new THREE.MeshStandardMaterial(Object.assign({map:t.map,bumpMap:t.bump,bumpScale:.035,roughness:.72,metalness:.04},o||{}));
-  return CENTX={torso:M(torso,{bumpScale:.05}),scale:M(scale,{bumpScale:.05}),horse:M(horse,{roughness:.55,bumpScale:.025}),leg:M(leg,{roughness:.55,bumpScale:.025}),skin:new THREE.MeshStandardMaterial({color:0x5a3221,roughness:.65}),hoof:new THREE.MeshStandardMaterial({color:0x14100e,roughness:.35,metalness:.15}),
+  return CENTX={torso:M(torso,{bumpScale:.05}),scale:M(scale,{bumpScale:.045,roughness:.42,metalness:.12}),horse:M(horse,{roughness:.55,bumpScale:.025}),leg:M(leg,{roughness:.55,bumpScale:.025}),skin:new THREE.MeshStandardMaterial({color:0x5a3221,roughness:.65}),hoof:new THREE.MeshStandardMaterial({color:0x14100e,roughness:.35,metalness:.15}),
     hair:new THREE.MeshStandardMaterial({color:0x0d0b0b,roughness:.55}),cloth:new THREE.MeshStandardMaterial({color:0x0e0e11,roughness:.95}),sash:new THREE.MeshStandardMaterial({color:0x8a1018,roughness:.8}),bone:new THREE.MeshStandardMaterial({color:0xd8ccb0,roughness:.5}),
     horn:new THREE.MeshStandardMaterial({color:0xc9b48e,roughness:.45}),eye:new THREE.MeshBasicMaterial({color:0xff3a1a})}}
 /* V488 the centaur's face: a sphere shaped point by point. off pushes the surface out (hair, beard); the theta/phi range picks a patch (the scalp,
