@@ -87,12 +87,16 @@ function cenRings(R,n){if(!n||n<=R.length)return R;const out=[],K=Object.keys(R[
 /* muscle maps: gaussian bulges by angle round the body and height along it */
 const cenG=(a,h,ca,ch,sa,sh)=>{let da=a-ca;while(da>PI)da-=TAU;while(da<-PI)da+=TAU;return Math.exp(-(da*da/(sa*sa)+(h-ch)*(h-ch)/(sh*sh)))};
 const CENMUS={
- torso:(a,h)=>{const F=PI/2,B=-PI/2;let d=0;
-   for(const s of[-1,1]){d+=.075*cenG(a,h,F+s*.4,.8,.33,h<.8?.09:.15);/* pecs, a sharp lower edge */for(const y of[.53,.35,.17])d+=.034*cenG(a,h,F+s*.13,y,.085,.065);/* the six-pack */
-     d+=.032*cenG(a,h,F+s*.78,.22,.25,.2);/* obliques */for(const y of[.48,.58,.68])d+=.014*cenG(a,h,F+s*.63,y,.07,.03);/* serratus */
-     d+=.065*cenG(a,h,F+s*1.45,.66,.36,.26);/* lats */d+=.04*cenG(a,h,B+s*.5,.86,.3,.16);/* shoulder blades */d+=.032*cenG(a,h,B+s*.17,.32,.11,.3);/* spinal erectors */
-     d+=.05*cenG(a,h,B+s*.75,1.14,.55,.1);/* traps */}
-   d-=.016*cenG(a,h,F,.36,.04,.32);/* the line down the abs */d-=.02*cenG(a,h,B,.5,.06,.6);/* the spine */d+=.03*cenG(a,h,B,1.15,.5,.09);return d},
+ torso:(a,h)=>{/* V492 anatomical: fan-shaped pecs with a crisp lower edge rising to the armpit, rectus segments (three uneven rows and a long lower one) split by
+   grooves and the centre line, obliques, serratus fingers, the lower V lines; lats, shoulder blades, spine and traps behind */
+   const F=PI/2,B=-PI/2,sm=(e0,e1,x)=>{const t=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return t*t*(3-2*t)};let x=a-F;while(x>PI)x-=TAU;while(x<-PI)x+=TAU;const ax=Math.abs(x),sd=x<0?-1:1;let d=0;
+   {const lo=.63+.27*Math.pow(ax,1.6),hi=1.0-.06*ax;if(ax<1.1&&h>lo-.05&&h<hi+.05){const t=(h-lo)/(hi-lo),reg=sm(lo-.005,lo+.045,h)*(1-sm(hi-.14,hi+.02,h))*sm(.02,.08,ax)*(1-sm(.82,1.08,ax));d+=.078*reg*(1-.5*Math.max(0,Math.min(1,t)))}}
+   {const W=.215,bs=[.6,.455,.31+sd*.012,.165-sd*.01,-.08];if(ax<W+.03&&h>-.12&&h<.62){for(let k=0;k<4;k++){const hi=bs[k],lo=bs[k+1];if(h<=hi&&h>=lo){const v=(h-lo)/(hi-lo),u=(ax-.02)/(W-.02);if(u>0&&u<1)d+=(k===3?.032:.044)*Math.pow(Math.sin(v*PI),.4)*Math.pow(Math.sin(u*PI),.5)*(k===0?.85:1)}}}}
+   d+=.03*sm(.26,.36,ax)*(1-sm(.85,1.05,ax))*sm(-.12,.0,h)*(1-sm(.36,.5,h));/* obliques */
+   for(let k=0;k<3;k++){const ca=.6+k*.07,ch=.5+k*.07;d+=.013*Math.exp(-((ax-ca)*(ax-ca)/.0016+(h-ch+(ax-ca)*.5)*(h-ch+(ax-ca)*.5)/.0011))}/* serratus */
+   {const px=.33,py=.12,qx=.09,qy=-.26,vx=qx-px,vy=qy-py,t=Math.max(0,Math.min(1,((ax-px)*vx+(h-py)*vy)/(vx*vx+vy*vy))),dx=ax-(px+vx*t),dy=h-(py+vy*t);d-=.014*Math.exp(-(dx*dx+dy*dy)/.0006)}/* the V lines */
+   for(const s of[-1,1]){d+=.065*cenG(a,h,F+s*1.45,.66,.36,.26);d+=.04*cenG(a,h,B+s*.5,.86,.3,.16);d+=.032*cenG(a,h,B+s*.17,.32,.11,.3);d+=.05*cenG(a,h,B+s*.75,1.14,.55,.1)}
+   d-=.02*cenG(a,h,B,.5,.06,.6);d+=.03*cenG(a,h,B,1.15,.5,.09);return d},
  upper:(a,h)=>.05*cenG(a,h,PI/2,-.36,.55,.15)+.04*cenG(a,h,-PI/2,-.3,.6,.18)+.015*cenG(a,h,0,-.2,.4,.2),
  fore:(a,h)=>.035*cenG(a,h,PI/2+.5,-.16,.6,.12)+.02*cenG(a,h,-PI/2,-.2,.6,.15),
  horse:(a,z)=>{let d=0;const K=1.7;const U=PI/2,D=-PI/2;for(const s of[0,PI]){d+=.09*cenG(a,z,s+(s?-.35:.35),.42,.5,.28);/* shoulders */d+=.11*cenG(a,z,s+(s?-.5:.5),-1.35,.55,.3);/* haunches */
@@ -111,11 +115,19 @@ function cenScales(q,x0,y0,x1,y1,s,fill,rim,edge){for(let row=0,y=y0;y<y1+s;y+=s
     const g=q.createRadialGradient(x,y+s*.3,1,x,y+s*.4,s*.7);g.addColorStop(0,rim);g.addColorStop(1,fill);q.fillStyle=g;q.fill();q.strokeStyle=edge;q.lineWidth=Math.max(1,s*.08);q.stroke()}}
 function cenTexMake(draw,rep){const mk=bump=>{const c=document.createElement('canvas');c.width=c.height=512;const q=c.getContext('2d');draw(q,bump);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(rep[0],rep[1]);return t};return{map:mk(0),bump:mk(1)}}
 function cenTex(){if(CENTX)return CENTX;
-  const torso=cenTexMake((q,B)=>{const base=B?'#7a7a7a':'#5a3221',dk=B?'#262626':'#2a140b',lt=B?'#d6d6d6':'#764531';/* darker than they look here: the mountain light is strong */q.fillStyle=base;q.fillRect(0,0,512,512);
-    /* slate scales over the back and sides, and across the top of the shoulders */q.save();q.beginPath();q.rect(200,0,312,512);q.rect(0,0,512,110);q.clip();cenScales(q,0,0,512,512,34,B?'#4a4a4a':'#27222c',B?'#f0f0f0':'#6a6176',B?'#000':'#0a080c');q.restore();
-    /* pecs */for(const cx of[96,160]){const g=q.createRadialGradient(cx,150,6,cx,150,70);g.addColorStop(0,lt);g.addColorStop(1,base);q.fillStyle=g;q.beginPath();q.ellipse(cx,150,58,44,0,0,TAU);q.fill()}q.strokeStyle=dk;q.lineWidth=5;q.beginPath();q.moveTo(40,185);q.quadraticCurveTo(96,215,128,180);q.quadraticCurveTo(160,215,216,185);q.stroke();
-    /* the six-pack, the line down the middle and the obliques */for(let r=0;r<3;r++)for(const cx of[106,150]){const y=240+r*62,g=q.createRadialGradient(cx,y+24,4,cx,y+24,40);g.addColorStop(0,lt);g.addColorStop(1,base);q.fillStyle=g;q.beginPath();q.roundRect?q.roundRect(cx-22,y,44,52,14):q.rect(cx-22,y,44,52);q.fill();q.lineWidth=4;q.stroke()}
-    q.lineWidth=5;q.beginPath();q.moveTo(128,190);q.lineTo(128,440);q.stroke();for(const s of[-1,1]){q.beginPath();q.moveTo(128+s*62,230);q.quadraticCurveTo(128+s*80,340,128+s*52,460);q.stroke()}},null);
+  /* V492 the torso skin is computed from the muscle map itself, so light and shadow sit exactly on the sculpted muscles: raised muscle lighter, grooves
+     darker, fine pores and pec fibres in the relief, nipples on the pecs, and scales over the sides and back (symmetric) and the tops of the shoulders */
+  const torso=(()=>{const RY=[-.45,-.15,.1,.35,.6,.84,1.02,1.14,1.24,1.38,1.46],HV=v=>{const f=v*(RY.length-1),i=Math.min(RY.length-2,Math.floor(f));return RY[i]+(RY[i+1]-RY[i])*(f-i)},N=512;
+    const cm=document.createElement('canvas'),cb=document.createElement('canvas');cm.width=cm.height=cb.width=cb.height=N;const qm=cm.getContext('2d'),qb=cb.getContext('2d'),im=qm.createImageData(N,N),ib=qb.createImageData(N,N);
+    for(let y=0;y<N;y++){const h=HV(1-y/(N-1));for(let x=0;x<N;x++){const a=x/N*TAU,d=CENMUS.torso(a,h),o=(y*N+x)*4,n=(rnd()-.5)*.05,l=Math.max(.5,Math.min(1.5,.74+d*7+n));
+      im.data[o]=90*l;im.data[o+1]=51*l;im.data[o+2]=34*l;im.data[o+3]=255;const bv=Math.max(0,Math.min(255,128+d*1100+(rnd()-.5)*14));ib.data[o]=ib.data[o+1]=ib.data[o+2]=bv;ib.data[o+3]=255}}
+    qm.putImageData(im,0,0);qb.putImageData(ib,0,0);
+    const vOf=h=>{for(let i=0;i<RY.length-1;i++)if(h>=RY[i]&&h<=RY[i+1])return(i+(h-RY[i])/(RY[i+1]-RY[i]))/(RY.length-1);return .5};
+    for(const sd of[-1,1]){const px=(PI/2+sd*.5)/TAU*N,py=(1-vOf(.74))*N;qm.fillStyle='rgba(48,24,16,.9)';qm.beginPath();qm.ellipse(px,py,5,8,0,0,TAU);qm.fill();qm.fillStyle='rgba(30,14,9,1)';qm.beginPath();qm.ellipse(px,py,2,3.5,0,0,TAU);qm.fill()}
+    /* scales: everywhere more than ~75 degrees from the front, and the tops of the shoulders */
+    for(const[q,B]of[[qm,0],[qb,1]]){q.save();q.beginPath();const x0=(PI/2+1.3)/TAU*N,x1=(PI/2-1.3+TAU)/TAU*N;q.rect(x0,0,x1-x0,N);q.rect(0,0,(PI/2-1.3)/TAU*N,N);q.rect(0,0,N,(1-vOf(1.06))*N);q.clip();
+      cenScales(q,0,0,N,N,34,B?'#4a4a4a':'#27222c',B?'#f0f0f0':'#6a6176',B?'#000':'#0a080c');q.restore()}
+    const mk=(c,b)=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};return{map:mk(cm),bump:mk(cb)}})();
   const scale=cenTexMake((q,B)=>{q.fillStyle=B?'#555':'#1e1a22';q.fillRect(0,0,512,512);cenScales(q,0,0,512,512,46,B?'#4a4a4a':'#27222c',B?'#f0f0f0':'#6a6176',B?'#000':'#0a080c')},[2,1.4]);
   const horse=cenTexMake((q,B)=>{q.fillStyle=B?'#606060':'#1c1310';q.fillRect(0,0,512,512);/* V491 hide: soft mottling in colour; the scales only as faint relief */if(B)cenScales(q,0,0,512,512,26,'#5c5c5c','#7a7a7a','#4e4e4e');else for(let i=0;i<260;i++){q.fillStyle=`rgba(${rnd()<.5?'60,42,34':'8,5,4'},${.06+rnd()*.08})`;q.beginPath();q.ellipse(rnd()*512,rnd()*512,10+rnd()*40,6+rnd()*22,rnd()*3,0,TAU);q.fill()}
     /* pale streaks */q.strokeStyle=B?'#9a9a9a':'rgba(150,128,104,.5)';q.lineCap='round';for(let i=0;i<14;i++){const x=rnd()*512,y=rnd()*512;q.lineWidth=5+rnd()*7;q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(x+40,y+15+rnd()*20,x+90+rnd()*60,y+8);q.stroke()}},[1,1]);
