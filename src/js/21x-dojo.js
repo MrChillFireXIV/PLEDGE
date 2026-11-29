@@ -221,8 +221,10 @@ async function dojoBeltCine(done){const[x,z]=dojoAt(),y=terrH(x,z),[cx,cz]=dojoC
       let t=0;const T=.75;while(t<T){const k=t/T;msg.pup.y=y+14*(1-k*k);msg.pup.post=g=>{g.rotation.x=k*TAU*1.5;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.2,0,0);q.lR.rotation.set(-1.2,0,0);q.kL.rotation.set(1.8,0,0);q.kR.rotation.set(1.8,0,0)}};await c4Wt(.033);t+=.033}
       msg.pup.y=null;sfx('hit');msg.pup.post=g=>{g.position.y-=.35;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.1,0,.15);q.lR.rotation.set(-.3,0,-.15);q.kL.rotation.set(1.9,0,0);q.kR.rotation.set(1.3,0,0);q.aR.rotation.set(-.4,0,-.5)}};await c4Wt(.5);msg.pup.post=dojoKneel;s.pup.look=[ma,mz];C4.dan.look=[ma,mz]}
     c4Shot([x+1.2,y+1.5,z+3.6],[x+2.6,y+1,z+.2],.6);
+    /* V507 he turns to the messenger and stays turned to him through the news (the conversation box was turning him back to Danny) */
+    const faceMsg=g=>{if(msg)g.rotation.y=Math.atan2(msg.x-s.x,msg.z-s.z)};s.pup.post=faceMsg;
     await c8Lines([[msg||s,'Sensei. Forgive me. I ran the whole way.'],[s,'Breathe. Then speak.'],[msg||s,'It is Ren. He has gone rogue.'],
-      [msg||s,'He is taking out the other students, one by one. Not to win. To kill. Three are already gone.'],[s,'...Ren. My best.'],[msg||s,'He says he is waiting for you.']]);
+      [msg||s,'He is taking out the other students, one by one. Not to win. To kill. Three are already gone.'],[s,'Not Ren... He is my best student.'],[msg||s,'He says he is waiting for you.']]);s.pup.post=null;
     c4Shot([x+3,y+1.5,z+2.4],[x+.5,y+1.35,z],.6);s.pup.look=[P.x,P.z];C4.dan.look=[s.x,s.z];
     await c8Lines([[s,'Then the training stops today, Daniel-san. Not because of you. Because of him.'],[DANNY,'Today? What about the fire? You said tomorrow.'],[s,'I know what I said. Ren comes first. When this is over, I will teach you the rest. Stand still.']]);
     /* the belt */
