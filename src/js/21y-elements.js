@@ -80,9 +80,29 @@ function elLab(k){const i=ELK.indexOf(k);return `${ELN[k]}: break the three ${({
    hoof, a tuft at the fetlock), heavy fists with knuckles, a bearded, masked head with swept-back horns and long braids with bone beads, a red sash,
    and a long flowing tail. The rig (rear / legs up+kn / arms sh+el / T / head / tail) is unchanged, so every move still animates. */
 /* a loft of super-elliptic rings. axis 'y' rings {y,x,z,w,f,b} (half-width, front +z, back -z); axis 'z' rings {z,x,y,w,u,d} (half-width, up, down). u runs round, v along */
-function cenLoft(R,seg,axis,e){e=e||2.4;const pos=[],uv=[],ix=[],N=R.length;
-  for(let i=0;i<N;i++){const r=R[i];for(let k=0;k<=seg;k++){const a=k/seg*TAU,c=Math.cos(a),s=Math.sin(a),sx=Math.sign(c)*Math.pow(Math.abs(c),2/e),sy=Math.sign(s)*Math.pow(Math.abs(s),2/e);
-    if(axis==='z')pos.push((r.x||0)+sx*r.w,r.y+sy*(s>0?r.u:r.d),r.z);else pos.push((r.x||0)+sx*r.w,r.y,(r.z||0)+sy*(s>0?r.f:r.b));uv.push(k/seg,i/(N-1))}}
+/* V491 two extras: n resamples the rings smoothly (Catmull-Rom) so bulges have enough rows; disp(a,h) pushes the surface out (+) or in (-) at angle a
+   round the ring (a=PI/2 is the front +z for 'y', the top +y for 'z') and height/length h: that is where the muscle mass comes from */
+function cenRings(R,n){if(!n||n<=R.length)return R;const out=[],K=Object.keys(R[0]);for(let j=0;j<n;j++){const f=j/(n-1)*(R.length-1),i=Math.min(R.length-2,Math.floor(f)),t=f-i,r0=R[Math.max(0,i-1)],r1=R[i],r2=R[i+1],r3=R[Math.min(R.length-1,i+2)],o={};
+    for(const k of K){const p0=r0[k]||0,p1=r1[k]||0,p2=r2[k]||0,p3=r3[k]||0;o[k]=.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t)}out.push(o)}return out}
+/* muscle maps: gaussian bulges by angle round the body and height along it */
+const cenG=(a,h,ca,ch,sa,sh)=>{let da=a-ca;while(da>PI)da-=TAU;while(da<-PI)da+=TAU;return Math.exp(-(da*da/(sa*sa)+(h-ch)*(h-ch)/(sh*sh)))};
+const CENMUS={
+ torso:(a,h)=>{const F=PI/2,B=-PI/2;let d=0;
+   for(const s of[-1,1]){d+=.075*cenG(a,h,F+s*.4,.8,.33,h<.8?.09:.15);/* pecs, a sharp lower edge */for(const y of[.53,.35,.17])d+=.034*cenG(a,h,F+s*.13,y,.085,.065);/* the six-pack */
+     d+=.032*cenG(a,h,F+s*.78,.22,.25,.2);/* obliques */for(const y of[.48,.58,.68])d+=.014*cenG(a,h,F+s*.63,y,.07,.03);/* serratus */
+     d+=.065*cenG(a,h,F+s*1.45,.66,.36,.26);/* lats */d+=.04*cenG(a,h,B+s*.5,.86,.3,.16);/* shoulder blades */d+=.032*cenG(a,h,B+s*.17,.32,.11,.3);/* spinal erectors */
+     d+=.05*cenG(a,h,B+s*.75,1.14,.55,.1);/* traps */}
+   d-=.016*cenG(a,h,F,.36,.04,.32);/* the line down the abs */d-=.02*cenG(a,h,B,.5,.06,.6);/* the spine */d+=.03*cenG(a,h,B,1.15,.5,.09);return d},
+ upper:(a,h)=>.05*cenG(a,h,PI/2,-.36,.55,.15)+.04*cenG(a,h,-PI/2,-.3,.6,.18)+.015*cenG(a,h,0,-.2,.4,.2),
+ fore:(a,h)=>.035*cenG(a,h,PI/2+.5,-.16,.6,.12)+.02*cenG(a,h,-PI/2,-.2,.6,.15),
+ horse:(a,z)=>{let d=0;const K=1.7;const U=PI/2,D=-PI/2;for(const s of[0,PI]){d+=.09*cenG(a,z,s+(s?-.35:.35),.42,.5,.28);/* shoulders */d+=.11*cenG(a,z,s+(s?-.5:.5),-1.35,.55,.3);/* haunches */
+     d+=.05*cenG(a,z,s+(s?.3:-.3),-1.55,.5,.18);/* the back of the thigh */for(let r=0;r<5;r++)d+=.012*cenG(a,z,s+(s?.4:-.4),-.75+r*.17,.4,.05);/* ribs */}
+   d+=.06*cenG(a,z,D+.45,.82,.35,.15)+.06*cenG(a,z,D-.45,.82,.35,.15);/* the chest */d-=.025*cenG(a,z,U,-.4,.12,1.2);/* the spine */d-=.03*cenG(a,z,U,-1.5,.1,.25);/* the crease between the haunches */return d*K},
+ legF:(a,h)=>.045*cenG(a,h,PI/2,-.2,.7,.22)+.025*cenG(a,h,PI/2+1.6,-.25,.5,.2),
+ legB:(a,h)=>.06*cenG(a,h,-PI/2,-.05,.8,.25)+.04*cenG(a,h,PI/2,.0,.6,.2)};
+function cenLoft(R,seg,axis,e,disp,n){e=e||2.4;R=cenRings(R,n);const pos=[],uv=[],ix=[],N=R.length;
+  for(let i=0;i<N;i++){const r=R[i];for(let k=0;k<=seg;k++){const a=k/seg*TAU,c=Math.cos(a),s=Math.sin(a),sx=Math.sign(c)*Math.pow(Math.abs(c),2/e),sy=Math.sign(s)*Math.pow(Math.abs(s),2/e),d=disp?disp(a,axis==='z'?r.z:r.y):0;
+    if(axis==='z')pos.push((r.x||0)+sx*r.w+c*d,r.y+sy*(s>0?r.u:r.d)+s*d,r.z);else pos.push((r.x||0)+sx*r.w+c*d,r.y,(r.z||0)+sy*(s>0?r.f:r.b)+s*d);uv.push(k/seg,i/(N-1))}}
   for(let i=0;i<N-1;i++)for(let k=0;k<seg;k++){const a=i*(seg+1)+k,b=a+seg+1;if(axis==='z')ix.push(a,a+1,b,b,a+1,b+1);else ix.push(a,b,a+1,b,b+1,a+1)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g}
 /* painted skins, made once: each is a colour map plus a matching relief map */
@@ -97,11 +117,11 @@ function cenTex(){if(CENTX)return CENTX;
     /* the six-pack, the line down the middle and the obliques */for(let r=0;r<3;r++)for(const cx of[106,150]){const y=240+r*62,g=q.createRadialGradient(cx,y+24,4,cx,y+24,40);g.addColorStop(0,lt);g.addColorStop(1,base);q.fillStyle=g;q.beginPath();q.roundRect?q.roundRect(cx-22,y,44,52,14):q.rect(cx-22,y,44,52);q.fill();q.lineWidth=4;q.stroke()}
     q.lineWidth=5;q.beginPath();q.moveTo(128,190);q.lineTo(128,440);q.stroke();for(const s of[-1,1]){q.beginPath();q.moveTo(128+s*62,230);q.quadraticCurveTo(128+s*80,340,128+s*52,460);q.stroke()}},null);
   const scale=cenTexMake((q,B)=>{q.fillStyle=B?'#555':'#1e1a22';q.fillRect(0,0,512,512);cenScales(q,0,0,512,512,46,B?'#4a4a4a':'#27222c',B?'#f0f0f0':'#6a6176',B?'#000':'#0a080c')},[2,1.4]);
-  const horse=cenTexMake((q,B)=>{q.fillStyle=B?'#606060':'#1a120f';q.fillRect(0,0,512,512);cenScales(q,0,0,512,512,22,B?'#5e5e5e':'#1a120f',B?'#9a9a9a':'#221814',B?'#4a4a4a':'#120b09');/* faint: a hide, not chainmail */
+  const horse=cenTexMake((q,B)=>{q.fillStyle=B?'#606060':'#1c1310';q.fillRect(0,0,512,512);/* V491 hide: soft mottling in colour; the scales only as faint relief */if(B)cenScales(q,0,0,512,512,26,'#5c5c5c','#7a7a7a','#4e4e4e');else for(let i=0;i<260;i++){q.fillStyle=`rgba(${rnd()<.5?'60,42,34':'8,5,4'},${.06+rnd()*.08})`;q.beginPath();q.ellipse(rnd()*512,rnd()*512,10+rnd()*40,6+rnd()*22,rnd()*3,0,TAU);q.fill()}
     /* pale streaks */q.strokeStyle=B?'#9a9a9a':'rgba(150,128,104,.5)';q.lineCap='round';for(let i=0;i<14;i++){const x=rnd()*512,y=rnd()*512;q.lineWidth=5+rnd()*7;q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(x+40,y+15+rnd()*20,x+90+rnd()*60,y+8);q.stroke()}},[1,1]);
-  const leg=cenTexMake((q,B)=>{q.fillStyle=B?'#606060':'#1a120f';q.fillRect(0,0,512,512);cenScales(q,0,0,512,512,18,B?'#5e5e5e':'#1a120f',B?'#9a9a9a':'#221814',B?'#4a4a4a':'#120b09');q.fillStyle=B?'#8a8a8a':'rgba(150,128,104,.5)';for(const y of[150,330])q.fillRect(0,y,512,14)},[2,1]);
+  const leg=cenTexMake((q,B)=>{q.fillStyle=B?'#606060':'#1c1310';q.fillRect(0,0,512,512);if(B)cenScales(q,0,0,512,512,20,'#5c5c5c','#7a7a7a','#4e4e4e');else for(let i=0;i<200;i++){q.fillStyle=`rgba(${rnd()<.5?'60,42,34':'8,5,4'},${.06+rnd()*.08})`;q.beginPath();q.ellipse(rnd()*512,rnd()*512,8+rnd()*30,5+rnd()*16,rnd()*3,0,TAU);q.fill()}q.fillStyle=B?'#8a8a8a':'rgba(150,128,104,.5)';for(const y of[150,330])q.fillRect(0,y,512,14)},[2,1]);
   const M=(t,o)=>new THREE.MeshStandardMaterial(Object.assign({map:t.map,bumpMap:t.bump,bumpScale:.035,roughness:.72,metalness:.04},o||{}));
-  return CENTX={torso:M(torso),scale:M(scale,{bumpScale:.05}),horse:M(horse),leg:M(leg),skin:new THREE.MeshStandardMaterial({color:0x5a3221,roughness:.65}),hoof:new THREE.MeshStandardMaterial({color:0x14100e,roughness:.35,metalness:.15}),
+  return CENTX={torso:M(torso,{bumpScale:.05}),scale:M(scale,{bumpScale:.05}),horse:M(horse,{roughness:.55,bumpScale:.025}),leg:M(leg,{roughness:.55,bumpScale:.025}),skin:new THREE.MeshStandardMaterial({color:0x5a3221,roughness:.65}),hoof:new THREE.MeshStandardMaterial({color:0x14100e,roughness:.35,metalness:.15}),
     hair:new THREE.MeshStandardMaterial({color:0x0d0b0b,roughness:.55}),cloth:new THREE.MeshStandardMaterial({color:0x0e0e11,roughness:.95}),sash:new THREE.MeshStandardMaterial({color:0x8a1018,roughness:.8}),bone:new THREE.MeshStandardMaterial({color:0xd8ccb0,roughness:.5}),
     horn:new THREE.MeshStandardMaterial({color:0xc9b48e,roughness:.45}),eye:new THREE.MeshBasicMaterial({color:0xff3a1a})}}
 /* V488 the centaur's face: a sphere shaped point by point. off pushes the surface out (hair, beard); the theta/phi range picks a patch (the scalp,
@@ -148,10 +168,10 @@ function cenEye(head,s,X){const E=cenEyeTex(),g=new THREE.Group(),R=.028;g.posit
 function cenBuild(){const X=cenTex(),root=new THREE.Group(),rear=new THREE.Group(),m=new THREE.Group();root.add(rear);rear.position.z=-1.25;m.position.z=1.25;rear.add(m);
   const add=(p,geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x||0,y||0,z||0);o.castShadow=true;p.add(o);return o};
   /* the horse: rump, flank, belly, deep chest */
-  add(m,cenLoft([{z:-1.8,y:1.66,w:0.049,u:0.046,d:0.046},{z:-1.74,y:1.66,w:0.366,u:0.322,d:0.345},{z:-1.6,y:1.68,w:0.610,u:0.506,d:0.529},{z:-1.35,y:1.68,w:0.732,u:0.575,d:0.598},{z:-1.05,y:1.65,w:0.708,u:0.529,d:0.644},{z:-.65,y:1.6,w:0.671,u:0.483,d:0.690},{z:-.2,y:1.58,w:0.683,u:0.483,d:0.713},{z:.2,y:1.6,w:0.708,u:0.517,d:0.713},{z:.5,y:1.66,w:0.695,u:0.598,d:0.690},{z:.75,y:1.74,w:0.610,u:0.575,d:0.598},{z:.9,y:1.82,w:0.366,u:0.345,d:0.368},{z:.95,y:1.84,w:0.049,u:0.046,d:0.046}],28,'z'),X.horse);
+  add(m,cenLoft([{z:-1.8,y:1.66,w:0.049,u:0.046,d:0.046},{z:-1.74,y:1.66,w:0.366,u:0.322,d:0.345},{z:-1.6,y:1.68,w:0.610,u:0.506,d:0.529},{z:-1.35,y:1.68,w:0.732,u:0.575,d:0.598},{z:-1.05,y:1.65,w:0.708,u:0.529,d:0.644},{z:-.65,y:1.6,w:0.671,u:0.483,d:0.690},{z:-.2,y:1.58,w:0.683,u:0.483,d:0.713},{z:.2,y:1.6,w:0.708,u:0.517,d:0.713},{z:.5,y:1.66,w:0.695,u:0.598,d:0.690},{z:.75,y:1.74,w:0.610,u:0.575,d:0.598},{z:.9,y:1.82,w:0.366,u:0.345,d:0.368},{z:.95,y:1.84,w:0.049,u:0.046,d:0.046}],56,'z',2.4,CENMUS.horse,40),X.horse);
   /* legs: front = forearm then knee, cannon, fetlock, pastern, hoof; back = gaskin then hock */
   const legs=[];for(const[x,z,fr]of[[-.4,.52,1],[.4,.52,1],[-.44,-1.3,0],[.44,-1.3,0]]){const up=new THREE.Group();up.position.set(x,1.5,z);m.add(up);
-    add(up,cenLoft(fr?[{y:-.8,w:0.111,f:0.117,b:0.117},{y:-.62,w:0.130,f:0.143,b:0.130},{y:-.38,w:0.182,f:0.221,b:0.182},{y:-.12,w:0.247,f:0.286,b:0.260},{y:.12,w:0.299,f:0.325,b:0.312},{y:.25,w:0.234,f:0.260,b:0.260}]:[{y:-.8,w:0.117,f:0.104,b:0.169},{y:-.62,w:0.143,f:0.130,b:0.195},{y:-.4,w:0.195,f:0.195,b:0.260},{y:-.12,w:0.299,f:0.312,b:0.377},{y:.12,w:0.351,f:0.390,b:0.429},{y:.25,w:0.260,f:0.312,b:0.338}],16,'y'),X.leg);
+    add(up,cenLoft(fr?[{y:-.8,w:0.111,f:0.117,b:0.117},{y:-.62,w:0.130,f:0.143,b:0.130},{y:-.38,w:0.182,f:0.221,b:0.182},{y:-.12,w:0.247,f:0.286,b:0.260},{y:.12,w:0.299,f:0.325,b:0.312},{y:.25,w:0.234,f:0.260,b:0.260}]:[{y:-.8,w:0.117,f:0.104,b:0.169},{y:-.62,w:0.143,f:0.130,b:0.195},{y:-.4,w:0.195,f:0.195,b:0.260},{y:-.12,w:0.299,f:0.312,b:0.377},{y:.12,w:0.351,f:0.390,b:0.429},{y:.25,w:0.260,f:0.312,b:0.338}],24,'y',2.4,fr?CENMUS.legF:CENMUS.legB,16),X.leg);
     const kn=new THREE.Group();kn.position.y=-.78;up.add(kn);add(kn,new THREE.SphereGeometry(.1,10,8),X.leg,0,0,0).scale.set(1,1.1,1.05);
     add(kn,cenLoft([{y:-.6,w:0.098,f:0.104,b:0.098},{y:-.52,w:0.111,f:0.111,b:0.130},{y:-.44,w:0.098,f:0.091,b:0.111},{y:-.25,w:0.085,f:0.085,b:0.091},{y:-.05,w:0.098,f:0.098,b:0.104},{y:.02,w:0.104,f:0.104,b:0.104}],14,'y'),X.leg);
     const pas=add(kn,cenLoft([{y:-.72,w:.15,f:.17,b:.12},{y:-.66,w:.14,f:.155,b:.11},{y:-.6,w:.11,f:.12,b:.09},{y:-.59,w:.08,f:.085,b:.075}],14,'y'),X.hoof);pas.position.z=.03;
@@ -161,7 +181,7 @@ function cenBuild(){const X=cenTex(),root=new THREE.Group(),rear=new THREE.Group
   for(let i=0;i<14;i++){const a=(rnd()-.5)*.5,pts=[new THREE.Vector3(0,0,0),new THREE.Vector3(a*.4,-.2,-.35),new THREE.Vector3(a*.7,-.7,-.55-rnd()*.15),new THREE.Vector3(a,-1.3-rnd()*.3,-.45-rnd()*.3)];add(tail,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),12,.035+rnd()*.02,5,false),X.hair)}
   /* the man on top: a V-shaped torso rising out of the horse's chest */
   const T=new THREE.Group();T.position.set(0,2.08,.72);T.scale.setScalar(.84);m.add(T);
-  add(T,cenLoft([{y:-.45,w:.5,f:.42,b:.42},{y:-.15,w:.5,f:.37,b:.37},{y:.1,w:.52,f:.36,b:.35},{y:.35,w:.58,f:.39,b:.36},{y:.6,w:.7,f:.45,b:.41},{y:.84,w:.78,f:.49,b:.43},{y:1.02,w:.8,f:.42,b:.43},{y:1.14,w:.6,f:.32,b:.38},{y:1.24,w:.3,f:.22,b:.25},{y:1.38,w:.21,f:.2,b:.2},{y:1.46,w:.2,f:.19,b:.19}],32,'y'),X.torso);
+  add(T,cenLoft([{y:-.45,w:.5,f:.42,b:.42},{y:-.15,w:.5,f:.37,b:.37},{y:.1,w:.52,f:.36,b:.35},{y:.35,w:.58,f:.39,b:.36},{y:.6,w:.7,f:.45,b:.41},{y:.84,w:.78,f:.49,b:.43},{y:1.02,w:.8,f:.42,b:.43},{y:1.14,w:.6,f:.32,b:.38},{y:1.24,w:.3,f:.22,b:.25},{y:1.38,w:.21,f:.2,b:.2},{y:1.46,w:.2,f:.19,b:.19}],72,'y',2.4,CENMUS.torso,48),X.torso);
   const sash=add(T,new THREE.TorusGeometry(.53,.07,8,28),X.sash,0,-.08,0);sash.rotation.x=PI/2;sash.scale.set(1,.76,1);for(const[x,l]of[[.18,.5],[.28,.42]]){const s=add(T,new THREE.BoxGeometry(.11,l,.02),X.sash,x,-.1-l/2,.42);s.rotation.x=-.12}
   for(const s of[-1,1])add(T,new THREE.SphereGeometry(.3,16,12),X.scale,s*.72,1.02,0).scale.set(.95,1,1.05);
   /* V488 the head, sculpted (user: "a better face, it still looks blocky"): one surface pushed and pulled into a face (jaw and chin, cheekbones, brow
@@ -182,9 +202,9 @@ function cenBuild(){const X=cenTex(),root=new THREE.Group(),rear=new THREE.Group
     const cv=new THREE.CatmullRomCurve3(pts);add(head,new THREE.TubeGeometry(cv,30,.028,6,false),X.hair);const e=cv.getPoint(.93);add(head,new THREE.CylinderGeometry(.038,.038,.05,8),X.bone,e.x,e.y,e.z)}
   /* arms: a big deltoid, biceps, forearms, heavy fists with knuckles; scaled like the shoulders */
   const arms=[];for(const s of[-1,1]){const sh=new THREE.Group();sh.position.set(s*.76,1.0,0);T.add(sh);
-    add(sh,cenLoft([{y:-.74,w:.12,f:.12,b:.12},{y:-.55,w:.15,f:.18,b:.15},{y:-.34,w:.16,f:.21,b:.16},{y:-.12,w:.17,f:.17,b:.17},{y:.06,w:.15,f:.15,b:.15}],16,'y'),X.scale);
+    add(sh,cenLoft([{y:-.74,w:.12,f:.12,b:.12},{y:-.55,w:.15,f:.18,b:.15},{y:-.34,w:.16,f:.21,b:.16},{y:-.12,w:.17,f:.17,b:.17},{y:.06,w:.15,f:.15,b:.15}],32,'y',2.4,CENMUS.upper,18),X.scale);
     const el=new THREE.Group();el.position.y=-.72;sh.add(el);add(el,new THREE.SphereGeometry(.12,10,8),X.scale);
-    add(el,cenLoft([{y:-.62,w:.09,f:.08,b:.08},{y:-.48,w:.11,f:.1,b:.1},{y:-.24,w:.15,f:.15,b:.13},{y:-.04,w:.13,f:.13,b:.12},{y:.04,w:.11,f:.11,b:.11}],16,'y'),X.scale);
+    add(el,cenLoft([{y:-.62,w:.09,f:.08,b:.08},{y:-.48,w:.11,f:.1,b:.1},{y:-.24,w:.15,f:.15,b:.13},{y:-.04,w:.13,f:.13,b:.12},{y:.04,w:.11,f:.11,b:.11}],32,'y',2.4,CENMUS.fore,16),X.scale);
     const fist=add(el,new THREE.SphereGeometry(.15,14,10),X.skin,0,-.72,.01);fist.scale.set(.95,1.1,.85);for(let k=0;k<4;k++)add(el,new THREE.SphereGeometry(.04,8,6),X.skin,(k-1.5)*.055,-.8,.11);sh.rotation.z=s*.22;arms.push({sh,el,s})}
   root.traverse(o=>{o.userData.noMerge=1});root.scale.setScalar(1.5);return{root,rear,legs,tail,T,head,arms}}
 
