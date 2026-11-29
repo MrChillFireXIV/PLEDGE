@@ -91,7 +91,7 @@ async function dojoIntro(done){const[cx,cz]=dojoCamp(),cy=terrH(cx,cz),[x,z]=doj
     c4Shot([cx+3.4,cy+1.7,cz+2.4],[s.x,cy+1.4,s.z]);
     await c8Lines([[s,'You are the boy from the Hughes footage. Daniel.'],[DANNY,'It\'s Danny.'],[s,'No. I shall call you Daniel-san.'],[DANNY,'…We won that, you know.'],[s,'You survived that. I watched it four times. You throw a punch like you are trying to get rid of your own arm.'],[DANNY,'…Who are you?'],
       [s,'Bei Ye Pong. Thirty-one years I mopped that building. Fifth-degree black belt for twenty-nine of them. Nobody ever asks the custodian.'],
-      [s,'The war is over and you are still walking around with your fists closed. That is how the next one starts. Open your hand, Daniel-san.'],async()=>{SCENE=null;await dojoMove('D','palmD');await c4Wt(.2)},[DANNY,'Like this?'],[s,'Worse than I thought. Good. Then there is plenty to do.'],
+      [s,'The war is over and you are still walking around with your fists closed. That is how the next one starts. Open your hand, Daniel-san.'],[DANNY,'Like this?'],/* V506 'Like this?' is the reply button, then he shows it */async()=>{SCENE=null;await dojoMove('D','palmD');await c4Wt(.2)},[s,'Worse than I thought. Good. Then there is plenty to do.'],
       [DANNY,'So we train here? On the plaza?'],[s,'Here there are leaf blowers and people with opinions. Not here. Up.'],[DANNY,'Up where?'],[s,'Let us take a walk, Daniel-san.']]);
     /* the mountain: stone pillars standing in a sea of cloud */
     /* V480 the title goes up the moment the mountain is first on screen (big() without 'now' queued it until the cutscene ended) */await c4Fade(async()=>{big('THE MOUNTAIN',4200,1);S.dojoUp=1;mtnGroup(1);dojoYard(1);dojoTrail(0);
