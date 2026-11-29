@@ -13,7 +13,7 @@ function elAny(){return ELK.some(elHas)}
 /* when the element buttons are on screen: in the quest once one is learned, and afterwards in any fight */
 function elShow(){if(mode!=='play'||!elAny()||P.inside||P.bike)return false;if(AM&&AM.m.id==='dojo2')return true;if(!S.elemAll)return false;if(mtnNear())return true;return NP.some(n=>(n.aggro||n.foe)&&!n.down&&!n.hidden&&n.dp<25)}
 function elHud(){let e=$('elhud');const on=elShow();if(!on){if(e)e.hidden=true;return}
-  if(!e){e=document.createElement('div');e.id='elhud';e.style.cssText='position:fixed;left:12px;top:33%;z-index:33;display:grid;grid-template-columns:repeat(2,auto);gap:6px;pointer-events:auto'/* left, between the quest box and the cash panel: the right side has the map, the pouch and the hotbar */;document.body.appendChild(e);
+  if(!e){e=document.createElement('div');e.id='elhud';e.style.cssText='position:fixed;left:12px;bottom:36%;z-index:33;display:grid;grid-template-columns:repeat(2,auto);gap:6px;pointer-events:auto'/* left, between the quest box and the cash panel: the right side has the map, the pouch and the hotbar */;document.body.appendChild(e);
     ELK.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.id='elb_'+k;b.style.cssText=`position:relative;overflow:hidden;width:74px;padding:7px 0;border-radius:10px;border:2px solid ${ELCOL[k]};background:rgba(14,16,24,.85);color:#f6efe0;font:800 12px Archivo,Arial,sans-serif;letter-spacing:.06em;touch-action:manipulation;cursor:pointer`;
       b.innerHTML=`<span style="position:relative;z-index:1">${i+1} ${ELN[k]}</span><i style="position:absolute;left:0;bottom:0;height:100%;width:0;background:${ELCOL[k]}55"></i>`;b.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();elCast(k)};e.appendChild(b)})}
   e.hidden=false;for(const k of ELK){const b=$('elb_'+k);if(!b)continue;b.style.display=elHas(k)?'':'none';const f=b.querySelector('i');if(f)f.style.width=Math.round(100*Math.max(0,EL.cd[k])/ELCD[k])+'%'}}
@@ -91,6 +91,11 @@ function elTgHit(t,k){if(t.k!==k){try{dmgNum(t.x,2,t.z,'needs '+ELN[t.k],'#e2b64
   else if(k==='air'){const l=g.children.find(c=>c.userData.lan);if(l){g.remove(l);l.position.set(t.x,y+2.2,t.z);dbAdd(l);const v=[(rnd()-.5)*3,5,(rnd()-.5)*3];dbFx(l,(f,dt)=>{l.position.x+=v[0]*dt;l.position.y+=v[1]*dt;l.position.z+=v[2]*dt;l.rotation.z+=dt*6;return f.t>2.2})}}
   else{dbRubble(new THREE.Vector3(t.x,y+.6,t.z),1.4);g.parent&&g.parent.remove(g)}
   if(!EL.tg.some(q=>q.k===k))try{dmgNum(t.x,2.4,t.z,'ALL DOWN','#ffe9a8')}catch(e){}}
+/* V511 the controls for an element, on screen from the moment it is learned until its three targets are down */
+function el2Controls(k){let e=$('elctl');if(!k){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='elctl';e.style.cssText='position:fixed;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:6;pointer-events:none;max-width:min(760px,94vw);box-sizing:border-box;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;background:linear-gradient(#21140cee,#0b0705ee);border:1px solid #c9a24a;box-shadow:0 0 18px rgba(176,32,42,.4),0 6px 18px #000;color:#fff4e0;font:600 14px Archivo,Arial,sans-serif';document.body.appendChild(e)}
+  const i=ELK.indexOf(k),kb=t=>`<span style="display:inline-block;min-width:22px;padding:2px 7px;margin-right:8px;border:1px solid #e2b64c;border-radius:4px;background:#1a0f08;color:#ffe9a8;font:800 12px Archivo,Arial;text-align:center">${t}</span>`,row=(a,b)=>`<div style="display:flex;align-items:center;white-space:nowrap">${a}<span>${b}</span></div>`;
+  e.innerHTML=`<div style="font-family:var(--fd,Georgia,serif);font-size:20px;letter-spacing:.1em;color:${ELCOL[k]};text-shadow:0 2px 6px #000">${ELN[k]}</div>`+
+    row(kb('F'),'elemental mode')+row(kb(['LEFT CLICK','RIGHT CLICK','MOUSE 4','MOUSE 5'][i]),'cast '+ELN[k].toLowerCase())+row(kb(i+1),'also casts it')+row(kb('TAP'),ELN[k]+' button')+`<div style="font:500 12px Archivo,Arial;color:#d9c7a8">aim with the crosshair</div>`;e.fitT=0;try{dojoBarFit(e)}catch(x){}e.style.bottom='2.5%'}
 function elTgClear(){for(const t of EL.tg)t.g.parent&&t.g.parent.remove(t.g);EL.tg=[];EL.lesson=null}
 function elLab(k){const i=ELK.indexOf(k);return `${ELN[k]}: F for elemental mode, then ${['left click','right click','mouse button 4','mouse button 5'][i]} (or tap ${ELN[k]}) · break the three ${({fire:'training dummies (burn them)',water:'braziers (put them out)',air:'paper lanterns (blow them away)',earth:'stone blocks'})[k]}`}
 
@@ -350,7 +355,7 @@ async function el2Demo(k,done){const[x,z]=dojoAt(),y=terrH(x,z);await c6Cine(asy
     await c8Lines([[s,EL2SAY[k][0][0]]]);
     s.pup.post=g=>{const q=g.P;if(q&&q.aR){q.aR.rotation.set(-1.5,0,-.1);q.aL.rotation.set(-1.5,0,.1);q.eR.rotation.set(0,0,0);q.eL.rotation.set(0,0,0)}};
     ({fire:elFire,water:elWater,air:elAir,earth:elEarth})[k]({x:s.x,z:s.z,y,a,tx,tz},0);await c4Wt(1.4);s.pup.post=null;
-    S.elem=S.elem||{};S.elem[k]=1;sfx('lvl');big(ELN[k]+' · key '+(ELK.indexOf(k)+1),1800,1);C4.dan.post=g=>{const q=g.P;if(q&&q.aR){q.aR.rotation.set(-1.4,0,-.2);q.aL.rotation.set(-1.4,0,.2)}};
+    S.elem=S.elem||{};S.elem[k]=1;sfx('lvl');el2Controls(k);big(ELN[k]+' LEARNED',1800,1);C4.dan.post=g=>{const q=g.P;if(q&&q.aR){q.aR.rotation.set(-1.4,0,-.2);q.aL.rotation.set(-1.4,0,.2)}};
     for(let i=0;i<14;i++){const h=new THREE.Vector3();try{PM.P.hR.getWorldPosition(h)}catch(e){h.set(P.x,y+1.2,P.z)}if(k==='fire')dbFlame(h.x,h.y,h.z,.5);else dbPart(h.x,h.y,h.z,{col:parseInt(ELCOL[k].slice(1),16),norm:1,op:.8,s:.18,life:.6,v:[(rnd()-.5),1.2,(rnd()-.5)]});await c4Wt(.07)}C4.dan.post=null;
     await c8Lines([[DANNY,EL2SAY[k][1][0]],[s,'Three targets. Go.']])},done,{after:()=>{dojoPup(0)}})}
 /* Ren comes, and becomes the beast */
@@ -369,8 +374,7 @@ async function el2RenCine(done){const[x,z]=dojoAt(),y=terrH(x,z);let r=null;awai
     c4Off('ren');r=null;const c=cenMake(x,z+5.5);c.a=Math.atan2(P.x-c.x,P.z-c.z);/* V509 facing Danny (the mirrored scene left him facing away) */cenPose(c,0);c.b.root.scale.setScalar(.2);sfx('bust');try{shake(.7)}catch(e){}
     for(let t=0;t<1.4;t+=.033){c.b.root.scale.setScalar(.2+1.3*Math.min(1,t/1.2));for(let j=0;j<2;j++)dbPart(x+(rnd()-.5)*3,y+rnd()*4,z+5.5+(rnd()-.5)*3,{col:0x1a1418,norm:1,op:.6,s:1.2,life:1.2,v:[(rnd()-.5)*3,1,(rnd()-.5)*3],grow:2});cenPose(c,.033);await c4Wt(.033)}
     c1Sub(null);c4Shot([x-.5,y+2.4,z-6],[x,y+4,z+5.5],.6);/* he rears and lifts the axe over his head */for(let t=0;t<1.2;t+=.033){const q=Math.sin(Math.min(1,t/1.2)*PI);c.b.rear.rotation.x=-.7*q;c.axT={p:.1,t:-.55+2.6*q};cenPose(c,.033);await c4Wt(.033)}c.b.rear.rotation.x=0;try{shake(.5)}catch(e){}
-    bossCard({kicker:'FIRST STUDENT OF THE OPEN HAND',name:'REN',epithet:'THE BEAST OF THE OPEN HAND',line:'FISTS PASS THROUGH HIM · ONLY THE ELEMENTS HURT'});await c4Wt(2.4);
-    await c8Lines([[s,'Daniel-san! Your fists are nothing to that. Only the elements!'],[DANNY,'Yeah. I got that from the horse part.']])},done,{after:()=>{c4Off('ren');const s=dojoPup(0);if(s){s.x=x+7;s.z=z-3;DOJO.hide=0}}})}
+    bossCard({kicker:'FIRST STUDENT OF THE OPEN HAND',name:'REN',epithet:'THE BEAST OF THE OPEN HAND',line:'FISTS PASS THROUGH HIM · ONLY THE ELEMENTS HURT'});/* V511 the card comes up and the fight starts under it */},done,{after:()=>{c4Off('ren');const s=dojoPup(0);if(s){s.x=x+7;s.z=z-3;DOJO.hide=0}}})}
 function el2Title(a,b){bossCard({name:a,epithet:b,ms:2800})}
 /* the fusion: all four elements from both of them, one beam, a portal behind him, and purgatory */
 async function el2Fusion(done){const[x,z]=dojoAt(),y=terrH(x,z),c=EL.cen;await c6Cine(async()=>{dojoBossBar(0);if(c){c.x=x;c.z=z+6}/* V498 the beast kneels at the front of the deck */const cx=c?c.x:x,czz=c?c.z:z+6;if(c){c.fight=2;c.mv=null;c.st=0;c.b.rear.rotation.x=.3;c.b.T.rotation.set(.35,0,0);c.axT={p:.4,t:-1.1};cenPose(c,.1);c.a=Math.atan2(x-cx,z-2-czz)}
@@ -396,10 +400,10 @@ async function el2Fusion(done){const[x,z]=dojoAt(),y=terrH(x,z),c=EL.cen;await c
     await c8Lines([[DANNY,'Did we just send a guy to purgatory?'],[s,'We sent him where he was already going. We only held the door.'],[s,'That was the open hand, all the way. Fire, water, air, earth. They are yours now.'],[s,'Use them only when you have to, Daniel-san. And never on a test you did not study for.'],[DANNY,'No promises on that last one.']])},done,{after:()=>{cenOff();dojoPup(0);dojoBossBar(0)}})}
 const EL2M=[{id:'dojo2',ch:7,side:1,name:'Side: The Open Hand, Part 2',at:DOJO_AT,pre:['c7vincent','dojo'],steps:()=>{const[x,z]=dojoAt(),goal=()=>!mtnNear()?[DOJO_AT[0],DOJO_AT[1]-1]:null;/* on the mountain: no beacon (it stood on Danny) */return[
    {t:'cine',run:el2Intro},
-   ...ELK.flatMap(k=>[{t:'cine',run:d=>el2Demo(k,d)},{t:'cond',lab:()=>elLab(k),ok:()=>EL.lesson===k&&!EL.tg.some(t=>t.k===k),start:()=>elTargets(k),goal}]),
+   ...ELK.flatMap(k=>[{t:'cine',run:d=>el2Demo(k,d)},{t:'cond',lab:()=>elLab(k),ok:()=>{const d=EL.lesson===k&&!EL.tg.some(t=>t.k===k);if(d)el2Controls(null);return d},start:()=>{elTargets(k);el2Controls(k)},goal}]),
    {t:'cine',run:el2RenCine},
    {t:'cond',cenF:1,lab:()=>'Defeat Ren with the elements · 1 fire · 2 water · 3 air · 4 earth',ok:()=>!!(EL.cen&&EL.cen.hp<=0),start:()=>{S.elem={fire:1,water:1,air:1,earth:1};/* never an unwinnable fight */const c=EL.cen||cenMake(x,z+5.5);c.a=Math.atan2(P.x-c.x,P.z-c.z);c.fight=1;c.cd=2},goal},
    {t:'cine',run:el2Fusion}]},
-  fin:()=>{S.elemAll=1;elTgClear();cenOff();dojoBossBar(0);rep('athletes',10);big('SIDE STORY COMPLETE',1800);toast('The four elements are yours in every fight: 1 fire, 2 water, 3 air, 4 earth (or the element buttons).',8000);try{saveGame()}catch(e){}},
-  reset:()=>{elTgClear();cenOff();dojoBossBar(0);if(DOJO.n&&DOJO.n.pup)dojoPup(0)}}];
+  fin:()=>{el2Controls(null);S.elemAll=1;elTgClear();cenOff();dojoBossBar(0);rep('athletes',10);big('SIDE STORY COMPLETE',1800);toast('The four elements are yours in every fight: 1 fire, 2 water, 3 air, 4 earth (or the element buttons).',8000);try{saveGame()}catch(e){}},
+  reset:()=>{el2Controls(null);elTgClear();cenOff();dojoBossBar(0);if(DOJO.n&&DOJO.n.pup)dojoPup(0)}}];
 M.push(...EL2M);
