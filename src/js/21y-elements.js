@@ -54,9 +54,12 @@ function elEarth(o,pl){const sx=Math.sin(o.a),cz=Math.cos(o.a),g=new THREE.Group
   dbFx(g,(f,dt)=>{for(const c of g.children){const u=c.userData,k=Math.max(0,Math.min(1,(f.t-u.t0)/.1)),dn=f.t>1.5?Math.min(1,(f.t-1.5)*2.5):0;if(k>0&&!u.up){u.up=1;dbRubble(new THREE.Vector3(u.x,u.y0+.1,u.z),.45);if(pl)elHit(u.x,u.z,.9,40,'earth',seen,0)}c.position.y=u.y0-u.h/2+u.h*(k*(1-dn))-.1}return f.t>2})}
 
 /* --- lesson targets: straw bales for fire, lit braziers for water, paper lanterns for air, stone blocks for earth --- */
-function elTargets(k){elTgClear();const[x,z]=dojoAt();EL.lesson=k;const spots=[[x-3.2,z-6.2],[x+.4,z-7.4],[x+4,z-6.2]];
-  for(const[a,b]of spots){const y=terrH(a,b),g=new THREE.Group();g.position.set(a,y,b);let r=.6,tick=null;
-    if(k==='fire'){const m=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,1.1,12),mt(0xd8b45a,.95));m.rotation.z=PI/2;m.position.y=.55;g.add(m);const m2=m.clone();m2.position.y=1.45;m2.scale.setScalar(.8);g.add(m2)}
+function elTargets(k){elTgClear();const[x,z]=dojoAt();EL.lesson=k;const spots=[[x-2.6,z-2.3],[x,z-2.6],[x+2.6,z-2.3]]/* V498 every lesson's targets stand on the deck */;
+  for(const[a,b]of spots){const y=terrH(a,b),g=new THREE.Group();g.position.set(a,y+(k==='fire'?0:.14),b);let r=.6,tick=null;/* on the deck boards */
+    if(k==='fire'){/* V498 a training dummy: wooden post on a cross base, a straw-padded body wrapped with rope, a head, two arm pegs and a leg peg */const W=mt(0x6a4a2c,.8),St=mt(0xcfae62,.95),Rp=mt(0x8a6a3a,.9);g.position.y+=.14;
+      const ad=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};ad(new THREE.BoxGeometry(.7,.08,.12),W,0,.04,0);ad(new THREE.BoxGeometry(.12,.08,.7),W,0,.04,0);ad(new THREE.CylinderGeometry(.07,.08,1.1,8),W,0,.6,0);
+      ad(new THREE.CylinderGeometry(.27,.3,.8,14),St,0,1.35,0);for(const y of[1.12,1.35,1.58])ad(new THREE.TorusGeometry(.29,.02,5,18),Rp,0,y,0).rotation.x=PI/2;ad(new THREE.SphereGeometry(.2,14,10),St,0,1.95,0);
+      for(const s of[-1,1]){const a=ad(new THREE.CylinderGeometry(.045,.045,.45,8),W,s*.17,1.5,.3);a.rotation.x=PI/2-.2;a.rotation.z=s*.3}const l=ad(new THREE.CylinderGeometry(.05,.05,.5,8),W,0,.85,.28);l.rotation.x=PI/2+.6;r=.45}
     else if(k==='water'){const p=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.9,8),mt(0x2a2420,.6));p.position.y=.45;g.add(p);const bowl=new THREE.Mesh(new THREE.CylinderGeometry(.5,.3,.3,12),mt(0x3a2a20,.5));bowl.position.y=1;g.add(bowl);
       const T={g};tick=dt=>{if(!T.out)for(let j=0;j<2;j++)dbFlame(a+(rnd()-.5)*.5,y+1.15,b+(rnd()-.5)*.5,.8)};}
     else if(k==='air'){const p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.9,6),mt(0x5a3a24,.8));p.position.y=.95;g.add(p);const l=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),new THREE.MeshStandardMaterial({color:0xd8402a,emissive:0x6a1206,roughness:.7}));l.scale.y=1.25;l.position.y=2.2;l.userData.lan=1;g.add(l)}
@@ -69,7 +72,7 @@ function elTgHit(t,k){if(t.k!==k){try{dmgNum(t.x,2,t.z,'needs '+ELN[t.k],'#e2b64
   else{dbRubble(new THREE.Vector3(t.x,y+.6,t.z),1.4);g.parent&&g.parent.remove(g)}
   if(!EL.tg.some(q=>q.k===k))try{dmgNum(t.x,2.4,t.z,'ALL DOWN','#ffe9a8')}catch(e){}}
 function elTgClear(){for(const t of EL.tg)t.g.parent&&t.g.parent.remove(t.g);EL.tg=[];EL.lesson=null}
-function elLab(k){const i=ELK.indexOf(k);return `${ELN[k]}: break the three ${({fire:'straw bales',water:'braziers (put them out)',air:'paper lanterns (blow them away)',earth:'stone blocks'})[k]} · press ${i+1} or tap ${ELN[k]}`}
+function elLab(k){const i=ELK.indexOf(k);return `${ELN[k]}: break the three ${({fire:'training dummies (burn them)',water:'braziers (put them out)',air:'paper lanterns (blow them away)',earth:'stone blocks'})[k]} · press ${i+1} or tap ${ELN[k]}`}
 
 // ---------------------------------------------------------------- REN, THE CENTAUR
 // A giant: the hips of a black horse, the chest, arms and horned, masked head of Ren on top, eyes burning. Built from simple parts with pivots so it
@@ -307,7 +310,7 @@ function cenRing(x,z){const y=terrH(x,z),r=new THREE.Mesh(new THREE.TorusGeometr
 /* the boss bar: reuses the dojo one with Ren's name */
 function cenBar(){const c=EL.cen;if(!c||c.fight!==1){if($('dojoboss')&&AM&&AM.m.id==='dojo2')dojoBossBar(0);return}dojoBossBar(1,c.hp/c.mhp,c.sub);const e=$('dojoboss');if(e&&e.firstChild&&e.firstChild.textContent!=='REN · THE BEAST OF THE OPEN HAND')e.firstChild.textContent='REN · THE BEAST OF THE OPEN HAND'}
 /* knocked out by the centaur: back up, full health, the fight starts over */
-function el2KO(){const c=EL.cen,[x,z]=dojoAt();mtnGroup(1);dojoYard(1);goOut(x-.6,z+6);S.hp=S.mhp;if(c){c.hp=c.mhp;c.mv=null;c.next=null;c.st=0;c.stag=0;c.poise=100;c.cd=2.5;c.b.rear.rotation.x=0;c.b.T.rotation.set(0,0,0);c.x=x;c.z=z-5;c.b1=c.b2=c.b3=0;c.sub='The first student of the Open Hand'}toast('Back on your feet. The fight starts over.',2600)}
+function el2KO(){const c=EL.cen,[x,z]=dojoAt();mtnGroup(1);dojoYard(1);goOut(x-.6,z-2);S.hp=S.mhp;if(c){c.hp=c.mhp;c.mv=null;c.next=null;c.st=0;c.stag=0;c.poise=100;c.cd=2.5;c.b.rear.rotation.x=0;c.b.T.rotation.set(0,0,0);c.x=x;c.z=z+5;c.b1=c.b2=c.b3=0;c.sub='The first student of the Open Hand'}toast('Back on your feet. The fight starts over.',2600)}
 
 // ---------------------------------------------------------------- the scenes
 function el2Ren(x,z,a){const n=c4Pup('townies',x,z,a,Object.assign({tag:'ren',int:null,name:'Ren',title:'First Student · The Open Hand',lvl:30},NINJAO));if(n){dojoNinja(n);try{const h=n.g.P&&n.g.P.hips;if(h){const b=dojoBeltMesh(0x9a1018);h.add(b)}}catch(e){}}return n}
@@ -331,36 +334,37 @@ async function el2Demo(k,done){const[x,z]=dojoAt(),y=terrH(x,z);await c6Cine(asy
     for(let i=0;i<14;i++){const h=new THREE.Vector3();try{PM.P.hR.getWorldPosition(h)}catch(e){h.set(P.x,y+1.2,P.z)}if(k==='fire')dbFlame(h.x,h.y,h.z,.5);else dbPart(h.x,h.y,h.z,{col:parseInt(ELCOL[k].slice(1),16),norm:1,op:.8,s:.18,life:.6,v:[(rnd()-.5),1.2,(rnd()-.5)]});await c4Wt(.07)}C4.dan.post=null;
     await c8Lines([[DANNY,EL2SAY[k][1][0]],[s,'Three targets. Go.']])},done,{after:()=>{dojoPup(0)}})}
 /* Ren comes, and becomes the beast */
-async function el2RenCine(done){const[x,z]=dojoAt(),y=terrH(x,z);let r=null;await c6Cine(async()=>{elTgClear();const s=dojoPup(1);s.x=x+3.4;s.z=z+1.2;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);c4DanAt(x-.2,z+1.6,PI);
-    c4Shot([x+.2,y+1.8,z+5],[x,y+1.6,z-3]);await c4Wt(.6);c1Sub('','The wind stops. Every bird on the mountain goes quiet at once.');await c4Wt(2.4);c1Sub(null);
-    r=el2Ren(x,z-5.5,0);if(r){r.pup.y=y+16;r.pup.look=[P.x,P.z];c4Shot([x-2.6,y+2.4,z+3],[x,y+3,z-5]);let t=0;while(t<.8){const k=t/.8;r.pup.y=y+16*(1-k*k);r.pup.post=g=>{g.rotation.x=k*TAU*2};await c4Wt(.033);t+=.033}
-      r.pup.y=null;sfx('bust');try{shake(.4)}catch(e){}dbRubble(new THREE.Vector3(x,y,z-5.5),1.2);r.pup.post=g=>{g.position.y-=.35;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.1,0,.15);q.kL.rotation.set(1.9,0,0);q.kR.rotation.set(1.3,0,0)}};await c4Wt(.7);r.pup.post=null}
-    s.pup.look=[x,z-5.5];C4.dan.look=[x,z-5.5];c4Shot([x+1.6,y+1.6,z+3.2],[x-.4,y+1.4,z-4]);
+/* V498 mirrored: Ren lands on the open stone in front of the deck, not behind the gate sign */
+async function el2RenCine(done){const[x,z]=dojoAt(),y=terrH(x,z);let r=null;await c6Cine(async()=>{elTgClear();const s=dojoPup(1);s.x=x+3.4;s.z=z-1.2;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);c4DanAt(x-.2,z-1.6,0);
+    c4Shot([x+.2,y+1.8,z-5],[x,y+1.6,z+3]);await c4Wt(.6);c1Sub('','The wind stops. Every bird on the mountain goes quiet at once.');await c4Wt(2.4);c1Sub(null);
+    r=el2Ren(x,z+5.5,0);if(r){r.pup.y=y+16;r.pup.look=[P.x,P.z];c4Shot([x-2.6,y+2.4,z-3],[x,y+3,z+5]);let t=0;while(t<.8){const k=t/.8;r.pup.y=y+16*(1-k*k);r.pup.post=g=>{g.rotation.x=k*TAU*2};await c4Wt(.033);t+=.033}
+      r.pup.y=null;sfx('bust');try{shake(.4)}catch(e){}dbRubble(new THREE.Vector3(x,y,z+5.5),1.2);r.pup.post=g=>{g.position.y-=.35;const q=g.P;if(q&&q.lL){q.lL.rotation.set(-1.1,0,.15);q.kL.rotation.set(1.9,0,0);q.kR.rotation.set(1.3,0,0)}};await c4Wt(.7);r.pup.post=null}
+    s.pup.look=[x,z+5.5];C4.dan.look=[x,z+5.5];c4Shot([x+1.6,y+1.6,z-3.2],[x-.4,y+1.4,z+4]);
     await c8Lines([[r||s,'Sensei. You found a replacement. In a propeller hat.'],[s,'Ren. It is not too late to stop.'],[r||s,'It was too late when you gave him my belt.'],[r||s,'You. Pledge. You and me, here, now. Nobody helps you. Not even him.']]);
     await c1Card(r||s,'Ren','First Student · The Open Hand','"Fight me."',[['Accept: "Fine. Let\'s go."',()=>{try{S.rel=S.rel||{}}catch(e){}}]]);
     await c8Lines([[DANNY,'Fine. Let\'s go.'],[r||s,'Good. I want you to see what the open hand really is.']]);
     /* he changes: smoke, fire, and something enormous where he stood */
-    c4Shot([x+4.5,y+2.2,z+4.5],[x,y+3,z-5.5],.5);c1Sub('','Ren opens both hands. Black smoke pours out of the mask.');
-    for(let i=0;i<50;i++){dbPart(x+(rnd()-.5)*1.5,y+.5+rnd()*2.5,z-5.5+(rnd()-.5)*1.5,{col:0x1a1418,norm:1,op:.7,s:.8+rnd()*.6,life:1.4,v:[(rnd()-.5)*2,1.5+rnd()*2,(rnd()-.5)*2],grow:2.5});if(i%3==0)dbFlame(x+(rnd()-.5)*1.2,y+.4,z-5.5+(rnd()-.5)*1.2,1.4);await c4Wt(.04)}
-    c4Off('ren');r=null;const c=cenMake(x,z-5.5);c.b.root.scale.setScalar(.2);sfx('bust');try{shake(.7)}catch(e){}
-    for(let t=0;t<1.4;t+=.033){c.b.root.scale.setScalar(.2+1.3*Math.min(1,t/1.2));for(let j=0;j<2;j++)dbPart(x+(rnd()-.5)*3,y+rnd()*4,z-5.5+(rnd()-.5)*3,{col:0x1a1418,norm:1,op:.6,s:1.2,life:1.2,v:[(rnd()-.5)*3,1,(rnd()-.5)*3],grow:2});cenPose(c,.033);await c4Wt(.033)}
-    c1Sub(null);c4Shot([x-.5,y+2.4,z+6],[x,y+4,z-5.5],.6);/* he rears and lifts the axe over his head */for(let t=0;t<1.2;t+=.033){const q=Math.sin(Math.min(1,t/1.2)*PI);c.b.rear.rotation.x=-.7*q;c.axT={p:.1,t:-.55+2.6*q};cenPose(c,.033);await c4Wt(.033)}c.b.rear.rotation.x=0;try{shake(.5)}catch(e){}
+    c4Shot([x+4.5,y+2.2,z-4.5],[x,y+3,z+5.5],.5);c1Sub('','Ren opens both hands. Black smoke pours out of the mask.');
+    for(let i=0;i<50;i++){dbPart(x+(rnd()-.5)*1.5,y+.5+rnd()*2.5,z+5.5+(rnd()-.5)*1.5,{col:0x1a1418,norm:1,op:.7,s:.8+rnd()*.6,life:1.4,v:[(rnd()-.5)*2,1.5+rnd()*2,(rnd()-.5)*2],grow:2.5});if(i%3==0)dbFlame(x+(rnd()-.5)*1.2,y+.4,z+5.5+(rnd()-.5)*1.2,1.4);await c4Wt(.04)}
+    c4Off('ren');r=null;const c=cenMake(x,z+5.5);c.b.root.scale.setScalar(.2);sfx('bust');try{shake(.7)}catch(e){}
+    for(let t=0;t<1.4;t+=.033){c.b.root.scale.setScalar(.2+1.3*Math.min(1,t/1.2));for(let j=0;j<2;j++)dbPart(x+(rnd()-.5)*3,y+rnd()*4,z+5.5+(rnd()-.5)*3,{col:0x1a1418,norm:1,op:.6,s:1.2,life:1.2,v:[(rnd()-.5)*3,1,(rnd()-.5)*3],grow:2});cenPose(c,.033);await c4Wt(.033)}
+    c1Sub(null);c4Shot([x-.5,y+2.4,z-6],[x,y+4,z+5.5],.6);/* he rears and lifts the axe over his head */for(let t=0;t<1.2;t+=.033){const q=Math.sin(Math.min(1,t/1.2)*PI);c.b.rear.rotation.x=-.7*q;c.axT={p:.1,t:-.55+2.6*q};cenPose(c,.033);await c4Wt(.033)}c.b.rear.rotation.x=0;try{shake(.5)}catch(e){}
     el2Title('REN','THE BEAST OF THE OPEN HAND');await c4Wt(2.4);
-    await c8Lines([[s,'Daniel-san! Your fists are nothing to that. Only the elements!'],[DANNY,'Yeah. I got that from the horse part.']])},done,{after:()=>{c4Off('ren');const s=dojoPup(0);if(s){s.x=x+7;s.z=z+3;DOJO.hide=0}}})}
+    await c8Lines([[s,'Daniel-san! Your fists are nothing to that. Only the elements!'],[DANNY,'Yeah. I got that from the horse part.']])},done,{after:()=>{c4Off('ren');const s=dojoPup(0);if(s){s.x=x+7;s.z=z-3;DOJO.hide=0}}})}
 function el2Title(a,b){let e=$('dbtitle');if(!e){try{dbTitle()}catch(x){}e=$('dbtitle')}if(!e)return big(a,2400,1);e.innerHTML=`<div style="font-size:52px;letter-spacing:.12em">${a}</div><div style="font:800 16px Archivo,Arial,sans-serif;letter-spacing:.3em;color:#e2b64c;margin-top:6px">${b}</div>`;e.style.opacity=1;setTimeout(()=>{e.style.opacity=0},2600)}
 /* the fusion: all four elements from both of them, one beam, a portal behind him, and purgatory */
-async function el2Fusion(done){const[x,z]=dojoAt(),y=terrH(x,z),c=EL.cen;await c6Cine(async()=>{dojoBossBar(0);const cx=c?c.x:x,czz=c?c.z:z-5.5;if(c){c.fight=2;c.mv=null;c.st=0;c.b.rear.rotation.x=.3;c.b.T.rotation.set(.35,0,0);c.axT={p:.4,t:-1.1};cenPose(c,.1);c.a=Math.atan2(x-cx,z+2-czz)}
-    const s=dojoPup(1),dx=x-.9,dz=z+2.4,sx2=x+.9;c4DanAt(dx,dz,Math.atan2(cx-dx,czz-dz));s.x=sx2;s.z=dz;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);s.pup.face=Math.atan2(cx-sx2,czz-dz);s.pup.look=[cx,czz];C4.dan.look=[cx,czz];
-    c4Shot([x+4,y+2,z+6],[cx,y+2.5,czz]);await c8Lines([[null,'The beast goes down on its front knees. It is still breathing.',2.6],[s,'Now, Daniel-san. Together. All four. Open the hand all the way.'],[DANNY,'Together. Got it.']]);
+async function el2Fusion(done){const[x,z]=dojoAt(),y=terrH(x,z),c=EL.cen;await c6Cine(async()=>{dojoBossBar(0);if(c){c.x=x;c.z=z+6}/* V498 the beast kneels at the front of the deck */const cx=c?c.x:x,czz=c?c.z:z+6;if(c){c.fight=2;c.mv=null;c.st=0;c.b.rear.rotation.x=.3;c.b.T.rotation.set(.35,0,0);c.axT={p:.4,t:-1.1};cenPose(c,.1);c.a=Math.atan2(x-cx,z-2-czz)}
+    const s=dojoPup(1),dx=x-.9,dz=z-2.4,sx2=x+.9;c4DanAt(dx,dz,Math.atan2(cx-dx,czz-dz));s.x=sx2;s.z=dz;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);s.pup.face=Math.atan2(cx-sx2,czz-dz);s.pup.look=[cx,czz];C4.dan.look=[cx,czz];
+    c4Shot([x+4,y+2,z-6],[cx,y+2.5,czz]);await c8Lines([[null,'The beast goes down on its front knees. It is still breathing.',2.6],[s,'Now, Daniel-san. Together. All four. Open the hand all the way.'],[DANNY,'Together. Got it.']]);
     const pose=g=>{const q=g.P;if(q&&q.aR){q.aR.rotation.set(-1.5,0,-.08);q.aL.rotation.set(-1.5,0,.08);q.eR.rotation.set(0,0,0);q.eL.rotation.set(0,0,0)}};C4.dan.post=pose;s.pup.post=pose;
     /* the portal opens behind him */const pz=czz-(Math.cos(c?c.a:0))*3.6,px=cx-Math.sin(c?c.a:0)*3.6,py=y+3.2,por=new THREE.Group();por.position.set(px,py,pz);por.rotation.y=Math.atan2(x-px,z-pz);dbAdd(por);
     const disc=new THREE.Mesh(new THREE.CircleGeometry(2.6,40),dbMat(0x12020e,.92));por.add(disc);for(let i=0;i<7;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(1.1+i*.25,.06+i*.012,6,40,PI*(1.1+rnd()*.7)),dbMat(i%2?0x8a1a9a:0xc0202a,.85,1));t.userData.s=(i%2?1:-1)*(2+i*.6);t.rotation.z=rnd()*TAU;por.add(t)}
     const rim=new THREE.Mesh(new THREE.TorusGeometry(2.65,.16,8,48),dbMat(0xff4a3a,.9,1));por.add(rim);por.scale.setScalar(.01);let open=0,shut=0;
     dbFx(por,(f,dt)=>{const k=shut?Math.max(0,1-(f.t-shut)/.5):Math.min(1,open?(f.t-open)/.9:0);por.scale.setScalar(Math.max(.01,k));por.children.forEach(t=>{if(t.userData.s)t.rotation.z+=t.userData.s*dt});disc.rotation.z+=dt;
       if(k>.3&&rnd()<.8){const a=rnd()*TAU;dbPart(px+Math.cos(a)*3,py+Math.sin(a)*3,pz,{col:0x9a2aa8,norm:1,op:.8,s:.25,life:.5,v:[-Math.cos(a)*5,-Math.sin(a)*5,0]})}return shut&&f.t-shut>.55});
-    c4Shot([x-3.8,y+2.4,z+5],[px,py,pz],.6);await c4Wt(.4);open=1e9;{const f0=DBF.fx.find(f=>f.o===por);if(f0)open=f0.t}sfx('bust');try{shake(.4)}catch(e){}await c4Wt(1.2);
+    c4Shot([x-3.8,y+2.4,z-5],[px,py,pz],.6);await c4Wt(.4);open=1e9;{const f0=DBF.fx.find(f=>f.o===por);if(f0)open=f0.t}sfx('bust');try{shake(.4)}catch(e){}await c4Wt(1.2);
     await c8Lines([[DANNY,'Is that a... door?'],[s,'Purgatory, Daniel-san. Where he chose to go. Now!']]);
-    /* four streams from four hands, braided into one beam */c4Shot([x+.2,y+1.6,z+4.6],[cx,y+2.5,czz],.5);sfx('lvl');
+    /* four streams from four hands, braided into one beam */c4Shot([x+.2,y+1.6,z-4.6],[cx,y+2.5,czz],.5);sfx('lvl');
     const hands=()=>{const a=new THREE.Vector3(),b=new THREE.Vector3();try{PM.P.hR.getWorldPosition(a)}catch(e){a.set(dx,y+1.3,dz)}try{s.g.P.hR.getWorldPosition(b)}catch(e){b.set(sx2,y+1.3,dz)}return[a,b]};
     const tgt=new THREE.Vector3(cx,y+3.4,czz),core=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,1,10,1,true),dbMat(0xfff6d8,.95,1));core.rotation.order='YXZ';dbAdd(core);const cols=[0xff7a1a,0x3aa0ff,0xe8f2fa,0xa08050];
     for(let t=0;t<2.6;t+=.033){const[a,b]=hands(),mid=a.clone().add(b).multiplyScalar(.5).add(new THREE.Vector3(0,.4,0)),d=tgt.clone().sub(mid),L=d.length();core.position.copy(mid).addScaledVector(d,.5);core.rotation.y=Math.atan2(d.x,d.z);core.rotation.x=PI/2-Math.asin(Math.max(-1,Math.min(1,d.y/L)));core.scale.set(1+Math.sin(t*40)*.15,L*Math.min(1,t*2),1+Math.sin(t*37)*.15);
@@ -368,13 +372,13 @@ async function el2Fusion(done){const[x,z]=dojoAt(),y=terrH(x,z),c=EL.cen;await c
       if(c&&t>1){const k=Math.min(1,(t-1)/1.4);c.x=cx+(px-cx)*k*.85;c.z=czz+(pz-czz)*k*.85;c.b.root.scale.setScalar(1.5*(1-k*.7));c.b.root.rotation.z=Math.sin(t*20)*.1*k;cenPose(c,.033)}await c4Wt(.033)}
     core.parent&&core.parent.remove(core);if(c)cenOff();sfx('bust');try{shake(.7)}catch(e){}{const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:dbTex(),color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));fl.position.set(px,py,pz);fl.scale.setScalar(2);dbAdd(fl);dbFx(fl,(f,dt)=>{fl.scale.setScalar(2+f.t*30);fl.material.opacity=1-f.t/.6;return f.t>.6})}
     {const f0=DBF.fx.find(f=>f.o===por);if(f0)shut=f0.t}C4.dan.post=null;s.pup.post=null;await c4Wt(1);el2Title('PURGATORY','REN IS GONE');await c4Wt(2.6);
-    c4Shot([x+2.8,y+1.6,z+4.6],[x,y+1.3,z+2.4],.8);s.pup.look=[P.x,P.z];C4.dan.look=[s.x,s.z];
+    c4Shot([x+2.8,y+1.6,z-4.6],[x,y+1.3,z-2.4],.8);s.pup.look=[P.x,P.z];C4.dan.look=[s.x,s.z];
     await c8Lines([[DANNY,'Did we just send a guy to purgatory?'],[s,'We sent him where he was already going. We only held the door.'],[s,'That was the open hand, all the way. Fire, water, air, earth. They are yours now.'],[s,'Use them only when you have to, Daniel-san. And never on a test you did not study for.'],[DANNY,'No promises on that last one.']])},done,{after:()=>{cenOff();dojoPup(0);dojoBossBar(0)}})}
 const EL2M=[{id:'dojo2',ch:7,side:1,name:'Side: The Open Hand, Part 2',at:DOJO_AT,pre:['c7vincent','dojo'],steps:()=>{const[x,z]=dojoAt(),goal=()=>!mtnNear()?[DOJO_AT[0],DOJO_AT[1]-1]:null;/* on the mountain: no beacon (it stood on Danny) */return[
    {t:'cine',run:el2Intro},
    ...ELK.flatMap(k=>[{t:'cine',run:d=>el2Demo(k,d)},{t:'cond',lab:()=>elLab(k),ok:()=>EL.lesson===k&&!EL.tg.some(t=>t.k===k),start:()=>elTargets(k),goal}]),
    {t:'cine',run:el2RenCine},
-   {t:'cond',cenF:1,lab:()=>'Defeat Ren with the elements · 1 fire · 2 water · 3 air · 4 earth',ok:()=>!!(EL.cen&&EL.cen.hp<=0),start:()=>{S.elem={fire:1,water:1,air:1,earth:1};/* never an unwinnable fight */const c=EL.cen||cenMake(x,z-5.5);c.fight=1;c.cd=2},goal},
+   {t:'cond',cenF:1,lab:()=>'Defeat Ren with the elements · 1 fire · 2 water · 3 air · 4 earth',ok:()=>!!(EL.cen&&EL.cen.hp<=0),start:()=>{S.elem={fire:1,water:1,air:1,earth:1};/* never an unwinnable fight */const c=EL.cen||cenMake(x,z+5.5);c.fight=1;c.cd=2},goal},
    {t:'cine',run:el2Fusion}]},
   fin:()=>{S.elemAll=1;elTgClear();cenOff();dojoBossBar(0);rep('athletes',10);big('SIDE STORY COMPLETE',1800);toast('The four elements are yours in every fight: 1 fire, 2 water, 3 air, 4 earth (or the element buttons).',8000);try{saveGame()}catch(e){}},
   reset:()=>{elTgClear();cenOff();dojoBossBar(0);if(DOJO.n&&DOJO.n.pup)dojoPup(0)}}];
