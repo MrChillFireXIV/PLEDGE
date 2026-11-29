@@ -105,7 +105,7 @@ function dojoStop(s){const[x,z]=dojoAt();C4.dan.y=null;s.pup.y=null;C4.dan.v=s.p
 /* lesson i: he shows the two moves on the dummy, with a line for each */
 const DOJOSAY=[[['The fist is a hammer, Daniel-san. The open hand is a door. Heel of the palm, both hands, through him. Not at him.','And the edge of the hand. Small. Fast. It does not announce itself.'],'Through him.','Six. On the dummy. Go.'],
   [['Daniel-san. You kick like you are closing a car door. A kick is a wheel. The hip turns. The leg only comes along for the ride.','And when your back is to him you are not running away. You are loading.'],'A wheel.','Five. And breathe out when it lands.'],
-  [['Everybody says never leave the ground. Everybody is right, mostly. The left knee lies. The right foot tells the truth.','And if he is too close for any of it: the knee. Pull him down onto it.'],'That cannot be legal.','It is a bicycle, Daniel-san. Four. Then we see what three weeks does to you.']];
+  [['Everybody says never leave the ground. Everybody is right, mostly. The left knee lies. The right foot tells the truth.','And if he is too close for any of it: the knee. Pull him down onto it.'],'That cannot be legal.','It is a bicycle, Daniel-san. Four.']];
 async function dojoDemo(done,i){const[x,z]=dojoAt(),y=terrH(x,z),L=DOJOL[i],T=DOJOSAY[i];await c6Cine(async()=>{const s=dojoPup(1),d=DOJO.dummy;
     c4Shot([x+2.6,y+1.9,z+4.6],[d.x+.5,y+1.15,d.z]);if(i===0)big('LESSON ONE',1400);else if(i===1)big('LESSON TWO',1400);else big('LESSON THREE',1400);
     await c8Lines([[s,T[0][0]]]);c4Shot([d.x+1.2,y+1.5,d.z+3.4],[d.x+.6,y+1.1,d.z]);await dojoMove(s,L.mv[0],dojoThud);await c4Wt(.35);await dojoMove(s,L.mv[0],dojoThud);await c4Wt(.4);
@@ -131,6 +131,8 @@ async function dojoMontage(done){const[x,z]=dojoAt(),y=terrH(x,z),gt0=S.gt,tmp=[
   await c6Cine(async()=>{const s=dojoPup(1);/* C4.dan is replaced by every c4DanAt, so always reach for the current one */
     /* 0. the headband */
     c4Shot([x+2.6,y+1.75,z+2.4],[x+1,y+1.45,z],0);c4Shot([x+2.2,y+1.7,z+2],[x+1,y+1.5,z],.3);
+    /* V495 the three weeks talk opens the montage (it was said before the last practice, long before) */
+    await c8Lines([[s,'Good. Now we see what three weeks does to you.'],[DANNY,'Three weeks? I have classes.'],[s,'Mornings. Before your classes, before the sun. Every day.'],[DANNY,'Every day?'],[s,'Every day. Starting now.']]);
     s.pup.post=g=>{const q=g.P;if(q&&q.aR){q.aR.rotation.set(-1.3,0,-.1);q.eR.rotation.set(-.4,0,0)}};
     const band=add(new THREE.Mesh(new THREE.TorusGeometry(.12,.02,6,16),new THREE.MeshStandardMaterial({color:0xf4f1ea,roughness:.85})));{const hp=new THREE.Vector3();(s.g.P.hR||s.g).getWorldPosition(hp);band.position.copy(hp);band.rotation.x=PI/2}
     /* V481 first the propeller hat comes off: both hands up to it, lifted away, and set down; he trains bareheaded */if(PM.P.prop&&PM.P.prop.visible){C4.dan.post=g=>{const q=g.P;if(q&&q.aL){q.aL.rotation.set(-2.7,0,-.35);q.aR.rotation.set(-2.7,0,.35);q.eL.rotation.set(-1.2,0,0);q.eR.rotation.set(-1.2,0,0)}};await c4Wt(.45);DOJO.hatOff=1;setHat(0);sfx('ui');C4.dan.post=g=>{const q=g.P;if(q&&q.aR){q.aR.rotation.set(-1,0,.2);q.eR.rotation.set(-.6,0,0)}};await c4Wt(.4);C4.dan.post=null;await c4Wt(.2)}
