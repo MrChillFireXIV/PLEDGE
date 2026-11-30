@@ -132,7 +132,7 @@ CHSCENE[4]=async function(){c4ToThursday();c4Apply(1);const fade=$('fade');fade.
   c1Sub(null);c4Shot([75.5,3.2,73.5],[84.5,1.7,76],1.6);await c4Wt(1.2);$('cineskip').hidden=true;CINE.hold=1;
   await c1Line(g,'Four houses go dark and four new ones open in the same buildings before the tape hits the ground. Greek Row grows back like a weed.');
   await c1Line(tk,'Homecoming\'s Saturday, man. Whole campus is gonna be at Nippert.');
-  await c1Line(g,'Homecoming week. Every house gets paired with a sorority. Games all Friday, the biggest party of the year, and the Cup goes on somebody\'s mantel. Ours.');
+  await c1Line(g,'Homecoming week. Every house gets paired with a sorority. The Greek Games, the biggest party of the year, and the Cup goes on somebody\'s mantel. Ours.');
   await c1Line(g,'Our pairing comes in today. Come find me in the throne room when you\'re ready, Danny.');
   if(CINE)CINE.hold=0;fade.style.opacity=1;await c4Sl(450);c4Off('intro');c4CamOff();P.x=81;P.z=76;P.face=PI/2;yaw=-PI/2;fade.style.opacity=0;toast('Chapter 4: Homecoming. Talk to Grant in the throne room.',5200);saveGame()};
 
@@ -174,7 +174,7 @@ async function c4Kickoff(done){const so=c4Soro();try{
   await c1Line(em,'Four brand-new chapters on Greek Row this year! Make some noise for Delta Tau Omega, Beta Lambda Epsilon, Sigma Delta Rho and Gamma Gamma Eta!');
   for(const G of C4.kickG){c4ShotF(G.u+1,G.v-5.5,2.4,G.u,G.v,1.4,1.8);await c4Wt(.6);c1Say(G.lead,G.line,2.2);for(const n of G.ppl)n.pup.st='wave';await c4Wt(1.9);for(const n of G.ppl)n.pup.st=''}
   c1Sub(null);c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,1.6);await c4Wt(.6);
-  await c1Line(em,`And the Greek Games pairings! Our new chapters drew our new chapters, and the old guard drew… Alpha Sigma Rho and ${so.name}!`);
+  await c1Line(em,`And your Greek Games pairings! Every house, every sorority… and that includes Alpha Sigma Rho with ${so.name}!`);
   c4ShotF(3.4,-2.5,2.1,3.4,-7.4,1.5,1.8);await c4Wt(.4);const gr=C4.kickG.asr[0],pr=C4.kickG.soro[0];for(const n of[...C4.kickG.asr,...C4.kickG.soro])n.pup.st='wave';c1Say(gr,'THAT\'S US! THAT\'S US!',2);c4Roar(.08,1.4);await c4Wt(1.8);c1Say(pr,'Try to keep up, boys.',2.2);await c4Wt(2.2);for(const n of[...C4.kickG.asr,...C4.kickG.soro])n.pup.st='';c1Sub(null);
   c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,1.6);await c4Wt(.5);
   await c1Line(em,'The Games start tomorrow at two, right here! The relay! Tug-of-war! The partner challenge! And the winners take home… the HOMECOMING CUP!');
@@ -204,7 +204,7 @@ async function c4GamesDay(done){const so=c4Soro();try{
   big('FRIDAY · THE GREEK GAMES',2600);c4ShotF(-14,-16,6,-2,-6,1,.5);await c4Wt(2.6);const em=C4.gm.em,g=C4.gm.grant;
   c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,1.6);await c4Wt(.8);$('cineskip').hidden=true;
   await c1Line(em,'Event one: the relay! Fifty yards out, fifty yards back! Runners, find your lanes!');
-  await c1Line(g,'First leg is yours. Madison runs it home. Hold Shift, run in a straight line, and do not look behind you. Delta Tau Omega looks behind them.');
+  await c1Line(g,'First leg is yours, Madison runs it home. Run straight and do not look back. Delta Tau Omega always looks back.');
   }catch(e){console.warn('c4GamesDay',e)}await c4Fade(async()=>{c4CamOff();const[x,z]=c4F(C4RU0-1.8,C4LANE[1]);P.x=x;P.z=z;P.y=terrH(x,z);P.face=c4A(1,0);yaw=P.face+PI;camT=4});done()}
 function c4RelayStep(){return{t:'cond',lab:()=>{const R=C4.relay;return!R||R.state==='wait'?'Line up in lane 2 at the start of the relay':R.state==='count'?'On your mark…':'Sprint to Madison at the far line (hold Shift)'},ok:()=>C4.relay&&C4.relay.state==='done',
   goal:()=>{const R=C4.relay;return!R||R.state==='wait'?c4F(C4RU0,C4LANE[1]):c4F(C4RU1,C4LANE[1])},start:()=>{c4GamesScene();const so=c4Soro();c4RelayStart({opp:C4.gm.leg,lanes:[C4LANE[0],C4LANE[2],C4LANE[3]],sp:[5.15,4.9,4.75],anchor:{mate:C4.gm.mem[0],opps:C4.gm.anc},win:'ΑΣΡ × '+so.L+' WIN THE RELAY',label:'RELAY'})},tick:dt=>c4RelayTick(dt),done:()=>{C4.relay=null}}}
@@ -217,9 +217,9 @@ async function c4TugCine(done){const so=c4Soro(),gm=C4.gm;try{c4CamOn();c4DanAt(
   c1Say(gm.tank,'THAT\'S WHAT I\'M TALKING ABOUT!',2);for(const q of[gm.tank,gm.mem[0],gm.mem[1],gm.grant])q.pup.st='wave';await c4Wt(2.2);for(const q of[gm.tank,gm.mem[0],gm.mem[1],gm.grant])q.pup.st=''}catch(e){console.warn('c4TugCine',e)}done()}
 async function c4EggCine(done){const so=c4Soro(),gm=C4.gm,m=gm.mem[0];try{if(!C4.cam)c4CamOn();c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,1.4);await c4Wt(.5);$('cineskip').hidden=true;
   await c1Line(gm.em,'Event three: the partner challenge! The egg toss! One brother, one sister, one egg! Every catch, take a step back!');
-  await c1Line(m,'Soft hands. Catch it like it owes you nothing. Watch the egg, not my face.');
+  await c1Line(m,'Soft hands. Let it land and give with it. Watch the egg, not my face.');
   let won=false,n=0;while(!won&&n++<6){won=await c4Egg({thrower:m,rounds:5,d0:3,dd:1.5,title:'PARTNER EGG TOSS · '+m.name,miss:pick(['Danny. DANNY.','It\'s an egg, not a grenade!','Again. From the top.']),win:'PERFECT TOSS'});if(!won){await c4Wt(.4)}}
-  c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,1.4);await c4Wt(.6);await c1Line(gm.em,`Three events, three wins! After the Games so far, Alpha Sigma Rho and ${so.name} are in FIRST PLACE!`);c4Roar(.1,1.8);c4Hype(.6);
+  c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,1.4);await c4Wt(.6);await c1Line(gm.em,`Three events, three wins! Alpha Sigma Rho and ${so.name} lead the Greek Games! The Cup goes out at the end of the day!`);c4Roar(.1,1.8);c4Hype(.6);
   {const[x,z]=c4F(1,-8);c4Confetti(x,c4FY(),z,260,6)}await c4Wt(1.6);c4Hype(.15)}catch(e){console.warn('c4EggCine',e)}c4CamOff();done()}
 
 // ---- quest c: the All-Stars
@@ -228,7 +228,7 @@ function c4StarsScene(){if(c4Live(C4.cast['Trey Lawson'])&&C4.cast['Trey Lawson'
 async function c4StarsArrive(done){try{c4GamesSet(1);c4GamesScene();c4StandsOn(1);c4KickSet(1);c4CamOn();c4DanAt(...c4F(-2.5,-7.6),c4A(1,0));c4StarsScene();
   C4.st.forEach((n,i)=>{const[x,z]=c4F(-34-i*1.2,-2+i*1.5);n.x=x;n.z=z;c4To(n,x,z)});c4ShotF(-24,-8,2.6,-34,-1,1.4,0);c4Hype(.6);
   await c4Wt(.3);C4.st.forEach((n,i)=>c4ToF(n,-4+i*1.5,-6.2,3.1));c1Say(C4.gm.mem[3],'Oh my god. Is that Trey Lawson?',2.2);c4Roar(.1,2.2);await c4Wt(1.6);c1Say(C4.st[0],'Relax, relax. Autographs after.',2.2);c4Follow((tp,tl)=>{const n=C4.st[1],[u,v]=c4UV(n.x,n.z),y=c4FY(),[x,z]=c4F(u+5,v-4.5),[lx,lz]=c4F(u,v);tp.set(x,y+2.2,z);tl.set(lx,y+1.4,lz)},1.5);
-  await c4Wt(4.4);c1Sub(null);c4Follow(null);c4ShotF(-2.5,-11,2.4,-1,-6.6,1.5,1.5);await c4Wt(1.4);c1Say(C4.gm.grant,'Danny. Those are the three best players on the team. Go say hi. Do NOT be weird.',3);await c4Wt(2.6)}catch(e){console.warn('c4StarsArrive',e)}c4CamOff();done()}
+  await c4Wt(4.4);c1Sub(null);c4Follow(null);c4ShotF(-2.5,-11,2.4,-1,-6.6,1.5,1.5);await c4Wt(1.4);c1Say(C4.gm.grant,'The football team came to watch. Danny, those are their three best players. Go say hi. Do NOT be weird.',3);await c4Wt(2.6)}catch(e){console.warn('c4StarsArrive',e)}c4CamOff();done()}
 const c4StarN=()=>[0,1,2].filter(i=>c4S().stars&&c4S().stars[i]).length;
 function c4Star(i){const s=c4S();s.stars=s.stars||{};const[nm,ti,line]=C4STAR[i],n=C4.cast[nm];if(!c4Live(n))return;
   card({title:'The All-Stars',sp:nm+' · '+ti,text:line,focus:n,ch:[['"Danny Kowalski. Big fan."',()=>{s.stars[i]=1;bubble(n,pick(['Course you are.','Appreciate you, pledge.','Love the hat, man.']),2.4);updObj()}],['"I deliver pizza to your dorm. You tip two dollars."',()=>{s.stars[i]=1;bubble(n,pick(['…That was YOU?','Okay, that\'s fair.','Bro.']),2.4);updObj()}]]})}
@@ -305,7 +305,7 @@ async function c4CprCine(done){const{U,trey}=c4Stash();try{c4StashScene(1);const
   t.pup.shake=.4;const ok=await c4CPR({onPush:g=>{t.pup.dy=g?-.03:0;setTimeout(()=>{if(t.pup)t.pup.dy=0},100)},onFail:async c=>{c1Sub('Danny',c<2?'Come on. Come on, Trey.':'Don\'t you dare. Don\'t you DARE.');await c1Wait(1.4);c1Sub(null)}});
   t.pup.shake=0;noise(.4,.08,700);c4Shot([trey[0]+1.2,1.2,trey[1]+1.6],[trey[0],.35,trey[1]],1.4);c1Sub('','Trey coughs. A long, ugly breath. Then another one.');bubble(t,'*gasp*',2.2);await c1Wait(2.6);c1Sub(null);
   C4.dan.arms=null;C4.dan.dy=0;C4.dan.lean=0;const[gx,gz]=c3Free(U.x0+9.4,U.z0+14.4),gl=c4Person('sororities',gx,gz,PI,{tag:'party',int:'asr_up',name:'Tessa Moore',title:'Party guest',fem:true,lvl:3});c4Shot([U.x0+8,2,U.z0+11],[gx,1.4,gz],1.6);await c4Wt(.6);
-  await c1Line(gl,'Is he… is he okay? He was fine. He came up here with somebody and then he was on the floor and he was SHAKING.');await c1Line(gl,'Marcus and Deion are downstairs. On the dance floor.')}catch(e){console.warn('c4CprCine',e)}c4CamOff();done()}
+  await c1Line(gl,'Is he… is he okay? He was fine. He came up here with somebody and then he was on the floor and he was SHAKING.');await c1Line(gl,'Marcus and Deion are downstairs on the dance floor. He came with them. Get him to them!')}catch(e){console.warn('c4CprCine',e)}c4CamOff();done()}
 function c4CarryQB(on){const t=C4.pt&&C4.pt.trey;if(on){if(!c4Live(t)||C4.carry)return;t.pup.carried=1;t.pup.shake=0;t.pup.lie=0;if(t.g.parent)t.g.parent.remove(t.g);PM.add(t.g);t.g.position.set(.95,1.62,-.16);t.g.rotation.set(0,0,PI/2);C4.carry={t,px:P.x,pz:P.z}}
   else{const c=C4.carry;if(!c)return;C4.carry=null;const n=c.t;if(n.g.parent)n.g.parent.remove(n.g);const I=INT[P.inside]||null;(I&&I.g?I.g:sc).add(n.g);n.int=P.inside||undefined;n.pup.carried=0;n.g.rotation.set(0,0,0);n.g.rotation.order='YXZ';const[x,z]=c3Free(P.x+Math.sin(P.face)*1.1,P.z+Math.cos(P.face)*1.1);n.x=x;n.z=z;c4To(n,x,z);n.pup.lie=1;n.pup.face=P.face}}
 function c4CarryUpd(dt){const c=C4.carry;if(!c||!c4Live(c.t))return;c.t.x=P.x;c.t.z=P.z;c.t.pup.tx=P.x;c.t.pup.tz=P.z;if(mode==='play'){const sp=Math.hypot(P.x-c.px,P.z-c.pz)/Math.max(dt,1e-3);try{animP(PM,Math.min(sp,4),TT,'carry')}catch(e){}}c.px=P.x;c.pz=P.z}
@@ -321,7 +321,7 @@ async function c4Ambulance(done){const I=INT.asr,pt=C4.pt;try{c4CamOn();const m=
   c4Shot([64.5,2.6,80],[74,1.2,74.5],1.4);await c4Wt(.6);tr.pup.y=terrH(82.4,75.8)+.6;c4To(tr,73.2,73.6,1.6);for(const p of[p1,p2]){p.mode='idle';p.hx=74.6;p.hz=73.6+(p===p1?-.8:.8)}await c4Wt(4.2);tr.g.visible=false;c1Say(p1,'Pulse is weak but steady. Let\'s go, let\'s go.',2.6);await c4Wt(1.8);
   C4.amb.z0=74.5;C4.amb.z1=150;C4.amb.t=0;C4.amb.dur=5;C4.amb.ease='in';for(const p of[p1,p2])despawn(p);await c4Wt(1.4);
   c4Shot([79.6,2.1,79.8],[83.6,1.5,76.2],1.2);await c4Wt(.6);
-  await c1Line(m2,'Coach is gonna lose his mind. Trey\'s the whole offense. Our backup\'s got mono. Our third string is a kicker.');
+  await c1Line(d2,'They said he\'s gonna make it. Because of you, Kowalski.');await c1Line(m2,'He\'s gonna be fine. …Man. The game\'s tomorrow. Trey\'s the whole offense, and our backup\'s got mono.');
   await c1Line(d2,'…You threw that ball forty yards today. On a rope. In sneakers.');
   await c1Line(m2,'No. No way. He\'s a pledge, D.');await c1Line(d2,'You got a better idea?');
   c4Shot([81.2,1.9,79.6],[80.5,1.55,77.8],1.4);await c4Wt(1.6);
@@ -448,18 +448,18 @@ async function c4AfterParty(done){const I=INT.asr;try{await c4Fade(async()=>{c4J
 // ================================================================ the quests
 const C4M=[
  {id:'c4welcome',ch:4,main:1,name:'Welcome to Homecoming',who:'grant',steps:()=>{const so=c4Soro(),sp=c4SoroSpot(5.5);return[
-   /* V384 Grant and Danny talk it through instead of one speech that explains everything */{t:'cine',run:done=>{const g=NN.grant;c8Lines([[g,'Homecoming week, Danny. You feel that? The whole Row is buzzing.'],[DANNY,'I thought that was the speakers next door.'],[g,'Four new houses opened this year. And every chapter gets paired with a sorority for the week.'],[DANNY,'Paired how?'],
-     [g,'Games on Friday together. The party together. Then the whole school sits at Nippert on Saturday, and we sit with them.'],[DANNY,'So who did we get?'],[null,`He flicks an index card at you. It says ${so.L} in purple marker.`,2.6],[g,`${so.name}. Go meet their president.`],[DANNY,'And say what?'],[g,'Anything you want. Just be the most charming pledge she has ever met.']]).then(done,done)}},
+   /* V384 Grant and Danny talk it through instead of one speech that explains everything */{t:'cine',run:done=>{const g=NN.grant;c8Lines([[g,'There he is. The pairings just came in.'],[DANNY,'For Homecoming? What do we do with them?'],[g,'Everything. We do the Greek Games with them, we throw the party with them, and on Saturday we sit with them at Nippert.'],[DANNY,'So who did we get?'],
+     [null,`He flicks an index card at you. It says ${so.L} in purple marker.`,2.6],[g,`${so.name}. Go introduce yourself to their president before anybody else from this house does.`],[DANNY,'And say what?'],[g,'Whatever makes her like us. Be the most charming pledge she has ever met.']]).then(done,done)}},
    C_('Welcome to Homecoming','Grant Ashby · Chapter president','"Can you do that?"',[['"I can be charming."',null,undefined,undefined,1],['"Define charming."',()=>[C_('Welcome to Homecoming','Grant Ashby · Chapter president','"Don\'t talk about the pizza place. Don\'t talk about the business upstairs. Compliment the house. Smile with your eyes."',[['"With my eyes. Got it."',null]])]]]),
    /* V518 the marker and the prompt are on the president herself (was a spot on the lawn) */{t:'cond',c4pres:1,lab:()=>`\nMeet the ${so.L} president outside the ${so.name} house: ${so.pres}`,ok:()=>!!c4S().presMet,goal:()=>{const n=C4.cast[so.pres];return c4Live(n)?[n.x,n.z]:sp},start:()=>{c4S().presMet=0;c4SoroCast(1)}},
    C_('Welcome to Homecoming',c4Pres(),`"${so.pres}. You must be Alpha Sigma Rho's pledge." She looks at the hat for a long time. "We drew your house out of a hat. Half my girls wanted Delta Tau Omega."\n\n"Here's how this works. My sisters show up, my sisters win the Games, and your party is the best party of the year. If one of my girls has a bad night, I end your house."`,[
      ['"Your house is beautiful. Did you pick the shutters?"',()=>[C_('Welcome to Homecoming',c4Pres(),'"…I did, actually." She almost smiles. "Okay. Go meet the girls."',[['"Thank you."',()=>stand(2)]])]],
      ['"We\'re going to win that Cup."',()=>[C_('Welcome to Homecoming',c4Pres(),'"WE are going to win that Cup. You are going to carry things." She points at the lawn. "Introduce yourself. Be quick. Be polite."',[['"Quick and polite."',null]])]],
-     ['"Delta Tau Omega has been open for four days."',()=>[C_('Welcome to Homecoming',c4Pres(),'"And they already have a noise complaint." She laughs, once. "Fine. Go meet my sisters."',[['"Going."',null]])]]]),
+     ['"Delta Tau Omega has been open for a week."',()=>[C_('Welcome to Homecoming',c4Pres(),'"And they already have a noise complaint." She laughs, once. "Fine. Go meet my sisters."',[['"Going."',null]])]]]),
    {t:'cond',lab:c4MeetLab,ok:c4MeetOk,goal:c4MeetGoal,start:()=>c4SoroCast(1)},
    C_('Welcome to Homecoming',c4Pres(),'"They like you. Mostly Jordan likes the hat." She hands you a folded sheet of paper. "Our schedule. Your schedule. Tell Grant to make them the same schedule."',[['"I\'ll tell him."',null]]),
    c4ToGrant('Bring the sorority\'s schedule to Grant','Show Grant the schedule'),
-   C_('Welcome to Homecoming','Grant Ashby · Chapter president','He holds their schedule next to his. They do not match. He pins both to the corkboard beside the throne, next to a magazine photo of the Homecoming Cup.\n\n"Kickoff, Games, party, game. Help me put it in order before Sigma Delta Rho books Nippert for a crawfish boil."',[['Look at the corkboard',null]]),
+   C_('Welcome to Homecoming','Grant Ashby · Chapter president','He holds their schedule next to his. They do not match. He pins both to the corkboard beside the throne, next to a magazine photo of the Homecoming Cup.\n\n"Kickoff, Games, party, game. Help me put it in order before I double-book us with somebody."',[['Look at the corkboard',null]]),
    {t:'cine',run:done=>c4PlanBoard(()=>done())},
    C_('Welcome to Homecoming','Grant Ashby · Chapter president','"Kickoff at Nippert, six o\'clock. Every house on the Row, the band, the cheerleaders. They read the pairings out loud."\n\n"Don\'t be late. And Danny? Wear the hat."',[['"I always wear the hat."',null]])]},
   fin:()=>{c4Off('soro');c4Next('c4games')}},
@@ -479,7 +479,7 @@ const C4M=[
  {id:'c4stars',ch:4,main:1,name:'The All-Stars',at:[384,384],pre:['c4games'],steps:()=>[
    {t:'cine',run:c4StarsArrive},
    {t:'cond',lab:()=>'\nMeet the three star players ('+c4StarN()+'/3)\n'+C4STAR.map(([n],i)=>(c4S().stars&&c4S().stars[i]?'✓ ':'○ ')+n).join('\n'),ok:()=>c4StarN()>=3,goal:()=>{for(let i=0;i<3;i++){if(c4S().stars&&c4S().stars[i])continue;const n=C4.cast[C4STAR[i][0]];if(c4Live(n))return[n.x,n.z]}return null},start:()=>{c4GamesScene();c4StarsScene()}},
-   C_('The All-Stars','Grant Ashby · Chapter president','Grant has a clipboard in one hand and his phone in the other, and he is losing.\n\n"Delta Tau Omega took the rope. The cones are in the end zone. Gamma Gamma Eta is drinking out of the egg crate. Help me get this back together before the Wolves\' scouts see us."',[['"On it."',null]]),
+   C_('The All-Stars','Grant Ashby · Chapter president','Grant has a clipboard in one hand and his phone in the other, and he is losing.\n\n"Delta Tau Omega took the rope. The cones are in the end zone. Gamma Gamma Eta walked off with the egg crate. Help me put this back together before the judges notice."',[['"On it."',null]]),
    {t:'cond',lab:()=>'\nKeep the Games organized\n'+C4ORG.map(([k,l])=>(c4S().org[k]?'✓ ':'○ ')+l).join('\n'),ok:()=>C4ORG.every(([k])=>c4S().org[k]),goal:()=>{const s=c4S(),sp=c4OrgSpots();for(const[k]of C4ORG){if(s.org[k])continue;const p=sp[k];return Array.isArray(p)?p:[p.x,p.z]}return null}},
    C_('The All-Stars','Grant Ashby · Chapter president','"Better. Now the athletes. If Trey Lawson leaves this field bored, he tells the whole team, and the whole team skips our party. Keep them happy, Danny. Whatever they want."',[['"Whatever they want."',null]]),
    {t:'cond',lab:()=>'\nMake sure the stars have a good time\n'+C4FUN.map(([k,l])=>(c4S().fun[k]===2?'✓ ':c4S().fun[k]?'◐ ':'○ ')+l).join('\n'),ok:()=>C4FUN.every(([k])=>c4S().fun[k]===2),goal:c4FunGoal,start:()=>{c4StarsScene();for(const[k,,who]of C4FUN){const n=C4.cast[who];if(c4Live(n)&&!c4S().fun[k])bubble(n,{gator:'Somebody get me a Gatorade. BLUE.',wings:'Is there food at this thing?',music:'Who picked this music? Who hurt you?'}[k],4)}}},
@@ -492,9 +492,9 @@ const C4M=[
  {id:'c4party',ch:4,main:1,name:'Homecoming Party',who:'grant',pre:['c4stars'],steps:()=>[
    {t:'cond',lab:()=>'Go home to the ΑΣΡ house. The party starts at ten',ok:()=>P.inside==='asr',goal:()=>P.inside?c3Route({int:'asr',x:INT.asr.x0+24,z:INT.asr.z0+20}):SPOT.ASR,done:()=>{c4At(Math.max(22,S.gt));c4PartyScene()}},
    {t:'fx',f:()=>{c4At(Math.max(22,S.gt));c4PartyScene();const g=NN.grant;if(g)bubble(g,'Danny! Throne room!',2.4)}},
-   C_('Homecoming Party','Grant Ashby · Chapter president','The house is shaking. Two hundred people, three football players, every sorority on the Row, and a cardboard cutout of the Homecoming Cup somebody made in an art class.\n\n"One rule tonight: nothing happens in this house that ends up in the Herald. Now go make me look good."',[['"Making you look good."',null]]),
+   C_('Homecoming Party','Grant Ashby · Chapter president','The house is shaking. Two hundred people, three football players, every sorority on the Row, and the Homecoming Cup on the coffee table wearing somebody\'s party hat.\n\n"One rule tonight: nothing happens in this house that ends up in the Herald. Now go make me look good."',[['"Making you look good."',null]]),
    {t:'cond',lab:()=>'\nHelp Grant run the party\n'+C4JOB.map(([k,l])=>(c4S().party[k]?'✓ ':'○ ')+l).join('\n'),ok:()=>c4JobN()>=3,goal:()=>{const I=INT.asr,s=c4S();for(const[k,,x,z]of C4JOB)if(!s.party[k])return P.inside==='asr'?[I.x0+x,I.z0+z]:c3Route({int:'asr',x:I.x0+x,z:I.z0+z});return null},start:()=>c4PartyScene()},
-   {t:'cond',lab:()=>'\nFind a side piece for the night\n'+C4SIDE.map(([n],i)=>((c4S().no||{})[i]?'✗ ':'○ ')+n).join('\n'),ok:()=>c4S().side!=null,goal:()=>{for(let i=0;i<3;i++){if((c4S().no||{})[i])continue;const n=C4.cast[C4SIDE[i][0]];if(c4Live(n))return[n.x,n.z]}return null},start:()=>c4PartyScene()},
+   {t:'cond',lab:()=>'\nFind someone to spend the party with\n'+C4SIDE.map(([n],i)=>((c4S().no||{})[i]?'✗ ':'○ ')+n).join('\n'),ok:()=>c4S().side!=null,goal:()=>{for(let i=0;i<3;i++){if((c4S().no||{})[i])continue;const n=C4.cast[C4SIDE[i][0]];if(c4Live(n))return[n.x,n.z]}return null},start:()=>c4PartyScene()},
    C_('Homecoming Party','Grant Ashby · Chapter president','Grant grabs your arm. "Where\'s Brett? Brett was supposed to be on the door an HOUR ago. There are Delta Tau Omega guys in my kitchen. Find him."',[['"Finding Brett."',()=>c4BrettOn()]]),
    {t:'cond',lab:()=>{const s=c4S();return!s.clue.coat?'Find Brett. Start with the coat pile by the front door':'Find Brett. His text says: "theatre. nap."'},ok:()=>!!c4S().clue.brett,goal:c4BrettGoal,start:()=>c4BrettOn()},
    {t:'fx',f:()=>{c4Disturb()}},
@@ -536,7 +536,7 @@ function c4Prompts(add){if(!AM||!C4IDS.includes(AM.m.id))return;const st=curStep
       if(s.fun.music!==2)add(sp.speaker[0],sp.speaker[1],2,'Change the playlist',()=>{s.fun.music=2;c4Song(1);setTimeout(()=>{if(!C4.band||!C4.band.g.visible)c4Song(0)},14000);const d=C4.cast['Deion Carter'];if(c4Live(d)){bubble(d,'…Okay. OKAY. That\'s a song.',2.6);d.pup.st='wave';setTimeout(()=>{if(d.pup)d.pup.st=''},3000)}updObj()},0);
       for(const[k,,who]of C4FUN){if(s.hold!==k)continue;const n=C4.cast[who];if(c4Live(n))add(n.x,n.z,2.4,k==='gator'?'Hand Trey the Gatorade':'Give Marcus the wings',()=>{s.hold=null;s.fun[k]=2;sfx('ok');bubble(n,k==='gator'?'Blue. Correct. You might go places, pledge.':'Now THIS is a pairing.',2.8);updObj()},0)}}}
   if(AM.m.id==='c4party'&&P.inside){const I=INT.asr;if(P.inside==='asr'&&st.t==='cond'&&/run the party/.test(st.lab()))for(const[k,l,x,z]of C4JOB)if(!s.party[k])add(I.x0+x,I.z0+z,2.4,l.replace(/ at the.*| in the.*| out the.*/,''),()=>c4Job(k),0);
-    if(P.inside==='asr'&&st.t==='cond'&&/side piece/.test(st.lab()))C4SIDE.forEach(([nm],i)=>{const n=C4.cast[nm];if(c4Live(n)&&!(s.no||{})[i])add(n.x,n.z,2.3,'Talk to '+nm,()=>c4Flirt(i),0)});
+    if(P.inside==='asr'&&st.t==='cond'&&/spend the party/.test(st.lab()))C4SIDE.forEach(([nm],i)=>{const n=C4.cast[nm];if(c4Live(n)&&!(s.no||{})[i])add(n.x,n.z,2.3,'Talk to '+nm,()=>c4Flirt(i),0)});
     if(st.t==='cond'&&/Find Brett/.test(st.lab())){if(P.inside==='asr'&&!s.clue.coat)add(I.x0+22,I.z0+32.5,2.4,'Check the coat pile',()=>{s.clue.coat=1;card({title:'Homecoming Party',sp:'The coat pile',text:C4CLUE[0][4],ch:[['"The theatre. Of course."',null]]});updObj()},0);
       const b=C4.cast['Brett Calloway'];if(P.inside==='asr_top'&&c4Live(b))add(b.x,b.z,2.4,'Wake Brett up',()=>{s.clue.brett=1;bubble(b,'Five more minutes, Mom…',2.4);setTimeout(()=>{if(c4Live(b))bubble(b,'…Is it Saturday? Did we win? I\'m going, I\'m GOING.',2.6)},1600);b.pup.lie=0;setTimeout(()=>{if(c4Live(b))despawn(b)},4200);updObj()},0)}}}
 // campus walkers keep out of the way while the field is in use
