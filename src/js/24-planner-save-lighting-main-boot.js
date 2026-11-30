@@ -241,7 +241,7 @@ function prewarmSteps(){const q=[()=>{gfxReady();for(const id in INT)INT[id].g.v
   return q}
 function prewarm(){PREWQ=prewarmSteps();prewarmFlush()}
 function prewarmFlush(){const q=PREWQ;PREWQ=[];for(const f of q)try{f()}catch(e){console.warn(e)}}
-function prewarmLater(){PREWQ=prewarmSteps();const t0=performance.now(),step=()=>{const f=PREWQ.shift();if(!f){BOOTT.prewarmDone=Math.round(performance.now()-t0);return}try{f()}catch(e){console.warn(e)}setTimeout(step,40)};setTimeout(step,300)}
+function prewarmLater(){setTimeout(()=>{try{bodyWarm()}catch(e){}},2500);PREWQ=prewarmSteps();const t0=performance.now(),step=()=>{const f=PREWQ.shift();if(!f){BOOTT.prewarmDone=Math.round(performance.now()-t0);return}try{f()}catch(e){console.warn(e)}setTimeout(step,40)};setTimeout(step,300)}
 function begin(fresh){prewarmFlush();SAVEBLOCK=0;audioInit();window.__played=1;try{const pn=document.querySelector('#title .pennant');TC.pr=fresh&&pn&&!$('title').hidden?pn.getBoundingClientRect():null}catch(e){}$('title').hidden=true;if(matchMedia('(pointer:coarse)').matches)$('touch').hidden=false;$('hud').hidden=false;mode='play';
   if(fresh){S=S0();setHat(0);try{localStorage.removeItem(SAVEK)}catch(e){}P.x=77.9;P.z=76.9;P.face=PI/2;yaw=-PI/2;refreshNamed();renderInv();/* V519/V520 a new save makes Danny in the character creator: it opens inside the intro, once the camera has flown through the pennant (c1IntroCine → lookIntro) */S.lookNew=TEST==null&&!window.__nolook?1:0;startMission(M[0])}
   else{if(!loadGame()){begin(true);return}yaw=-PI/2;toast(`Welcome back. ${DAYN[(S.day-1)%7]}, ${fmtT(S.gt)}.`)}}
