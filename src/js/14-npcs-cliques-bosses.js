@@ -36,7 +36,7 @@ const NPCX_PL=["Hey. Survived another day?","Rough day? Same.","Hope you're gett
 function npcCyc(n,k,L){if(!L||!L.length)return '';n.cy=n.cy||{};let c=n.cy[k];if(!c||c.len!==L.length||c.i>=c.o.length){const o=L.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=o[i];o[i]=o[j];o[j]=t}if(c&&c.last!=null&&o.length>1&&o[0]===c.last){const t=o[0];o[0]=o[1];o[1]=t}c=n.cy[k]={o,i:0,len:L.length,last:c?c.last:null}}const ix=c.o[c.i++];c.last=ix;return L[ix]}
 
 const MN="Chase Tyler Logan Dylan Cody Hunter Wyatt Derek Colton Preston Landon Brett Tanner Reid Miles Ryan Owen Gavin Cole Troy Kofi Sanjay Felix Theo Earl Dwayne Ricky Vince Buck Jimmy Mateo Andre Hiro Malik".split(' '),FN="Madison Kayla Brooke Avery Lauren Hailey Sloane Tessa Paige Morgan Priya Grace Ruth Ingrid Nadia Marisol Jules Sage Darla Tammy Rhonda Aisha Mei Lucia".split(' ');
-const SKIN=[0xf1c9a5,0xe0ac80,0xc68a5c,0x9b6640,0x6e4630,0xf6d6be],HAIR=[0x2a1d14,0x4a3020,0x6b4a2a,0xc9a46a,0x151515,0x8a4a2a,0x9a9a9a];
+const SKIN=[0xf1c9a5,0xe0ac80,0xc68a5c,0x9b6640,0x6e4630,0xf6d6be,0xeabd94,0xd9a374,0xb87e50,0x8d5a38,0x55321e,0xfbe3d0],HAIR=[0x2a1d14,0x4a3020,0x6b4a2a,0xc9a46a,0x151515,0x8a4a2a,0x9a9a9a,0x0d0b0a,0x3a2618,0x9c6a36,0xe0c48a,0x6e2a18,0xa8441e];
 const ZN={greek:[18,10,132,206],greekN:[18,10,64,52],quad:[160,75,560,560],ath:[380,300,700,560],down:[144,592,358,710],lake:[6,544+LZ,694,1320],ave:[0,574,WW,588],heights:[10,210,136,570],hughes:[47.5,591,62.4,688]};
 const NP=[];const NN={};
 function spotIn(r,tries=80){for(let i=0;i<tries;i++){const x=r[0]+rnd()*(r[2]-r[0]),z=r[1]+rnd()*(r[3]-r[1]);if(freeAt(x,z,.7)&&!inLake(x,z))return[x,z]}return[(r[0]+r[2])/2,(r[1]+r[3])/2]}

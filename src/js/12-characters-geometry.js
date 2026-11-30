@@ -232,7 +232,7 @@ function drawFace(L,fem,mv,tf,clip){const R=mulberry(fem*7+mv*3+11);
   each('bl',q=>{blur(q,3);for(const s of[-1,1])soft(q,s*.43,-.2,.17,.13,.6);soft(q,0,-.19,.06,.06,.5);soft(q,0,-.44,.16,.07,.25)})}
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // ---------------------------------------------------------------- hair styles: hairline [front, temple dip, sideburn, nape], density, fade
-const HAIRP={short:[.5,.12,-.02,-.5],swept:[.48,.12,-.02,-.5],fade:[.52,.12,.06,-.42],buzz:[.53,.15,.02,-.48],afro:[.55,.05,.02,-.45],curly:[.52,.08,.0,-.5],long:[.5,.0,.1,-.55],pony:[.52,0,.12,-.5],bun:[.52,0,.12,-.5],bucket:[.5,.1,0,-.5],bald:[.5,.12,-.02,-.5],mohawk:[.53,.15,.02,-.48],spiky:[.5,.12,-.02,-.5]};
+const HAIRP={short:[.5,.12,-.02,-.5],swept:[.48,.12,-.02,-.5],fade:[.52,.12,.06,-.42],buzz:[.53,.15,.02,-.48],afro:[.55,.05,.02,-.45],curly:[.52,.08,.0,-.5],long:[.5,.0,.1,-.55],pony:[.52,0,.12,-.5],bun:[.52,0,.12,-.5],bucket:[.5,.1,0,-.5],bald:[.5,.12,-.02,-.5],mohawk:[.53,.15,.02,-.48],spiky:[.5,.12,-.02,-.5],crew:[.52,.12,.06,-.42],undercut:[.5,.12,.08,-.4],sidepart:[.48,.12,-.02,-.5],quiff:[.5,.12,-.02,-.5],messy:[.5,.1,-.02,-.52],curtains:[.48,.06,-.02,-.52],shaggy:[.48,.02,.06,-.56],dreads:[.5,.05,.04,-.52],cornrows:[.52,.1,.04,-.48],topknot:[.5,.12,.08,-.4],hightop:[.56,.05,.04,-.44],receding:[.64,.24,-.02,-.5]};
 function hairInside(ux,uy,uz,H,m=0){return uy>hairYJ(Math.abs(Math.atan2(ux,uz)),H)+m}
 function addHair(G,o,fem,fv,lod){const hs=o.hs2,H=HAIRP[hs]||HAIRP.short,cen=[0,HC,0],RR=mulberry((hs.length*31+(fem?7:3)+(o.fv|0)*5)|0),HW=W1('head'),pid=PS.hair;
   const shellF=(base,top)=>(ux,uy,uz)=>{const hy=hairYJ(Math.abs(Math.atan2(ux,uz)),H);return (base+top*Math.max(0,uy))*sm(hy+.035,hy+.2,uy)};
@@ -246,11 +246,25 @@ function addHair(G,o,fem,fv,lod){const hs=o.hs2,H=HAIRP[hs]||HAIRP.short,cen=[0,
     if(hs==='long'){for(const s of[-1,1])for(let i=0;i<2;i++){const a=surfP(...dirAt(s*(1.05+i*.25),.1),fem,fv,.008);gAdd(G,clumpGeo(a,[s*(.205+i*.02),1.7,-.01-i*.04],[s*(.2+i*.03),1.44,-.03-i*.05],.1,.03,[0,1.6,-.02],q,qs,.72),pid,lw,(x,y)=>y<1.55?.84:1)}
       for(let i=0;i<7;i++){if(skip(i))continue;const ph=PI+(i-3)*.33,a=surfP(...dirAt(ph,.08),fem,fv,.008),x=Math.sin(ph)*.2;gAdd(G,clumpGeo(a,[x*1.15,1.66,-.23],[x*1.25,1.3,-.16-.03*Math.cos(i)],.15,.035,[0,1.55,0],q,qs,.7),pid,lw,(x,y)=>y<1.45?.82:1)}}
     else if(hs==='pony'){for(let i=0;i<4;i++){const dx=(i-1.5)*.02;gAdd(G,clumpGeo([dx,1.795,-.19],[dx*1.5,1.76,-.27],[dx*2,1.46,-.24],.05,.04,[0,1.65,-.2],q,qs),pid,lw,()=>.92)}const t=new THREE.TorusGeometry(.032,.011,6,12);t.rotateX(PI/2.6);at(t,0,1.795,-.2);gAdd(G,t,PS.dark,HW)}
+    else if(hs==='dreads'||hs==='shaggy'){const dr=hs==='dreads';for(let i=0;i<(lod?8:dr?20:12);i++){const ph=(i%2?1:-1)*(1.25+RR()*(PI-1.25)),a=surfP(...dirAt(ph,.1),fem,fv,.008),x=Math.sin(ph)*.19,zz=Math.cos(ph)*.2-.01;gAdd(G,clumpGeo(a,[x*1.04,1.66,zz*1.06],[x*1.06,dr?1.42:1.57,zz*1.1],dr?.03:.07,dr?.03:.025,[0,1.6,0],q,dr?5:qs,dr?.4:.7),pid,lw,(x,y)=>y<1.5?.82:1)}}
     else if(hs==='bun'){const b=new THREE.SphereGeometry(.072,lod?10:16,lod?8:12);b.scale(1.1,.95,1);at(b,0,1.75,-.215);gAdd(G,b,pid,HW)}
     else if(hs==='afro'||hs==='curly'){const af=hs==='afro';for(let i=0;i<(lod?14:af?70:44);i++){const sd=RR()<.5?-1:1,ph=sd*(1.05+RR()*(PI-1.05)),v=-.12+RR()*.3,c=new THREE.SphereGeometry(af?.036+RR()*.02:.024+RR()*.012,lod?6:9,lod?4:7);at(c,...surfP(...dirAt(ph,v),fem,fv,af?.03:.018));gAdd(G,c,pid,HW,(x,y)=>y<HC-.05?.8:1)}}};
   if((o.prop||o.cap||hs==='bucket')&&!fem){shell(.004,0,.04);if(LKC)hatHair();return}const hat=o.prop||o.cap||hs==='bucket';
   if(hs==='buzz')shell(.004,0,.04);
   else if(hs==='mohawk'){shell(.004,0,.04);for(const[ph,v]of[[0,.72],[0,.8],[0,.87],[0,.93],[0,.975],[PI,.995],[PI,.96],[PI,.91],[PI,.84],[PI,.76],[PI,.66],[PI,.56]]){for(const dp of[-.09,0,.09])cl(ph+dp*(v>.95?3:1),v,ph+dp*.3,Math.min(1,v+.03),.09,.075,.032,.1)}}
+  else if(hs==='crew'){shell(.008,.006,.06);for(let i=0;i<6;i++){if(skip(i))continue;const ph=-.5+i*.2;cl(ph,.88,ph,.72,.03,.06,.022,.03)}}
+  else if(hs==='undercut'){shell(.004,0,.04);for(let i=0;i<9;i++){if(skip(i))continue;const ph=-.55+i*.14+(RR()-.5)*.05;cl(ph,.8,ph+.5,.96,.07,.07,.03,.08)}for(let i=0;i<6;i++){if(skip(i))continue;const ph=-.5+i*.2;cl(ph,.97,ph+.6,.82,.06,.08,.03,.07)}}
+  else if(hs==='sidepart'){shell(.012,.01);for(let i=0;i<8;i++){if(skip(i))continue;const ph=.38-i*.13;cl(.42,.9-i*.012,ph-.55,.62,.05,.075,.028,.06)}for(let i=0;i<5;i++){if(skip(i))continue;const ph=.5+i*.2;cl(.42,.92,ph,.64,.03,.07,.025)}}
+  else if(hs==='quiff'){shell(.012,.01);for(let i=0;i<9;i++){if(skip(i))continue;const ph=-.45+i*.11+(RR()-.5)*.04;cl(ph,.78,ph*.6,.99,.11,.07,.03,.13)}for(let i=0;i<7;i++){if(skip(i))continue;const ph=(i/7)*TAU+RR()*.3;cl(ph,.95,ph,.6,.03,.075,.026)}}
+  else if(hs==='messy'){shell(.014,.012);for(let i=0;i<(lod?10:26);i++){const v=.45+.55*RR(),ph=RR()*TAU;if(!hairInside(...dirAt(ph,v),H,.04))continue;cl(ph,v,ph+(RR()-.5)*.9,Math.max(.3,Math.min(1,v+(RR()-.5)*.35)),.03+RR()*.05,.065,.026,.05)}}
+  else if(hs==='curtains'){shell(.012,.012);for(const s of[-1,1])for(let i=0;i<5;i++){if(skip(i))continue;cl(s*(.05+i*.02),.97,s*(.35+i*.12),.42-i*.03,.03,.08,.026,.05)}for(let i=0;i<7;i++){if(skip(i))continue;const ph=PI+(i-3)*.35;cl(ph,.85,ph,.0,.02,.09,.026)}}
+  else if(hs==='shaggy'){shell(.014,.012);const lw=(x,y)=>y>1.66?[BI.head]:Wb('chest','head',(y-1.44)/.22);for(let i=0;i<10;i++){if(skip(i))continue;const ph=(i/10)*TAU+RR()*.2;cl(ph,.95,ph+(RR()-.5)*.3,.3,.03,.1,.03,.05)}
+    if(!hat)for(let i=0;i<7;i++){const ph=-.6+i*.2;cl(ph,.9,ph*1.1,.42,.025,.07,.024,.04)}for(let i=0;i<8;i++){if(skip(i))continue;const ph=PI+(i-3.5)*.35,a=surfP(...dirAt(ph,.35),fem,fv,.01),x=Math.sin(ph)*.2;gAdd(G,clumpGeo(a,[x*1.18,1.68,Math.cos(ph)*.22],[x*1.2,1.56,Math.cos(ph)*.2],.11,.03,[0,1.6,0],lod?3:5,lod?4:6,.7),pid,lw,()=>.9)}}
+  else if(hs==='dreads'){shell(.012,.01);const lw=(x,y)=>y>1.66?[BI.head]:Wb('chest','head',(y-1.44)/.22);for(let i=0;i<(lod?10:28);i++){const ph=(i%2?1:-1)*(1.05+(i/28)*(PI-1.05)+RR()*.08),v=.2+RR()*.45;const a=surfP(...dirAt(ph,v),fem,fv,.012),x=Math.sin(ph)*.21,zz=Math.cos(ph)*.21;gAdd(G,clumpGeo(a,[x*1.2,1.68,zz*1.1],[x*1.25+(RR()-.5)*.03,1.38+RR()*.08,zz*1.15],.032,.032,[0,1.6,0],lod?3:6,5,.45),pid,lw,(x,y)=>y<1.5?.8:.95)}}
+  else if(hs==='cornrows'){shell(.005,.002,.04);for(let r=-3;r<=3;r++){for(let k=0;k<(lod?6:13);k++){const t=k/(lod?5:12),th=.5+t*(PI-1.05),d=v3n([r*.15*(1-.25*Math.sin(t*PI)),Math.sin(th),Math.cos(th)]),c=new THREE.SphereGeometry(.021,lod?5:8,lod?4:6);at(c,...surfP(d[0],d[1],d[2],fem,fv,.012));gAdd(G,c,pid,HW,()=>.9)}}}
+  else if(hs==='topknot'){shell(.005,.002,.04);const b=new THREE.SphereGeometry(.06,lod?10:14,lod?8:10);at(b,0,2.0,-.04);gAdd(G,b,pid,HW);const t=new THREE.TorusGeometry(.03,.01,6,12);t.rotateX(PI/2);at(t,0,1.955,-.035);gAdd(G,t,PS.dark,HW);for(let i=0;i<6;i++)cl(-.4+i*.16,.8,0,.99,.03,.06,.022,.04)}
+  else if(hs==='hightop'){shell(.012,.01);const c=new THREE.CylinderGeometry(.165,.2,.2,lod?14:28,3),p=c.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=1+.035*Math.sin(x*70+y*40)*Math.sin(z*60);p.setXYZ(i,x*n,y,z*n)}c.computeVertexNormals();at(c,0,1.99,-.02);gAdd(G,c,pid,HW,(x,y)=>y<1.92?.85:1)}
+  else if(hs==='receding'){shell(.01,.008);for(const s of[-1,1])for(let i=0;i<4;i++){if(skip(i))continue;const ph=s*(1.05+i*.32);cl(ph,.62,ph+s*.12,.24,.012,.075,.022)}for(let i=0;i<5;i++){if(skip(i))continue;const ph=PI+(i-2)*.4;cl(ph,.75,ph,.0,.015,.085,.022)}}
   else if(hs==='spiky'){shell(.012,.01);for(let i=0;i<(lod?8:20);i++){const v=.5+.5*Math.sqrt(RR()),ph=RR()*TAU;if(!hairInside(...dirAt(ph,v),H,.05))continue;cl(ph,v,ph+(RR()-.5)*.12,Math.min(1,v+.04),.06+RR()*.035,.055,.022,.07)}}
   else if(hs==='short'||hs==='swept'){shell(.012,.01);const sw=hs==='swept'?.55:.12;
     for(let i=0;i<6;i++){if(skip(i))continue;const ph=-.55+i*.22+(RR()-.5)*.08;cl(ph,.86,ph+sw+(RR()-.5)*.1,hs==='swept'?.58:.5,hs==='swept'?.07:.045,.07,.03,hs==='swept'?.06:null)}
@@ -320,8 +334,8 @@ function addShoe(G,X,L,lod){const fw=W1(L[2]),sg=lod?8:14;
   const hb=roundBox(.03,.04,.012,.005,1);at(hb,X,.1,-.045);gAdd(G,hb,PS.sacc,fw)}
 // ---------------------------------------------------------------- one body: geometry for a style key and level of detail
 const BODYG={};
-const fhG=o=>o.fh==='goatee'||o.fh==='beard'||o.fh==='stache'?o.fh:0;
-function styleKey(o){return[(o.mus?'M'+Math.round(o.mus*20):'')+(o.fem?1:0),o.hs2,o.cl2+(o.big?'B':''),fhG(o),o.gl&&!(o.stone||o.metal)?1:0,o.prop?1:0,o.cap?1:0,o.fv|0,(o.letters||o.pin)?1:0].join('|')}
+const FHG=['goatee','beard','stache','shortbeard','chinstrap','soul','handlebar','chops'];const fhG=o=>FHG.includes(o.fh)?o.fh:0;
+function styleKey(o){return[(o.mus?'M'+Math.round(o.mus*20):'')+(o.fem?1:0),o.hs2,o.cl2+(o.big?'B':''),fhG(o),o.gl&&!(o.stone||o.metal)?1:0,o.prop?1:0,o.cap?1:0,o.fv|0,(o.letters||o.pin)?1:0].concat(o.fl!=null&&!o.look?[o.fl]:[]).join('|')}
 function bodyKey(o,lod){return styleKey(o)+'|'+lod+(o.look&&typeof lookKey==='function'?'|'+lookKey(o.look):'')}
 // V170 bare torso (cage fighters): skin slot plus pec, sternum, ab and navel shading
 function c2BareShade(x,y,nz){const ax=Math.abs(x),fr=sm(.15,.55,nz);if(fr<=0)return 1;let d=0;
@@ -331,7 +345,7 @@ function c2BareShade(x,y,nz){const ax=Math.abs(x),fr=sm(.15,.55,nz);if(fr<=0)ret
   d+=.14*sm(.016,0,ax)*sm(.016,0,Math.abs(y-1.05));
   d+=.06*sm(.1,.14,ax)*sm(1.12,1.0,y)*sm(.95,1.0,y);
   return 1-d*fr}
-function buildBody(o,lod=0){const k=bodyKey(o,lod);if(BODYG[k])return BODYG[k];const L0=LKC;LKC=o.look&&typeof lookDerive==='function'?lookDerive(o.look):null;try{return buildBody_(o,lod,k)}finally{LKC=L0}}
+function buildBody(o,lod=0){const k=bodyKey(o,lod);if(BODYG[k])return BODYG[k];const L0=LKC;LKC=typeof lookDerive!=='function'?null:o.look?lookDerive(o.look):o.fl!=null&&!o.stone&&!o.metal&&GFX==='enhanced'?lookDerive(npcFace(o.fl,o.fem)):null;try{return buildBody_(o,lod,k)}finally{LKC=L0}}
 function buildBody_(o,lod,k){const G=GB(),fem=!!o.fem,BP=bonePos0(fem);/* V466 muscle, 0..1: broader chest, shoulders and back, rounder pecs, thicker neck, bigger delts, biceps, forearms, quads and calves */const MU=clamp(+o.mus||0,0,1),Gm=(v,c,w)=>Math.exp(-Math.pow((v-c)/w,2));G.fem=fem;G.warp=1;const fv=o.fv|0,cl=o.cl2,sg=lod?10:20,HW=W1('head');
   // head and neck
   gAdd(G,headGeo(fem,fv,lod,0,null,null,1),PS.skin,HW,(x,y,z,nx,ny,nz)=>1-.12*sm(-.4,-.9,ny));
@@ -346,9 +360,9 @@ function buildBody_(o,lod,k){const G=GB(),fem=!!o.fem,BP=bonePos0(fem);/* V466 m
     gAdd(G,clumpGeo(bp(.14,.305,.004),bp(.31,.372,.006),bp(.48,.338,.004),bw,bh,[0,HC,0],6,6,.45),PS.brow,HW,()=>.94)}}
   // facial hair
   if(fhG(o)){const ax=Math.abs,hole=(ux,uy)=>sm(.75,1.05,Math.hypot(ux/.19,(uy+.447)/.085)),
-      bf=o.fh==='stache'?(ux,uy,uz)=>sm(.24,.15,ax(ux))*G2(0,uy,0,-.35,1,.028)*sm(.5,.8,uz)*hole(ux,uy):o.fh==='goatee'?(ux,uy,uz)=>Math.max(sm(.25,.17,ax(ux))*sm(-.56,-.66,uy)*sm(-1,-.92,uy),sm(.25,.17,ax(ux))*G2(0,uy,0,-.36,1,.045)*sm(.5,.8,uz),sm(.25,.17,ax(ux))*sm(.13,.17,ax(ux))*sm(-.36,-.44,uy)*sm(-.66,-.58,uy))*hole(ux,uy)
+      jl=ux=>-.66+.42*sm(.25,.95,ax(ux)),bf=o.fh==='chinstrap'?(ux,uy,uz)=>{const L=jl(ux);return sm(L+.03,L-.01,uy)*sm(L-.16,L-.12,uy)*sm(-.32,-.12,uz)}:o.fh==='soul'?(ux,uy,uz)=>sm(.08,.045,ax(ux))*G2(0,uy,0,-.63,1,.035)*sm(.5,.8,uz):o.fh==='handlebar'?(ux,uy,uz)=>{const a=ax(ux);return sm(.36,.3,a)*G2(0,uy,0,-.355+.09*sm(.2,.34,a),1,.03)*sm(.4,.7,uz)*hole(ux,uy)}:o.fh==='chops'?(ux,uy,uz)=>sm(.4,.55,ax(ux))*sm(.12,0,uy)*sm(-.62,-.48,uy)*sm(-.35,-.1,uz)*sm(.95,.75,uz):o.fh==='shortbeard'?(ux,uy,uz)=>{const yb=-.24+.3*sm(.3,.85,ax(ux));return sm(yb+.03,yb-.07,uy)*sm(-.32,-.12,uz)*hole(ux,uy)*(uy>-.36&&ax(ux)<.3&&uz>.8?sm(.3,.38,ax(ux))+G2(0,uy,0,-.36,1,.04)*sm(.24,.14,ax(ux)):1)}:o.fh==='stache'?(ux,uy,uz)=>sm(.24,.15,ax(ux))*G2(0,uy,0,-.35,1,.028)*sm(.5,.8,uz)*hole(ux,uy):o.fh==='goatee'?(ux,uy,uz)=>Math.max(sm(.25,.17,ax(ux))*sm(-.56,-.66,uy)*sm(-1,-.92,uy),sm(.25,.17,ax(ux))*G2(0,uy,0,-.36,1,.045)*sm(.5,.8,uz),sm(.25,.17,ax(ux))*sm(.13,.17,ax(ux))*sm(-.36,-.44,uy)*sm(-.66,-.58,uy))*hole(ux,uy)
         :(ux,uy,uz)=>{const yb=-.24+.3*sm(.3,.85,ax(ux));return sm(yb+.03,yb-.07,uy)*sm(-.32,-.12,uz)*hole(ux,uy)*(uy>-.36&&ax(ux)<.3&&uz>.8?sm(.3,.38,ax(ux))+G2(0,uy,0,-.36,1,.04)*sm(.24,.14,ax(ux)):1)};
-    gAdd(G,headGeo(fem,fv,lod,.0006,(ux,uy,uz)=>bf(ux,uy,uz)>.008,(ux,uy,uz)=>(o.fh==='beard'?.015:o.fh==='stache'?.007:.011)*bf(ux,uy,uz),1),PS.hair,HW,(x,y,z,nx,ny)=>.86+.12*sm(-.6,.2,ny))}
+    gAdd(G,headGeo(fem,fv,lod,.0006,(ux,uy,uz)=>bf(ux,uy,uz)>.008,(ux,uy,uz)=>(o.fh==='beard'?.015:o.fh==='shortbeard'?.008:o.fh==='stache'||o.fh==='soul'||o.fh==='chinstrap'?.007:o.fh==='handlebar'?.009:.011)*bf(ux,uy,uz),1),PS.hair,HW,(x,y,z,nx,ny)=>.86+.12*sm(-.6,.2,ny))}
   if(LKC&&!lod)lookFaceMetal(G,fem,fv,HW,MU);
   // hats
   if(o.prop){for(let i=0;i<4;i++){const q=headGeo(fem,fv,lod,.016,(ux,uy,uz)=>uy>.18&&((Math.atan2(ux,uz)+PI*2.25)%TAU)>=i*PI/2&&((Math.atan2(ux,uz)+PI*2.25)%TAU)<(i+1)*PI/2+.001,(ux,uy)=>.01*Math.max(0,uy));gAdd(G,q,PS.b0+i,HW)}
