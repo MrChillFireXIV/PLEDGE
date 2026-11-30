@@ -557,8 +557,20 @@ const C3PLANT=[['opd','ΩΨΔ',[91,32]],['kan','ΚΑΝ',[91,120]],['gwz','ΓΩΖ
 function c3PlantSpot(id){const I=INT[id];if(!I)return null;const c=I.dine&&I.dine.c?I.dine.c:[38.5,27];const[x,z]=c2Free(id,c[0],c[1]+2.4);return[I.x0+x,I.z0+z]}
 function c3PlantLab(){const s=c3S(),left=3-C3PLANT.filter(([k])=>s.plant[k]).length;return'\nPlant a stash in each ring house without being seen ('+(3-left)+'/3) · bags on you: '+left+'\n'+C3PLANT.map(([k,L])=>(s.plant[k]?'✓ ':'○ ')+L+' house, under the dining table').join('\n')}
 function c3PlantGoal(){const s=c3S(),n=C3PLANT.find(([k])=>!s.plant[k]);if(!n)return null;const[k,,door]=n;if(P.inside===k)return c3PlantSpot(k);if(P.inside)return[INT[P.inside].x0+INT[P.inside].dX,INT[P.inside].z0+INT[P.inside].d-1.4];return door}
+/* V516 planting night: only five brothers stay downstairs in each house still to plant (the rest are up in their rooms), so there are gaps to slip through to the table. Back when the step ends */
+function c3PlantThin(on){const s=c3S();if(on){for(const[k]of C3PLANT){if(s.plant[k])continue;const L=NP.filter(n=>n.int===k&&!n.temp&&!n.hidden&&!n.c3plh&&!NN_has(n));let keep=L.filter(n=>!n.c3plk).length;for(const n of L){if(n.c3plk)continue;if(keep>5){n.c3plh=1;n.hidden=1;n.g.visible=false;if(n.bub)n.bub.visible=false;keep--}else n.c3plk=1}
+    /* one of them keeps an eye on the dining room: he stands six metres off and turns his head between the table (3 s) and the other way (4 s). The opening is when he looks away */
+    let sn=NP.find(n=>n.c3sen===k);const t=c3PlantSpot(k);if(!sn&&t){sn=NP.filter(n=>n.c3plk&&n.int===k&&!n.hidden&&!n.down&&!n.aggro).sort((a,b)=>Math.hypot(a.x-t[0],a.z-t[1])-Math.hypot(b.x-t[0],b.z-t[1]))[0];if(sn){let x=null,z=null;for(let i=0;i<16&&x==null;i++){const a=i*TAU/16,cx=t[0]+Math.sin(a)*6.2,cz=t[1]+Math.cos(a)*6.2;if(freeAt(cx,cz,.45)&&los(cx,cz,t[0],t[1])&&cx>INT[k].x0+.6&&cx<INT[k].x1-.6&&cz>INT[k].z0+.6&&cz<INT[k].z1-.6){x=cx;z=cz}}if(x==null)[x,z]=nearFree(t[0]+5.5,t[1]+2.5,.5);sn.x=x;sn.z=z;sn.path=null;sn.c3sen=k;sn.c3sx=x;sn.c3sz=z;sn.c3m=sn.mode;sn.mode='idle';sn.job=null}}
+}C3.thin=1}
+  else if(C3.thin){for(const n of NP){if(n.c3plh){n.c3plh=0;if(!n.c3shut)n.hidden=0}if(n.c3sen){n.c3sen=0;n.ha=null;if(n.c3m)n.mode=n.c3m}n.c3plk=0}C3.thin=0}}
+function NN_has(n){for(const k in NN)if(NN[k]===n)return true;return false}
+/* every frame (from trsTick): thin the houses while planting, and keep each sentry on his spot turning his head */
+function c3PlantTick(dt){const st=AM&&AM.m.id==='c3frame'?curStep():null;if(!st||st.ok!==c3PlantOk){if(C3.thin)c3PlantThin(0);return}c3PlantThin(1);
+  for(const n of NP){if(!n.c3sen||n.aggro||n.down)continue;const t=c3PlantSpot(n.c3sen);if(!t)continue;n.x=n.c3sx;n.z=n.c3sz;n.path=null;n.mode='idle';n.job=null;const at=Math.atan2(t[0]-n.x,t[1]-n.z),want=(TT%7)<3?at:at+PI*.8;n.ha=want;n.a+=((((want-n.a)%TAU)+TAU*1.5)%TAU-PI)*Math.min(1,dt*3);if(n.g){n.g.position.x=n.x;n.g.position.z=n.z}}}
+/* the sentry is watching the table itself: crouching under it doesn't hide you from him, only his looking away does */
+function c3SentrySees(k){const n=NP.find(m=>m.c3sen===k&&!m.down&&!m.hidden);if(!n)return null;const dx=P.x-n.x,dz=P.z-n.z,d=Math.hypot(dx,dz);return d<8&&(dx*Math.sin(n.a)+dz*Math.cos(n.a))/d>.3&&los(n.x,n.z,P.x,P.z)?n:null}
 function c3PlantPrompts(add){const st=curStep();if(!st||st.ok!==c3PlantOk)return;const s=c3S();for(const[k,L]of C3PLANT){if(s.plant[k]||P.inside!==k)continue;const p=c3PlantSpot(k);if(!p)continue;
-  add(p[0],p[1],2,'Plant the stash under the '+L+' dining table',()=>{const w=NP.find(n=>!n.down&&!n.hidden&&(n.int||null)===k&&Math.hypot(n.x-P.x,n.z-P.z)<9&&canSee(n,9));if(w){bubble(w,'Hey! What are you doing back there?',2.2);sfx('bad');trouble(15);toast('Someone saw you. Wait until nobody\'s looking.',2600);return}
+  add(p[0],p[1],2,'Plant the stash under the '+L+' dining table',()=>{const w=NP.find(n=>!n.down&&!n.hidden&&(n.int||null)===k&&Math.hypot(n.x-P.x,n.z-P.z)<7.5&&canSee(n,7.5))||c3SentrySees(k);if(w){bubble(w,'Hey! What are you doing back there?',2.2);sfx('bad');trouble(15);toast('Someone saw you. Wait until nobody\'s looking.',2600);return}
     s.plant[k]=1;sfx('ok');toast('Stash planted. Now get out before anyone sits down to eat.',2600);const I=INT[k];c3M(bgeo(.3,.1,.2),0xf8f8f4,p[0],.05,p[1],I.g);updObj()},2)}}
 const c3PlantOk=()=>C3PLANT.every(([k])=>c3S().plant[k]);
 // the victory party in the ΑΣΡ house
@@ -658,7 +670,7 @@ const C3M=[
    CR_('Framing','Grant Ashby · Chapter president','He has the Herald open on his lap. KTO SHUT DOWN IN COCAINE RAID. He looks happier than you have ever seen him.\n\n"One down. Three houses still know everything we know. ΩΨΔ, ΚΑΝ, ΓΩΖ." He slides three small packages across the arm of the throne. "Under the dining table, in each house. Then one anonymous phone call, and Alpha Sigma Rho is the only house left that knows anything."',[['Take the packages',null,undefined,1],['"These are our partners."','"Partners get greedy. Partners get curious. Kappa Theta Omega already stabbed us in the back, Danny."\n\nHe doesn\'t raise his voice, which is worse. "We can\'t take a second chance. Under the table. Three houses, tonight."',undefined,-1]]),
    /* V464 the three bags go from Grant's hand into Danny's: a short scene, and a count in the objective */
    {t:'cine',run:c3FrameBags},
-   {t:'cond',lab:c3PlantLab,ok:c3PlantOk,goal:c3PlantGoal,trs:1},
+   {t:'cond',lab:c3PlantLab,ok:c3PlantOk,goal:c3PlantGoal,trs:1,trsR:.8,trsK:.65},/* V516 shorter, slower sight cones while planting; c3PlantThin sends some brothers upstairs */
    /* V401 the call, the raids and the front page are a scene now (c3FrameCine) */{t:'cine',run:c3FrameCine},
    go(SPOT.ASR,'Go home. ΑΣΡ is throwing a party tonight',{r:3,act:'Go to the party',done:()=>{c3Party(1);if(P.inside!=='asr')goIn('asr')}}),
    /* V464 the victory party is a scene: powdered faces, a mound of it in the middle of the living room, snow angels, powder thrown up and raining down */
