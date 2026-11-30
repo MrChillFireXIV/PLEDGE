@@ -62,6 +62,10 @@ const c1Wait=s=>CINE?cineWait(s):new Promise(r=>setTimeout(r,s*1000));
 // ================================================================ a) ARRIVE ON CAMPUS
 // V183 Big Ed's truck rolls up Greek Row, slows outside Alpha Sigma Rho so he can reminisce, then drops Danny on West Daniels Street
 // outside Daniels Hall (his dorm). Big Ed can't say how to get back to the house, so the quest is asking around campus for directions.
+/* V524 when Danny steps out of the truck there are always people around to ask: four students within 30 ft (9 m), two talking and two strolling */
+function c1Locals(){const CLS=['studentgov','activists','athletes','sororities','legacies','athletes'],out=[];let tries=0;while(out.length<4&&tries++<200){const a=rnd()*TAU,r=3+rnd()*5,x=P.x+Math.sin(a)*r,z=P.z+Math.cos(a)*r;if(!freeAt(x,z,.5)||out.some(q=>Math.hypot(q[0]-x,q[1]-z)<1.6))continue;out.push([x,z])}
+  if(out.length>=2){const[a,b]=out;out[1]=[a[0]+1.3,a[1]+.4]}
+  out.forEach(([x,z],i)=>{const pair=i<2,o=out[pair?1-i:i];spawn(CLS[(Math.random()*CLS.length)|0],'quad',{x,z,a:pair?Math.atan2(o[0]-x,o[1]-z):rnd()*TAU,mode:pair?'idle':'wander',lvl:1+(rnd()*3|0)})})}
 async function c1IntroCine(done){if(!TRUCK)TRUCK=mkTruck();const TX=69,Z0=230,Z1=118,ZA=79;P.inside&&goOut(64.7,ZA);P.x=64.7;P.z=ZA;CINE={waits:[],shot:'drive'};mode='cine';unlock();document.body.classList.add('cine');$('cineskip').hidden=false;
   TRUCK.visible=true;TRUCK.rotation.y=PI;TRUCK.position.set(TX,0,Z0);PM.visible=false;S.gt=15;
   const camDrive=(dt,tx,tz)=>{cam.position.set(tx+8.5,3.1,tz-8);cam.lookAt(tx-6,3.4,tz+3)};
@@ -428,7 +432,7 @@ const T1={
  orient:'You are now an Alpha Sigma Rho pledge.\n\nClasses: every weekday at 9:00 AM and 1:00 PM.\n\nRoll call: every night at 6:00 PM on the ΑΣΡ front lawn. Miss it and the Pledgemaster comes looking for you.\n\nCurfew: 11:00 PM. Campus empties out after that and muggers work the dark streets, so Greek Row is the safe place to be. At 2 AM you pass out wherever you are standing.\n\nYour pledge job, your pledge class and your Class Spirit are in the Planner (Tab › Pledge Class). Every pledge also gets a Big Brother: ask Tank, Reese or Owen on the porch.\n\nSleep in your bunk to save. Welcome to the bottom of the totem pole.'};
 const C1M=[
  {id:'c1arrive',ch:1,main:1,name:'Arrive on Campus',who:'marcus',steps:()=>{const L=[];if(!S.c1intro)L.push({t:'cine',run:c1IntroCine});
-   L.push(go(npcSpot('marcus'),'Ask around campus how to get to Alpha Sigma Rho on Greek Row. No map: press E to ask people for directions.',{press:1,act:'Talk to Marcus Bell',nogoal:1,find:1,r:2.8,tick:function(){const n=NN.marcus;if(n&&!n.hidden){this.x=n.x;this.z=n.z}}}));
+   L.push(go(npcSpot('marcus'),'Ask around campus how to get to Alpha Sigma Rho on Greek Row. No map: press E to ask people for directions.',{press:1,act:'Talk to Marcus Bell',nogoal:1,find:1,r:2.8,start:()=>{try{c1Locals()}catch(e){console.warn('c1Locals',e)}},tick:function(){const n=NN.marcus;if(n&&!n.hidden){this.x=n.x;this.z=n.z}}}));
    L.push(C_('Alpha Sigma Rho','Marcus Bell · ΑΣΡ Pledge',T1.marcus,[['"Danny Kowalski. My dad says he was the best brother this house ever had."',null]]),C_('Alpha Sigma Rho','Marcus Bell · ΑΣΡ Pledge',T1.marcus2,[['"…A throne. Okay."',null]]));return L},
   fin:()=>c1Next('c1meet')},
  {id:'c1meet',ch:1,main:1,pre:['c1arrive'],name:'Meet the Brothers',who:'marcus',talkFirst:1,steps:()=>[

@@ -4,7 +4,7 @@
 //  c4welcome Welcome to Homecoming  meet the sorority president, introduce yourself to four members, help Grant plan the weekend
 //  c4games   Greek Games            the kickoff at Nippert, the relay, the tug-of-war, the partner egg toss
 //  c4stars   The All-Stars          meet the three stars, keep the games organized, keep the stars happy, face one of them
-//  c4party   Homecoming Party       help Grant run the party, find a side piece, find Brett, the disturbance upstairs (last)
+//  c4party   Homecoming Party       help Grant run the party, find someone to spend the party with, find Brett, the disturbance upstairs (last)
 //  c4qb      Quarterback Crack      CPR on Trey Lawson, carry him down to Marcus and Deion, the ambulance
 //  c4game    The Unexpected Starter the practice facility, Coach Brennan, three plays, the opening drive, the last-second touchdown
 // This file: renumbering, the new houses, shared helpers, effects and the small games. The football engine and the quests are in 21k.
@@ -16,7 +16,7 @@ const c4S=()=>S.c4||(S.c4={soro:null,met:{},org:{},fun:{},party:{},clue:{},face:
 for(const m of M)if(m.ch===4)m.ch=5;
 CHN[4]='Homecoming';CHN[5]='The Lantern Walk';CHN[6]='Epilogue';
 CHT[5]=CHT[4];
-CHT[4]='Four houses on Greek Row went dark. Four new ones opened in the same buildings before the police tape hit the ground.\n\nHomecoming week. Every chapter gets paired with a sorority, the Games run all Friday, and on Saturday the whole campus packs into Nippert.\n\nGrant wants the Homecoming Cup on the mantel.';
+CHT[4]='Four houses on Greek Row went dark. Four new ones opened in the same buildings before the police tape hit the ground.\n\nHomecoming week. Every chapter gets paired with a sorority, the Greek Games pick a winner, and on Saturday the whole campus packs into Nippert.\n\nGrant wants the Homecoming Cup on the mantel.';
 XPM[5]=XPM[4];XPM[4]=100;
 
 // ---------------------------------------------------------------- the four new chapters (in the shut-down houses) and the teams
