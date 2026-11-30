@@ -152,15 +152,48 @@ function c4Song(on){C4.song=on?{t:0,i:0,next:0}:null}
 function c4SongUpd(dt){const s=C4.song;if(!s||typeof AC==='undefined'||!AC)return;s.t+=dt;while(s.t>=s.next){const[f,d]=C4SONG[s.i];if(f){tone(f,d*.9,'square',.035);tone(f/2,d*.9,'triangle',.03)}if(s.i%2===0)noise(.07,.1,140);s.next+=d*.55;s.i=(s.i+1)%C4SONG.length;if(s.i===0)s.next+=.6}}
 
 // ---------------------------------------------------------------- the stadium crowd (instanced fans on the stands, both sides) and the band
-function c4Stands(){if(C4.stand)return C4.stand;const mk=(s,pal)=>{const sp=[],ys=[];for(let v=25.4;v<=38.5;v+=1.3)for(let u=-33;u<=33;u+=1.12){if(rnd()<.1)continue;const[x,z]=c4F(u+(rnd()-.5)*.3,s*(v+(rnd()-.5)*.25));let y0,y1;try{y0=terrH(x,z);y1=camTop(x,z)}catch(e){continue}if(!(y1-y0>=1.5&&y1-y0<=13))continue;sp.push([x,z,c4A(0,-s)+(rnd()-.5)*.5]);ys.push(y1)}
-    const C=c1Crowd(sp,pal);C.data.forEach((d,i)=>{d.y=ys[i];d.amp0=d.amp;d.sp0=d.sp});sc.add(C.g);C.g.visible=false;return C};
+/* V527 seats: every bleacher row is a walkable stand-deck polygon (07 standDeck). Along each line across the stand, the front edge of each row is found,
+   and a fan sits in the middle of each tread (between that row's front edge and the next row's), not on the lip or floating over the step */
+function c4Seats(s){const rows=[];for(const d of DECKS)if(d.k==='stand')for(const w of d.rows)rows.push(w);const out=[];/* the aisle stairs are their own decks ('st'): nobody sits on them */const ST=DECKS.filter(d=>d.k==='st'&&d.P&&d.P.length>1),segD=(x,z,a,b)=>{const ex=b[0]-a[0],ez=b[1]-a[1],L2=ex*ex+ez*ez||1,t=clamp(((x-a[0])*ex+(z-a[1])*ez)/L2,0,1);return Math.hypot(x-a[0]-ex*t,z-a[1]-ez*t)},onStair=(x,z)=>ST.some(d=>{for(let i=0;i+1<d.P.length;i++)if(segD(x,z,d.P[i],d.P[i+1])<(d.hw||1)+.3)return true;return false});
+  const lv=(u,v)=>c4F(u,v);for(let u=-33;u<=33;u+=.64){const[ax,az]=lv(u,0),dx=STAD.vx,dz=STAD.vz,edges=[];
+    for(const w of rows){const r=w.r,ts=[];for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length],ex=q[0]-p[0],ez=q[1]-p[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)continue;const t=((p[0]-ax)*ez-(p[1]-az)*ex)/den,k=((p[0]-ax)*dz-(p[1]-az)*dx)/den;if(k>=0&&k<1)ts.push(t)}
+      const fr=ts.filter(t=>t*s>0).map(t=>Math.abs(t));if(fr.length)edges.push([w.y,Math.min(...fr)])}
+    const by=new Map();for(const[y,e]of edges){const k=y.toFixed(2);if(!by.has(k)||by.get(k)[1]>e)by.set(k,[y,e])}const L=[...by.values()].sort((a,b)=>a[0]-b[0]);
+    for(let i=0;i+1<L.length;i++){const[y,e0]=L[i],e1=L[i+1][1],w=e1-e0;if(w<.45||w>1.6||e0<23||e0>44)continue;if(rnd()<.1)continue;const v=(e0+w*.42)*s,[x,z]=c4F(u+(rnd()-.5)*.12,v);if(onStair(x,z))continue;out.push([x,z,c4A(0,-s),y])}}
+  return out}
+/* fans: detailed instanced people in two poses (seated / standing, for jumping up and storming the field) */
+function c4FanGeo(){if(C4.fanG)return C4.fanG;const T=(g,m)=>{g.applyMatrix4(m);return g},M=(x,y,z,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(1,1,1));
+  const cyl=(r0,r1,h,x,y,z,rx=0,rz=0,sx=1,sz=1)=>{const g=new THREE.CylinderGeometry(r1,r0,h,8,1);g.scale(sx,1,sz);return T(g,M(x,y,z,rx,0,rz))},sph=(r,x,y,z,sx=1,sy=1,sz=1,ws=12,hs=9,t0=0,t1=PI)=>{const g=new THREE.SphereGeometry(r,ws,hs,0,TAU,t0,t1);g.scale(sx,sy,sz);g.translate(x,y,z);return g};
+  const merge=gs=>{const p=[],n=[];for(const g0 of gs){const g=g0.index?g0.toNonIndexed():g0;p.push(...g.attributes.position.array);n.push(...g.attributes.normal.array)}const r=new THREE.BufferGeometry();r.setAttribute('position',new THREE.Float32BufferAttribute(p,3));r.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));return r};
+  const head=(y,z=0)=>[sph(.115,0,y,z,.9,1.05,.95,14,10),sph(.022,0,y-.01,z+.105,1,1,1,6,4)],hair=(y,z=0)=>[sph(.122,0,y+.012,z-.01,.95,1,1,14,8,0,PI*.5),sph(.11,0,y-.01,z-.04,.95,.9,.9,10,6,PI*.35,PI*.4)];
+  /* seated: seat at y 0, facing +z; thighs forward, shins down to the row below, hands on knees */
+  const seat={shirt:merge([cyl(.15,.17,.5,0,.33,-.02,0,0,1.15,.75),cyl(.05,.045,.28,-.21,.42,.04,-.5,.12),cyl(.05,.045,.28,.21,.42,.04,-.5,-.12)]),
+    pants:merge([cyl(.15,.15,.12,0,.08,-.02,0,0,1.15,.8),cyl(.07,.06,.42,-.09,.06,.2,PI/2),cyl(.07,.06,.42,.09,.06,.2,PI/2),cyl(.055,.05,.44,-.09,-.17,.42),cyl(.055,.05,.44,.09,-.17,.42)]),
+    skin:merge([...head(.72),cyl(.045,.045,.08,0,.6,-.01),cyl(.04,.036,.24,-.22,.24,.2,-1.25,.05),cyl(.04,.036,.24,.22,.24,.2,-1.25,-.05),sph(.045,-.2,.18,.33),sph(.045,.2,.18,.33)]),
+    hair:merge(hair(.72)),shoe:merge([sph(.06,-.09,-.42,.46,1,.6,1.7,8,6),sph(.06,.09,-.42,.46,1,.6,1.7,8,6)])};
+  /* standing: feet at y -.9 below the seat level, so the same instance position works for both poses */
+  const sy=-.9,stand={shirt:merge([cyl(.15,.17,.52,0,sy+1.24,0,0,0,1.15,.75),cyl(.05,.045,.3,-.23,sy+1.33,0,0,.15),cyl(.05,.045,.3,.23,sy+1.33,0,0,-.15)]),
+    pants:merge([cyl(.15,.15,.12,0,sy+.92,0,0,0,1.15,.8),cyl(.07,.055,.86,-.09,sy+.45,0),cyl(.07,.055,.86,.09,sy+.45,0)]),
+    skin:merge([...head(sy+1.64),cyl(.045,.045,.08,0,sy+1.52,0),cyl(.04,.036,.28,-.26,sy+1.05,0,0,.08),cyl(.04,.036,.28,.26,sy+1.05,0,0,-.08),sph(.045,-.27,sy+.88,0),sph(.045,.27,sy+.88,0)]),
+    hair:merge(hair(sy+1.64)),shoe:merge([sph(.06,-.09,sy+.03,.05,1,.6,1.7,8,6),sph(.06,.09,sy+.03,.05,1,.6,1.7,8,6)])};
+  return C4.fanG={seat,stand}}
+function c4FanCrowd(spots,pal){const N=spots.length,G=c4FanGeo(),g=new THREE.Group(),meshes=[],col=new THREE.Color(),data=spots.map(([x,z,a,y])=>({x,z,a,y,ph:rnd()*TAU,sp:2.4+rnd()*2.4,amp:.01+rnd()*.03,s:.94+rnd()*.12,up0:rnd()<.45,ms:[],mt:[]}));
+  const cols=data.map(()=>{const sh=pick(pal.SH);return{shirt:sh,pants:pick(pal.PA),skin:pick(SKIN),hair:pick(HAIR),shoe:pick([0xeae8e2,0x23242a,0xeae8e2,0x8a2a2a,0x2c3a5a])}});
+  for(const pose of['seat','stand'])for(const k of['shirt','pants','skin','hair','shoe']){const m=new THREE.InstancedMesh(G[pose][k],new THREE.MeshLambertMaterial({color:0xffffff}),N);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.userData.noMerge=1;
+    for(let i=0;i<N;i++){m.setColorAt(i,col.setHex(cols[i][k]));(pose==='seat'?data[i].ms:data[i].mt).push([m,i])}m.instanceColor.needsUpdate=true;g.add(m);meshes.push(m)}
+  const C={g,meshes,N,data,fan:1,hype:0};c4FanUpd(C,0);return C}
+const _c4z=new THREE.Matrix4().makeScale(0,0,0);
+function c4FanUpd(C,t){const hy=(C4.stand&&C4.stand.hype)||0;for(let i=0;i<C.N;i++){const d=C.data[i],up=d.x0!=null||(hy>.45&&d.up0),b=Math.abs(Math.sin(t*d.sp+d.ph))*d.amp*(up?1:.35);
+    _c1e.set(0,d.a+Math.sin(t*.9+d.ph)*(up?.25:.12),0);_c1q.setFromEuler(_c1e);_c1v.set(d.x,(d.y||0)+b+(up?.9:0),d.z);_c1s.set(d.s,d.s,d.s);_c1m.compose(_c1v,_c1q,_c1s);
+    for(const[m,k]of d.ms)m.setMatrixAt(k,up?_c4z:_c1m);for(const[m,k]of d.mt)m.setMatrixAt(k,up?_c1m:_c4z)}for(const m of C.meshes)m.instanceMatrix.needsUpdate=true}
+function c4Stands(){if(C4.stand)return C4.stand;const mk=(s,pal)=>{const C=c4FanCrowd(c4Seats(s),pal);C.data.forEach(d=>{d.amp0=d.amp;d.sp0=d.sp});sc.add(C.g);C.g.visible=false;return C};
   C4.stand={home:mk(-1,{block:1,k:'c4home',SH:[0xc8202e,0xc8202e,0xc8202e,0x1d1d22,0xf2f2ee,0xe2b64c,0x7d1f2c],PA:[0x2e3d5c,0x1d1f24,0x34486e,0x4a4038],fem:.45}),away:mk(1,{block:1,k:'c4away',SH:[0xc8202e,0xc8202e,0xf2f2ee,0x1f5a3a,0x1d1d22,0xc8202e],PA:[0x2e3d5c,0x1d1f24,0x34486e],fem:.4}),hype:0,storm:0};return C4.stand}
 function c4StandsOn(on){const C=c4Stands();for(const k of['home','away'])C[k].g.visible=!!on;if(!on){C.storm=0;c4Hype(0);for(const k of['home','away'])for(const d of C[k].data)if(d.x0!=null){d.x=d.x0;d.z=d.z0;d.y=d.y00;d.x0=null}}}
 function c4Hype(h){const C=c4Stands();C.hype=h;for(const k of['home','away'])for(const d of C[k].data){d.amp=d.amp0*(1+h*6);d.sp=d.sp0*(1+h*.8)}}
 // the student section pours down onto the field
 function c4Storm(){const C=c4Stands();C.storm=1;C.stT=0;for(const d of C.home.data){if(rnd()<.55)continue;d.x0=d.x;d.z0=d.z;d.y00=d.y;const[u]=c4UV(d.x,d.z);const[x,z]=c4F(clamp(u*.6+(rnd()-.5)*8,-28,28),-(rnd()*11+1));d.gx=x;d.gz=z;d.gy=terrH(x,z);d.dl=rnd()*2.5}}
 function c4StandUpd(dt){const C=C4.stand;if(!C||!C.home.g.visible)return;if(C.storm){C.stT+=dt;for(const d of C.home.data){if(d.x0==null)continue;const k=clamp((C.stT-d.dl)/3.2,0,1),e=k*k*(3-2*k);d.x=lerp(d.x0,d.gx,e);d.z=lerp(d.z0,d.gz,e);d.y=lerp(d.y00,d.gy,e)+Math.sin(e*PI)*1.2}}
-  c1CrowdUpd(C.home,TT);c1CrowdUpd(C.away,TT)}
+  c4FanUpd(C.home,TT);c4FanUpd(C.away,TT)}
 function c4Band(on){if(!C4.band){const sp=[];for(let r=0;r<4;r++)for(let c=0;c<6;c++)sp.push([0,0,0]);const C=c1Crowd(sp,{k:'c4band',SH:[0xc8202e],PA:[0xf2f2ee],HA:[0x151515],fem:.3});C.data.forEach((d,i)=>{d.r=Math.floor(i/6);d.c=i%6;d.amp=.05;d.sp=6});sc.add(C.g);C.g.visible=false;C4.band=C}
   C4.band.g.visible=!!on;C4.band.t=0;c4Song(on)}
 function c4BandUpd(dt){const C=C4.band;if(!C||!C.g.visible)return;C.t+=dt;const y=c4FY(),u0=-18+((C.t*1.1)%36);for(const d of C.data){const[x,z]=c4F(u0-d.r*1.4,-5+d.c*1.6);d.x=x;d.z=z;d.y=y;d.a=c4A(1,0)}c1CrowdUpd(C,TT)}
