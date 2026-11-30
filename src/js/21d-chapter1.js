@@ -68,10 +68,10 @@ async function c1IntroCine(done){if(!TRUCK)TRUCK=mkTruck();const TX=69,Z0=230,Z1
   const ED='Your dad · ΑΣΡ, class of \'94';
   let titled=false;try{tcStart();titled=true}catch(e){console.warn('title card',e)}
   const intro='Fall semester. Big Ed Kowalski\'s truck rattles onto Greek Row…';
-  if(titled){const W_=async t=>{if(!TC.skip)await cineWait(t)};CINE.shot='titleRise';await W_(TC_RISE);CINE.shot='title';TC.tp=0;await W_(TC_PUSH+TC_THRU);
+  if(titled){const W_=async t=>{if(!TC.skip)await cineWait(t)};CINE.shot='titleRise';await W_(TC_RISE);CINE.shot='title';TC.tp=0;await W_(TC_PUSH+TC_THRU);await lookIntro();
     if(TC.skip){tcEnd();$('fade').style.opacity=1;setTimeout(()=>$('fade').style.opacity=0,60);CINE.shot='c1';CINE.camf=camDrive;TRUCK.position.z=Z1}
     else{CINE.shot='titlePan';TC.tp=0;const drv=cineDrive(Z0,Z1,6.5,{ease:'lin'});toast(intro,3200);await W_(3.2);CINE.shot='c1';CINE.camf=camDrive;tcEnd();await drv}}
-  else{$('fade').style.opacity=1;setTimeout(()=>$('fade').style.opacity=0,60);toast(intro,3200);CINE.shot='c1';CINE.camf=camDrive;await cineDrive(Z0,Z1,6.5,{ease:'lin'})}
+  else{await lookIntro();$('fade').style.opacity=1;setTimeout(()=>$('fade').style.opacity=0,60);toast(intro,3200);CINE.shot='c1';CINE.camf=camDrive;await cineDrive(Z0,Z1,6.5,{ease:'lin'})}
   tcEnd();
   // 1) V262 houses once from outside, then CUT to a windshield shot (camera ahead of the truck, looking in at the two of them) for the whole conversation
   const H=B.find(b=>b.id==='asr'),hx=H?H.ex:90.7,CAB=GFX==='enhanced'&&!!TRUCK.userData.cabOrig;

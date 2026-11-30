@@ -272,8 +272,8 @@ function truckCabOn(g,on){const U=g&&g.userData;if(!U||!U.cabOrig)return 0;
     U.cabShell=sh;g.add(sh)}
   U.cabOrig.forEach(m=>m.visible=!on);if(U.cabShell)U.cabShell.visible=on;return 1}
 /* Big Ed (driver, truck's left) and Danny (passenger) seated in the cab; cabPoseSet(T) poses + idles them each frame */
-function cabPeople(g){const U=g.userData;if(U.cabPpl)return U.cabPpl;
-  const ed=mkDad(),dn=mkPerson({shadow:1,shirt:0x7d1f2c,sleeve:0x7d1f2c,pants:0x34486e,skin:0xf1c9a5,hair:0x4a3020,pin:1});if(dn.CS)dn.CS.forEach(m=>m.visible=false);
+function cabPeople(g){const U=g.userData;/* V520 the passenger is Danny as the player made him (rebuilt when his look changed) */const lk=S&&S.look?lookKey(S.look)+S.look.skin+S.look.hair+S.look.shirt+S.look.iris:'';if(U.cabPpl&&U.cabLook!==lk){const o=U.cabPpl.dn;if(o.parent)o.parent.remove(o);const n=lookPerson();n.position.copy(o.position);g.add(n);U.cabPpl.dn=n;U.cabLook=lk;cabPoseSet(0)}if(U.cabPpl)return U.cabPpl;U.cabLook=lk;
+  const ed=mkDad(),dn=lookPerson();if(dn.CS)dn.CS.forEach(m=>m.visible=false);
   ed.scale.set(1.3,1.08,1.2);ed.position.set(.52,1.64-.92*1.08,-.1);dn.position.set(-.56,1.64-.92,-.1);g.add(ed);g.add(dn);U.cabPpl={ed,dn};cabPoseSet(0);return U.cabPpl}
 function cabPoseSet(T){const U=TRUCK&&TRUCK.userData.cabPpl;if(!U)return;const R=(b,x,y,z)=>{if(b)b.rotation.set(x,y,z)},bump=Math.sin(T*17)*.006+Math.sin(T*6.3)*.01;
   for(const k of['ed','dn']){const g=U[k],p=g.P;if(!p)continue;const ed=k==='ed',ph=ed?0:1.7;
