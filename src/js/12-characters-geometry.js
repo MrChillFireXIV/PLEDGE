@@ -123,11 +123,12 @@ const HC=1.79,HR=.19,EYEX=.36,EYEY=.088;
 /* V519 character creator: LKC is the derived look (lookDerive in 21z) while Danny's body is being built, null for everyone else.
    Face features are moved and resized by warping the head's face coordinates: lookFwd maps a feature's own (canonical) face position to where it sits now,
    lookInv the other way. The sculpt and the painted face atlas both read canonical coordinates, so the eye opening, lashes, iris, lips and beard all move together. */
-let LKC=null;
-function lookW(L,cx,cy){let ax=cx,ay=cy;for(const f of L.F){const dx=cx-f.c[0],dy=cy-f.c[1],w=Math.exp(-Math.pow(dx/f.r[0],4)-Math.pow(dy/f.r[1],4));if(w<1e-4)continue;
+let LKC=null,LKHQ=1;/* V526 LKHQ: the close-up head mesh (only for Danny, story characters and cutscene cast; the crowd uses the standard one: half the vertices, twice as quick to build) */
+const lkHQ=o=>!!(o.look||o.hq||o.sd==null||o.shadow);
+function lookW(L,cx,cy){let ax=cx,ay=cy;for(const f of L.F){const dx=cx-f.c[0],dy=cy-f.c[1],qx=dx/f.r[0],qy=dy/f.r[1],e=qx*qx*qx*qx+qy*qy*qy*qy;if(e>9)continue;const w=Math.exp(-e);
   const cs=Math.cos(f.t),sn=Math.sin(f.t),sx=dx*f.s[0],sy=dy*f.s[1];ax+=w*(f.d[0]+cs*sx-sn*sy-dx);ay+=w*(f.d[1]+sn*sx+cs*sy-dy)}return[ax,ay]}
 function lookFwd(cx,cy){return LKC?lookW(LKC,cx,cy):[cx,cy]}
-function lookInv(ux,uy){const L=LKC;if(!L)return[ux,uy];let cx=ux,cy=uy;for(let i=0;i<8;i++){const a=lookW(L,cx,cy);cx+=(ux-a[0])*.85;cy+=(uy-a[1])*.85}return[cx,cy]}
+function lookInv(ux,uy){const L=LKC;if(!L)return[ux,uy];/* V526 nothing moves outside the face */if(ux>.85||ux<-.85||uy>.62||uy<-.85)return[ux,uy];let cx=ux,cy=uy;for(let i=0;i<6;i++){const a=lookW(L,cx,cy);cx+=(ux-a[0])*.85;cy+=(uy-a[1])*.85}return[cx,cy]}
 /* V306 smaller, less cartoon eyes: the openings, the eyeballs and the painted lash lines all shrink by EYF around each eye's centre, so they still line up */
 const EYF=CHR_OLD?1:.84;
 const EYA=fem=>(fem?[.2,.108,.08]:[.19,.105,.078]).map(v=>v*EYF);   // almond eye opening: half width, half heights above / below
@@ -163,10 +164,10 @@ function hqGrids(){if(HQG)return HQG;const gb=(x,c,s)=>Math.exp(-Math.pow((x-c)/
   const rows=hqGrid(112,0,PI,th=>{const u=Math.cos(th);return 1+5.5*gb(u,.1,.13)+2.4*gb(u,-.3,.22)});
   const cols=hqGrid(152,-PI,PI,ph=>{const a=Math.abs(ph);return 1+5.5*gb(a,.38,.19)+2.4*gb(a,0,.26)});
   return HQG={rows,cols}}
-function headGeo(fem,fv,lod,inf=0,mask=null,infF=null,hr=0){const HQ=hr&&!lod,GQ=HQ?hqGrids():null,W=lod?28:HQ?152:hr?100:56,H=lod?20:HQ?112:hr?76:42,pos=[],hd=[],ix=[],MK=[];
+function headGeo(fem,fv,lod,inf=0,mask=null,infF=null,hr=0){const HQ=hr&&!lod&&LKHQ,GQ=HQ?hqGrids():null,W=lod?28:HQ?152:hr?100:56,H=lod?20:HQ?112:hr?76:42,pos=[],hd=[],ix=[],MK=[];/* V526 the face warp for this grid is worked out once per face and reused by every shell built on it (hair, beard, hats, LODs) */let INV=null;if(LKC){const kk=W+'x'+H+(HQ?'q':'');INV=(LKC._inv||(LKC._inv={}))[kk]||(LKC._inv[kk]=new Float32Array(W*(H+1)*2).fill(NaN))}
   for(let j=0;j<=H;j++){const v=j/H,w=v-(.5/TAU)*(Math.sin(TAU*(v-.56))+Math.sin(TAU*.56)),th=HQ?GQ.rows[j]:PI*w;
     for(let i=0;i<W;i++){const t=i/W*2-1,ph=HQ?GQ.cols[i]:PI*(t-(.6/PI)*Math.sin(PI*t)),ux=Math.sin(th)*Math.sin(ph),uy=Math.cos(th),uz=Math.sin(th)*Math.cos(ph);
-      let fx=ux,fy=uy,fz=uz,cf=null;if(LKC&&uz>0){cf=lookInv(ux,uy);fx=cf[0];fy=cf[1];fz=Math.sqrt(Math.max(1e-4,1-fx*fx-fy*fy))}const k=inf+(infF?infF(fx,fy,fz):0);pos.push(...surfP(ux,uy,uz,fem,fv,k,cf));hd.push(fx,fy,fz);if(mask)MK.push(mask(fx,fy,fz))}}
+      let fx=ux,fy=uy,fz=uz,cf=null;if(LKC&&uz>0){const q=(j*W+i)*2;if(INV[q]!==INV[q]){const c=lookInv(ux,uy);INV[q]=c[0];INV[q+1]=c[1]}cf=[INV[q],INV[q+1]];fx=cf[0];fy=cf[1];fz=Math.sqrt(Math.max(1e-4,1-fx*fx-fy*fy))}const k=inf+(infF?infF(fx,fy,fz):0);pos.push(...surfP(ux,uy,uz,fem,fv,k,cf));hd.push(fx,fy,fz);if(mask)MK.push(mask(fx,fy,fz))}}
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=j*W+i,a1=j*W+(i+1)%W,b=a+W,b1=a1+W;const q=[[a,b,a1],[a1,b,b1]];for(const t of q){if(mask&&!t.every(v=>MK[v]))continue;ix.push(...t)}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(ix);g.computeVertexNormals();
   const N=g.attributes.normal;
@@ -356,7 +357,7 @@ function addShoe(G,X,L,lod){const fw=W1(L[2]),sg=lod?8:14;
 const BODYG={};
 const FHG=['goatee','beard','stache','shortbeard','chinstrap','soul','handlebar','chops'];const fhG=o=>FHG.includes(o.fh)?o.fh:0;
 function styleKey(o){return[(o.mus?'M'+Math.round(o.mus*20):'')+(o.fem?1:0),o.hs2,o.cl2+(o.big?'B':''),fhG(o),o.gl&&!(o.stone||o.metal)?1:0,o.prop?1:0,o.cap?1:0,o.fv|0,(o.letters||o.pin)?1:0].concat(o.fl!=null&&!o.look?[o.fl]:[]).join('|')}
-function bodyKey(o,lod){return styleKey(o)+'|'+lod+(o.look&&typeof lookKey==='function'?'|'+lookKey(o.look):'')}
+function bodyKey(o,lod){return styleKey(o)+'|'+lod+(lkHQ(o)?'':'|lq')+(o.look&&typeof lookKey==='function'?'|'+lookKey(o.look):'')}
 // V170 bare torso (cage fighters): skin slot plus pec, sternum, ab and navel shading
 function c2BareShade(x,y,nz){const ax=Math.abs(x),fr=sm(.15,.55,nz);if(fr<=0)return 1;let d=0;
   d+=.13*sm(.02,.06,ax)*sm(.2,.15,ax)*sm(1.29,1.315,y)*sm(1.345,1.32,y);
@@ -365,7 +366,7 @@ function c2BareShade(x,y,nz){const ax=Math.abs(x),fr=sm(.15,.55,nz);if(fr<=0)ret
   d+=.14*sm(.016,0,ax)*sm(.016,0,Math.abs(y-1.05));
   d+=.06*sm(.1,.14,ax)*sm(1.12,1.0,y)*sm(.95,1.0,y);
   return 1-d*fr}
-function buildBody(o,lod=0){const k=bodyKey(o,lod);if(BODYG[k])return BODYG[k];const L0=LKC;LKC=typeof lookDerive!=='function'?null:o.look?lookDerive(o.look):o.fl!=null&&!o.stone&&!o.metal&&GFX==='enhanced'?lookDerive(npcFace(o.fl,o.fem)):null;try{return buildBody_(o,lod,k)}finally{LKC=L0}}
+function buildBody(o,lod=0){const k=bodyKey(o,lod);if(BODYG[k])return BODYG[k];const L0=LKC,H0=LKHQ;LKHQ=lkHQ(o)?1:0;LKC=typeof lookDerive!=='function'?null:o.look?lookDerive(o.look):o.fl!=null&&!o.stone&&!o.metal&&GFX==='enhanced'?lookDerive(npcFace(o.fl,o.fem)):null;try{return buildBody_(o,lod,k)}finally{LKC=L0;LKHQ=H0}}
 function buildBody_(o,lod,k){const G=GB(),fem=!!o.fem,BP=bonePos0(fem);/* V466 muscle, 0..1: broader chest, shoulders and back, rounder pecs, thicker neck, bigger delts, biceps, forearms, quads and calves */const MU=clamp(+o.mus||0,0,1),Gm=(v,c,w)=>Math.exp(-Math.pow((v-c)/w,2));G.fem=fem;G.warp=1;const fv=o.fv|0,cl=o.cl2,sg=lod?10:20,HW=W1('head');
   // head and neck
   gAdd(G,headGeo(fem,fv,lod,0,null,null,1),PS.skin,HW,(x,y,z,nx,ny,nz)=>1-.12*sm(-.4,-.9,ny));
