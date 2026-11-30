@@ -5,7 +5,7 @@ const c8W=(x,y,z)=>{const I=INT.c8haze;return[I.x0+x,y,I.z0+z]};
 async function c8Lines(L){for(let i=0;i<L.length;i++){const l=L[i];if(cineSkipped()&&typeof l!=='function')continue;if(typeof l==='number'){await c4Wt(l);continue}if(typeof l==='function'){await l();continue}const[n,t,d]=l;
   if(n===DANNY){await c8Dan(t);continue}if(!n){c1Sub('',t);await c4Wt(d||2.8);c1Sub(null);continue}
   /* V504 in the Open Hand stories Danny's next line is the reply button (like talking to people in normal play) instead of Continue; picking it moves on */
-  const nx=L[i+1];if(AM&&(AM.m.id==='dojo'||AM.m.id==='dojo2')&&Array.isArray(nx)&&nx[0]===DANNY&&typeof nx[1]==='string'&&c4Live(n)){await c1Line(n,t,nx[1]);i++;continue}
+  /* V525 everywhere in the game now */const nx=L[i+1];if(Array.isArray(nx)&&nx[0]===DANNY&&typeof nx[1]==='string'&&nx[1][0]!=='('&&c4Live(n)){await c1Line(n,t,nx[1]);i++;continue}
   if(c4Live(n))await c1Line(n,t)}}
 // a choice in the conversation box; opts [[label, ok?, reply]] — a wrong pick gets its reply and the question comes back without it
 async function c8Choose(n,title,text,opts){let o=opts.slice();for(let k=0;k<4;k++){const pickOk=C4.auto||cineSkipped()?o.findIndex(x=>x[1]):-1;

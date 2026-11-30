@@ -60,8 +60,9 @@ async function c7DanSay(t,d=2.8){c7Say(DANNY,t,d);await c4Wt(d);c7Unbub(DANNY);c
 // a line in the conversation box (V181: no duplicate bubble over the speaker)
 async function c7Line(n,t,ack){if(!c4Live(n)&&!NP.includes(n))return;await c1Line(n,t,ack)}
 // scripted dialogue: [n,text] conversation box + bubble, [n,text,secs] bubble only, [null,text,secs] narration, numbers wait, functions run
-async function c7Lines(L){for(const l of L){if(typeof l==='number'){await c4Wt(l);continue}if(typeof l==='function'){await l();continue}const[n,t,d]=l;
-  if(n===DANNY){await c7DanSay(t,d||2.8);continue}if(!n){c1Sub('',t);await c4Wt(d||2.6);c1Sub(null);continue}if(d){c7Say(n,t,d);await c4Wt(d);continue}await c7Line(n,t)}}
+async function c7Lines(L){for(let i=0;i<L.length;i++){const l=L[i];if(typeof l==='number'){await c4Wt(l);continue}if(typeof l==='function'){await l();continue}const[n,t,d]=l;
+  if(n===DANNY){await c7DanSay(t,d||2.8);continue}if(!n){c1Sub('',t);await c4Wt(d||2.6);c1Sub(null);continue}if(d){c7Say(n,t,d);await c4Wt(d);continue}
+  /* V525 Danny's answer to a conversation-box line is the reply button */const nx=L[i+1];if(Array.isArray(nx)&&nx[0]===DANNY&&typeof nx[1]==='string'&&nx[1][0]!=='('&&c4Live(n)){await c7Line(n,t,nx[1]);i++;continue}await c7Line(n,t)}}
 // a talk card for a checklist item: the quoted speech also shows in a bubble over the speaker; Danny's quoted reply pops over Danny
 function c7Talk(n,title,text,ch,fin,bub){if(!c4Live(n)){fin&&fin();return}const b=bub||((String(text).match(/"([^"]+)"/)||[])[1]);if(b)c7Bub(n,b,90);
   card({title,sp:n.name+(n.title?' · '+n.title:''),text,focus:n,ch:(ch||[['"Okay."',null]]).map(([l,f])=>[l,()=>{c7Unbub(n);const m=/^"(.+)"$/.exec(l);if(m)c7Bub(DANNY,m[1],2.4);if(f)f();if(fin)fin()}])})}
