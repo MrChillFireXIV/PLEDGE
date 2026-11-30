@@ -42,7 +42,8 @@ function lookDerive(L){const k=lookKey(L);if(LKD[k])return LKD[k];const H=L.head
    pickStyle gives everyone one (o.fl, part of the style key); with the 48-style cap that keeps the number of different bodies bounded. */
 const NPCFN=24,NPCF={};
 function npcFace(i,fem){const k=(fem?'f':'m')+i;if(NPCF[k])return NPCF[k];const R=mulberry(9001+i*131+(fem?7:0)),pk=a=>a[Math.floor(R()*a.length)],L={head:{},eye:{},nose:{},lips:{},ear:{},tat:{la:0,ra:0,ua:0},pier:{ear:fem&&R()<.6?pk(['studs','studs','hoops','stack']):!fem&&R()<.12?'one':0,nose:fem&&R()<.1?'stud':0,brow:0,lip:0,metal:'silver'}};
-  for(const sec of['head','eye','nose','lips','ear']){const p=pk(LKPRE[sec]);L[sec].t=p[0];for(const[k2]of LKSL[sec]){let v=(p[2][k2]||0)*.8+(R()*2-1)*.32;if(fem&&sec==='head'&&(k2==='jaw'||k2==='brow'||k2==='chin'))v=Math.min(v,.2);L[sec][k2]=Math.round(clamp(v,-1,1)*100)/100}}
+  const FEMP={head:['oval','round','heart','long','diamond','narrow','oval'],eye:['almond','round','cat','upturned','almond','wide','downturned','hooded'],nose:['button','straight','narrow','upturned','snub','thin','straight'],lips:['full','bow','heart','pouty','plumpup','average','plumplo','full'],ear:['small','average','tucked','round','tiny','average']};
+  for(const sec of['head','eye','nose','lips','ear']){const p=fem?LKPRE[sec].find(x=>x[0]===pk(FEMP[sec]))||LKPRE[sec][0]:pk(LKPRE[sec]);L[sec].t=p[0];for(const[k2]of LKSL[sec]){let v=(p[2][k2]||0)*.8+(R()*2-1)*.32;if(fem&&sec==='head'&&(k2==='jaw'||k2==='brow'||k2==='chin'))v=Math.min(v,.2);if(fem&&sec==='eye'&&(k2==='sz'||k2==='ht'))v=Math.min(v,.15);L[sec][k2]=Math.round(clamp(v,-1,1)*100)/100}}
   return NPCF[k]=L}
 /* ---------------- tattoos and piercings (called from buildBody while LKC is set) */
 function lookShell(G,ringAt,y0,y1,ac,mask,wf,off){const ny=Math.max(4,Math.ceil((y1-y0)/.0025)),seg=120,pos=[],ix=[],ok=[],e=2.1;
