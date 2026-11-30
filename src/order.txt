@@ -54,6 +54,7 @@ js/21v-chapter9.js
 js/21w-chapter9-quests.js
 js/21x-dojo.js
 js/21y-elements.js
+js/21z-look.js
 js/21x-chapter10.js
 js/21y-chapter10-quests.js
 js/21f-gigs.js

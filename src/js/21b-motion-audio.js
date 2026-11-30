@@ -87,7 +87,7 @@ function musTick(){if(!AC)return;if(!MUS.buf){musStart();return}const tgt=musGam
 const BAB_F={a:[800,1250],e:[480,1900],i:[320,2300],o:[520,900],u:[340,820],y:[320,2200]};
 const BAB={dlg:null,amb:[]};
 /* V109: men's voices pitched down ~15% */
-function babVoice(n){if(!n)return{p:310,fem:0};if(n.isP)return{p:310,fem:0};let h=0;const k=String(n.uid!=null?n.uid:(n.name||n.key||'x'));for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;
+function babVoice(n){if(!n)return{p:310,fem:0};if(n.isP)return{p:310*((S&&S.look&&S.look.vp)||1),fem:0};let h=0;const k=String(n.uid!=null?n.uid:(n.name||n.key||'x'));for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;
   const fem=!!(n.fem||n.cl==='sororities'),old=n.cl==='oldguard'||n.cl==='staff'||n.auth;return{p:(fem?540:old?245:300)*(.9+(h%17)*.0125),fem}}
 // the words actually spoken: quoted parts if the text has quotes, else the whole line (for story narration with no quotes: nothing)
 function babWords(t,story){t=String(t||'').replace(/[♪★]/g,'');const q=t.match(/[“"]([^”"]+)[”"]/g);if(q)return q.map(s=>s.slice(1,-1)).join(' ');return story?'':t}
