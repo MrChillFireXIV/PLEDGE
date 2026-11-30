@@ -7,7 +7,7 @@ function palFor(o){const V=(c,r,ds,dl)=>{const q=c&&c.isColor?c:chrGrade(c,ds,dl
   P[PS.lip]=V(lip,.38);P[PS.belt]=V(0x2a221c,.5);P[PS.metal]=V(0xc4ad6c,.28);P[PS.b0]=V(0xd63a3a,.7);P[PS.b1]=V(0xf2c230,.7);P[PS.b2]=V(0x3a7ad6,.7);P[PS.b3]=V(0x3ab05a,.7);P[PS.cap]=V(o.cap||(o.hs2==='bucket'?0xb8a77a:0x23272f),.8);P[PS.glass]=V(0x15151a,.25);
   P[PS.brow]=V(hr.clone().multiplyScalar(.62),.7);P[PS.acc]=V(new THREE.Color(o.shirt).multiplyScalar(.7),.85);P[PS.white]=V(0xf4f3ee,.5,1,.95);P[PS.sacc]=V(o.sacc,.5);P[PS.lace]=V(0xf2f0ea,.7,1,.95);
   const H=HAIRP[o.hs2]||HAIRP.short;
-  P[24]=new THREE.Vector4(0,0,0,0);P[25]=new THREE.Vector4(o.fh==='stubble'?1:o.fh==='beard'?1.7:o.fh?.6:o.fem?0:.25,o.fem?1:.35,o.cl2==='tank'?1:0,o.plaid?1:0);P[26]=new THREE.Vector4(...H);P[27]=new THREE.Vector4(o.hs2==='buzz'?.92:1,o.fem?1:0,o.hs2==='fade'?1:0,0);
+  P[24]=new THREE.Vector4(0,0,0,0);P[25]=new THREE.Vector4(o.fh==='stubble'?1:o.fh==='beard'?1.7:o.fh==='stache'?.3:o.fh?.6:o.fem?0:.25,o.fem?1:.35,o.cl2==='tank'?1:0,o.plaid?1:0);P[26]=new THREE.Vector4(...H);P[27]=new THREE.Vector4(o.hs2==='bald'?0:o.hs2==='buzz'||o.hs2==='mohawk'?.92:1,o.fem?1:0,o.hs2==='fade'||o.hs2==='mohawk'?1:0,0);
   if(o.stone||o.metal){const base=o.stone?[0x7a7c80,0x6e7075,0x72747a]:[0xb08a50,0xa47e46,0xb89458];for(let i=0;i<24;i++){const q=new THREE.Color(base[i%3]);P[i]=new THREE.Vector4(q.r,q.g,q.b,o.stone?.95:.32)}
     const dk=new THREE.Color(base[1]).multiplyScalar(.72);P[PS.dark]=new THREE.Vector4(dk.r,dk.g,dk.b,P[0].w);P[25].set(0,0,0,0);P[27].w=1}
   return P}
