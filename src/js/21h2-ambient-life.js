@@ -34,7 +34,7 @@ function ambPose(n){let k=n.alPose;const p=n.g.P;if(n.alProp)for(const q in n.al
   else if(k==='pose'){const s=Math.sin(t*.7);R(p.aL,.05,0,-.62);R(p.eL,-1.9,0,0);R(p.aR,-2.55,0,.3+s*.1);R(p.eR,-.3,0,0);n.g.rotation.z=.07+s*.03;n.g.rotation.y+=Math.sin(t*.5)*.35;if(p.head){p.head.rotation.z=-.15;p.head.rotation.y=s*.25}}
   else if(k==='tie'){n.g.position.y-=.32;R(p.aL,-1.1,0,-.1);R(p.aR,-1.1,0,.1);R(p.eL,-.4,0,0);R(p.eR,-.4,0,0);if(p.head)p.head.rotation.x=.5;if(p.lL&&p.kL){p.lL.rotation.x=-1.4;p.kL.rotation.x=1.9;p.lR.rotation.x=-.2;p.kR.rotation.x=1.6}}}
 /* V252 nobody just stands there: the people who are not covered by ambLife (named, quest, interior, shop, pledge, guard and the like) get a small home-anchored version: walk a few metres around their spot (some jog), then do something (phone, call, stretch, dance, look, coffee, pray, take a photo, selfie, pose), then move again. Talking, scenes, jobs, fights, fixed-role modes and statues still stand still. */
-function ambLiteOK(n){return(n.mode==='idle'||(n.mode==='guard'&&!n.patrol))&&!n.statue&&!n.job&&!n.follow&&!n.actor&&!n.c3wired&&!n.down&&!n.chase&&!n.aggro&&!n.flee&&!n.grab&&!EV}
+function ambLiteOK(n){if(n.c3sen)return false;/* V517 the Framing sentry stands his watch */return(n.mode==='idle'||(n.mode==='guard'&&!n.patrol))&&!n.statue&&!n.job&&!n.follow&&!n.actor&&!n.c3wired&&!n.down&&!n.chase&&!n.aggro&&!n.flee&&!n.grab&&!EV}
 function ambR(n){return n.shop||n.role?1.2:(n.named||n.temp||n.int)?2.5:4}
 function ambLite(n,dt,r){let A=n.alt;if(!A){A=n.alt={k:'act',t:.5+rnd()*3,act:ambPick(),jog:0};ambStart(n,A)}
   n.alPose=null;
