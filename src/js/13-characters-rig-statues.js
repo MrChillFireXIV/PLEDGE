@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------- palette and material
-const IRIS=[0x5a3a22,0x4a2e1a,0x6b4a2a,0x3a2a1a,0x3f6a8a,0x4f7a4a,0x7a6a3a,0x5d7f9c];
+const IRIS=[0x5a3a22,0x4a2e1a,0x6b4a2a,0x3a2a1a,0x3f6a8a,0x4f7a4a,0x7a6a3a,0x5d7f9c,0x2e1d12,0x8a5a2e,0x6e7a3a,0x2e4f8a,0x707478,0x9a8a6a];
 function chrGrade(c,ds=1.12,dl=.86){const q=new THREE.Color(c),h={};q.getHSL(h);q.setHSL(h.h,Math.min(1,h.s*ds),h.l*dl);return q}
 function palFor(o){const V=(c,r,ds,dl)=>{const q=c&&c.isColor?c:chrGrade(c,ds,dl);return new THREE.Vector4(q.r,q.g,q.b,r)},sk=chrGrade(o.skin,1.02,.9),hr=new THREE.Color(o.hair);
   const lip=sk.clone().multiplyScalar(.84).lerp(new THREE.Color(o.fem?0xc04a5a:0xa8584e),o.fem?.55:.5);
@@ -7,7 +7,7 @@ function palFor(o){const V=(c,r,ds,dl)=>{const q=c&&c.isColor?c:chrGrade(c,ds,dl
   P[PS.lip]=V(lip,.38);P[PS.belt]=V(0x2a221c,.5);P[PS.metal]=V(0xc4ad6c,.28);P[PS.b0]=V(0xd63a3a,.7);P[PS.b1]=V(0xf2c230,.7);P[PS.b2]=V(0x3a7ad6,.7);P[PS.b3]=V(0x3ab05a,.7);P[PS.cap]=V(o.cap||(o.hs2==='bucket'?0xb8a77a:0x23272f),.8);P[PS.glass]=V(0x15151a,.25);
   P[PS.brow]=V(hr.clone().multiplyScalar(.62),.7);P[PS.acc]=V(new THREE.Color(o.shirt).multiplyScalar(.7),.85);P[PS.white]=V(0xf4f3ee,.5,1,.95);P[PS.sacc]=V(o.sacc,.5);P[PS.lace]=V(0xf2f0ea,.7,1,.95);
   const H=HAIRP[o.hs2]||HAIRP.short;
-  P[24]=new THREE.Vector4(0,0,0,0);P[25]=new THREE.Vector4(o.fh==='stubble'?1:o.fh==='beard'?1.7:o.fh==='stache'?.3:o.fh?.6:o.fem?0:.25,o.fem?1:.35,o.cl2==='tank'?1:0,o.plaid?1:0);P[26]=new THREE.Vector4(...H);P[27]=new THREE.Vector4(o.hs2==='bald'?0:o.hs2==='buzz'||o.hs2==='mohawk'?.92:1,o.fem?1:0,o.hs2==='fade'||o.hs2==='mohawk'?1:0,0);
+  P[24]=new THREE.Vector4(0,0,0,0);P[25]=new THREE.Vector4(o.fh==='stubble'?1:o.fh==='beard'?1.7:o.fh==='shortbeard'?1.25:o.fh==='stache'||o.fh==='soul'||o.fh==='handlebar'||o.fh==='chinstrap'?.3:o.fh==='chops'?.5:o.fh?.6:o.fem?0:.25,o.fem?1:.35,o.cl2==='tank'?1:0,o.plaid?1:0);P[26]=new THREE.Vector4(...H);P[27]=new THREE.Vector4(o.hs2==='bald'?0:o.hs2==='buzz'||o.hs2==='mohawk'||o.hs2==='undercut'||o.hs2==='topknot'||o.hs2==='cornrows'?.92:1,o.fem?1:0,['fade','mohawk','crew','undercut','topknot'].includes(o.hs2)?1:0,0);
   if(o.stone||o.metal){const base=o.stone?[0x7a7c80,0x6e7075,0x72747a]:[0xb08a50,0xa47e46,0xb89458];for(let i=0;i<24;i++){const q=new THREE.Color(base[i%3]);P[i]=new THREE.Vector4(q.r,q.g,q.b,o.stone?.95:.32)}
     const dk=new THREE.Color(base[1]).multiplyScalar(.72);P[PS.dark]=new THREE.Vector4(dk.r,dk.g,dk.b,P[0].w);P[25].set(0,0,0,0);P[27].w=1}
   return P}
@@ -99,13 +99,14 @@ if(PF.w<.5&&(cid==2||cid==3||cid==4||(cid==0&&dot(vHd,vHd)<.25))){
 const STYLEK=[];
 function nameSeed(s){let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 // V117 o.sd (a seed from the character's name) makes hair style, facial hair, eyes and outfit come out the same every time that person is built
-function pickStyle(o){const RR=o.sd!=null?mulberry(o.sd):rnd,PK=a=>a[Math.floor(RR()*a.length)];if(o.shadow&&!o.hs2)Object.assign(o,{hs2:'short',cl2:'tee',fh:0,fv:1,iris:0x4a2e1a,_pl:1});if(o.hs2&&!o._pl)return;const r=RR();
-  if(o.hs2);else if(o.fem)o.hs2=o.hs==='curly'||o.hs==='afro'||o.hs==='bucket'?o.hs:PK(['long','long','pony','bun']);else o.hs2=o.hs||PK(['short','short','fade','fade','swept','buzz']);
-  if(!o.cl2)o.cl2=o.letters||o.pin?'tee':PK(['tee','tee','tee','hoodie','polo',o.fem?'tee':'tank']);if(o.fh==null)o.fh=o.fem?0:(r<.22?'stubble':r<.32?'goatee':r<.4?'beard':0);
+function pickStyle(o){const RR=o.sd!=null?mulberry(o.sd):o.name?mulberry([...String(o.name)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,11)):rnd,PK=a=>a[Math.floor(RR()*a.length)];/* V521 everyone gets one of NPCFN face builds (creator sliders): named people keep theirs by name */if(o.fl==null&&!o.shadow&&!o.stone&&!o.metal&&!o.look){if(o.name){let h=7;for(const c of String(o.name))h=(h*31+c.charCodeAt(0))>>>0;o.fl=h%NPCFN}else o.fl=Math.floor(RR()*NPCFN)}if(o.shadow&&!o.hs2)Object.assign(o,{hs2:'short',cl2:'tee',fh:0,fv:1,iris:0x4a2e1a,_pl:1});if(o.hs2&&!o._pl)return;const r=RR();
+  if(o.hs2);else if(o.fem)o.hs2=o.hs==='curly'||o.hs==='afro'||o.hs==='bucket'?o.hs:PK(['long','long','pony','bun']);else o.hs2=o.hs||PK(['short','short','fade','fade','swept','buzz','crew','undercut','sidepart','quiff','messy','curtains','spiky','receding','curly','cornrows','dreads','hightop','shaggy']);
+  if(!o.cl2)o.cl2=o.letters||o.pin?'tee':PK(['tee','tee','tee','hoodie','polo',o.fem?'tee':'tank']);if(o.fh==null)o.fh=o.fem?0:(r<.2?'stubble':r<.27?'goatee':r<.32?'beard':r<.37?'shortbeard':r<.41?'stache':r<.43?'chinstrap':r<.45?'soul':r<.46?'chops':0);
   if(o.fv==null)o.fv=o.fem?0:(RR()*3)|0;if(o.iris==null)o.iris=pick(IRIS);
   const k0=styleKey(o);if(!o._pl&&o.sd==null&&!STYLEK.includes(k0)){if(STYLEK.length<(LITE?16:30))STYLEK.push(k0);else{const need=o.letters||o.pin;let best=null,bs=-1;
+  const k0=styleKey(o);if(!o._pl&&o.sd==null&&!STYLEK.includes(k0)){if(STYLEK.length<48)STYLEK.push(k0);else{const need=o.letters||o.pin;let best=null,bs=-1;
       for(const s of STYLEK){const a=s.split('|');if(+a[0]!==(o.fem?1:0)||+a[5]!==(o.prop?1:0)||+a[6]!==(o.cap?1:0)||(need&&a[2]!=='tee'))continue;const sc=(a[1]===o.hs2?2:0)+(a[2]===o.cl2?2:0)+(+a[4]===(o.gl?1:0)?1.5:0)+RR()*.8;if(sc>bs){bs=sc;best=a}}
-      if(best){o.hs2=best[1];o.cl2=best[2];if(best[3]!=='0')o.fh=best[3];else if(o.fh!=='stubble')o.fh=0;o.gl=+best[4];o.fv=+best[7]}else STYLEK.push(k0)}}
+      if(best){o.hs2=best[1];o.cl2=best[2];if(best[3]!=='0')o.fh=best[3];else if(o.fh!=='stubble')o.fh=0;o.gl=+best[4];o.fv=+best[7];if(best[9]!=null)o.fl=+best[9]}else STYLEK.push(k0)}}
   if(o.shoe==null){const k=(o.pants>>>3)%6;o.shoe=[0x23242a,0xeae8e2,0x8a2a2a,0x2c3a5a,0xeae8e2,0x5a3a26][k];o.sole=o.shoe===0xeae8e2||o.shoe===0x23242a?0xeceae4:0xf2f0ea;o.sacc=o.shoe===0xeae8e2?(o.shirt||0x2a4a8a):0xeae8e2}if(o.sole==null)o.sole=0xeceae4;if(o.sacc==null)o.sacc=0xeae8e2}
 function curvedPlane(w,h,fem){const g=new THREE.PlaneGeometry(w,h,18,2),p=g.attributes.position,rx=fem?.216:.259,rf=fem?.163:.164;for(let i=0;i<p.count;i++){const x=p.getX(i),t=Math.min(.999,Math.abs(x)/rx);p.setZ(i,rf*Math.pow(1-Math.pow(t,2.6),1/2.6)+(fem?.024*Math.exp(-Math.pow((t-.38)/.25,2)):.0115*Math.exp(-Math.pow((t-.42)/.3,2)))+.008)}g.computeVertexNormals();return g}
 function mkPersonX(o){o=Object.assign({},o);pickStyle(o);const fem=!!o.fem,BP=bonePos(fem),g=new THREE.Group(),B={};
