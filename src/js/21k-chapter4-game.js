@@ -180,7 +180,9 @@ async function c4Kickoff(done){const so=c4Soro();try{
   await c1Line(em,'The Games start tomorrow at two, right here! The relay! Tug-of-war! The partner challenge! And the winners take home… the HOMECOMING CUP!');
   if(C4.cup){const p=new THREE.Vector3();C4.cup.getWorldPosition(p);c4Shot([p.x+STAD.vx*2.2,p.y+.8,p.z+STAD.vz*2.2],[p.x,p.y+.5,p.z],2)}await c4Wt(2.4);
   c4ShotF(0,14,9,0,-10,6,1.2);c4Hype(1);for(let i=0;i<7;i++){const[x,z]=c4F(-24+i*8,-30+(i%2)*60);c4Firework(x,c4FY()+28+rnd()*8,z);await c4Wt(.38)}c4Roar(.12,2.2);await c4Wt(1.2);c4Hype(.3);
-  c4ShotF(1.4,-10.5,2.2,1.4,-7.4,1.6,2);await c4Wt(.8);
+  /* V527 Danny turns to Grant for this (he was facing the stage, talking to nobody); an over-the-shoulder shot of the two of them */
+  {const DX=PM.position.x,DZ=PM.position.z;if(c4Live(gr)&&Math.hypot(gr.x-DX,gr.z-DZ)>2.5){/* he was back with the brothers: he steps up next to Danny */const f=PM.rotation.y,gx=DX+Math.sin(f+1.1)*1.4,gz=DZ+Math.cos(f+1.1)*1.4;gr.x=gx;gr.z=gz;if(gr.pup){gr.pup.tx=gx;gr.pup.tz=gz}if(gr.g)gr.g.position.set(gx,terrH(gx,gz),gz)}
+  if(c4Live(gr)){if(C4.dan)C4.dan.look=[gr.x,gr.z];if(gr.pup)gr.pup.look=[DX,DZ];const dx=DX-gr.x,dz=DZ-gr.z,L=Math.hypot(dx,dz)||1,ox=-dz/L*.9,oz=dx/L*.9,y0=PM.position.y;const fa=Math.atan2(gr.x-DX,gr.z-DZ);if(C4.dan)C4.dan.face=fa;PM.rotation.y=fa;P.face=fa;c4Shot([DX+dx/L*1.9+ox,y0+2.05,DZ+dz/L*1.9+oz],[gr.x,y0+1.55,gr.z],0)}else c4ShotF(1.4,-10.5,2.2,1.4,-7.4,1.6,2)}await c4Wt(.9);
   await c1Line(gr,'See that Cup? It goes on our mantel, right where the Old Guard\'s portrait used to hang. Tomorrow you run, you pull, and you do not drop anything.');
   }catch(e){console.warn('c4Kickoff',e)}
   /* V412 the kickoff used to hand straight over to the Games scene; since V366 there is a night in between, so it has to end its own cutscene and give Danny back (it froze on Grant's last line) */
@@ -469,7 +471,7 @@ const C4M=[
    {t:'cine',run:d=>{C4.kickDay=S.day;c4Kickoff(d)}},
    /* V366 the Games are the next afternoon at 2:00 PM, as the kickoff and the plan board say: Danny has to come back to Nippert then, and waits there if he is early */
    {t:'cond',lab:()=>{const tm=S.day<=(C4.kickDay||S.day);return tm?'The Greek Games start tomorrow at 2:00 PM at Nippert. Rest up (sleep, or Z to meditate).':S.gt<14?`Be at Nippert for the Greek Games. They start at 2:00 PM (${fmtT(S.gt)} now). Wait on the field or press Z to meditate.`:'Get to Nippert for the Greek Games. They started at 2:00 PM!'},
-    ok:()=>S.day>(C4.kickDay||S.day-1)&&S.gt>=14&&!P.inside&&Math.hypot(P.x-c4F(-27,-3)[0],P.z-c4F(-27,-3)[1])<14,goal:()=>c4F(-27,-3)},
+    ok:()=>S.day>(C4.kickDay||S.day-1)&&S.gt>=14&&!P.inside&&Math.hypot(P.x-c4F(-27,-3)[0],P.z-c4F(-27,-3)[1])<14,goal:()=>c4F(-27,-3),rcOff:()=>S.day<=(C4.kickDay||S.day)||S.gt>=12},
    {t:'cine',run:c4GamesDay},
    c4RelayStep(),
    {t:'cine',run:c4TugCine},
