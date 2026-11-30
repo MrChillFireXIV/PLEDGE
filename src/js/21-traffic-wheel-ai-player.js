@@ -127,6 +127,8 @@ function jobTick(n,dt){const j=n.job;j.t+=dt;
 const RC_BOX=[80.2,54,91.2,98],RC_CAP=[80.9,76],RC_ME=[82.4,76];
 const RC_SLOTS=(()=>{const a=[];for(let r=0;r<3;r++)for(let f=0;f<7;f++){if(r===0&&f===3)continue;if(r===2&&(f===0||f===6))continue;a.push([82.4+r*2.4,76+(f-3)*5])}return a})();
 const RC_PMS=[80.9,78.6];let RC_PMN=null;function rcPM(){if(RC_PMN&&NP.includes(RC_PMN))return RC_PMN;return RC_PMN=NP.find(n=>/^ΑΣΡ Ritualist/.test(n.title||''))||null}
+/* V483 the pledgemaster never comes to get Danny while time is slowed for an event, or while Danny is off campus (the mountain, downtown, a trip) or in a building off campus */
+function rcAway(){try{if(typeof TSMUL!=='undefined'&&TSMUL<1)return 1;const x=P.inside?P.extX:P.x,z=P.inside?P.extZ:P.z;if(x!=null&&offCampus(x,z))return 1;if(typeof mtnNear==='function'&&mtnNear())return 1;if(P.inside&&INT[P.inside]&&INT[P.inside].off)return 1}catch(e){}return 0}
 function rollCallTick(dt){if(!S.pledged)return;const inRC=S.gt>=18&&S.gt<19&&S.day>=1;const cls=PCLASS.map(k=>NN[k]).filter(Boolean);
   if(inRC){const mates=cls.filter(m=>m!==NN.andre);cls.forEach((n,i)=>{if(n.follow||n.aggro||n.down)return;const sl=n===NN.andre?RC_CAP:RC_SLOTS[mates.indexOf(n)%RC_SLOTS.length];if(!n.atLine){if((n.int||null)!==null){if((P.inside||null)===(n.int||null)&&n.dp<14)return;n.int=null;n.path=null;const tx=sl[0]-2.2,tz=sl[1]+(rnd()-.5);if(freeAt(tx,tz,.34)){n.x=tx;n.z=tz}else{n.x=RC_CAP[0]-1;n.z=RC_CAP[1]}}n.atLine=1}
     // NPCs over 60 m from Danny aren't simulated, so far-away pledges would never arrive: bring them in while they're out of sight
@@ -137,7 +139,7 @@ function rollCallTick(dt){if(!S.pledged)return;const inRC=S.gt>=18&&S.gt<19&&S.d
       if(!pm.int&&pm.dp>55&&Math.hypot(pm.x-sl[0],pm.z-sl[1])>45){pm.path=null;pm.x=sl[0];pm.z=sl[1]}
       if(!pm.int&&!pm.grab&&(!pm.job||pm.job.type!=='line'))pm.job={type:'line',x:sl[0],z:sl[1],face:PI/2,t:0}
       /* V116: not inside the gold perimeter when roll call starts? the pledgemaster comes and gets you */
-      if(!GRAB.on&&mode==='play'&&!EV&&!P.kart&&!CINE&&S.rcDone!==S.day&&S.rcGrab!==S.day&&S.gt<18.5&&(P.inside||!(P.x>RC_BOX[0]&&P.x<RC_BOX[2]&&P.z>RC_BOX[1]&&P.z<RC_BOX[3]))){S.rcGrab=S.day;grabStart(pm)}}}
+      if(!GRAB.on&&mode==='play'&&!EV&&!P.kart&&!CINE&&!rcAway()&&S.rcDone!==S.day&&S.rcGrab!==S.day&&S.gt<18.5&&(P.inside||!(P.x>RC_BOX[0]&&P.x<RC_BOX[2]&&P.z>RC_BOX[1]&&P.z<RC_BOX[3]))){S.rcGrab=S.day;grabStart(pm)}}}
     const cap=NN.andre;if(S.rcDone!==S.day&&!P.inside&&cap&&cap.atLine&&S.rcHint!==S.day&&Math.hypot(P.x-RC_ME[0],P.z-RC_ME[1])<26){S.rcHint=S.day;toast('Fall in! Your spot is the gap in the middle of the front rank.',3200)}
     if(S.rcDone!==S.day&&!P.inside&&P.x>RC_BOX[0]&&P.x<RC_BOX[2]&&P.z>RC_BOX[1]&&P.z<RC_BOX[3]&&cap&&cap.atLine){S.rcDone=S.day;bubble(cap,'ROLL CALL! ...Kowalski?',2.6);setTimeout(()=>{S.spirit=clamp(S.spirit+8,0,100);stand(2);gainXP(10);toast('"Present!" Roll call complete. Class Spirit +8.',3200);sfx('ok')},900);setTimeout(prRollCall,3800)}}
   else{{const pm=RC_PMN;if(pm&&pm.rcHome){if(pm.dp>22&&!pm.follow&&!pm.aggro){pm.int=pm.rcHome.int;pm.x=pm.rcHome.x;pm.z=pm.rcHome.z;pm.path=null;pm.job=null;pm.rcHome=null}else if(pm.job&&pm.job.type==='line')pm.job=null}}
@@ -177,7 +179,7 @@ function wheelRender(){const box=$('wpills');box.innerHTML='';const per=8,pages=
   wheelPos();setTimeout(()=>{const b=box.querySelector('.wp:not(:disabled)');b&&b.focus({preventScroll:true})},40)}
 function wheelPick(f){if(!WH)return;sfx('ui');closeWheel();mode='play';f&&f();if(mode==='play'){endScene();if(cardQ.length)card(cardQ.shift())}}
 function closeWheel(){$('wheel').hidden=true;$('wpills').innerHTML='';WH=null}
-function wheelPos(){if(!WH||$('wheel').classList.contains('dock'))return;const n=WH.n,W=innerWidth,H=innerHeight;_wv.set(n.x,n.isP?P.y+2.1:(n.tall?3.35:(n.prop?2.25:2.05)*(n.g.scale.y||1))+(n.g?n.g.position.y:terrH(n.x,n.z)),n.z).project(cam);   /* V368 from where the speaker actually stands (a stage, the Nippert field, a balcony), not the terrain under them */
+function wheelPos(){if(!WH||$('wheel').classList.contains('dock'))return;const n=WH.n,W=innerWidth,H=innerHeight;_wv.set(n.x,n.isP?P.y+2.1:(n.tall?3.35:(n.prop?2.25:2.05)*(n.g.scale.y||1))+(n.g?n.g.position.y:terrH(n.x,n.z)),n.z);/* V472 Danny's balloon hangs over Danny as drawn (his head), not over his game position, which a cutscene can leave somewhere else */if(n.isP&&PM&&PM.visible){const h=PM.P&&PM.P.head;if(h){h.getWorldPosition(_wv);_wv.y+=.42*(PM.scale.y||1)}else{_wv.set(PM.position.x,PM.position.y+2.1,PM.position.z)}}_wv.project(cam);   /* V368 from where the speaker actually stands (a stage, the Nippert field, a balcony), not the terrain under them */
   const rx=Math.min(250,W*.3),ry=Math.min(130,H*.2);let cx=(_wv.x+1)/2*W,cy=(1-_wv.y)/2*H;if(_wv.z>1){cx=W/2;cy=H/2}const headY=_wv.z>1?H:cy;   /* V311 the speaker's head top on screen */cx=clamp(cx,rx*.6+20,W-rx*.6-20);cy=clamp(Math.max(cy,$('wbal').offsetHeight+ry+40),ry+120,H-ry-70);
   const bs=[...$('wpills').children].filter(b=>b!==WH.lb),N=bs.length,R_=Math.ceil(N/2),L_=N-R_;
   bs.forEach((b,i)=>{const right=i<R_,k=right?i:i-R_,cnt=right?R_:L_,a=cnt>1?(-1+2*k/(cnt-1))*1.05:0;const x=cx+(right?1:-1)*(rx*.38+rx*.62*Math.cos(a)),y=cy+ry*Math.sin(a);const w=b.offsetWidth,h=b.offsetHeight;let left=right?x:x-w;left=clamp(left,8,W-w-8);b.style.transform=`translate(${left}px,${clamp(y-h/2,8,H-h-8)}px)`});
@@ -214,7 +216,8 @@ function drawTag(n){const c=n.tag.userData.c,q=c.getContext('2d');q.clearRect(0,
 
 // ================================================================ VISION
 function los(x0,z0,x1,z1){const d=Math.hypot(x1-x0,z1-z0);for(let t=.8;t<d-.5;t+=.5){if(hAt(x0+(x1-x0)*t/d,z0+(z1-z0)*t/d)>1.7)return false}return true}
-function canSee(n,range){range*=prSeeMul();if(n.down||n.stun>0)return false;const dx=P.x-n.x,dz=P.z-n.z,d=Math.hypot(dx,dz);if(d>range)return false;if(d>2.2&&(dx*Math.sin(n.a)+dz*Math.cos(n.a))/d<.3)return false;return los(n.x,n.z,P.x,P.z)}
+/* V464 crouching shrinks every line of sight in the game, not just the stealth steps' */const CROUCHSEE=.62,crouching=()=>!!(K.KeyC||toggles.KeyC);
+function canSee(n,range){range*=prSeeMul()*(crouching()?CROUCHSEE:1);if(n.down||n.stun>0)return false;const dx=P.x-n.x,dz=P.z-n.z,d=Math.hypot(dx,dz);if(d>range)return false;if(d>2.2&&(dx*Math.sin(n.a)+dz*Math.cos(n.a))/d<.3)return false;return los(n.x,n.z,P.x,P.z)}
 
 // ================================================================ NPC AI
 /* V171 NPC wall handling: remember the last free spot, climb out of a wall if embedded (spawn, teleport, shove), slide around corners, and give up on a blocked route */
@@ -268,7 +271,19 @@ function navTo(n,tx,tz,spd,dt){const d=Math.hypot(tx-n.x,tz-n.z);if(d<2.5||losPW
   n.pathT=(n.pathT||0)-dt;if((!n.path||n.pathT<=0||Math.hypot(tx-(n.ptx||0),tz-(n.ptz||0))>2.5)&&navBudget>0){navBudget--;n.pathT=.8;n.ptx=tx;n.ptz=tz;const B=navBFS(n.x,n.z,tx,tz,null,0);if(B.found>=0){n.path=navPath(B,B.found,n.x,n.z);n.pi2=0}else n.path=null}
   if(n.path&&n.path.length){follow(n,spd,dt);return true}return moveTo(n,tx,tz,spd,dt)}
 function tgtPos(n){if(n.tgt==='P')return[P.x,P.z];if(n.tgt&&!n.tgt.down&&NP.includes(n.tgt))return[n.tgt.x,n.tgt.z];return null}
-function fightAI(n,dt){const tp=tgtPos(n);if(!tp){n.aggro=0;n.tgt=null;return}const d=Math.hypot(tp[0]-n.x,tp[1]-n.z);if(d>30&&!n.temp){n.aggro=0;n.tgt=null;return}if(d>1.45)navTo(n,tp[0],tp[1],3.3+n.lvl*.09,dt);else{n.sp=0;n.a=Math.atan2(tp[0]-n.x,tp[1]-n.z)}n.cd-=dt;if(d<1.75&&n.cd<=0){n.cd=1.05+rnd()*.5;n.punch=.22;if(n.tgt==='P')hitPlayer(n);else hitNPC(n.tgt,clamp(9*Math.pow(1.45,n.lvl-n.tgt.lvl),1,45),n)}}
+function fightAI(n,dt){const tp=tgtPos(n);if(!tp){n.aggro=0;n.tgt=null;return}const d=Math.hypot(tp[0]-n.x,tp[1]-n.z);if(d>30&&!n.temp){n.aggro=0;n.tgt=null;return}/* V478 the ones waiting their turn hang back in a ring about 2.4 m out, circling, instead of piling onto Danny */const wait_=n.tgt==='P'&&!(n.wind>0)&&!((n.atkHold||0)>TT)&&atkBusy(n)>=2;if(wait_&&d<3){n.a=Math.atan2(tp[0]-n.x,tp[1]-n.z);n.circ=n.circ||(rnd()<.5?-1:1);const px=-(tp[1]-n.z)/d*n.circ,pz=(tp[0]-n.x)/d*n.circ,out=d<2.3?1.6:d>2.7?-1:0,mx=n.x+(px*1.1-(tp[0]-n.x)/d*out)*dt,mz=n.z+(pz*1.1-(tp[1]-n.z)/d*out)*dt;if(freeAt(mx,mz,.3)){n.x=mx;n.z=mz}n.sp=1.4;n.cd-=dt;return}
+  if(d>1.45)navTo(n,tp[0],tp[1],3.3+n.lvl*.09,dt);else{n.sp=0;n.a=Math.atan2(tp[0]-n.x,tp[1]-n.z)}n.cd-=dt;
+  /* V476 an attack is a wind-up (the fist or the leg drawn back, about a third of a second) and then the strike; each attacker then has a cooldown of his own,
+     and on Danny at most two can be winding up or striking at the same moment: the rest hold their guard just out of reach and circle until a slot frees up */
+  if(n.wind>0){n.wind-=dt;n.sp=0;if(n.wind<=0){n.wind=0;n.atkHold=TT+.35;const d2=tgtPos(n)?Math.hypot(tgtPos(n)[0]-n.x,tgtPos(n)[1]-n.z):9;if(n.wk)n.kick=.3;else n.punch=.22;if(d2<2.05){if(n.tgt==='P')hitPlayer(n);else hitNPC(n.tgt,clamp(9*Math.pow(1.45,n.lvl-n.tgt.lvl),1,45),n)}else try{sfx('whiff')}catch(e){}n.cd=1.5+rnd()*1.1}return}
+  if(d<1.75&&n.cd<=0){if(n.tgt==='P'&&atkBusy(n)>=2){n.cd=.25+rnd()*.35;n.circ=n.circ||(rnd()<.5?-1:1);const px=-(tp[1]-n.z)/d*n.circ,pz=(tp[0]-n.x)/d*n.circ,ox=(n.x-tp[0])/d,oz=(n.z-tp[1])/d,mx=n.x+(px*.9+ox*.5)*dt,mz=n.z+(pz*.9+oz*.5)*dt;if(typeof freeAt!=='function'||freeAt(mx,mz,.3)){n.x=mx;n.z=mz}return}
+    n.wind=.34+rnd()*.08;n.wk=rnd()<.3?1:0;n.atkHold=TT+.8}}
+/* how many others are winding up or striking at Danny right now */
+function atkBusy(self){let c=0;for(const m of NP)if(m!==self&&m.aggro&&m.tgt==='P'&&!m.down&&(m.wind>0||(m.atkHold||0)>TT))c++;return c}
+/* the wind-up and the kick, drawn over the guard / punch pose */
+function atkPoseN(n){const p=n.g&&n.g.P;if(!p||!p.aR)return;if(n.wind>0){const k=Math.min(1,(.42-n.wind)/.2);if(n.wk){p.lR.rotation.x=.55*k;p.kR.rotation.x=.9*k;p.aL.rotation.x=-1.2;p.aR.rotation.x=-.9;if(p.chest)p.chest.rotation.y=.25*k}
+    else{p.aR.rotation.set(.55*k,0,-.25*k);if(p.eR)p.eR.rotation.x=-2.1*k;p.aL.rotation.x=-1.35;if(p.chest)p.chest.rotation.y=.45*k}}
+  else if(n.kick>0){const k=Math.sin(Math.min(1,n.kick/.3)*PI);p.lR.rotation.x=-1.5*k;p.kR.rotation.x=.25*(1-k);p.aL.rotation.x=-1.2;p.aR.rotation.x=-.6;if(p.chest)p.chest.rotation.x=-.15*k}}
 const LVM=(a,d)=>Math.pow(1.32,a-d);
 // V98 follower slots: up to 3 per row behind the player (left, right, centre), rows 1.5 m apart, so a group never stacks on one spot
 let FOLT=-1,FOL=[];
@@ -276,7 +291,7 @@ function folSlot(n){if(FOLT!==TT){FOLT=TT;FOL=NP.filter(m=>(m.follow||m.ally)&&!
   const k=Math.max(0,FOL.indexOf(n)),row=Math.floor(k/3),lat=[-1.5,1.5,0][k%3]*(1+row*.12),back=1.9+row*1.5,fx=Math.sin(P.face),fz=Math.cos(P.face);
   let x=P.x-fx*back+fz*lat,z=P.z-fz*back-fx*lat;if(!freeAt(x,z,.34)){x=P.x-fx*back;z=P.z-fz*back;if(!freeAt(x,z,.34)){x=P.x-fx*1.2;z=P.z-fz*1.2}}return[x,z]}
 function hitNPC(t,dmg,src){if(t.kid||t.mute)return;/* V423 a training dummy takes the hit and nothing else happens */if(t.dummy){dmg=Math.max(1,Math.round(dmg));sfx('hit');if(t.pup)t.pup.lean=.22;dmgNum(t.x,2.4,t.z,'-'+dmg,'#ffffff');return}/* V122: never the high schoolers */if(t.throne&&t.statue)throneRise(t);/* V418 any hit gets him off the throne (not only Danny's), so he is always tracked and put back */if(src&&src.dmgMul)dmg*=src.dmgMul;dmg=Math.max(1,Math.round(dmg));if(src&&src.noKill){if(t.hp<=1)return;dmg=Math.min(dmg,t.hp-1)}/* V144 brawl allies leave the last hit to Danny */t.hp-=dmg;t.stun=Math.max(t.stun,.22);{const sx=src==='P'?P.x:(src&&src.x!=null?src.x:t.x-Math.sin(t.a)),sz=src==='P'?P.z:(src&&src.z!=null?src.z:t.z-Math.cos(t.a));t.hitDx=t.x-sx;t.hitDz=t.z-sz;t.hitP=Math.min(8.5,3.5+dmg*.22);flinch(t.g,t.hitDx,t.hitDz)}sfx('hit');if(TT-(t.ofT??-9)>.25){t.ofT=TT;try{voxOof(t,t.hp<=0)}catch(e){}}dmgNum(t.x,2.4,t.z,'-'+dmg,src==='P'?(dmg>=18?'#ffb14a':'#ffffff'):'#d8d0c0');if(t.hp<=0&&!t.down){t.hp=0;t.down=t.temp?9999:24;t.aggro=0;t.tgt=null;t.chase=0;t.koP=src==='P';if(src==='P')onKO(t)}else if(!t.down&&!t.auth){t.aggro=1;t.tgt=src}}
-function onKO(t){S.stats.kos++;dropLoot(t);{const g=clamp(4+3*(t.lvl-S.lvl),2,20);toast(`You knocked out ${t.name}. +${g} XP`,1800);gainXP(g)}
+function onKO(t){S.stats.kos++;koPurse(t);{const g=clamp(4+3*(t.lvl-S.lvl),2,20);toast(`You knocked out ${t.name}. +${g} XP`,1800);gainXP(g)}
   if(!t.temp){if(t.cl==='brothers')stand(t.named?-8:-4);else if(S.rep[t.cl]!=null)rep(t.cl,t.named?-8:-3);if(t===NN.dean)trouble(100);}if(t.auth)trouble(100)}
 function hitPlayer(n){if(mode==='card'||mode==='wheel')return;if(P.dk!=null&&Math.abs(P.y-terrH(n.x,n.z))>1.4)return;if(prBlock(n))return;if(P.roll>0||P.jy>.6){dmgNum(P.x,2.5,P.z,'DODGE','#7fd8ff');sfx('whiff');return}if(P.blocking&&blkHit(n))return;const d=Math.max(1,Math.round(clamp(7*LVM(n.lvl,S.lvl)*(S.bb==='tank'?.85:1)*(n.robber?1.9:1),1,n.robber?50:40)*(1-Math.min(.6,skv('def')))));S.hp-=d;prHurt(d);P.hurt=.45;flinch(PM);sfx('hit');if(TT-(P.ouT??-9)>.35){P.ouT=TT;try{voxOuch()}catch(e){}}dmgNum(P.x,2.5,P.z,'-'+d,'#ff5a4a');const dx=P.x-n.x,dz=P.z-n.z,l=Math.hypot(dx,dz)||1;P.vx+=dx/l*4;P.vz+=dz/l*4;if(P.bike){P.bike=0;toast('Knocked off your bike!')}if(S.hp<=0){S.hp=0;if(n.robber)robKO(n);else knockout()}}
 // V124 car lanes only (RG also marks footpaths, sidewalks and patios): the same roads carNet() drives — map roads of a car kind ≥ 6 m wide,
@@ -300,7 +315,8 @@ function roadClearAll(){let k=0;const still=m=>m==='idle'||m==='chat'||m==='play
   try{for(const v of CROWD.V){if(v.slot||!still(v.mode)||!inLane(v.x,v.z))continue;const p=offRoadSpot(v.x,v.z);if(p){v.x=p[0];v.z=p[1];k++}}}catch(e){}return k}
 function npcUpd(n,dt){if(n.grab)return;const dx=P.x-n.x,dz=P.z-n.z;n.dp=Math.hypot(dx,dz);if(n.rose&&!n.down){/* V417 a risen throne-sitter always sits back down 14 s after the last hit he took, even if he is still angry: Grant could stay on his feet for good and block the story task he gives */if(n.rhp==null||n.hp<n.rhp)n.roseT=0;n.rhp=n.hp;n.roseT=(n.roseT||0)+dt;if(n.aggro&&(n.int||null)===(P.inside||null)&&n.roseT<14)n.calm=0;else if((n.calm=(n.calm||0)+dt)>8||n.roseT>=14||(n.int||null)!==(P.inside||null))throneReseat(n)}if(n.leaveT>0){n.leaveT-=dt;if(n.leaveT<=0){n.int=n.homeInt;n.x=n.hx;n.z=n.hz;n.path=null}}if(n.hidden){n.g.visible=false;return}if((n.int||null)!==(P.inside||null)&&!n.aggro){n.g.visible=false;n.dp=999;return}
   if(n.pclass&&!n.job&&!n.actor&&!n.down&&!n.statue&&(n.fixT=(n.fixT||0)-dt)<=0){n.fixT=2;if(!freeAt(n.x,n.z,.12))npcEject(n)}
-  const near=n.dp<60;n.g.visible=near;/* V360 at most 6 bodies are built per frame so walking into a crowd doesn't stutter; the rest wait a frame, hidden */if(near&&n.g.userData.lazy){if(BODYF!==TT){BODYF=TT;BODYQ=0}if(BODYQ++<6)bodyBuild(n.g);else n.g.visible=false}if(n.statue){n.aggro=0;n.chase=0;n.sp=0;n.x=n.sx;n.z=n.sz;n.g.position.set(n.sx,n.sy,n.sz);if(n.bub&&n.bubT>0){n.bubT-=dt;if(n.bubT<=0)n.bub.visible=false}try{if(n.dp<30&&!n.mute){if(!n.tag)mkTag(n);else if(n.tagHp!==n.hp||n.tagLv!==S.lvl)drawTag(n);n.tag.visible=true}else if(n.tag)n.tag.visible=false}catch(e){}return}if(!near&&!n.aggro&&!n.chase&&!n.def)return;n.t+=dt;n.sp=0;
+  /* V479 a follower left far behind (Danny on the bike, a long run) catches up: he turns up a few metres behind Danny instead of freezing where the update range ends */if(n.follow&&!n.down&&!n.riding&&n.dp>32&&(n.int||null)===(P.inside||null)){const f=nearFree(P.x-Math.sin(P.face)*5+(rnd()-.5)*3,P.z-Math.cos(P.face)*5+(rnd()-.5)*3,.5);if(f){n.x=f[0];n.z=f[1];n.path=null;n.dp=Math.hypot(P.x-n.x,P.z-n.z)}}
+  const near=n.dp<60;n.g.visible=near;/* V360 at most 6 bodies are built per frame so walking into a crowd doesn't stutter; the rest wait a frame, hidden */if(near&&n.g.userData.lazy){if(BODYF!==TT){BODYF=TT;BODYQ=0}if(BODYQ++<6)bodyBuild(n.g);else n.g.visible=false}if(n.statue){n.aggro=0;n.chase=0;n.sp=0;n.x=n.sx;n.z=n.sz;n.g.position.set(n.sx,n.sy,n.sz);if(n.bub&&n.bubT>0){n.bubT-=dt;if(n.bubT<=0)n.bub.visible=false}try{if(n.dp<30&&!n.mute){if(!n.tag)mkTag(n);else if(n.tagHp!==n.hp||n.tagLv!==S.lvl)drawTag(n);n.tag.visible=true}else if(n.tag)n.tag.visible=false}catch(e){}return}if(!near&&!n.aggro&&!n.chase&&!n.def&&!n.follow)return;n.t+=dt;n.sp=0;
   if(n.bub&&n.bubT>0){n.bubT-=dt;if(n.bubT<=0)n.bub.visible=false}
   n.g.TALK=!!(n.bub&&n.bubT>1.1);
   if(SCENE&&SCENE.n===n&&(mode==='wheel'||mode==='card')&&!(n.down>0)){n.sp=0;n.g.position.set(n.x,terrH(n.x,n.z),n.z);n.g.rotation.set(0,n.a,0);return}
@@ -309,7 +325,8 @@ function npcUpd(n,dt){if(n.grab)return;const dx=P.x-n.x,dz=P.z-n.z;n.dp=Math.hyp
   let st='',amb=0;
   if(n.def){if(EV&&EV.type==='football'&&EV.start<=0){const lx=P.x+P.vx*.45,lz=P.z+P.vz*.45;moveTo(n,lx,lz,4.35+n.lvl*.06,dt);if(n.dp<1.05&&P.roll<=0&&!EV.tag){EV.tag=1;sfx('whistle')}}st='guard'}
   else if(n.chase){navTo(n,P.x,P.z,(n.cl==='cops'?5.4:5.0),dt);st='guard';if(n.dp<1.3&&P.roll<=0){n.chase=0;busted()}}
-  else if(n.aggro){fightAI(n,dt);st=n.punch>0?'punch':'guard';n.punch-=dt}
+  else if(n.aggro&&n.dbOn&&typeof dbKeep==='function'){/* V480 the sensei boss fights only with the elements */try{dbKeep(n,dt)}catch(e){}st='guard'}
+  else if(n.aggro){fightAI(n,dt);st=n.punch>0?'punch':'guard';n.punch-=dt;if(n.kick>0)n.kick-=dt}
   else if(n.rob===1){navTo(n,P.x,P.z,2.9,dt)}
   else if(n.nag){st=tgNagTick(n,dt)}
   else if(n.dance){st=hyDanceTick(n,dt)}
@@ -335,10 +352,10 @@ function npcUpd(n,dt){if(n.grab)return;const dx=P.x-n.x,dz=P.z-n.z;n.dp=Math.hyp
       if(r!=null&&r>=50&&!n.auth&&!n.kid){const foe=NP.find(m=>m.aggro&&m.tgt==='P'&&!m.down&&m.cl!==n.cl&&Math.hypot(m.x-n.x,m.z-n.z)<14);if(foe){n.aggro=1;n.tgt=foe;bubble(n,'Leave him alone!',2)}}}}
   if(n.pclass){pclassFight(n,dt);roleTick(n,dt)}
   if(n.hpr)hpTick(n,dt);
-  if(n.follow&&!n.down&&bikeRiderTick(n)){st='sit'}else if((n.ally||n.follow)&&!n.down){n.hostCd-=dt;if(n.hostCd<=0){n.hostCd=.5;const foe=NP.filter(m=>(m.foe||(m.aggro&&m.tgt==='P')||(m===P.lastHit&&TT-P.lastHitT<6))&&!m.down&&!m.ally&&!m.follow&&(m.int||null)===(P.inside||null)&&Math.hypot(m.x-P.x,m.z-P.z)<20).sort((a,b)=>Math.hypot(a.x-n.x,a.z-n.z)-Math.hypot(b.x-n.x,b.z-n.z))[0];if(foe){n.aggro=1;n.tgt=foe}else{n.aggro=0;n.tgt=null}}if(!n.aggro&&n.ally&&allyLead(n,dt)){}else if(!n.aggro&&(n.follow||n.dp>3.2)){const[sx,sz]=folSlot(n),ds=Math.hypot(sx-n.x,sz-n.z);if(ds>.45)navTo(n,sx,sz,n.dp>7?6.4:ds>2.5?4.2:2.8,dt);else if(n.follow)n.a=P.face}}
+  if((n.follow||n.ally)&&!n.down&&bikeRiderTick(n)){st='sit'}else if((n.ally||n.follow)&&!n.down){n.hostCd-=dt;if(n.hostCd<=0){n.hostCd=.5;const foe=NP.filter(m=>(m.foe||(m.aggro&&m.tgt==='P')||(m===P.lastHit&&TT-P.lastHitT<6))&&!m.down&&!m.ally&&!m.follow&&(m.int||null)===(P.inside||null)&&Math.hypot(m.x-P.x,m.z-P.z)<20).sort((a,b)=>Math.hypot(a.x-n.x,a.z-n.z)-Math.hypot(b.x-n.x,b.z-n.z))[0];if(foe){n.aggro=1;n.tgt=foe}else{n.aggro=0;n.tgt=null}}if(!n.aggro&&n.ally&&allyLead(n,dt)){}else if(!n.aggro&&(n.follow||n.dp>3.2)){const[sx,sz]=folSlot(n),ds=Math.hypot(sx-n.x,sz-n.z);if(ds>.45)navTo(n,sx,sz,n.dp>7?6.4:ds>2.5?4.2:2.8,dt);else if(n.follow)n.a=P.face}}
   // authority
   if(n.auth&&!EV){const rng=(n.cl==='ra'?12:n.cl==='cops'?18:16)*(NIGHT>.6?.75:1)*(K.KeyC||toggles.KeyC?.7:1);if(n.dp<rng&&canSee(n,rng)){n.lastSeen=0;SEEN=1;if(OFFENSE){trouble(26*dt);if(rnd()<dt*.5&&(!n.bub||!n.bub.visible))bubble(n,'Curfew, kid!')}if(S.trouble>=25&&!n.chase){n.chase=1;bubble(n,'Stop right there!',2);sfx('whistle')}}else n.lastSeen+=dt;if(n.chase){CHASED=1;if(n.lastSeen>5||S.trouble<1){n.chase=0}}}
-  n.g.position.set(n.x,n.riding?PM.position.y-.04:terrH(n.x,n.z),n.z);n.g.rotation.y=n.a;animP(n.g,n.sp,n.t,st);if(n.dance)hyDancePose(n);if(n.eat)snEatPose(n);if(n.c3wired)c3WiredPose(n);if(n.c3guard)c3kGuardPose(n);if(amb)ambPose(n);else if(n.alPose||n.alProp){n.alPose=null;ambPose(n)}
+  n.g.position.set(n.x,n.riding?PM.position.y-.04:terrH(n.x,n.z),n.z);n.g.rotation.y=n.a;animP(n.g,n.sp,n.t,st);if(n.aggro&&(n.wind>0||n.kick>0))atkPoseN(n);if(n.dance)hyDancePose(n);if(n.eat)snEatPose(n);if(n.c3wired)c3WiredPose(n);if(n.c3guard)c3kGuardPose(n);if(amb)ambPose(n);else if(n.alPose||n.alProp){n.alPose=null;ambPose(n)}
   if(n.dp<30&&!n.mute){if(!n.tag)mkTag(n);else if(n.tagHp!==n.hp||n.tagLv!==S.lvl)drawTag(n);n.tag.visible=true}else if(n.tag){n.tag.visible=false;if(n.dp>60)tagDrop(n)}}
 let PRT=0,SEEN=0,CHASED=0,OFFENSE=null,NIGHT=0;
 
@@ -353,6 +370,16 @@ function mkPlayer(){const DO={shadow:1,noMouth:1,shirt:0x7d1f2c,sleeve:0x7d1f2c,
   ramC=mkRam();ramC.scale.setScalar(.8);ramC.position.set(0,1.95,0);ramC.visible=false;PM.add(ramC);
   lanternM=new THREE.Group();{const l=new THREE.Mesh(bgeo(.22,.3,.22),bm(0xffd27a));l.position.y=-.65;lanternM.add(l);const lt=new THREE.PointLight(0xffc060,1.2,10,1.8);lt.position.y=-.6;lanternM.add(lt)}lanternM.visible=false;(PM.P.hR||PM.P.aR).add(lanternM);if(PM.P.hR)lanternM.position.y=.55}
 function mkKart(col){const g=new THREE.Group();const a=(geo,m,x,y,z)=>{const e=new THREE.Mesh(geo,m);e.position.set(x,y,z);e.castShadow=true;g.add(e);return e};a(bgeo(1.3,.25,2.1),mt(col,.4,.3),0,.3,0);a(bgeo(.8,.4,.5),mt(0x1a1a1a),0,.55,-.45);a(bgeo(1.4,.14,.3),mt(col,.4,.3),0,.45,1.05);const wg=GC.kw||(GC.kw=new THREE.CylinderGeometry(.24,.24,.22,12).rotateZ(PI/2));for(const[x,z]of[[-.72,.75],[.72,.75],[-.72,-.75],[.72,-.75]])a(wg,mt(0x111111),x,.24,z);return g}
+/* V467 Danny's body grows with his level: level 1 is how he arrived, level 10 is the most muscular (o.mus) and 10% taller (PHS). The body is rebuilt in place
+   (same skeleton, so everything held or worn on his bones stays put) when the level changes; a swapped body (shirtless outfits, the Chapter 2 fight) waits until it is back */
+let PHS=1;
+function pmStage(){return Math.max(1,Math.min(10,(S&&S.lvl)||1))}
+function pmBody(force){if(!PM||!PM.P||!PM.P._o||!S)return;const P_=PM.P,st=pmStage();PHS=1+.1*(st-1)/9;if(!force&&P_._st===st)return;const hi=P_.torso;if(!hi||!hi.isSkinnedMesh&&!hi.geometry)return;
+  const o=Object.assign({},P_._o,{mus:(st-1)/9});delete o.prop;P_._o.mus=o.mus;const hat=!!(P_.prop&&P_.prop.visible),HP=hat?{prop:1}:{},gH=buildBody(o,0),gT=buildBody(Object.assign({},o,{prop:1}),0),ng=hat?gT:gH,nl=P_.lo?buildBody(Object.assign({},o,HP),1):null;P_.geoHair=gH;P_.geoHat=gT;
+  const cg=PM.userData.c2geo;if(cg){/* shirtless right now: rebuild the shirtless body at the new size, and remember the new clothed one for when the shirt comes back */const bo=Object.assign({},o,{cl2:'bare',letters:0,pin:0},HP),bh=buildBody(bo,0),bl=P_.lo?buildBody(bo,1):null;
+    for(const e of cg){const m=e[0],isLo=m===P_.lo||(m.parent===P_.lo&&m.userData&&m.userData.outline);if(isLo){e[1]=nl;m.geometry=bl}else{e[1]=ng;m.geometry=bh}}}
+  else{const set=(m,g)=>{if(!m||!g)return;m.geometry=g;for(const c of m.children)if(c.userData&&c.userData.outline)c.geometry=g};set(hi,ng);set(P_.lo,nl)}
+  P_._st=st;PM.scale.set(PHS,PHS,PHS)}
 function setHat(v){if(!PM)return;const P_=PM.P,base=v?P_.geoHat:P_.geoHair;P_.prop.visible=!!v;
   /* V424 a bare-chested outfit (toga, caveman, the Chapter 2 fight) swaps the torso for a bare body built with the hat state of that moment; if the hat changes later, rebuild that bare body with or without the hat (it used to keep the old one, so the caveman showed hair and no hat) */
   const cg=PM.userData.c2geo;if(!cg){P_.torso.geometry=base;return}const ng=buildBody(Object.assign({},P_._o,{cl2:'bare',letters:0,pin:0},v?{prop:1}:{}),0);for(const e of cg)if(e[0]===P_.torso||(e[0].parent===P_.torso&&e[0].userData&&e[0].userData.outline)){e[1]=base;e[0].geometry=ng}}
@@ -364,8 +391,8 @@ function toggleMed(){if(P.med){P.med=0;medPose(0);$('bmed')&&$('bmed').classList
 function circPushP(pr){for(let it=0;it<2;it++)circNear(P.x,P.z,c=>{const dx=P.x-c[0],dz=P.z-c[1],m=c[2]+pr,d2=dx*dx+dz*dz;if(d2>=m*m)return false;const d=Math.sqrt(d2)||1e-3,nx=d2?dx/d:1,nz=d2?dz/d:0,x=c[0]+nx*m,z=c[1]+nz*m;
   CIRC_OFF=1;const ok=mvOK(x,z,pr);CIRC_OFF=0;if(ok){P.x=x;P.z=z;const vn=P.vx*nx+P.vz*nz;if(vn<0){P.vx-=vn*nx;P.vz-=vn*nz;/* dead-on hit: steer to one side so he walks round it */const vt=Math.hypot(P.vx,P.vz);if(vt<-vn*.5){let g=P.gs||1;const sideOK=g2=>freeAt(P.x-nz*g2*.55,P.z+nx*g2*.55,pr);if(!sideOK(g)&&sideOK(-g))g=-g;P.gs=g;P.vx+=-nz*g*-vn*.85;P.vz+=nx*g*-vn*.85}}}return false})}
 function playerUpd(dt){CIRC_OFF=0;P.blocking=0;if(P.flatT>0&&carFlat(dt))return;if(P.med){if(S.hp<P.medHp-.5||NP.some(n=>n.aggro&&n.tgt==='P')){toggleMed();toast('Your meditation is interrupted!',1800)}else{P.medHp=Math.max(P.medHp,S.hp);P.vx=P.vz=0;S.sta=Math.min(staMax(),S.sta+30*dt);if(K.ArrowLeft)yaw+=1.9*dt;if(K.ArrowRight)yaw-=1.9*dt;if(K.ArrowUp)pitch=clamp(pitch-1.2*dt,-.25,1.15);if(K.ArrowDown)pitch=clamp(pitch+1.2*dt,-.25,1.15);/* V123: up/down arrows tilt the camera */
-    const p=PM.P,br=Math.sin(TT*1.3)*.04;PM.position.set(P.x,P.y-.68,P.z);PM.rotation.set(0,P.face,0);PM.scale.y=1;p.lL.rotation.set(-1.5,.62,0);p.lR.rotation.set(-1.36,-.62,0);p.aL.rotation.set(-.7+br,0,.18);p.aR.rotation.set(-.7+br,0,-.18);return}}
-if(P.pose>0){P.pose-=dt;const tf=Math.atan2(cam.position.x-P.x,cam.position.z-P.z);P.face+=((((tf-P.face)%TAU)+TAU*1.5)%TAU-PI)*Math.min(1,dt*12);P.vx=P.vz=0;PM.position.set(P.x,P.y,P.z);PM.rotation.set(0,P.face,0);PM.scale.y=1;animP(PM,0,TT,'wave');const sm=P.pose>0;PM.P.smile.visible=PM.P.teeth.visible=sm;PM.P.mouth.visible=!sm;if(P.pose<=0){PM.P.smile.visible=PM.P.teeth.visible=false;PM.P.mouth.visible=true}return}
+    const p=PM.P,br=Math.sin(TT*1.3)*.04;PM.position.set(P.x,P.y-.68,P.z);PM.rotation.set(0,P.face,0);PM.scale.set(PHS,PHS*(1),PHS);p.lL.rotation.set(-1.5,.62,0);p.lR.rotation.set(-1.36,-.62,0);p.aL.rotation.set(-.7+br,0,.18);p.aR.rotation.set(-.7+br,0,-.18);return}}
+/* V463 going through a knocked-out person's pockets: crouched over him, hands down, for a moment */if(P.pick>0){P.pick-=dt;P.vx=P.vz=0;PM.rotation.order='YXZ';PM.position.set(P.x,P.y-.16*Math.min(1,P.pick*4),P.z);PM.rotation.set(.42*Math.min(1,P.pick*4),P.face,0);PM.scale.set(PHS,PHS*(1),PHS);animP(PM,0,TT,'');const q=PM.P;if(q&&q.aL&&q.aR){q.aL.rotation.set(-.9,0,.2);q.aR.rotation.set(-1.05,0,-.2);if(q.eL)q.eL.rotation.set(-.5,0,0);if(q.eR)q.eR.rotation.set(-.4+.3*Math.sin(TT*14),0,0)}if(P.pick<=0)PM.rotation.x=0;return}if(P.pose>0){P.pose-=dt;const tf=Math.atan2(cam.position.x-P.x,cam.position.z-P.z);P.face+=((((tf-P.face)%TAU)+TAU*1.5)%TAU-PI)*Math.min(1,dt*12);P.vx=P.vz=0;PM.position.set(P.x,P.y,P.z);PM.rotation.set(0,P.face,0);PM.scale.set(PHS,PHS*(1),PHS);animP(PM,0,TT,'wave');const sm=P.pose>0;PM.P.smile.visible=PM.P.teeth.visible=sm;PM.P.mouth.visible=!sm;if(P.pose<=0){PM.P.smile.visible=PM.P.teeth.visible=false;PM.P.mouth.visible=true}return}
   const kb=K.KeyW?1:0,kbS=K.KeyS?1:0,kA=K.KeyA?1:0,kD=K.KeyD?1:0;let f=kb-kbS+(-joy.y),s=kD-kA+joy.x;const ml=Math.hypot(f,s);if(ml>1){f/=ml;s/=ml}
   if(K.ArrowLeft)yaw+=1.9*dt;if(K.ArrowRight)yaw-=1.9*dt;if(K.ArrowUp)pitch=clamp(pitch-1.2*dt,-.25,1.15);if(K.ArrowDown)pitch=clamp(pitch+1.2*dt,-.25,1.15);
   if(P.kart){kartUpd(dt,f,s);return}
@@ -411,15 +438,15 @@ if(P.pose>0){P.pose-=dt;const tf=Math.atan2(cam.position.x-P.x,cam.position.z-P.
   PM.rotation.order='YXZ';PM.rotation.y=P.face;let ru=0;
   if(P.roll>0){ru=clamp((.45-P.roll)/.45,0,1);if(!P.rwas){P.rwas=1;rollDust(P.x,P.y,P.z,5,1);sfx('whiff');noise(.22,.1,1500)}}else if(P.rwas){P.rwas=0;rollDust(P.x,P.y,P.z,4,.6)}
   PM.DIVE=(ru>0&&P.diveT>TT)?1:0;
-  if(ru>0&&P.diveT>TT){/* V148 the grenade dive is a face-down belly flop, not a somersault */const k=Math.min(1,ru*3.2),land=ru>.7?(ru-.7)/.3:0;PM.scale.y=1;PM.rotation.x=PI/2*k*(1-.08*land);PM.position.set(P.x,P.y+.28*k+.45*Math.sin(PI*Math.min(1,ru*1.4))*(1-land),P.z)}
+  if(ru>0&&P.diveT>TT){/* V148 the grenade dive is a face-down belly flop, not a somersault */const k=Math.min(1,ru*3.2),land=ru>.7?(ru-.7)/.3:0;PM.scale.set(PHS,PHS*(1),PHS);PM.rotation.x=PI/2*k*(1-.08*land);PM.position.set(P.x,P.y+.28*k+.45*Math.sin(PI*Math.min(1,ru*1.4))*(1-land),P.z)}
   else if(ru>0){const e=ru*ru*(3-2*ru),th=e*TAU,sy=1-.38*Math.sin(PI*ru),h=.72*sy,lift=.34*Math.sin(PI*ru);
-    PM.scale.y=sy;PM.rotation.x=th;
+    PM.scale.set(PHS,PHS*(sy),PHS);PM.rotation.x=th;
     const back=-h*Math.sin(th);PM.position.set(P.x+Math.sin(P.face)*back,P.y+P.jy+h*(1-Math.cos(th))+lift,P.z+Math.cos(P.face)*back);
     if(rnd()<.35)rollDust(P.x,P.y,P.z,1,.4)}
-  else{PM.rotation.x=0;PM.scale.y=cr?.82:1;PM.position.set(P.x,P.y+P.jy+(P.bike?.12:0),P.z)}
+  else{PM.rotation.x=0;PM.scale.set(PHS,PHS*(cr?.82:1),PHS);PM.position.set(P.x,P.y+P.jy+(P.bike?.12:0),P.z)}
   dustTick(dt);
   bikeM.visible=!!P.bike;try{const rd=bikeRider();bikeM.userData.rack.visible=!!rd;if(rd&&rd.g){const fx=Math.sin(P.face),fz=Math.cos(P.face);rd.g.position.set(P.x-fx*.54,PM.position.y-.04,P.z-fz*.54);rd.g.rotation.y=P.face}}catch(e){}ramC.visible=carry;lanternM.visible=!!(curStep()&&curStep().lantern);
-  animP(PM,prSk()?0:spd,TT,P.bike?'bike':carry?'carry':P.atk?'':P.punch>0?'punch':(NP.some(n=>n.aggro&&n.tgt==='P'&&n.dp<5)?'guard':''));if(P.bike){if(!PM.P.kL)PM.P.lL.position.y=PM.P.lR.position.y=.88}prPose(dt);if(P.atk)atkPose(PM,P.atk.ty,P.atk.t/P.atk.d);else{PM.HPA=null;if(PM.P)fistSet(PM.P,null)}if(P.blk>.001&&!P.atk)blockPose(PM,P.blk,Math.max(0,P.blkHitT||0)/.22);try{snKnee()}catch(e){}
+  animP(PM,prSk()?0:spd,TT,P.bike?'bike':carry?'carry':P.atk?'':P.punch>0?'punch':(NP.some(n=>n.aggro&&n.tgt==='P'&&n.dp<5)?'guard':''));if(P.bike){if(!PM.P.kL)PM.P.lL.position.y=PM.P.lR.position.y=.88}prPose(dt);try{elPose()}catch(e){}if(P.atk)atkPose(PM,P.atk.ty,P.atk.t/P.atk.d);else{PM.HPA=null;if(PM.P)fistSet(PM.P,null)}if(P.blk>.001&&!P.atk)blockPose(PM,P.blk,Math.max(0,P.blkHitT||0)/.22);try{snKnee()}catch(e){}
   if(ru>0){const q=PM.P,t=Math.sin(PI*Math.min(1,ru*1.15));q.lL.rotation.x=q.lR.rotation.x=-1.55*t;q.aL.rotation.x=q.aR.rotation.x=-2.3*t}
   prDribble(dt,spd,ru>0||cr||P.bike||carry||P.punch>0||P.jy>.05);
 }
@@ -460,7 +487,7 @@ function punch(){if(P.pcd>0||S.sta<5||P.blocking)return;let best=null,bd=9;const
 function kartUpd(dt,f,s){const onT=Math.abs(trackR(P.x,P.z)-1)<.1,mx=onT?17:8;if(EV&&EV.start>0){f=0}
   if(f>0)P.kv+=12*dt*f;else if(f<0)P.kv+=f*(P.kv>0?20:8)*dt;else P.kv*=Math.pow(.6,dt);P.kv=clamp(P.kv,-4,mx);if(P.kv>mx)P.kv=lerp(P.kv,mx,dt*3);
   P.ka-=s*dt*2.3*clamp(P.kv/9,-1,1);const nx=P.x+Math.sin(P.ka)*P.kv*dt,nz=P.z+Math.cos(P.ka)*P.kv*dt;if(freeAt(nx,nz,.8)){P.x=nx;P.z=nz}else{P.kv*=-.3;sfx('hit')}
-  P.face=P.ka;yaw+=((((P.ka+PI-yaw)%TAU)+TAU*1.5)%TAU-PI)*Math.min(1,dt*3);PM.position.set(P.x,0,P.z);PM.rotation.set(0,P.ka,0);PM.scale.y=1;animP(PM,0,TT,'sit');kartM.visible=true;if(!PM.P.kL)PM.P.lL.position.y=PM.P.lR.position.y=.88;bikeM.visible=false}
+  P.face=P.ka;yaw+=((((P.ka+PI-yaw)%TAU)+TAU*1.5)%TAU-PI)*Math.min(1,dt*3);PM.position.set(P.x,0,P.z);PM.rotation.set(0,P.ka,0);PM.scale.set(PHS,PHS*(1),PHS);animP(PM,0,TT,'sit');kartM.visible=true;if(!PM.P.kL)PM.P.lL.position.y=PM.P.lR.position.y=.88;bikeM.visible=false}
 
 
 // V172 block. blkHit(n): called from hitPlayer while Danny's guard is up. Returns true when the hit was absorbed (it costs stamina, no health);
@@ -507,7 +534,7 @@ function atkPose(g,ty,k){const p=g.P;if(!p||!p.chest||!p.kL)return;k=clamp(k,0,1
 /* V451 riding along: while Danny is on his bike (outdoors) his first follower sits on the back seat, facing forward with legs hanging, and steps
    off beside him the moment he gets off. Only one fits; other followers keep running behind */
 const BKR={t:-1,n:null};
-function bikeRider(){if(BKR.t!==TT){BKR.t=TT;BKR.n=null;if(P.bike&&!P.inside&&mode==='play'){for(const m of NP)if(m.follow&&!m.down&&!m.int&&m.g){BKR.n=m;break}}}return BKR.n}
+function bikeRider(){if(BKR.t!==TT){BKR.t=TT;BKR.n=null;if(P.bike&&!P.inside&&mode==='play'){for(const m of NP)if(m.follow&&!m.down&&!m.int&&m.g){BKR.n=m;break}/* V460 an ally walking with Danny (Tank on the way to the loading dock) rides too, while he is not fighting */if(!BKR.n)for(const m of NP)if(m.ally&&!m.aggro&&!m.down&&!m.int&&m.g&&Math.hypot(m.x-P.x,m.z-P.z)<14){BKR.n=m;break}}}return BKR.n}
 function bikeRiderTick(n){const r=bikeRider();if(r!==n){if(n.riding){n.riding=0;const fx=Math.sin(P.face),fz=Math.cos(P.face);let x=P.x-fx*.9+fz*.9,z=P.z-fz*.9-fx*.9;if(!freeAt(x,z,.34)){x=P.x-fx*.9-fz*.9;z=P.z-fz*.9+fx*.9;if(!freeAt(x,z,.34)){x=P.x-fx*1.3;z=P.z-fz*1.3}}n.x=x;n.z=z;n.path=null;n.a=P.face}return false}
   n.riding=1;const fx=Math.sin(P.face),fz=Math.cos(P.face);n.x=P.x-fx*.54;n.z=P.z-fz*.54;n.a=P.face;n.sp=0;n.aggro=0;n.tgt=null;n.path=null;return true}
 

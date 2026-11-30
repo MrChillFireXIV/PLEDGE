@@ -6,9 +6,21 @@
 //   tools/lv swap             hot-swap: every top-level function whose text changed in src/js/*.js since the page loaded is
 //                             re-declared in the page (same global scope), so the next call runs the new code. No rebuild, no reload.
 //                             Changed const/let/top-level statements can't be swapped: it says so, then use reload.
-//   tools/lv reload           rebuild + reload the page in the same browser (~15 s)
+//                             Since V484 a changed top-level `const NAME = {…}` / `[…]` table (e.g. DBMOVES) is patched in place
+//                             (keys/items replaced), and a NEW top-level const/let/function is declared. Other top-level changes still need reload.
+//   tools/lv js FILE | js - <<'EOF' … EOF   run JS from a file / stdin (no shell quoting). Same as eval.
+//   tools/lv setup FILE|-     JS re-run after every start/reload (e.g. "get to the boss fight"), so a reload lands you back there. '-' clears it.
+//   tools/lv grid OUT a b c…  tile shots/live/{a,b,c}.png (labelled) into shots/live/OUT.png, 3 per row (LV_COLS=n)
+//   tools/lv reload           rebuild + reload the page in the same browser (~15 s), then the setup script
+//   Story testing: see 'tools/lv film' above and LT.play/line/next/say/transcript/who/facing in tools/live-helpers.js.
+//   In the page, tools/live-helpers.js adds LT: LT.quest('dojo',11) jumps to quest step 11 and returns once it is playable,
+//   LT.clear() skips cutscenes/closes cards until play, LT.adv(frames), LT.until(fn,frames), LT.at(x,z), LT.st() (state summary).
 //   tools/lv shot NAME [x,y,z,lx,ly,lz]   3D view only → shots/live/NAME.png (camera from window.__cam when no numbers or '-')
 //   tools/lv shotui NAME [cam|-]          same plus the HTML UI (cards, HUD); a page screenshot, which can crash on busy outdoor frames
+//   tools/lv film NAME <<'EOF' JS EOF   STORY TESTING (V513): run JS that starts a scene (e.g. await LT.play('dojo',12)), then play it live.
+//                             At every new conversation line / subtitle / title card: finish the typing, screenshot the game camera,
+//                             answer with the first reply. Writes shots/live/NAME.txt (transcript: who, line, replies, positions)
+//                             and shots/live/NAME.png (contact sheet, each frame captioned with its line). tools/lv film NAME 20 [all] = at most 20 lines (default 60); 'all' keeps filming after the quest ends.
 //   tools/lv step N           advance the game N frames (the clock is frozen otherwise; deterministic like run.js)
 //   tools/lv errors           page errors since the last call
 //   tools/lv stop
@@ -22,17 +34,27 @@ const { INIT, HELP } = require('./run.js');
 const { chromium } = require('playwright');
 let ts; try { ts = require('typescript'); } catch (e) { try { ts = require(path.join(cp.execSync('npm root -g').toString().trim(), 'typescript')); } catch (e2) { ts = null; } }
 
-const DRIVERS = ['story-driver.js', 'story-driver4.js', 'story-driver5.js'].map(f => path.join(__dirname, f)).filter(fs.existsSync);
+const DRIVERS = ['story-driver.js', 'story-driver4.js', 'story-driver5.js', 'live-helpers.js'].map(f => path.join(__dirname, f)).filter(fs.existsSync);
 let browser = null, page = null, errs = [], snap = {}, booting = null, crashed = false;
+const SETUP = path.join(ROOT, 'shots', 'live-setup.js');   // tools/lv setup FILE: re-run after every boot
 
 // top-level pieces of a source file: function declarations by name, everything else as text (to notice changes that need a reload)
 function pieces(src) {
-  const out = { fns: {}, other: [] };
+  const out = { fns: {}, vars: {}, other: [] };
   if (!ts) return out;
   const sf = ts.createSourceFile('x.js', src, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
   for (const st of sf.statements) {
     const text = src.slice(st.getStart(sf), st.end);
-    if (ts.isFunctionDeclaration(st) && st.name) out.fns[st.name.text] = text; else out.other.push(text);
+    if (ts.isFunctionDeclaration(st) && st.name) { out.fns[st.name.text] = text; continue; }
+    // one top-level const/let declaration: remember name, kind and initializer so swap can patch a table or declare a new name
+    if (ts.isVariableStatement(st) && st.declarationList.declarations.length === 1) {
+      const d = st.declarationList.declarations[0], kind = (st.declarationList.flags & ts.NodeFlags.Const) ? 'const' : (st.declarationList.flags & ts.NodeFlags.Let) ? 'let' : 'var';
+      if (ts.isIdentifier(d.name) && d.initializer) {
+        const lit = ts.isObjectLiteralExpression(d.initializer) || ts.isArrayLiteralExpression(d.initializer);
+        out.vars[d.name.text] = { text, kind, lit, init: src.slice(d.initializer.getStart(sf), d.initializer.end) }; continue;
+      }
+    }
+    out.other.push(text);
   }
   return out;
 }
@@ -62,16 +84,25 @@ async function boot() {
   await page.evaluate(() => { try { PP.ready = false; R.toneMapping = THREE.ACESFilmicToneMapping; } catch (e) {} });   // lite: no post (memory)
   for (const d of DRIVERS) await page.evaluate(fs.readFileSync(d, 'utf8').replace(/\n/g, ''));
   snap = {}; for (const [f, s] of Object.entries(readSrc())) snap[f] = pieces(s);
-  return `loaded ${path.basename(FILE)} in ${((Date.now() - t0) / 1000).toFixed(1)} s` + (errs.length ? `\nERRORS:\n  ${errs.join('\n  ')}` : '');
+  let setup = '';
+  if (fs.existsSync(SETUP)) { try { const v = await page.evaluate(async js => { const v = await (0, eval)(js); try { return JSON.stringify(v); } catch (e) { return String(v); } }, fs.readFileSync(SETUP, 'utf8')); setup = `\nsetup: ${v}`; } catch (e) { setup = '\nsetup FAILED: ' + e.message.split('\n')[0]; } }
+  return `loaded ${path.basename(FILE)} in ${((Date.now() - t0) / 1000).toFixed(1)} s` + setup + (errs.length ? `\nERRORS:\n  ${errs.join('\n  ')}` : '');
 }
 async function ready() { if (!page) { if (!booting) booting = boot().finally(() => { booting = null; }); await booting; } }
 
 async function swap() {
   if (!ts) return 'swap needs the typescript package (npm i -g typescript)';
-  const now = readSrc(), code = [], names = [], stale = [];
+  const now = readSrc(), code = [], names = [], stale = [], known = new Set();
+  for (const o of Object.values(snap)) { Object.keys(o.fns).forEach(n => known.add(n)); Object.keys(o.vars || {}).forEach(n => known.add(n)); }
   for (const [f, s] of Object.entries(now)) {
-    const P = pieces(s), O = snap[f] || { fns: {}, other: [] };
+    const P = pieces(s), O = snap[f] || { fns: {}, vars: {}, other: [] };
     for (const [n, t] of Object.entries(P.fns)) if (O.fns[n] !== t) { code.push(t); names.push(n); }
+    for (const [n, v] of Object.entries(P.vars)) {
+      const o = (O.vars || {})[n]; if (o && o.text === v.text) continue;
+      if (!known.has(n)) { code.push(v.text); names.push(n + ' (new ' + v.kind + ')'); }                       // brand-new name: just declare it
+      else if (o && v.lit && o.lit && v.kind === 'const') { code.push(`__lvPatch(${n},(${v.init}));`); names.push(n + ' (table patched)'); }
+      else stale.push(`${f}: ${v.text.slice(0, 90).replace(/\n/g, ' ')}…`);
+    }
     const old = new Set(O.other); for (const t of P.other) if (!old.has(t)) stale.push(`${f}: ${t.slice(0, 90).replace(/\n/g, ' ')}…`);
   }
   if (!code.length && !stale.length) return 'nothing changed since the page loaded';
@@ -80,8 +111,9 @@ async function swap() {
     // syntax-check first, so a typo doesn't leave the page half-swapped
     const chk = cp.spawnSync('node', ['--check', '-'], { input: '"use strict";\n' + code.join('\n'), encoding: 'utf8' });
     if (chk.status) return 'NOT swapped, syntax error:\n' + chk.stderr.split('\n').slice(0, 6).join('\n');
+    await page.evaluate(() => { window.__lvPatch = window.__lvPatch || ((o, n) => { if (Array.isArray(o)) { o.length = 0; o.push(...n); } else { for (const k of Object.keys(o)) if (!(k in n)) delete o[k]; Object.assign(o, n); } }); });
     await page.addScriptTag({ content: '"use strict";\n' + code.join('\n') });
-    for (const f of Object.keys(now)) { const P = pieces(now[f]); snap[f] = { fns: P.fns, other: (snap[f] || P).other }; }
+    for (const f of Object.keys(now)) { const P = pieces(now[f]), o = snap[f] || P; const vars = Object.assign({}, o.vars || {}); for (const [n, v] of Object.entries(P.vars)) if (!stale.some(x => x.startsWith(f + ': ') && x.includes(n))) vars[n] = v; snap[f] = { fns: P.fns, vars, other: o.other }; }
     msg = `swapped ${names.length}: ${names.join(', ')}`;
   }
   if (stale.length) msg += (msg ? '\n' : '') + `needs reload (changed code outside functions):\n  ${stale.slice(0, 8).join('\n  ')}`;
@@ -97,15 +129,43 @@ async function shot(name, cam, ui) {
   return f;
 }
 
+// film: play a scene, one captioned frame per line (see header)
+async function film(arg) {
+  const nl = arg.indexOf('\n'), [name0, max0, all0] = (nl < 0 ? arg : arg.slice(0, nl)).trim().split(/\s+/), name = name0 || 'film', js = nl < 0 ? '' : arg.slice(nl + 1);
+  const dir = path.join(OUT, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  let start = ''; if (js.trim()) start = String(await page.evaluate(async js => { const v = await (0, eval)("(async()=>{" + js + "\n})()"); try { return JSON.stringify(v); } catch (e) { return String(v); } }, js));
+  const lines = [], max = +max0 || 60, q0 = await page.evaluate(() => AM ? AM.m.id : '');
+  for (let k = 0; k < max; k++) {
+    let l; try { l = await page.evaluate(() => LT.next()); } catch (e) { lines.push({ note: 'renderer crashed: ' + e.message.split('\n')[0] }); page = null; crashed = true; break; }
+    if (l.ended || l.timeout) { lines.push({ note: l.ended ? 'scene ended' : 'timed out (nothing new for 3000 frames)' }); break; }
+    if (q0 && l.text && await page.evaluate(q => !AM || AM.m.id !== q, q0)) { lines.push({ note: 'quest ' + q0 + ' finished (the next lines belong to another scene; add all to keep going)' }); if (all0 !== 'all') break; }
+    const info = await page.evaluate(() => { const d = new THREE.Vector3(); cam.getWorldDirection(d); const c = [...cam.position.toArray(), ...cam.position.clone().addScaledVector(d, 10).toArray(), cam.fov];
+      const who = (typeof C4 !== 'undefined' && C4.pups || []).concat(NP.filter(n => n.actor || n.temp || n.dbOn)).filter(n => n && n.g && n.g.visible && n.name && Math.hypot(n.x - P.x, n.z - P.z) < 30).slice(0, 6).map(n => n.name.split(' ')[0] + '@' + n.x.toFixed(1) + ',' + n.z.toFixed(1) + (LT.facing(n, 'D') < 30 ? '→D' : ''));
+      return { cam: c, at: 'D@' + P.x.toFixed(1) + ',' + P.z.toFixed(1) + ' ' + who.join(' ') + ' | ' + LT.st() }; });
+    const f = path.join(dir, String(k).padStart(2, '0') + '.png');
+    try { const png = await page.evaluate(c => RT.shot(...c).png, info.cam); fs.writeFileSync(f, Buffer.from(png.split(',')[1], 'base64')); } catch (e) { lines.push({ note: 'renderer crashed on a frame: ' + e.message.split('\n')[0] }); page = null; crashed = true; break; }
+    lines.push(Object.assign(l, { file: f, at: info.at }));
+    if (l.text) await page.evaluate(async () => { LT.tap(); RT.step(2); await LT.W(3); });
+  }
+  const txt = lines.map((l, i) => l.note ? `-- ${l.note}` : `${String(i).padStart(2, '0')} ` + (l.text ? `${l.who || '?'}: ${l.text}` + (l.replies && l.replies.length ? `   [reply: ${l.replies.join(' / ')}]` : '') : l.card ? `[TITLE CARD] ${l.card}` : l.big ? `[TITLE] ${l.big}` : `(narration) ${l.sub}`) + `\n     ${l.at}`).join('\n');
+  fs.writeFileSync(path.join(OUT, name + '.txt'), (start ? 'start: ' + start + '\n' : '') + txt + '\n');
+  fs.writeFileSync(path.join(dir, 'captions.json'), JSON.stringify(lines.filter(l => l.file).map(l => ({ f: l.file, c: l.text ? `${l.who || '?'}: ${l.text}` + (l.replies && l.replies.length ? `  [${l.replies.join(' / ')}]` : '') : l.card ? 'TITLE CARD: ' + l.card : l.big ? 'TITLE: ' + l.big : '(narration) ' + l.sub }))));
+  const py = cp.spawnSync('python3', [path.join(__dirname, 'filmsheet.py'), dir, path.join(OUT, name + '.png')], { encoding: 'utf8' });
+  return (start ? 'start: ' + start + '\n' : '') + txt + '\n' + (py.stdout || py.stderr).trim();
+}
+
 async function run(cmd, arg) {
+  arg = arg || '';
   if (cmd === 'ping') return page ? 'ready' : 'up, no page yet';
   if (cmd === 'stop') { setTimeout(() => process.exit(0), 50); return 'stopped'; }
   if (cmd === 'reload' || cmd === 'start') { if (booting) await booting; else page = null; booting = null; return await boot(); }
   await ready();
+  if (cmd === 'setup') { if (!arg.trim() || arg.trim() === '-') { try { fs.unlinkSync(SETUP); } catch (e) {} return 'setup cleared'; } fs.mkdirSync(path.dirname(SETUP), { recursive: true }); fs.writeFileSync(SETUP, arg); cmd = 'eval'; }
   if (cmd === 'eval') { const v = await page.evaluate(async js => { const v = await (0, eval)(js); try { return JSON.parse(JSON.stringify(v)); } catch (e) { return String(v); } }, arg); return typeof v === 'string' ? v : JSON.stringify(v, null, 1); }
   if (cmd === 'swap') return await swap();
   if (cmd === 'step') { await page.evaluate(n => RT.step(n), +arg || 1); return 'stepped ' + (+arg || 1); }
   if (cmd === 'shot' || cmd === 'shotui') { const [n, c] = (arg || '').split(/\s+/); return await shot(n, c, cmd === 'shotui'); }
+  if (cmd === 'film') return await film(arg);
   if (cmd === 'errors') { const e = errs; errs = []; return e.length ? e.join('\n') : 'no errors'; }
   return 'unknown command ' + cmd;
 }

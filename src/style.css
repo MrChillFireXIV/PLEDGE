@@ -766,3 +766,13 @@ body.mob .lvd.hud{width:24px;height:24px}body.mob #lvhud{top:6px;right:9px}body.
 
 /* V456 the Hell Week candle never shows over the title or save-slot screens */
 body:has(#title:not([hidden])) #c9cand{display:none}
+
+/* V465 credits & licenses in the menu: small print, links in the house red */
+.lic p{font-size:12px;line-height:1.45;opacity:.85;margin:.35em 0}.lic a{color:#7d1f2c}
+
+/* V475 a timed speech balloon (no choices): same look as the conversation box */
+#sayb{position:fixed;z-index:9;width:max-content;transform:translate(-50%,-100%);background:#fbf7ec;color:#1d1a16;border-radius:16px;padding:9px 16px 10px;max-width:min(560px,86vw);box-shadow:0 8px 22px rgba(0,0,0,.4);text-align:center;pointer-events:none}
+#sayb::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fbf7ec}
+#sayb .sayn{font-family:var(--fd);font-size:15px;letter-spacing:.08em;color:var(--maroon)}#sayb .sayl{font-size:20px;line-height:1.4;margin-top:2px;text-wrap:pretty}
+
+.lic details summary{cursor:pointer;font-size:12px;opacity:.75;margin:.3em 0}

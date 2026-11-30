@@ -52,7 +52,7 @@ function bridges(D){
   const dense=(d,step)=>{const P=[],Y=[],T=[];for(let i=0;i<d.P.length-1;i++){const[a,b]=d.P[i],[c,e]=d.P[i+1],l=d.s[i+1]-d.s[i],m=Math.max(1,Math.ceil(l/step));for(let k=0;k<m;k++){const f=k/m;P.push([a+(c-a)*f,b+(e-b)*f]);Y.push(d.ys[i]+(d.ys[i+1]-d.ys[i])*f);T.push(d.s[i]+l*f)}}P.push(d.P[d.P.length-1].slice());Y.push(d.ys[d.ys.length-1]);T.push(d.L);return{P,Y,T}};
   // is an edge point open to another deck at the same level (junctions get no parapet)?
   const joins=(d,x,z,y)=>DECKS.some(e=>e!==d&&inBB(e,x,z)&&(()=>{const q=deckQ(e,x,z);return q.out===0&&q.off<e.hw-.05&&Math.abs(q.y-y)<.6})());
-  for(const d of DECKS){if(d.area||d.cst)continue;const{P,Y,T}=dense(d,1),n=P.length,hw=d.hw,G=P.map(([x,z])=>terrH(x,z)),Yr=Y.map(y=>y+.03);
+  for(const d of DECKS){if(d.area||d.cst||d.rows)continue;/* V477 a stadium stand is walk data only (its seats are drawn by the stadium): drawn as a deck it was a strip from one corner of its box to the other, floating over Nippert's field */const{P,Y,T}=dense(d,1),n=P.length,hw=d.hw,G=P.map(([x,z])=>terrH(x,z)),Yr=Y.map(y=>y+.03);
     const dk=[],pa=[],gl=[],rf=[],rl=[],pk=[],pkuv=[],tr=[],ch=[];
     const Lo=off(P,hw),Ro=off(P,-hw),openL=Lo.map(([x,z],i)=>joins(d,x,z,Y[i])),openR=Ro.map(([x,z],i)=>joins(d,x,z,Y[i])),onL=i=>!openL[i],onR=i=>!openR[i];
     if(d.k==='st'){const W=hw-.24;

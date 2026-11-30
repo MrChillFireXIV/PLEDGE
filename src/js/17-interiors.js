@@ -246,14 +246,14 @@ function showInt(id){for(const k in INT){const g=INT[k].g;g.visible=k===id;if(g.
   if(typeof c3StairOK==='function'&&c3StairOK()&&INT.asr_top&&INT.asr_up&&(id==='asr_up'||id==='asr_top')){const A=INT[id],O=INT[id==='asr_up'?'asr_top':'asr_up'];O.g.visible=true;O.g.position.set(A.x0-O.x0,id==='asr_up'?C3SH:-C3SH,A.z0-O.z0);setCast(O.g,0)}}
 function bringFollowers(){for(const n of NP){if(!n.follow||n.down)continue;n.int=P.inside||null}FOLT=-1;for(const n of NP){if(!n.follow||n.down)continue;const[x,z]=folSlot(n);n.x=x;n.z=z;n.path=null;n.aggro=0;n.tgt=null}}
 function zoneAt(x,z){if(P.inside)return P.inside;for(const k of['greek','quad','ath','down','lake','ave'])if(inR(x,z,ZN[k]))return k;return'quad'}
-function goIn(id,rx,rz){const I=INT[id];P.inside=id;showInt(id);P.x=I.x0+(rx!=null?rx:I.dX);P.z=I.z0+(rz!=null?rz:I.d-2.8);P.vx=P.vz=0;P.bike=0;P.face=PI;yaw=0;camT=3;bringFollowers()}
+function goIn(id,rx,rz){const I=INT[id];/* V483 where he was outside when he went in (roll call asks whether that building is on campus) */if(!P.inside){P.extX=P.x;P.extZ=P.z}P.inside=id;showInt(id);P.x=I.x0+(rx!=null?rx:I.dX);P.z=I.z0+(rz!=null?rz:I.d-2.8);P.vx=P.vz=0;P.bike=0;P.face=PI;yaw=0;camT=3;bringFollowers()}
 function lakeGo(into){sfx('ui');fadeTo(()=>{goOut(70,into?LZ+551:696);P.face=into?0:PI;if(GREAL)setGoal(GREAL[0],GREAL[1]);toast(into?'The Lake District':'Back on campus',1600)})}
 function goOut(x,z){if(P.inside){P.inside=null;showInt(null)}P.x=x;P.z=z;P.vx=P.vz=0;bringFollowers()}
 function fadeTo(fn){if(P.tp)return;P.tp=1;$('fade').style.opacity=1;setTimeout(()=>{fn();P.tp=0;$('fade').style.opacity=0},240)}
 let GKEY='',GT_=0;
 function guideTarget(){if(EV)return null;let t=null;const st=curStep();
   if(MAPROUTE)t=[MAPROUTE.x,MAPROUTE.z];else if(AM){if(st&&st.goal){t=st.goal()}else if(st&&st.x!=null&&!st.nogoal&&st.t!=='card'&&st.t!=='cine')t=[st.x,st.z]}
-  else if(S.ch<=10){const av=availM().filter(m=>m.main);const m=av[0];if(m)t=mAt(m);else if(S.pledged&&!S.bb)t=npcSpot('tank')}
+  else if(S.ch<=10){const av=availM().filter(m=>m.main);const m=av[0];/* V459 no trail to the house before Danny has found it: the first mission is about asking for directions */if(m&&m.id!=='c1arrive')t=mAt(m);else if(S.pledged&&!S.bb)t=npcSpot('tank')}
   if(!t)return null;const inTgt=t[1]>=INTZ;
   {const T=INT.asr_top,inTop=T&&t[0]>=T.x0&&t[0]<=T.x1&&t[1]>=T.z0&&t[1]<=T.z1;   // V193 trails to and from the third floor use the new stairs
    if(P.inside==='asr_top'&&!inTop)return[T.x0+26.8,T.z0+C3SW[3]-2.4];if(inTop&&P.inside==='asr_up')return[INT.asr_up.x0+26.8,INT.asr_up.z0+C3SW[3]-.4];if(inTop&&P.inside==='asr')return[INT.asr.x0+30,INT.asr.z0+STZT+.6]}   // V126 the third floor's way out is its staircase

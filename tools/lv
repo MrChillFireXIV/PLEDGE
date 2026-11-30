@@ -1,12 +1,38 @@
 #!/bin/bash
-# Client for tools/live.js (see its header).  tools/lv start | eval 'JS' | swap | reload | shot/shotui NAME [x,y,z,lx,ly,lz] | step N | errors | stop
+# Client for tools/live.js (see its header).
+#   tools/lv film NAME <<EOF JS EOF (story scene → captioned frames) | start | eval 'JS' | js FILE|- | setup FILE|- | swap | reload | shot/shotui NAME [x,y,z,lx,ly,lz] | grid OUT a b c… | step N | errors | stop
 cd "$(dirname "$0")/.."
 P=${LV_PORT:-8411}; C=$1; shift
 up(){ curl -s -o /dev/null --noproxy '*' "http://127.0.0.1:$P/ping" -X POST --max-time 2; }
+post(){ curl -s --noproxy '*' -X POST "http://127.0.0.1:$P/$1" --data-binary "$2" --max-time 900; }
+if [ "$C" = grid ]; then   # tile labelled screenshots: tools/lv grid OUT a b c  → shots/live/OUT.png
+  OUT=$1; shift
+  python3 - "$OUT" "$@" <<'PY'
+import sys,os
+from PIL import Image,ImageDraw
+out,names=sys.argv[1],sys.argv[2:];d='shots/live';cols=int(os.environ.get('LV_COLS',3));W,H=640,360
+ims=[(n,Image.open(f'{d}/{n}.png').convert('RGB').resize((W,H))) for n in names if os.path.exists(f'{d}/{n}.png')]
+cols=min(cols,len(ims)) or 1;rows=(len(ims)+cols-1)//cols;o=Image.new('RGB',(W*cols,H*rows))
+for i,(n,im) in enumerate(ims):
+    g=ImageDraw.Draw(im);g.rectangle([0,0,8+7*len(n),18],fill=(0,0,0));g.text((4,3),n,fill=(255,255,255));o.paste(im,((i%cols)*W,(i//cols)*H))
+o.save(f'{d}/{out}.png');print(f'{d}/{out}.png',len(ims),'tiles')
+PY
+  exit
+fi
 if [ "$C" = start ]; then
   if ! up; then nohup node tools/live.js "$@" > shots/live-server.log 2>&1 &
     for i in $(seq 1 40); do sleep 0.25; up && break; done; fi
-  curl -s --noproxy '*' -X POST "http://127.0.0.1:$P/start" --max-time 900; exit
+  post start ""; exit
 fi
 up || { echo "test server not running: tools/lv start"; exit 1; }
-curl -s --noproxy '*' -X POST "http://127.0.0.1:$P/$C" --data-binary "$*" --max-time 900
+if [ "$C" = film ]; then   # tools/lv film NAME <<'EOF' …JS that starts the scene… EOF   (or film NAME FILE)
+  N=$1; shift; while [[ $1 =~ ^[0-9]+$|^all$ ]]; do N="$N $1"; shift; done; F=${1:--}; if [ "$F" = - ]; then [ -t 0 ] && BODY="" || BODY=$(cat); else BODY=$(cat "$F"); fi
+  post film "$N
+$BODY"; exit
+fi
+if [ "$C" = js ] || [ "$C" = setup ]; then   # JS from a file or stdin: no shell quoting
+  F=${1:--}; if [ "$F" = - ] && [ "$C" = setup ] && [ -t 0 ]; then post setup -; exit; fi
+  if [ "$F" = - ]; then BODY=$(cat); else BODY=$(cat "$F"); fi
+  [ "$C" = js ] && C=eval; post "$C" "$BODY"; exit
+fi
+post "$C" "$*"

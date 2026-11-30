@@ -313,7 +313,7 @@ const C3WESB=[17.6,35.2],C3WESA=-PI/2;
 /* V422 Wes is held by the loading dock behind the Tangeman Center (it used to be the ΚΘΩ backyard). SPOT.DOCK is only known once the world is built, so the spot is worked out on first use */
 function c3WesB(){if(!C3WESB.set&&typeof SPOT!=='undefined'&&SPOT.DOCK&&typeof freeAt==='function'){C3WESB.set=1;const[x,z]=c3Free(SPOT.DOCK[0]-2,SPOT.DOCK[1]+5,.6);C3WESB[0]=x;C3WESB[1]=z}return C3WESB}
 /* the kidnappers: black hoodie, hood up, a black mask over the mouth. Nothing on them says which house they are from */
-const C3HOODLOOK={cl2:'hoodie',fh:0,shoe:0x101012,sole:0x08080a};const C3HOODOPT={skin:0x18181c,shirt:0x141418,sleeve:0x141418,pants:0x17171c,cap:0,noLetters:1,look:C3HOODLOOK};
+const C3HOODLOOK={cl2:'hoodie',fh:0,shoe:0x101012,sole:0x08080a};const C3HOODOPT={skin:0xeec6a4,shirt:0x141418,sleeve:0x141418,pants:0x17171c,cap:0,noLetters:1,look:C3HOODLOOK};
 function c3Hood(n){if(!n||!n.g||n.c3hood)return n;try{bodyBuild(n.g)}catch(e){}const h=n.g.P&&n.g.P.head;if(!h)return n;n.c3hood=1;const M_=new THREE.MeshStandardMaterial({color:0x121216,roughness:.95,side:THREE.DoubleSide});
   /* V454 no hood shell over the head (the user found it ugly): just the face mask */
   /* V452 the mask is cut from his own head: the head's surface from under the chin to just below the eyes (and a strap round the back), lifted 7 mm
@@ -324,16 +324,24 @@ function c3Hood(n){if(!n||!n.g||n.c3hood)return n;try{bodyBuild(n.g)}catch(e){}c
 function c3WesChair(on){return c4Group('c3weschair',on,g=>{const[x,z]=c3WesB(),W=mt(0x4a3626,.8),h=new THREE.Group();h.position.set(x,terrH(x,z),z);h.rotation.y=C3WESA;h.userData.noMerge=1;g.add(h);c4M(bgeo(.5,.06,.5),W,0,.46,0,h);c4M(bgeo(.5,.6,.06),W,0,.8,-.25,h);for(const sx of[-.22,.22])for(const sz of[-.22,.22])c4M(bgeo(.05,.46,.05),W,sx,.23,sz,h)})}
 function c3WesSpawn(){if(C3.wes&&NP.includes(C3.wes))return C3.wes;const[x,z]=c3WesB();c3WesChair(1);
   const n=c4Pup('brothers',x,z,C3WESA,{tag:'c3wes',int:null,name:'Wes Morrow',title:'ASR Treasurer',house:'asr',lvl:5,st:'sit',look:{gl:1,hs2:'short',cl2:'tee',fh:0,fv:1,iris:0x4a3a2a}});
-  if(!n)return null;n.pup.arms=.55;n.c3bound=1;C3.wes=n;if(AM)AM.temps.push(n);const P_=n.g&&n.g.P;n.c3tape=[];
-  if(P_){const tm=mt(0x9a9aa0,.5,.2);for(const[b,y,r]of[[P_.chest,0,.27],[P_.chest,-.18,.26],[P_.hips,-.12,.22]]){if(!b)continue;const t=new THREE.Mesh(new THREE.TorusGeometry(r,.035,6,18),tm);t.rotation.x=PI/2;t.position.y=y;b.add(t);n.c3tape.push(t)}
-    if(P_.head){const gag=new THREE.Mesh(bgeo(.44,.06,.44),tm);gag.position.set(0,.08,0);P_.head.add(gag);n.c3tape.push(gag)}}
+  if(!n)return null;/* V460 arms straight down, pressed to his sides, so the tape round his chest holds them there */n.pup.arms=null;n.pup.post=g=>{const q=g.P;if(!q)return;for(const k of['aL','aR','eL','eR','hL','hR'])if(q[k])q[k].rotation.set(0,0,0)};n.c3bound=1;C3.wes=n;if(AM)AM.temps.push(n);const P_=n.g&&n.g.P;n.c3tape=[];
+  if(P_){/* V460 duct tape wrapped round his own body (chest and arms together, the belly and forearms, the thighs, the ankles) and a strip over his mouth,
+     all skinned to his skeleton so it sits on him and moves with him. The old ring-and-slab tape is only the fallback */
+    try{bodyBuild(n.g)}catch(e){}const tm=new THREE.MeshStandardMaterial({color:0x9c9ea4,roughness:.55,metalness:.25,side:THREE.DoubleSide}),gm=new THREE.MeshStandardMaterial({color:0xb4b6bc,roughness:.5,metalness:.2,side:THREE.DoubleSide});
+    const sk=P_.torso&&P_.torso.skeleton,bi=b=>sk?sk.bones.indexOf(b):-1,TOR=[bi(P_.chest),bi(P_.spine),bi(P_.hips)],ARM=[bi(P_.aL),bi(P_.aR),bi(P_.eL),bi(P_.eR)],LEG=[bi(P_.lL),bi(P_.lR),bi(P_.kL),bi(P_.kR),bi(P_.fL),bi(P_.fR)],HD=bi(P_.head);
+    const W=[c3Wrap(n,[1.2,1.235,1.27,1.305],b=>TOR.includes(b)||ARM.includes(b),.01,tm),c3Wrap(n,[1.04,1.075,1.11],b=>TOR.includes(b)||ARM.includes(b),.012,tm),c3Wrap(n,[.66,.7,.74],b=>LEG.includes(b),.01,tm),c3Wrap(n,[.19,.23,.27],b=>LEG.includes(b),.01,tm),c3Wrap(n,[1.645,1.67,1.695],b=>b===HD,.006,gm)];
+    if(W.every(Boolean))n.c3tape.push(...W);else{for(const w of W)if(w&&w.parent)w.parent.remove(w);
+    for(const[b,y,r]of[[P_.chest,0,.27],[P_.chest,-.18,.26],[P_.hips,-.12,.22]]){if(!b)continue;const t=new THREE.Mesh(new THREE.TorusGeometry(r,.035,6,18),tm);t.rotation.x=PI/2;t.position.y=y;b.add(t);n.c3tape.push(t)}
+    if(P_.head){const gag=new THREE.Mesh(bgeo(.44,.06,.44),tm);gag.position.set(0,.08,0);P_.head.add(gag);n.c3tape.push(gag)}}}
   bubble(n,'MMPH! MMMPH!',2);return n}
+/* V460 the guards stand round the chair facing out, three to five metres off, before the fight starts */
+function c3Guards(){const st=curStep();if(!st||!st.foes_)return;const[x,z]=c3WesB();st.foes_.forEach((n,i)=>{const a=-PI/2+(i-(st.foes_.length-1)/2)*.75+(i%2?PI:0),r=3+(i%3)*.8;let gx=x+Math.sin(a)*r,gz=z+Math.cos(a)*r;if(typeof freeAt==='function'&&!freeAt(gx,gz,.4)){const f=c3Free(gx,gz,.4);gx=f[0];gz=f[1]}n.x=n.hx=gx;n.z=n.hz=gz;n.a=Math.atan2(gx-x,gz-z);n.mode='idle';n.path=null;if(n.g)n.g.position.set(gx,terrH(gx,gz),gz)})}
 /* cut the tape: the puppet becomes a normal follower NPC again */
 function c3WesFree(w){if(!w)return;for(const t of w.c3tape||[])t.parent&&t.parent.remove(t);w.c3tape=[];w.c3bound=0;
   if(w.pup){w.pup=null;w.grab=0;w.noTalk=0;C4.pups=C4.pups.filter(n=>n!==w);C4.mine=C4.mine.filter(n=>n!==w);for(const k in C4.cast)if(C4.cast[k]===w)delete C4.cast[k];if(w.g){w.g.rotation.x=0;w.g.rotation.z=0}}
   w.actor=0;w.follow=1;w.mode='idle';C3.wesFreed=1;c3WesChair(0)}
 /* while the backyard steps are active Wes is always there (also after a load), and he mumbles when you come near */
-function c3WesTick(){const st=curStep();if(!st||!st.c3wb)return;if(!(C3.wes&&NP.includes(C3.wes))&&!C3.wesFreed&&c3ClueOk())c3WesSpawn();
+function c3WesTick(){const st=curStep();if(!st||!st.c3wb)return;if(st.c3wake&&st.foes_&&!st.c3g){st.c3g=1;c3Guards()}if(st.c3wake&&st.woke&&!st.c3lab){st.c3lab=1;st.label='Hooded figures are guarding Wes. Take them down with Tank';try{updObj()}catch(e){}}if(!(C3.wes&&NP.includes(C3.wes))&&!C3.wesFreed&&c3ClueOk())c3WesSpawn();
   const w=C3.wes;if(w&&w.c3bound&&NP.includes(w)&&Math.hypot(w.x-P.x,w.z-P.z)<14&&TT>(C3.wbT||0)){C3.wbT=TT+5;bubble(w,pick(['MMPH!','MMMPH! MMPH!','MMM-MMPH!']),1.8)}}
 /* V274 during Disappearance every ΚΘΩ brother turns hostile when Danny comes within range (no button, no card) */
 const C3KTOR=11;
@@ -355,6 +363,34 @@ async function c3WesBackCine(done){const[wx,wz]=c3WesB(),gy=terrH(wx,wz);
     await c4Fade(async()=>{c4Off('c3g')})},done,{fade:async()=>{c3WesSpawn();const o=Object.assign({tag:'c3g',int:null,lvl:6,name:'Hooded Figure',title:'Unknown'},C3HOODOPT);
       C3.g1=c3Hood(c4Pup('legacies',wx+1.9,wz+1.3,PI,Object.assign({},o)));C3.g2=c3Hood(c4Pup('legacies',wx+.9,wz-1.8,-PI/2,Object.assign({},o)));
       c4Look(C3.g1,wx-4,wz+1);c4Look(C3.g2,wx-4,wz);c4Shot([wx-9,gy+2.7,wz+1.6],[wx,gy+1,wz],0)},after:()=>{c4Off('c3g');C3.g1=C3.g2=null}})}
+/* V461 Wes, just cut loose, tells Danny and Tank what happened: a conversation in the usual boxes */
+async function c3WesTalk(done){const w=C3.wes,t=AM&&AM.temps.find(n=>n.ally&&NP.includes(n));await c6Cine(async()=>{const wx=w?w.x:P.x,wz=w?w.z:P.z,y=terrH(wx,wz);
+    c4Shot([(wx+P.x)/2-2.6,y+1.8,(wz+P.z)/2+2.4],[(wx+P.x)/2,y+1.2,(wz+P.z)/2]);
+    const T=t||null,L=[[w,'They grabbed me after the Thursday drop. Bag over my head, then hoods the whole time.'],[w,'Nobody used a name. All they wanted was the ledgers. Every sale, every house, every name.'],[DANNY,'Did you give them anything?'],[w,'No. I think. They had a lot of questions and a lot of tequila.']];
+    if(T)L.push([T,'Who were they?']);else L.push([DANNY,'Who were they?']);L.push([w,'One of them did all the talking. That\'s everything I\'ve got.'],[w,'The books are fine. They\'re where I always hide them. Tell Grant.'],[DANNY,'Let\'s get you home.']);
+    await c8Lines(L.filter(l=>l[0]))},done,{fade:async()=>{if(w&&NP.includes(w)){const[x,z]=c3Free(P.x+1.3,P.z+.6,.4);w.x=x;w.z=z;w.a=Math.atan2(P.x-x,P.z-z);if(w.g){w.g.position.set(x,terrH(x,z),z);w.g.rotation.y=w.a}}c4DanAt(P.x,P.z,w?Math.atan2(w.x-P.x,w.z-P.z):P.face);if(t&&NP.includes(t)){const[x,z]=c3Free(P.x-1.2,P.z+1.4,.4);t.x=x;t.z=z;t.a=Math.atan2(P.x-x,P.z-z);if(t.g){t.g.position.set(x,terrH(x,z),z);t.g.rotation.y=t.a}}}})}
+/* V463 Grant's stash: an army footlocker on the floor beside the throne, lid propped open, baggies packed in rows */
+const C3STASH=[27.45,1.35];
+function c3StashP(){const I=INT.asr;return[I.x0+C3STASH[0],I.z0+C3STASH[1]]}
+function c3Stash(on){if(C3.stash){C3.stash.parent&&C3.stash.parent.remove(C3.stash);C3.stash=null}const I=INT.asr;if(!on||!I)return;const[x,z]=c3StashP(),g=new THREE.Group();g.position.set(x,.3,z);/* on the throne dais */g.userData.noMerge=1;
+  const OD=mt(0x3d4a2c,.75),BR=mt(0xb08a3a,.35,.7),IN=mt(0x2a2418,.9);
+  c3M(bgeo(.9,.42,.52),OD,0,.21,0,g);c3M(bgeo(.84,.02,.46),IN,0,.41,0,g);
+  for(const sx of[-.45,.45])for(const sz of[-.26,.26])c3M(bgeo(.06,.44,.06),BR,sx,.22,sz,g);
+  for(const sx of[-.47,.47])c3M(bgeo(.03,.06,.2),BR,sx,.3,0,g);
+  const lid=new THREE.Group();lid.position.set(0,.42,-.26);lid.rotation.x=-1.85;g.add(lid);c3M(bgeo(.92,.06,.54),OD,0,.03,.27,lid);c3M(bgeo(.16,.05,.04),BR,0,.03,.54,lid);
+  const bags=[];const BM=new THREE.MeshStandardMaterial({color:0xf6f6f2,roughness:.35,transparent:true,opacity:.92});for(let r=0;r<3;r++)for(let c=0;c<5;c++){const b=c3M(bgeo(.13,.07,.11),BM,-.3+c*.15,.42+(r%2)*.03,-.15+r*.15,g);b.rotation.y=(r*5+c)%3*.2-.2;bags.push(b)}
+  g.userData.bags=bags;g.userData.lid=lid;I.g.add(g);C3.stash=g}
+function c3StashTake(){const g=C3.stash;if(!g)return;sfx('ok');let i=0;for(const b of g.userData.bags){if(i++<10)b.visible=false}setTimeout(()=>{if(C3.stash===g)c3Stash(0)},4000)}
+/* V464 Grant hands over the three bags for Framing: three baggies pass from his hand to Danny's, one by one */
+async function c3FrameBags(done){const g=NN.grant;if(!g||!g.g||P.inside!=='asr'){if(done)done();return}await c6Cine(async()=>{const gp=g.g.position,a=g.a||0,hx=gp.x+Math.sin(a)*.45,hz=gp.z+Math.cos(a)*.45,hy=gp.y+1.0;
+    c4Shot([(gp.x+P.x)/2+2.4,gp.y+1.9,(gp.z+P.z)/2+.6],[(gp.x+P.x)/2,gp.y+1.05,(gp.z+P.z)/2]);await c4Wt(.4);
+    const M_=new THREE.MeshStandardMaterial({color:0xf6f6f2,roughness:.35});const bs=[];
+    for(let i=0;i<3;i++){const b=new THREE.Mesh(bgeo(.12,.04,.09),M_);b.userData.noMerge=1;b.position.set(hx+(i-1)*.12,hy,hz);sc.add(b);bs.push(b)}
+    bubble(g,'Three. One per house.',2);await c4Wt(.9);
+    for(let i=0;i<3;i++){const b=bs[i],x0=b.position.x,z0=b.position.z,x1=P.x+Math.sin(P.face)*.3,z1=P.z+Math.cos(P.face)*.3,y1=(P.y||0)+1.0;
+      for(let t=0;t<=1.001;t+=.08){b.position.set(x0+(x1-x0)*t,hy+(y1-hy)*t+Math.sin(t*PI)*.25,z0+(z1-z0)*t);b.rotation.y=t*3;await c4Wt(.03)}sfx('ui');b.visible=false;await c4Wt(.25)}
+    for(const b of bs)sc.remove(b);M_.dispose();c1Sub('','Three small bags go into your jacket.');await c4Wt(2);c1Sub(null)},done,
+    {fade:async()=>{const g2=NN.grant;if(g2){const a=g2.a||0,[x,z]=c3Free(g2.x+Math.sin(a)*1.5,g2.z+Math.cos(a)*1.5,.4);c4DanAt(x,z,Math.atan2(g2.x-x,g2.z-z))}}})}
 /* V422 Tank comes along on the rescue (Grant sends only the two of them): one Tank, made again after a load */
 function c3TankAlly(){if(!AM)return;if(AM.temps.some(n=>n.ally&&NP.includes(n)))return;spawnAlly('tank')}
 function c3CopsAtHouse(on){for(const n of C3.cops||[])if(NP.includes(n))despawn(n);C3.cops=[];if(C3.copCar){sc.remove(C3.copCar);C3.copCar=null}if(!on)return;
@@ -368,10 +404,11 @@ function c3Brawl(){const st=curStep(),I=INT.asr,F=[];const nm=['Chase Holloway',
   // half of them go for each other, half for Danny (the one who 'knows something')
   F.forEach((n,i)=>{if(i<4){n.foe=1;n.aggro=1;n.tgt='P'}else{n.aggro=1;n.tgt=F[(i+1)%4+4]}bubble(n,pick(['Where\'s the money?!','You took it!','I\'ve seen your new shoes!','Liar!','Get off me!']),2.4)});st.foes_=F.slice(0,4);sfx('whistle')}
 const c3BrawlOk=()=>{const st=curStep();return st&&st.foes_&&st.foes_.every(n=>n.down>0||!NP.includes(n))};
-const C3SAFE=[6.5,12.6];
+/* V462 the safe stands with its back against the wall, just left of the bedroom doorway (the dresser on the other side would hide it from the camera), its door facing into the room (it used to stand out in the middle of the floor) */
+const C3SAFE=[4.1,15.42];const C3BAG=[2.8,14.7];
 /* ================================================================ V279 the security camera in the ΑΣΡ upstairs bedroom, and its footage */
 const C3CAM=[11.92,3.45,7.4];                  /* where the camera's wall bracket is, in the second floor's own coordinates */
-const C3CCV={pos:[11.06,3.09,7.82],look:[7,.8,12.3],fov:50};   /* what the camera sees: the safe, the open door behind it, the bed corner */
+const C3CCV={pos:[11.06,3.09,7.82],look:[4.3,.8,14.2],fov:50};   /* what the camera sees: the safe, the open door behind it, the bed corner */
 const C3CC={on:0,tw:[],t:0,ts:'',fov0:0,flt:''};
 function c3CctvProp(on){
   if(C3.cctv){C3.cctv.parent&&C3.cctv.parent.remove(C3.cctv);C3.cctv=null}
@@ -392,7 +429,7 @@ function c3CctvProp(on){
 const C3SAFEOPEN=1.9;
 /* the safe: its door hangs on a hinge so the footage can swing it open; shut and full until then */
 function c3SafeProp(on){if(C3.safe){C3.safe.parent&&C3.safe.parent.remove(C3.safe);C3.safe=null}c3CctvProp(0);if(!on)return;const U=INT.asr_up;if(!U)return;
-  const g=new THREE.Group();g.position.set(U.x0+C3SAFE[0],0,U.z0+C3SAFE[1]);g.rotation.y=PI/2;
+  const g=new THREE.Group();g.position.set(U.x0+C3SAFE[0],0,U.z0+C3SAFE[1]);g.rotation.y=PI;
   const b=new THREE.Mesh(bgeo(.8,.9,.7),mt(0x2a2a30,.4,.6));b.position.y=.45;g.add(b);
   c3M(bgeo(.6,.72,.02),mt(0x050506,.9),0,.45,.355,g);
   const cash=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++){const m=c3M(bgeo(.19,.1,.1),mt(r%2?0xaed0a0:0xbcdcae,.8),-.2+c*.2,.2+r*.2,.4,g);m.visible=false;cash.push(m)}
@@ -440,8 +477,8 @@ async function c3CctvCine(done){
   await c6Cine(async()=>{
     await c4Wt(2.1);
     /* in through the door: Preston first, with the key */
-    c4To(pre,...W(6,14.6),2.3);await c4Wt(.55);c4To(chip,...W(7.4,15),2.3);await c4Wt(1.25);c4To(pre,...W(7.7,13.5),2.1);c4To(chip,...W(8.6,13.6),2.1);await c4Wt(.8);c4To(pre,...W(7.55,12.4),1.6);c4To(chip,...W(8.2,10.75),1.6);await c4Wt(1.2);
-    $('c3ccmot').hidden=false;c4Look(pre,...W(sf[0],sf[1]));c4Look(chip,...W(7.5,11.45));
+    c4To(pre,...W(6,14.6),2.3);await c4Wt(.55);c4To(chip,...W(7.4,15),2.3);await c4Wt(1.25);c4To(pre,...W(5.1,13.8),2.1);c4To(chip,...W(3.8,13.6),2.1);await c4Wt(.8);c4To(pre,...W(sf[0],sf[1]-1.05),1.6);c4To(chip,...W(C3BAG[0]-.1,C3BAG[1]-.75),1.6);await c4Wt(1.2);
+    $('c3ccmot').hidden=false;c4Look(pre,...W(sf[0],sf[1]));c4Look(chip,...W(C3BAG[0],C3BAG[1]));
     await c4Wt(.5);
     /* Preston bends to the lock; the door swings open */
     pre.pup.arms=-1.15;pre.pup.lean=-.38;pre.pup.dy=-.1;await c3cTw(.8,k=>{pre.pup.lean=-.38*k;pre.pup.dy=-.1*k});await c4Wt(.5);
@@ -451,7 +488,7 @@ async function c3CctvCine(done){
     const cash=C3.safe.userData.cash,mound=bag.userData.mound;let landed=0;const all=[];
     for(let i=0;i<cash.length;i++){
       const m=cash[i],f=new THREE.Mesh(bgeo(.19,.1,.1),m.material);f.userData.noMerge=1;
-      const sx=U.x0+C3SAFE[0]+.4,sy=.2+Math.floor(i/3)*.2,sz=U.z0+C3SAFE[1]+.2-(i%3)*.2,ex=U.x0+7.5,ez=U.z0+11.45;
+      const wp=m.getWorldPosition(new THREE.Vector3()),sx=wp.x,sy=wp.y,sz=wp.z,ex=U.x0+C3BAG[0],ez=U.z0+C3BAG[1];
       m.userData.gone=1;m.visible=false;f.position.set(sx,sy,sz);U.g.add(f);fly.push(f);
       all.push(c3cTw(.6,k=>{f.position.set(sx+(ex-sx)*k,sy+(.36-sy)*k+Math.sin(k*PI)*.55,sz+(ez-sz)*k);f.rotation.set(0,k*2.2,k*1.1);if(k>=1){f.visible=false;mound[i].visible=true;mound[i].userData.l=1}}));
       await c4Wt(.42)}
@@ -465,7 +502,7 @@ async function c3CctvCine(done){
     await Promise.all([c3cTw(.35,k=>{pre.c3flip=k;if(pre.c3fin)pre.c3fin.visible=k>.5}),c4Wt(.25).then(()=>c3cTw(.35,k=>{chip.c3flip=k;if(chip.c3fin)chip.c3fin.visible=k>.5}))]);
     await c4Wt(3.6);
     /* and out, backwards, still looking into the lens */
-    pre.pup.back=1;chip.pup.back=1;c4To(pre,...W(7.7,13.6),1.7);c4To(chip,...W(8.5,13.4),1.7);await c4Wt(1.6);c4To(pre,...W(6,16.4),1.7);c4To(chip,...W(6.8,17.6),1.7);await c4Wt(2.4);
+    pre.pup.back=1;chip.pup.back=1;c4To(pre,...W(5.1,13.6),1.7);c4To(chip,...W(3.8,13.7),1.7);await c4Wt(1.6);c4To(pre,...W(6,16.4),1.7);c4To(chip,...W(6.8,17.6),1.7);await c4Wt(2.4);
     await c4Fade(async()=>{})
   },done,{fade:async()=>{
       c3SafeProp(1);const g=new THREE.Group();g.userData.noMerge=1;
@@ -474,7 +511,7 @@ async function c3CctvCine(done){
       for(const s of[-.2,.2]){const h=new THREE.Mesh(new THREE.TorusGeometry(.1,.012,6,12,PI),mt(0x15151a,.8));h.position.set(s,.33,0);h.rotation.y=PI/2;g.add(h)}
       const lid=c3M(bgeo(.62,.05,.26),mt(0x22262e,.7),0,.35,0,g);lid.visible=false;g.userData.lid=lid;
       const mound=[];for(let i=0;i<9;i++){const m=c3M(bgeo(.19,.1,.1),mt(i%2?0xaed0a0:0xbcdcae,.8),-.2+(i%3)*.2,.26+Math.floor(i/3)*.07,((i*5)%3-1)*.05,g);m.visible=false;mound.push(m)}g.userData.mound=mound;
-      g.position.set(U.x0+7.5,0,U.z0+11.45);U.g.add(g);bag=g;C3CC.bag=bag;C3CC.carry=0;
+      g.position.set(U.x0+C3BAG[0],0,U.z0+C3BAG[1]);U.g.add(g);bag=g;C3CC.bag=bag;C3CC.carry=0;
       const o={tag:'c3cc',int:'asr_up',house:'kto',lvl:6,title:'Kappa Theta Omega'};
       const a=W(6,19.2),b=W(7.2,20.2);
       pre=c4Pup('legacies',a[0],a[1],PI,Object.assign({name:'KTO Brother A'},o));chip=c4Pup('legacies',b[0],b[1],PI,Object.assign({name:'KTO Brother B'},o));
@@ -494,6 +531,9 @@ function c3RecruitChoice(n){if(!AM||AM.m.id!=='c3accuse')return null;const st=cu
 function c3RecruitPrompts(add){const st=curStep();if(!st||st.ok!==c3RecruitOk)return;const s=c3S();
   for(const n of c3PledgeList()){if(s.pl[nid(n)]||(n.int||null)!==(P.inside||null))continue;add(n.x,n.z,2.2,'Recruit '+n.name.split(' ')[0]+': "We\'re hitting ΚΘΩ tonight."',()=>c3RecruitDo(n),2)}}
 const c3RecruitOk=()=>Object.keys(c3S().pl).length>=5;
+/* V462 a pledge recruited for the hit stays with Danny for the rest of Accusations: no 'go home' on the talk wheel, and if anything else switches his following off it is put back */
+const c3Keep=n=>!!(n&&((AM&&AM.m.id==='c3accuse')||(!AM&&S.done.c3accuse&&!S.done.c3empire))&&c3S().pl&&c3S().pl[nid(n)]);
+function c3KeepTick(){if(!AM||AM.m.id!=='c3accuse')return;const s=c3S();for(const k in s.pl||{}){const n=NN[k];if(n&&!n.down&&!n.follow){n.follow=1;n.job=null;n.leaveT=0;n.path=null}}}
 function c3Followers(on){const s=c3S();let i=0;for(const k in s.pl){const n=NN[k];if(!n)continue;if(on){n.follow=1;n.job=null;n.hidden=0;if((n.int||null)!==(P.inside||null)||Math.hypot(n.x-P.x,n.z-P.z)>20){const[x,z]=c3Free(P.x-1.5+(i%3)*1.5,P.z-2-Math.floor(i/3)*1.4);n.x=x;n.z=z;n.path=null}n.int=P.inside||null;i++}else{n.follow=0;n.aggro=0;n.tgt=null;n.coked=0;if(n.c3nose){n.c3nose.parent&&n.c3nose.parent.remove(n.c3nose);n.c3nose=null}}}}
 
 // ================================================================ quest e · Cocaine Empire
@@ -515,7 +555,7 @@ const c3FaceOk=()=>c3S().faces>=10;
 // the floor plan of the stash: each of the three houses has a spot under its dining table (recorded for every house by dineGrab)
 const C3PLANT=[['opd','ΩΨΔ',[91,32]],['kan','ΚΑΝ',[91,120]],['gwz','ΓΩΖ',[91,164]]];
 function c3PlantSpot(id){const I=INT[id];if(!I)return null;const c=I.dine&&I.dine.c?I.dine.c:[38.5,27];const[x,z]=c2Free(id,c[0],c[1]+2.4);return[I.x0+x,I.z0+z]}
-function c3PlantLab(){const s=c3S();return'\nPlant a stash in each ring house without being seen ('+C3PLANT.filter(([k])=>s.plant[k]).length+'/3)\n'+C3PLANT.map(([k,L])=>(s.plant[k]?'✓ ':'○ ')+L+' house, under the dining table').join('\n')}
+function c3PlantLab(){const s=c3S(),left=3-C3PLANT.filter(([k])=>s.plant[k]).length;return'\nPlant a stash in each ring house without being seen ('+(3-left)+'/3) · bags on you: '+left+'\n'+C3PLANT.map(([k,L])=>(s.plant[k]?'✓ ':'○ ')+L+' house, under the dining table').join('\n')}
 function c3PlantGoal(){const s=c3S(),n=C3PLANT.find(([k])=>!s.plant[k]);if(!n)return null;const[k,,door]=n;if(P.inside===k)return c3PlantSpot(k);if(P.inside)return[INT[P.inside].x0+INT[P.inside].dX,INT[P.inside].z0+INT[P.inside].d-1.4];return door}
 function c3PlantPrompts(add){const st=curStep();if(!st||st.ok!==c3PlantOk)return;const s=c3S();for(const[k,L]of C3PLANT){if(s.plant[k]||P.inside!==k)continue;const p=c3PlantSpot(k);if(!p)continue;
   add(p[0],p[1],2,'Plant the stash under the '+L+' dining table',()=>{const w=NP.find(n=>!n.down&&!n.hidden&&(n.int||null)===k&&Math.hypot(n.x-P.x,n.z-P.z)<9&&canSee(n,9));if(w){bubble(w,'Hey! What are you doing back there?',2.2);sfx('bad');trouble(15);toast('Someone saw you. Wait until nobody\'s looking.',2600);return}
@@ -526,7 +566,7 @@ function c3Party(on){const I=INT.asr;if(!I)return;if(on){if(!C3.party){const sp=
       C3.party=c1Crowd(sp,{k:'c3party',SH:[0x7d1f2c,0x7d1f2c,0xdc8aa6,0x1d2440,0xf2f2ee,0x2a2a30,0x3a6a3a],PA:[0x2a2a30,0x34486e,0x1a1a22],HA:[0x151515,0x4a3020,0xc8a24a,0x6a3a1a],fem:.45});I.g.add(C3.party.g);
       // a disco ball and glowing party lights (meshes, not real lights: adding lights would recompile every shader)
       const ball=c3M(new THREE.SphereGeometry(.45,16,12),mt(0xe8e8f0,.12,.95),I.x0+24,4.9,I.z0+26,I.g),d=[ball];for(const[x,z,c]of[[8,26,0xff3ad8],[24,30,0x3ad8ff],[40,26,0xffd83a],[16,21,0x7aff6a],[32,21,0xff6a3a]])d.push(c3M(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:c}),I.x0+x,5.6,I.z0+z,I.g));C3.disco=d}
-    C3.party.g.visible=true}else if(C3.party)C3.party.g.visible=false}
+    C3.party.g.visible=true}else{if(C3.party)C3.party.g.visible=false;if(C3.mound){C3.mound.parent&&C3.mound.parent.remove(C3.mound);C3.mound=null}}}
 
 // ================================================================ the quests
 /* V305 time skips that keep the story's days straight. Skipped days are not played, so no newDay() (it would fire the pledge-job 'yesterday' penalties), same as c2ToSat */
@@ -542,12 +582,12 @@ const C3M=[
 
  {id:'c3secret',ch:3,main:1,name:'The Executive Secret',who:'grant',pre:['c3house'],steps:()=>c3SecretRedo([
    CR_('The Executive Secret','Grant Ashby · Chapter president','"Come here, Danny. Closer. What I\'m about to say doesn\'t leave this house.\n\nThe floors, the arcade, the theatre screen. You really think one gala paid for all of that? The gala paid for the walls. Something else paid for everything inside them. There\'s a ring on this campus, and Alpha Sigma Rho sits at the middle of it. Cocaine. Five houses, one supply, and I am the one who holds it together."',[['"…Cocaine?"','"Keep your voice down. Yes, Danny. Cocaine. Say it like that again and I will start wondering whether you can keep it behind your teeth."','c3react'],['"You\'re joking."','"Do I look like a man who jokes from a throne? Look at the floor you are standing on, then ask me again."','c3react']]),
-   CR_('The Executive Secret','Grant Ashby · Chapter president','"Don\'t look at me like that. Half this campus is already buying it. The only question was ever who sells it, and whether they do it clean. We do. No freelancers, no stupid kids with a scale and a mouth.\n\nThe product moves through five chapters. The money comes back through me. Everybody takes a cut, and nobody has to get their own hands dirty. Mostly nobody."',[['"And I\'m in this how?"','"Straight to it. Good. That is the right question."'],['"I should walk away."','"You could. It would be the last easy thing you ever did in this house. Sit down. Hear the rest, then decide."']]),
-   CR_('The Executive Secret','Grant Ashby · Chapter president','"You\'re in it because the house needs a new pair of hands, and yours are clean. Nobody has looked at you twice yet. That\'s worth more than money right now.\n\nThe people who make the ring work are on their way up. Time you met the board."',[['"Alright. I\'m ready."','"Nobody is. Stand up straight and keep your hands where they can see them."'],['"Who are they?"','"Four men who think they run this campus. Let them think it."']]),
+   CR_('The Executive Secret','Grant Ashby · Chapter president','"Don\'t look at me like that. Half this campus is already buying it. The only question was ever who sells it, and whether they do it clean. We do. No freelancers, no stupid kids with a scale and a mouth.\n\nThe product moves through five chapters. The money comes back through me. Everybody takes a cut, and nobody has to get their own hands dirty. Mostly nobody."',[['"And I\'m in this how?"','"Straight to it. Good. That is the right question."',undefined,1],['"I should walk away."','"You could. It would be the last easy thing you ever did in this house. Sit down. Hear the rest, then decide."',undefined,-1]]),
+   CR_('The Executive Secret','Grant Ashby · Chapter president','"You\'re in it because the house needs a new pair of hands, and yours are clean. Nobody has looked at you twice yet. That\'s worth more than money right now.\n\nThe people who make the ring work are on their way up. Time you met the board."',[['"Alright. I\'m ready."','"Nobody is. Stand up straight and keep your hands where they can see them."',undefined,1],['"Who are they?"','"Four men who think they run this campus. Let them think it."']]),
    {t:'cine',run:done=>c3BoardCine(done)},
-   CR_('The Executive Secret','Grant Ashby · Chapter president','Four men in good coats have filed in and stand in a loose half-circle around the throne. Nobody is sitting. Nobody is touching the silver tray at Grant\'s feet, where five bricks wrapped in plastic catch the light. Everybody is looking at it anyway.\n\nGrant does not get up.\n\n"Danny. Step up where they can see you. Gentlemen, this is the pledge I told you about."',[['"Gentlemen."','"Manners. Good. They notice that kind of thing."'],['"You told them about me?"','"I told them you were clean and quiet. Do not make a liar out of me."']]),
+   CR_('The Executive Secret','Grant Ashby · Chapter president','Four men in good coats have filed in and stand in a loose half-circle around the throne. Nobody is sitting. Nobody is touching the silver tray at Grant\'s feet, where five bricks wrapped in plastic catch the light. Everybody is looking at it anyway.\n\nGrant does not get up.\n\n"Danny. Step up where they can see you. Gentlemen, this is the pledge I told you about."',[['"Gentlemen."','"Manners. Good. They notice that kind of thing."',undefined,1],['"You told them about me?"','"I told them you were clean and quiet. Do not make a liar out of me."',undefined,-1]]),
    C_('The Executive Secret','Grant Ashby · Chapter president','"Five houses. Every man in this room could ruin me with one phone call, and every one of them needs me more than they\'d admit. Be polite. Let them talk first. Don\'t shake a hand that isn\'t offered."',[['"Got it."',null]]),
-   C_('The Executive Secret','Preston Vanderhall · ΚΘΩ President','Preston Vanderhall turns a crystal glass in his fingers, one he clearly brought from home. He does not offer you one.\n\n"Preston Vanderhall. Kappa Theta Omega, fourth generation. My grandfather\'s name is on the building you walked past to get here. We don\'t sell anything, Danny. We make introductions. A trustee takes your call. A bank forgets to ask a question. Old money never carries. It just knows exactly who does."',[['"Nice to meet you, sir."',null],['"Your guys jumped me on our lawn."',()=>[C_('The Executive Secret','Preston Vanderhall · ΚΘΩ President','"That was rush week, Danny. Rush week is theatre. The lawn is for the pledges." He sips. "This room is for business. Try to keep the two apart."',[['"…Noted."',null]])]]]),
+   C_('The Executive Secret','Preston Vanderhall · ΚΘΩ President','Preston Vanderhall turns a crystal glass in his fingers, one he clearly brought from home. He does not offer you one.\n\n"Preston Vanderhall. Kappa Theta Omega, fourth generation. My grandfather\'s name is on the building you walked past to get here. We don\'t sell anything, Danny. We make introductions. A trustee takes your call. A bank forgets to ask a question. Old money never carries. It just knows exactly who does."',[['"Nice to meet you, sir."',null,undefined,undefined,1],['"Your guys jumped me on our lawn."',()=>[C_('The Executive Secret','Preston Vanderhall · ΚΘΩ President','"That was rush week, Danny. Rush week is theatre. The lawn is for the pledges." He sips. "This room is for business. Try to keep the two apart."',[['"…Noted."',null]])],undefined,undefined,-1]]),
    C_('The Executive Secret','Milton Cho · ΩΨΔ President','Milton Cho is writing in a leather planner and does not look up until he has finished the sentence. When he does, his smile is perfectly polite and completely empty.\n\n"Milton Cho. Omega Psi Delta, student government. Every event permit, every noise complaint, every room reservation on this campus crosses my desk. Paperwork only exists if somebody files it. I know which Dean is free on Thursdays, and which one isn\'t."',[['"Thursdays. Noted."',null]]),
    C_('The Executive Secret','Brock Ramirez · ΚΑΝ President','Brock Ramirez crushes your hand, then pats it afterwards like he\'s sorry he broke something. He is grinning the whole time.\n\n"Brock! Kappa Alpha Nu! Bro. Every lacrosse guy, every linebacker, every Friday night in the county. Biggest crowd on campus, and nobody on my side is gonna ask where it came from. I just need it to show up. Cold. On time. Cool?"',[['"Ow. Yeah. Cool."',null]]),
    C_('The Executive Secret','Dorian Vance · ΓΩΖ President','Dorian Vance leans in the doorway, a key ring spinning on one finger. He has been watching your hands since you walked in.\n\n"Dorian Vance. Gamma Omega Zeta. I bring the wheels nobody pulls over, and a family lawyer who has never lost a case that mattered. If a bag has to move at three in the morning, it moves. If a cop gets curious, he gets a phone call. Try not to be the reason I need either."',[['"I\'ll be careful."',null]]),
@@ -564,16 +604,18 @@ const C3M=[
    C_('Disappearance','Grant Ashby · Chapter president','"Wes didn\'t come home Thursday. Phone\'s off, bed\'s untouched. That guy has never missed a night in his life."\n\n"Start where he hides: the library, the fountain, the Union. And Danny? Wes doesn\'t go anywhere without the books. If you find them first, they come straight to me."',[['"On it."',null]]),
    {t:'cond',lab:c3ClueLab,ok:c3ClueOk,goal:c3ClueGoal,start:()=>{c3ClueProps(1);C3.wesFreed=0},done:()=>{c3ClueProps(0)}},
    /* V422 Danny takes what he found to Grant first. Grant will not send the house: that would be a war between fraternities. Danny and Tank go */
-   go(SPOT.ASR,'Take the note to Grant at the ΑΣΡ house',{r:4,act:'Show Grant the note',start:()=>{const st=curStep();st.x=SPOT.ASR[0];st.z=SPOT.ASR[1]},done:()=>{if(P.inside!=='asr')goIn('asr');const g=NN.grant;if(g&&g.int==='asr'){const[x,z]=c3Free(g.x,g.z+2.4,.4);P.x=x;P.z=z;P.face=PI;yaw=0}}}),
+   /* V460 the note goes to Grant himself, in the throne room (it used to stop at the front door and pull Danny inside mid-card, where Grant was still hidden) */
+   go(npcSpot('grant'),'Take the note to Grant. He\'s inside the ΑΣΡ house, in the throne room.',{press:1,act:'Show Grant the note',r:4.6,start:()=>{const st=curStep(),g=NN.grant;if(g&&g.int==='asr'){st.x=g.x;st.z=g.z}},done:()=>{const g=NN.grant;if(g&&g.g&&!g.hidden&&(g.int||null)===(P.inside||null))g.g.visible=true}}),
    C_('Disappearance','Grant Ashby · Chapter president','He reads the note twice. Then he turns it over, like the back might have a signature on it.\n\n"No name. No letters. \'Bring the books.\'" He folds it into his pocket. "Somebody on this campus knows exactly what my treasurer carries around."',[['"So who has him?"',null]]),
    C_('Disappearance','Reese Whitford · Brother','"Who cares who? There are fourteen of us. We walk over to that loading dock right now and we take him back."\n\nHalf the room is already standing up.',[['Continue',null]]),
    C_('Disappearance','Grant Ashby · Chapter president','"Sit. Down."\n\n"Whoever did this wears letters too. I send this whole house across campus in daylight and by tonight it\'s a war between fraternities, with every brother on the Row picking a side and the police taking pictures from the curb. That is exactly what somebody wants."\n\n"So nobody goes. Nobody but two." He points. "Danny. They asked for you alone, so they get you. And Tank, because \'alone\' is a suggestion."',[['"Just the two of us."',null],['"Two against how many?"',()=>[C_('Disappearance','Tank Hale · Big Brother','Tank is already cracking his neck. "Doesn\'t matter, little bro. I counted myself twice."',[['▸ Continue',null]])]]]),
    C_('Disappearance','Tank Hale · Big Brother','"Loading dock behind Tangeman. I know it." He grabs his keys off the hook and heads for the door. "Stay behind me until it starts. Then stay next to me."',[['"Let\'s go get Wes."',()=>{if(P.inside)goOut(SPOT.ASR[0],SPOT.ASR[1]);c3TankAlly()}]]),
    {t:'cine',run:c3WesBackCine},
-   go(c3WesB(),'Go to the loading dock behind the Tangeman Center with Tank',{r:8,c3wb:1,start:()=>{const st=curStep(),[x,z]=c3WesB();st.x=x;st.z=z+1.5;c3TankAlly()}}),
-   {t:'fight',x:c3WesB()[0]-.4,z:c3WesB()[1]+3.6,c3wb:1,label:'Hooded figures are guarding Wes. Take them down with Tank',foes:[['legacies',6,'Hooded Figure'],['legacies',5,'Hooded Figure'],['legacies',6,'Hooded Figure'],['legacies',5,'Hooded Figure'],['legacies',7,'Hooded Figure']],fo:C3HOODOPT,mk:n=>c3Hood(n),ally:'tank',start:()=>{c3WesSpawn()}},
+   /* V460 the hooded figures are already standing guard round Wes; the fight starts when Danny gets close to him (no marker to walk onto first) */
+   {t:'fight',x:c3WesB()[0],z:c3WesB()[1],c3wb:1,c3wake:1,label:'Go to the loading dock behind the Tangeman Center with Tank',foes:[['legacies',6,'Hooded Figure'],['legacies',5,'Hooded Figure'],['legacies',6,'Hooded Figure'],['legacies',5,'Hooded Figure'],['legacies',7,'Hooded Figure']],fo:C3HOODOPT,mk:n=>c3Hood(n),ally:'tank',start:()=>{c3WesSpawn();c3TankAlly()}},
    go(c3WesB(),'Untie Wes from the lawn chair',{press:1,act:'Cut the duct tape',r:2.6,c3wb:1,done:()=>{const w=c3WesSpawn();c3WesFree(w);bubble(w,'They wanted the BOOKS, Danny.',2.4)}}),
-   C_('Disappearance','Wes Morrow · ΑΣΡ Treasurer','"They grabbed me after the Thursday drop. Bag over my head, then hoods the whole time. Nobody used a name. All they wanted was the ledgers. Every sale, every house, every name." He rubs his wrists. "I didn\'t give them anything. I think. They had a lot of questions and a lot of tequila."\n\n"Who were they?" Tank asks. Wes just shakes his head. "One of them did all the talking. That\'s everything I\'ve got."\n\n"The books are fine. They\'re where I always hide them. Tell Grant."',[['"Let\'s get you home."',null]]),
+   /* V461 Wes tells it as a conversation (it was one long card) */
+   {t:'cine',run:c3WesTalk},
    go(SPOT.ASR,'Walk Wes home to the ΑΣΡ house',{r:4,act:'Bring Wes home',done:()=>{const w=C3.wes;if(w&&NP.includes(w)&&Math.hypot(w.x-P.x,w.z-P.z)>9){w.x=P.x+1.2;w.z=P.z+1.2}c3CopsAtHouse(1)}}),
    C_('Disappearance','Detective Alana Ruiz · Harrowgate PD','A police cruiser is parked on the ΑΣΡ lawn, lights turning slowly. A detective in a grey coat is standing very close to Grant.\n\n"A bag of cocaine was found at a Gamma Omega Zeta party this week, Mr. Ashby. The kid who had it says he got it downtown, and the man who sold it to him got it from \'a guy in a propeller hat\'. You have a lot of those over here."'+(c3S().busted?'\n\nHer eyes find you over Grant\'s shoulder. "We\'ve met, Mr. Kowalski."':''),[['Continue',null]]),
    C_('Disappearance','Grant Ashby · Chapter president','"Detective, our pledges wear those hats so the whole campus can see them doing community service. It\'s a tradition. It builds character."\n\nHe smiles. She doesn\'t.',[['Continue',null]]),
@@ -591,13 +633,14 @@ const C3M=[
    C_('Accusations','','Somebody throws the first punch. Nobody remembers who. Then the whole living room is swinging.',[['Break it up',null]]),
    {t:'cond',lab:()=>'\nBreak up the brawl: put down the four brothers swinging at you',ok:c3BrawlOk,start:()=>{if(P.inside!=='asr')goIn('asr');c3Brawl()},goal:()=>{const st=curStep(),n=st&&st.foes_&&st.foes_.find(n=>!(n.down>0));return n?[n.x,n.z]:null}},
    C_('Accusations','Wes Morrow · ΑΣΡ Treasurer','Wes is standing in the doorway with a laptop. "Can everybody stop hitting each other? The safe upstairs has a camera. Nobody ever checks the camera."',[['"Show me."',()=>c3SafeProp(1)]]),
-   go([0,0],'Check the safe and the security camera in the upstairs bedroom',{press:1,act:'Check the camera footage',r:2.2,goal:()=>{const U=INT.asr_up;return P.inside==='asr_up'?[U.x0+C3SAFE[0],U.z0+C3SAFE[1]+1]:c3Route({int:'asr_up',x:U.x0+C3SAFE[0],z:U.z0+C3SAFE[1]+1})},start:()=>{const st=curStep(),U=INT.asr_up;st.x=U.x0+C3SAFE[0];st.z=U.z0+C3SAFE[1]+1}}),
+   go([0,0],'Check the safe and the security camera in the upstairs bedroom',{press:1,act:'Check the camera footage',r:2.2,goal:()=>{const U=INT.asr_up;return P.inside==='asr_up'?[U.x0+C3SAFE[0],U.z0+C3SAFE[1]-1.1]:c3Route({int:'asr_up',x:U.x0+C3SAFE[0],z:U.z0+C3SAFE[1]-1.1})},start:()=>{const st=curStep(),U=INT.asr_up;st.x=U.x0+C3SAFE[0];st.z=U.z0+C3SAFE[1]-1.1}}),
    {t:'cine',run:c3CctvCine},
    C_('Accusations','','On the laptop, timestamped 3:12 AM Thursday: two guys in navy blazers walk into the bedroom with a key, open the safe, and fill a gym bag. One of them looks straight into the camera and gives it the finger.\n\nThe ring on his finger has three Greek letters on it. ΚΘΩ.',[['"Kappa Theta Omega."',null]]),
    C_('Accusations','Wes Morrow · ΑΣΡ Treasurer','Wes has gone white. He leans in until his nose is almost on the screen.\n\n"That ring. Pause it. That RING." He points with a hand that still has tape glue on the wrist. "The one under the hood who did all the talking. He kept tapping it on the arm of my chair. All night. Tap, tap, tap."\n\n"It was them. The money and me. The same guys."',[['"Preston."',null]]),
    C_('Accusations','Grant Ashby · Chapter president','"Kappa Theta Omega. They robbed my safe, they taped my treasurer to a lawn chair, and the same week there\'s a detective on my lawn asking about hats." He cracks his knuckles. "They wanted the books so they could hand us to the police and keep the Row for themselves. Fine. Now I know whose house to burn down."\n\n"I told you this morning: fourteen brothers on their lawn is a war. So the brothers will be nowhere near that house. The pledges will."\n\n"Get the pledge class together. Five of them. Tonight you storm ΚΘΩ."',[['"Five pledges. Tonight."',()=>c3SafeProp(0)]]),
    {t:'cond',lab:c3RecruitLab,ok:c3RecruitOk,goal:c3RecruitGoal},
-   go(SPOT.ASR,'Grab ten bags from Grant\'s stash at the house',{press:1,act:'Grab 10 bags',r:3,start:()=>{const st=curStep();st.x=SPOT.ASR[0];st.z=SPOT.ASR[1]},done:()=>{c3S().kbags=10;toast('You stuff ten bags into your jacket.',3000)}})],
+   /* V463 the bags come out of a real stash: a footlocker beside Grant's throne, lid up, full of baggies */
+   go([0,0],'Grab ten bags from Grant\'s stash: the footlocker beside the throne',{press:1,act:'Grab 10 bags',r:1.9,start:()=>{const st=curStep(),[x,z]=c3StashP();st.x=x;st.z=z+.9;c3Stash(1)},done:()=>{c3S().kbags=10;c3StashTake();toast('You stuff ten bags into your jacket.',3000)}})],
   fin:()=>{toast('Your pledges and ten bags are with you. Take them to the ΚΘΩ house.',4200)}},
 
  {id:'c3empire',ch:3,main:1,name:'Cocaine Empire',at:[60.5,30.5],pre:['c3accuse'],steps:()=>[
@@ -612,16 +655,20 @@ const C3M=[
 
  {id:'c3frame',ch:3,main:1,name:'Framing',who:'grant',pre:['c3empire'],steps:()=>[
    {t:'fx',f:()=>c3Morning()},   /* V305 Grant reads about the raid in the morning paper */
-   CR_('Framing','Grant Ashby · Chapter president','He has the Herald open on his lap. KTO SHUT DOWN IN COCAINE RAID. He looks happier than you have ever seen him.\n\n"One down. Three houses still know everything we know. ΩΨΔ, ΚΑΝ, ΓΩΖ." He slides three small packages across the arm of the throne. "Under the dining table, in each house. Then one anonymous phone call, and Alpha Sigma Rho is the only house left that knows anything."',[['Take the packages',null],['"These are our partners."','"Partners get greedy. Partners get curious. Kappa Theta Omega already stabbed us in the back, Danny."\n\nHe doesn\'t raise his voice, which is worse. "We can\'t take a second chance. Under the table. Three houses, tonight."']]),
-   {t:'cond',lab:c3PlantLab,ok:c3PlantOk,goal:c3PlantGoal},
+   CR_('Framing','Grant Ashby · Chapter president','He has the Herald open on his lap. KTO SHUT DOWN IN COCAINE RAID. He looks happier than you have ever seen him.\n\n"One down. Three houses still know everything we know. ΩΨΔ, ΚΑΝ, ΓΩΖ." He slides three small packages across the arm of the throne. "Under the dining table, in each house. Then one anonymous phone call, and Alpha Sigma Rho is the only house left that knows anything."',[['Take the packages',null,undefined,1],['"These are our partners."','"Partners get greedy. Partners get curious. Kappa Theta Omega already stabbed us in the back, Danny."\n\nHe doesn\'t raise his voice, which is worse. "We can\'t take a second chance. Under the table. Three houses, tonight."',undefined,-1]]),
+   /* V464 the three bags go from Grant's hand into Danny's: a short scene, and a count in the objective */
+   {t:'cine',run:c3FrameBags},
+   {t:'cond',lab:c3PlantLab,ok:c3PlantOk,goal:c3PlantGoal,trs:1},
    /* V401 the call, the raids and the front page are a scene now (c3FrameCine) */{t:'cine',run:c3FrameCine},
    go(SPOT.ASR,'Go home. ΑΣΡ is throwing a party tonight',{r:3,act:'Go to the party',done:()=>{c3Party(1);if(P.inside!=='asr')goIn('asr')}}),
-   C_('Framing','Grant Ashby · Chapter president','The house is shaking. Somebody hung a disco ball from the composite wall. On the coffee table, someone has spelled ΑΣΡ in white powder, very neatly.\n\nGrant raises a glass. "To the last house standing!"\n\nFourteen brothers and a pledge class roar back. You raise your glass too. It\'s water. Nobody notices.',[['"To the last house standing."',()=>{stand(10);gainXP(40)}]])],
+   /* V464 the victory party is a scene: powdered faces, a mound of it in the middle of the living room, snow angels, powder thrown up and raining down */
+   {t:'cine',run:c3CokeParty},
+   C_('Framing','Grant Ashby · Chapter president','Grant climbs onto the coffee table, white to the eyebrows, and raises a glass. "To the last house standing!"\n\nFourteen brothers and a pledge class roar back. You raise your glass too. It\'s water. Nobody notices.',[['"To the last house standing."',()=>{stand(10);gainXP(40)}]])],
   fin:()=>{setTimeout(()=>c3Party(0),20000)}}];
 M.push(...C3M);
 
 // ================================================================ hooks: prompts, tick, saves
-function c3Prompts(add){if(!AM)return;const id=AM.m.id;if(id==='c3house')c3HousePrompts(add);else if(id==='c3secret')c3SecretPrompts(add);else if(id==='c3missing'){c3CluePrompts(add);c3WesTick()/* V422 ΚΘΩ is not hostile here any more: nobody knows it was them yet */}else if(id==='c3accuse')c3RecruitPrompts(add);else if(id==='c3empire')c3EmpirePrompts(add);else if(id==='c3frame')c3PlantPrompts(add)}
+function c3Prompts(add){if(!AM)return;const id=AM.m.id;if(id==='c3accuse')c3KeepTick();if(id==='c3house')c3HousePrompts(add);else if(id==='c3secret')c3SecretPrompts(add);else if(id==='c3missing'){c3CluePrompts(add);c3WesTick()/* V422 ΚΘΩ is not hostile here any more: nobody knows it was them yet */}else if(id==='c3accuse')c3RecruitPrompts(add);else if(id==='c3empire')c3EmpirePrompts(add);else if(id==='c3frame')c3PlantPrompts(add)}
 let C3T=0;
 // V200 a gold marker over every set-up job still to do (and every furniture drop spot while carrying), on the third floor
 function c3JobMarks(){const st=AM&&AM.m.id==='c3house'&&curStep(),s=c3S(),I=INT.asr_top,L=[];
@@ -647,6 +694,22 @@ function c3Migrate(d){if(!d)return;if(S.ch>=4)for(const id of C3IDS)S.done[id]=1
   if(S.done.c3accuse&&!S.done.c3empire&&Object.keys(s.pl).length<5){for(const k of PCLASS){if(Object.keys(s.pl).length>=5)break;const n=NN[k];if(n&&!n.hidden)s.pl[k]=1}}
   setTimeout(()=>{try{c3ApplyFloor();for(const id in s.shut)if(s.shut[id]){c3ShutVis(id);c3HideHouse(id)}}catch(e){console.warn('c3Migrate',e)}},0)}
 
+/* V460 tape that is part of the body: a band of rows (bind-pose heights ys) shrink-wrapped round the character's own skinned mesh (the 2D convex hull of
+   the body at each height, so a band round the chest takes the arms in with it), lifted a few mm off the skin and skinned to the same skeleton,
+   bone by bone, so it moves with him in any pose. ok(bone) picks which parts of the body the band goes round. Returns a SkinnedMesh or null */
+function c3Wrap(n,ys,ok,lift,mat){try{const m=n.g&&n.g.P&&n.g.P.torso;if(!m||!m.isSkinnedMesh||!m.skeleton)return null;const K=44;
+  /* the body's cross-section at each height: every triangle edge of every skinned layer on this skeleton (skin, clothes) that crosses the height */
+  const MS=[];n.g.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton===m.skeleton&&o.geometry.attributes.skinIndex)MS.push(o.geometry)});const bone=(G,i)=>{const W=G.attributes.skinWeight.array,I=G.attributes.skinIndex.array;let bb=-1,bw=-1;for(let j=0;j<4;j++)if(W[i*4+j]>bw){bw=W[i*4+j];bb=I[i*4+j]}return bb};
+  const rows=[];for(const yr of ys){const pts=[];for(const G of MS){const Q=G.attributes.position,X=Q.array,ix=G.index?G.index.array:null,T=ix?ix.length:Q.count;for(let t=0;t<T;t+=3){for(let e=0;e<3;e++){const a=ix?ix[t+e]:t+e,b=ix?ix[t+(e+1)%3]:t+(e+1)%3,ya=X[a*3+1]-yr,yb=X[b*3+1]-yr;if(ya*yb>0||ya===yb)continue;const u=ya/(ya-yb),k=u<.5?a:b,bb=bone(G,k);if(!ok(bb))continue;pts.push([X[a*3]+(X[b*3]-X[a*3])*u,X[a*3+2]+(X[b*3+2]-X[a*3+2])*u,bb])}}}
+    if(pts.length<8)return null;pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+    for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let k=pts.length-1;k>=0;k--){const p=pts[k];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+    const H=lo.slice(0,-1).concat(up.slice(0,-1));let cx=0,cz=0;for(const h of H){cx+=h[0];cz+=h[1]}cx/=H.length;cz/=H.length;const R=[];
+    for(let k=0;k<K;k++){const a=k/K*TAU,dx=Math.sin(a),dz=Math.cos(a);let best=null;for(let e=0;e<H.length;e++){const p=H[e],q=H[(e+1)%H.length],ex=q[0]-p[0],ez=q[1]-p[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)continue;const t=((p[0]-cx)*ez-(p[1]-cz)*ex)/den,u=((p[0]-cx)*dz-(p[1]-cz)*dx)/den;if(t>0&&u>=-1e-6&&u<=1+1e-6&&(!best||t<best[0]))best=[t,u<.5?p[2]:q[2]]}
+      if(!best)return null;R.push([cx+dx*(best[0]+lift),yr,cz+dz*(best[0]+lift),best[1]])}rows.push(R)}
+  const pos=[],si=[],sw=[],idx=[];for(const R of rows)for(const r of R){pos.push(r[0],r[1],r[2]);si.push(r[3],0,0,0);sw.push(1,0,0,0)}
+  for(let a=0;a<rows.length-1;a++)for(let k=0;k<K;k++){const i0=a*K+k,i1=a*K+(k+1)%K,j0=i0+K,j1=i1+K;idx.push(i0,j0,i1,i1,j0,j1)}
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));G.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4));G.setIndex(idx);G.computeVertexNormals();
+  const sm=new THREE.SkinnedMesh(G,mat);sm.position.copy(m.position);sm.quaternion.copy(m.quaternion);sm.scale.copy(m.scale);m.parent.add(sm);sm.bind(m.skeleton,m.bindMatrix);sm.frustumCulled=false;sm.castShadow=false;sm.userData.noMerge=1;return sm}catch(e){console.warn('c3Wrap',e);return null}}
 function c3MaskGeo(n){try{const m=n.g.P.torso;if(!m||!m.isSkinnedMesh||!m.skeleton)return null;const sk=m.skeleton,hb=sk.bones.indexOf(n.g.P.head);if(hb<0)return null;
   const g=m.geometry,A=g.attributes,SI=A.skinIndex.array,SW=A.skinWeight.array,Pp=A.position,N=A.normal,ws=A.skinWeight.normalized?1/255:1,ns=N.normalized?(N.array instanceof Int8Array?1/127:1/32767):1;
   const M=new THREE.Matrix4().multiplyMatrices(sk.boneInverses[hb],m.bindMatrix),NM=new THREE.Matrix3().getNormalMatrix(M),cnt=Pp.count,ok=new Uint8Array(cnt),L=new Float32Array(cnt*3),LN=new Float32Array(cnt*3),v=new THREE.Vector3(),nv=new THREE.Vector3();
