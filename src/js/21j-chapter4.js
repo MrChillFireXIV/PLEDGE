@@ -219,7 +219,7 @@ function c4Cup(par,x,y,z){const g=new THREE.Group(),gold=mt(0xe2b64c,.25,.85);co
 function c4KickSet(on){return c4Group('kick',on,g=>{const y=c4FY(),[x,z]=c4F(0,-12.6),a=c4A(0,1);const s=new THREE.Group();s.position.set(x,y,z);s.rotation.y=a;g.add(s);
   c4M(bgeo(7,.5,3.2),0x2a2a32,0,.25,0,s);c4M(bgeo(.8,1.1,.5),0x7d1f2c,-1.4,1.05,.6,s);
   const bn=signMesh('HOMECOMING · HARROWGATE',6.4,1.2,'#c8202e','#f6efe0','Archivo');bn.position.set(0,3.1,-1.5);s.add(bn);for(const q of[-3.1,3.1])c4M(bgeo(.1,3.6,.1),0xcfcfcf,q,1.8,-1.5,s);
-  c4M(bgeo(1.4,.06,.7),0xf2f2ee,1.6,1.25,.4,s);for(const q of[[-.6,-.25],[.6,-.25],[-.6,.25],[.6,.25]])c4M(bgeo(.05,.75,.05),0xbcbcbc,1.6+q[0],.87,.4+q[1],s);C4.cup=c4Cup(s,1.6,1.28,.4)})}
+  /* V532 the Cup's table stands at the back right of the stage, out of the line between Danny and the emcee (it hid her) */c4M(bgeo(1.4,.06,.7),0xf2f2ee,2.3,1.25,-.5,s);for(const q of[[-.6,-.25],[.6,-.25],[-.6,.25],[.6,.25]])c4M(bgeo(.05,.75,.05),0xbcbcbc,2.3+q[0],.87,-.5+q[1],s);C4.cup=c4Cup(s,2.3,1.28,-.5)})}
 // the Greek Games: four relay lanes, the tug-of-war rope, egg crates, the snack sideline
 const C4LANE=[-4.2,-1.4,1.4,4.2],C4RU0=-25,C4RU1=21;
 function c4GamesSet(on){return c4Group('games',on,g=>{const y=c4FY()+.03,cone=mt(0xf07a1a,.6),white=bm(0xf6f6f0);
@@ -285,11 +285,18 @@ async function c4Egg(cfg){C4.noskip=1;const thrower=cfg.thrower,rounds=cfg.round
   if(!C4.cam)c4CamOn();$('cineskip').hidden=true;const egg=c4M(GC.c4egg||(GC.c4egg=new THREE.SphereGeometry(.07,10,8)),mt(0xf6f0e2,.5),0,0,0);egg.scale.set(1,1.3,1);
   const ring=c4Ui('');ring.innerHTML=`<div style="margin-bottom:6px">${cfg.title||'PARTNER EGG TOSS'} · press <b>Space</b> when the rings meet</div><div style="position:relative;width:110px;height:110px;margin:0 auto"><div id="c4rt" style="position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;border:3px solid #e2b64c"></div><div id="c4ro" style="position:absolute;border-radius:50%;border:3px solid #f6efe0"></div></div><div id="c4rs" style="margin-top:4px;font-size:13px;color:#cfc6b0"></div>`;
   let pressed=null;const press=()=>{if(pressed===null)pressed=TT};ring.appendChild(c4Btn('CATCH',press));C4.keys=(code,dn,ev)=>{if(dn&&!ev.repeat&&(code==='Space'||code==='KeyE'||code==='Enter'))press()};
-  const ro=$('c4ro'),rs=$('c4rs');
+  const ro=$('c4ro'),rs=$('c4rs');let slips=0;
+  /* V532 between tosses the egg is in her hand (it hung in the air where it landed while she walked back) */
+  const inHand=()=>{C4.eggUpd=()=>{const P_=thrower.g&&thrower.g.P;if(P_&&P_.hR){thrower.g.updateMatrixWorld(true);P_.hR.getWorldPosition(egg.position)}else egg.position.set(thrower.x,(thrower.g?thrower.g.position.y:y)+1.1,thrower.z)}};
   for(let r=0;r<rounds;r++){const d=(cfg.d0||3)+r*(cfg.dd||1.5),[dx,dz]=c4F(ue,ve),[tx,tz]=c4F(ue+d,ve);if(!r){c4DanAt(dx,dz,c4A(1,0));thrower.x=tx;thrower.z=tz}else if(!C4.dan)c4DanAt(P.x,P.z,P.face);c4DanTo(dx,dz,3);C4.dan.look=[tx,tz];c4To(thrower,tx,tz,3);c4Look(thrower,dx,dz);thrower.a=Math.atan2(dx-tx,dz-tz);   /* V367 she faces Danny even while the last conversation still holds her (SCENE uses n.a) */
-    c4ShotF(ue+d/2,ve+6+d*.55,2.6+d*.12,ue+d/2,ve,1,r?2:0);rs.textContent=`Toss ${r+1} of ${rounds}`+(cfg.need?` · catch all ${rounds}`:'');await c1Wait(r?1.1:.6);
+    egg.visible=true;inHand();c4ShotF(ue+d/2,ve+6+d*.55,2.6+d*.12,ue+d/2,ve,1,r?2:0);rs.textContent=`Toss ${r+1} of ${rounds}`+(cfg.need?` · catch all ${rounds}`:'');await c1Wait(r?1.1:.6);
+    /* V532 three times in ten her own toss slips: the egg drops short, she owns it and throws that one again (at most three slips a game) */
+    if(slips<3&&rnd()<.3){slips++;thrower.pup.st='throw';setTimeout(()=>{if(thrower.pup)thrower.pup.st=''},450);const t1=TT+.2,A=c4P3(ue+d-.3,ve,1.35),Bq=c4P3(ue+d*.62,ve+.4,.05);
+      await new Promise(res=>{C4.eggUpd=()=>{const k=clamp((TT-t1)/.55,0,1);egg.position.set(lerp(A[0],Bq[0],k),lerp(A[1],Bq[1],k)+Math.sin(k*PI)*.35,lerp(A[2],Bq[2],k));egg.rotation.x+=.3;if(k>=1){C4.eggUpd=null;res()}}});
+      sfx('bad');{const s2=new THREE.Mesh(GC.c3puff||(GC.c3puff=new THREE.SphereGeometry(1,12,8)),new THREE.MeshBasicMaterial({color:0xf2d24a,transparent:true,opacity:.8,depthWrite:false}));s2.scale.setScalar(.3);s2.position.set(Bq[0],Bq[1]+.05,Bq[2]);sc.add(s2);puffs.push([s2,0])}egg.visible=false;
+      rs.textContent='Her slip. That one doesn\'t count.';c1Say(thrower,pick(['Oops, it slipped!','Oops! It slipped. My bad!','Okay, that one\'s on me. It slipped!']),2.2);await c1Wait(2);r--;continue}
     // the throw
-    thrower.pup.st='throw';setTimeout(()=>{if(thrower.pup)thrower.pup.st=''},450);const fl=.75+d*.07,win=Math.max(.09,(cfg.w0||.24)-r*.03);pressed=null;const t0=TT+.3;let caught=null;
+    C4.eggUpd=null;thrower.pup.st='throw';setTimeout(()=>{if(thrower.pup)thrower.pup.st=''},450);const fl=.75+d*.07,win=Math.max(.09,(cfg.w0||.24)-r*.03);pressed=null;const t0=TT+.3;let caught=null;
     await new Promise(res=>{C4.eggUpd=()=>{const k=clamp((TT-t0)/fl,0,1.15),A=c4P3(ue+d-.3,ve,1.35),Bp=c4P3(ue+.35,ve,1.2);egg.position.set(lerp(A[0],Bp[0],k),lerp(A[1],Bp[1],k)+Math.sin(Math.min(k,1)*PI)*(1+d*.25),lerp(A[2],Bp[2],k));egg.rotation.x+=.3;
         const left=t0+fl-TT,s=40+Math.max(0,left)*70;ro.style.width=ro.style.height=s+'px';ro.style.left=ro.style.top=(55-s/2-3)+'px';ro.style.borderColor=Math.abs(left)<win?'#7fe07a':'#f6efe0';
         if(C4.auto&&pressed===null&&Math.abs(TT-(t0+fl))<.04)pressed=TT;if(pressed!==null&&caught===null){caught=Math.abs(pressed-(t0+fl))<win}if(TT>t0+fl+win+.05||caught!==null&&TT>t0+fl-.02){C4.eggUpd=null;res()}}});

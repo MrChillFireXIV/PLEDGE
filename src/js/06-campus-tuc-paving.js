@@ -28,7 +28,7 @@ const PAVZ=[
   [3,'#c9c4ba',[[490,195],[545,195],[545,240],[490,240]],0],
   [3,'#c3bdb2',TUCPLZ,2],
   [3,'#bfb9ae',WPPOLY0,2],
-  [3,'#c3bdb2',[[364,282],[382,276],[398,282],[400,292],[392,310],[372,312],[362,300]],2]];   // V89 the NW gate approach: one concrete floor         // Sigma Sigma Commons (1140-1182 s)
+  [3,'#c3bdb2',[[364,282],[382,276],[398,282],[400,292],[391.5,296],[389.5,302.5],[385,306],[381,307.6],[377.4,307.2],[375.6,305.4],[362,300]],2]];   /* V532 it stops at the gate landing's edge: its tail ran down the grass between the west stand and the north bleachers like a path into the balcony railing */   // V89 the NW gate approach: one concrete floor         // Sigma Sigma Commons (1140-1182 s)
 let GMASK=null,PAVT=null;
 function pavPatterns(){if(PAVT)return PAVT;const mk=(f)=>{const c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');q.fillStyle='rgb(82,82,82)';q.fillRect(0,0,256,256);f(q);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());return t};
   const tone=()=>{const v=118+rnd()*30|0;return`rgb(${v},${v},${v})`};
