@@ -242,10 +242,25 @@ async function c4Spiral(done){const[t,m,d]=C4.st;try{c4CamOn();c4DanAt(...c4F(-6
   const[dx,dz]=c4F(-3,3);d.x=dx;d.z=dz;c4To(d,dx,dz);c4ShotF(-9,-7.5,2.3,-4.5,-3.6,1.4,0);await c4Wt(.4);$('cineskip').hidden=true;
   await c1Line(t,'Alright. Last thing. Deion\'s going deep. Throw it to him. If you can reach him, I\'ll stop calling you pledge. For one day.');
   const ball=c4Ball();ball.visible=true;c4ToF(d,22,1,6.4);d.pup.look=null;c1Say(d,'Let\'s see it!',1.6);c4Follow((tp,tl)=>{const y=c4FY(),[x,z]=c4F(-11,-6.5),[lx,lz]=c4F(4,0);tp.set(x,y+3.2,z);tl.set(lx,y+1,lz)},2);
-  C4.dan.st='throw';await c4Wt(1.6);sfx('ok');const a=[...c4P3(-5.7,-3.8,1.8)],b0=c4P3(22,1,1.3),t0=TT,fl=2.1;
-  await new Promise(res=>{const f=()=>{const k=clamp((TT-t0)/fl,0,1);ball.position.set(lerp(a[0],b0[0],k),lerp(a[1],b0[1],k)+Math.sin(k*PI)*7,lerp(a[2],b0[2],k));ball.rotation.y=c4A(1,0)+PI/2;ball.rotation.x+=.4;if(k<1)setTimeout(f,16);else res()};f()});
+  /* V530 the throw is played: hold F to wind back, let go with the marker in the green. Short or long: Deion is annoyed (-10) and Danny throws again */
+  for(let tries=0;;tries++){const a=[...c4P3(-5.7,-3.8,1.8)];ball.position.set(...a);ball.visible=true;const r=await c4ThrowMeter(tries);
+    C4.dan.arms=null;C4.dan.st='throw';setTimeout(()=>{if(C4.dan&&C4.dan.st==='throw')C4.dan.st=''},450);sfx(r==='good'?'ok':'whiff');
+    const U=r==='good'?22:r==='short'?12.5:31,b0=c4P3(U,r==='good'?1:2.5,r==='good'?1.3:.15),t0=TT,fl=r==='good'?2.1:r==='short'?1.5:2.5,hh=r==='good'?7:r==='short'?3.2:10;
+    await new Promise(res=>{const f=()=>{const k=clamp((TT-t0)/fl,0,1);ball.position.set(lerp(a[0],b0[0],k),lerp(a[1],b0[1],k)+Math.sin(k*PI)*hh,lerp(a[2],b0[2],k));ball.rotation.y=c4A(1,0)+PI/2;ball.rotation.x+=.4;if(k<1)setTimeout(f,16);else res()};f()});
+    if(r==='good')break;
+    c4ShotF(r==='short'?8:20,-4,2.2,r==='short'?13:26,1.5,.6,1.4);d.pup.arms=null;await c4Wt(.6);c1Say(d,r==='short'?'That didn\'t even reach me, man.':'Way over my head! I\'m fast, not a giraffe.',2.4);try{relAdd(d,-10)}catch(e){}await c4Wt(2.2);ball.visible=false;
+    c4ShotF(-8.5,-7,2.2,-4.8,-4.3,1.5,1.2);await c4Wt(.6);await c1Line(t,r==='short'?'Pizza boy throws like he\'s delivering a pizza. Again.':'Into the stands? Really? Again.');
+    c4Follow((tp,tl)=>{const y=c4FY(),[x,z]=c4F(-11,-6.5),[lx,lz]=c4F(4,0);tp.set(x,y+3.2,z);tl.set(lx,y+1,lz)},1.2);c4DanAt(...c4F(-6,-4),c4A(1,0))}
   C4.dan.st='';d.pup.arms=-1.4;c4Follow(null);c4ShotF(17,-4,2.2,22,1,1.3,2.5);c4Roar(.1,1.6);await c4Wt(1.2);c1Say(d,'YO! Forty yards! On a rope!',2.2);await c4Wt(1.6);d.pup.arms=null;ball.visible=false;
   c4ShotF(-8.5,-7,2.2,-4.8,-4.3,1.5,1.6);await c4Wt(.8);c1Say(m,'…Yo.',1.4);await c4Wt(1.2);await c1Line(t,'Lucky. Pizza boy got lucky. …Do it again and I\'ll be worried.')}catch(e){console.warn('c4Spiral',e)}c4CamOff();done()}
+/* V530 the throw meter (like the beer die toss height): hold F (or the button) to wind back, the marker runs up and down, let go in the green */
+async function c4ThrowMeter(tries){C4.noskip=1;$('cineskip').hidden=true;const G0=.6,G1=.8;let hold=0,v=0,t=0,done=null;
+  const e=c4Ui('');e.style.left='80%';e.style.bottom='18%';e.style.maxWidth='260px';/* off to the side, so Danny and Deion stay in view */e.innerHTML=`<div style="margin-bottom:6px">${tries?'Again. ':''}Hold <b>F</b> to wind back · let go in the <b style="color:#7fe07a">green</b></div><div style="position:relative;width:34px;height:150px;margin:0 auto;border:2px solid #e2b64c;border-radius:6px;background:#1c1a22;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:${G0*100}%;height:${(G1-G0)*100}%;background:#3f9a46"></div><div style="position:absolute;left:0;right:0;bottom:${G0*100}%;border-top:2px dashed #fff8"></div><div id="c4tm" style="position:absolute;left:-2px;right:-2px;height:6px;background:#f6efe0;border-radius:3px;bottom:0"></div></div><div id="c4ts" style="margin-top:4px;font-size:13px;color:#cfc6b0">SHORT below · LONG above</div>`;
+  const dn=()=>{if(done||hold)return;hold=1;t=0;C4.dan.arms=-2.6},up=()=>{if(!hold||done)return;done=v<G0?'short':v>G1?'long':'good'};
+  const b=c4Btn('HOLD TO THROW',()=>{});b.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();dn()};b.onpointerup=b.onpointercancel=ev=>{ev.preventDefault();up()};e.appendChild(b);
+  C4.keys=(code,d_,ev)=>{if(code!=='KeyF'&&code!=='Space')return false;if(d_){if(!ev.repeat)dn()}else up()};
+  const m=$('c4tm');await new Promise(res=>{C4.eggUpd=dt=>{if(hold&&!done){t+=dt;v=(Math.sin(t*3.1-PI/2)+1)/2;if(C4.auto&&v>G0+.04&&v<G1-.04&&t>.3)done='good'}else if(C4.auto&&!hold)dn();if(m)m.style.bottom=`calc(${v*100}% - 3px)`;if(done){C4.eggUpd=null;res()}}});
+  C4.keys=null;const s=$('c4ts');if(s)s.textContent=done==='good'?'Perfect spiral!':done==='short'?'Too short…':'Too long…';await c4Wt(.35);c4Ui(null);e.style.left='50%';e.style.bottom='4%';e.style.maxWidth='min(860px,94vw)';return done}
 async function c4CupCine(done){const so=c4Soro(),gm=C4.gm;try{c4CamOn();c4DanAt(...c4F(1.6,-9.2),c4A(0,-1));c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,0);c4Hype(.4);await c4Wt(.4);$('cineskip').hidden=true;
   await c1Line(gm.em,`That's the Games! And your Homecoming Cup champions… Alpha Sigma Rho and ${so.name}!`);c4Hype(1);c4Roar(.15,2.6);{const[x,z]=c4F(0,-9);c4Confetti(x,c4FY(),z,700,12)}
   // the president lifts the Cup over her head
