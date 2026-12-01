@@ -89,3 +89,14 @@ Testing runs in headless Chromium.
 - Every story beat should be visualized and animated, not just a text card. Talking uses conversation boxes.
 - Keep `docs/HISTORY.md` growing: add one line per version (`- V212 (files): what changed`).
 - Earlier, the user asked for a correctional-facility crowd that was 80% dark-skinned. That was declined, so don't reintroduce it.
+
+## Standing rules (for any new Claude session picking this up)
+- Start by reading this file and `MAP.md`. Write `.git/ship-trailer` (your commit trailer lines) once, then use `tools/ship.sh` for every change.
+- Every change goes to the test servers first (`next` → PC preview, merged into `console` → console preview). "Push" means merge `next` into `main`: only when the user says so. No force pushes.
+- Never put console / LITE / controller work on the PC preview.
+- Never rename the save keys.
+- The developer password exists only as its hash (`DEVH`); never write the plain word anywhere.
+- The owner's email address is private: never put it in the repo or share it.
+- Don't copy protected characters or brands (draw original ones). The declined correctional-facility crowd stays declined.
+- All speech uses the conversation box; Danny's answers are reply buttons; story beats are animated, not text cards.
+- For story / cutscene fixes, film the scene first (`tools/lv film`), fix, film again.
