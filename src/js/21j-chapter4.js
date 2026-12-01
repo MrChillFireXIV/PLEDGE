@@ -77,6 +77,10 @@ function c4To(n,x,z,v){if(!n||!n.pup)return;n.pup.tx=x;n.pup.tz=z;if(v)n.pup.v=v
 function c4ToF(n,u,v,s){const[x,z]=c4F(u,v);c4To(n,x,z,s)}
 function c4Face(n,a){if(n&&n.pup){n.pup.face=a;n.pup.look=null}}
 function c4Look(n,x,z){if(n&&n.pup)n.pup.look=[x,z]}
+/* V529 someone who talks to Danny in a scene steps up beside him first (they were often across the field): both turn to each other, and the camera cuts to an over-the-shoulder two-shot */
+function c4Beside(n,side=1.1,dist=1.4){if(!c4Live(n))return;const DX=PM.position.x,DZ=PM.position.z;if(Math.hypot(n.x-DX,n.z-DZ)>2.6){const f=PM.rotation.y+side,x=DX+Math.sin(f)*dist,z=DZ+Math.cos(f)*dist;n.x=x;n.z=z;if(n.pup){n.pup.tx=x;n.pup.tz=z}if(n.g)n.g.position.set(x,terrH(x,z),z)}
+  const fa=Math.atan2(n.x-DX,n.z-DZ);if(C4.dan){C4.dan.look=[n.x,n.z];C4.dan.face=fa}PM.rotation.y=fa;P.face=fa;if(n.pup)n.pup.look=[DX,DZ];
+  const dx=DX-n.x,dz=DZ-n.z,L=Math.hypot(dx,dz)||1,y0=PM.position.y;c4Shot([DX+dx/L*1.9-dz/L*.9,y0+2.05,DZ+dz/L*1.9+dx/L*.9],[n.x,y0+1.55,n.z],0)}
 function c4PupUpd(dt){for(let i=C4.pups.length-1;i>=0;i--){const n=C4.pups[i];if(!c4Live(n)){C4.pups.splice(i,1);continue}const p=n.pup;
   if(n.bub&&n.bub.visible&&n.bubT!=null){n.bubT-=dt;if(n.bubT<=0){n.bub.visible=false;n.c1talk=0}}if(p.carried)continue;
   const dx=p.tx-n.x,dz=p.tz-n.z,d=Math.hypot(dx,dz);let sp=0;if(d>.04&&dt>0){const s=Math.min(d,p.v*dt);n.x+=dx/d*s;n.z+=dz/d*s;sp=s/dt;if(!p.back)p.face=Math.atan2(dx,dz)}

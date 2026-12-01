@@ -220,7 +220,7 @@ function buildCampus(){
     if(b.po&&N!=='Old Chemistry'&&K!=='baldwin')porticoAt(fp,fn,N==='Baldwin Hall'?7:Math.min(12,Math.max(7,Math.hypot(b.rect[2],b.rect[3])*.18)),Math.min(h-2,N==='Baldwin Hall'?12:10),N==='Baldwin Hall'?2:4);   // Baldwin: two giant columns under the pediment
     const fx=b.f&&UCFUNC[b.f];
     /* V299 a street-level entrance on every building (07b-entrances); TUC, Zimmer, Braunstein, Daniels and the Rec Center model their own */
-    if(K!=='tuc'&&b.s!=='daniels'&&b.s!=='crc'&&!(fx&&fx[0]==='braun'))try{   /* V357: Zimmer gets a street entrance at its door point (its own model had none there). V365: not the Rec Center: that one stood on the terrace walkway and blocked it */entrancesUCD(b,main,h,b.lvo!=null?b.lvo:terrH(fp[0]+fn[0]*1.6,fp[1]+fn[1]*1.6),ALLP)}catch(e){console.warn('entrance',N,e)}
+    if(K!=='tuc'&&K!=='westpav'&&b.s!=='daniels'&&b.s!=='crc'&&!(fx&&fx[0]==='braun'))try{   /* V357: Zimmer gets a street entrance at its door point (its own model had none there). V365: not the Rec Center: that one stood on the terrace walkway and blocked it. V529: nor Nippert West Pavilion (a glass door on the patio facing TUC, not a way in) */entrancesUCD(b,main,h,b.lvo!=null?b.lvo:terrH(fp[0]+fn[0]*1.6,fp[1]+fn[1]*1.6),ALLP)}catch(e){console.warn('entrance',N,e)}
     if(fx){id=fx[0];if(id==='braun')FD.doors.push([fp[0],fp[1]]);const[x0,z0,x1,z1]=bbox(main);const face=Math.abs(fn[0])>Math.abs(fn[1])?(fn[0]>0?'e':'w'):(fn[1]>0?'s':'n');const bb={id,name:N,menu:fx[1],x0,z0,x1,z1,h,poly:main,mc,face,da:Math.abs(fn[0])>Math.abs(fn[1])?fp[1]:fp[0],ex:fp[0]+fn[0]*2.3,ez:fp[1]+fn[1]*2.3,fp,fn};B.push(bb)}
     else if(!b.brz)decoB(id,N,main,h,mc);
     // set the building into the hillside: level = ground at the front door; exposed base down to the lowest ground under the footprint
@@ -232,9 +232,11 @@ function buildCampus(){
   const pitchLv=(x,z)=>{let best=null,bd=1e9;for(const f of D.pitches){const d=Math.hypot(f.rect[0]-x,f.rect[1]-z);if(d<bd){bd=d;best=f}}return best?terrH(best.rect[0],best.rect[1]):terrH(x,z)};
   for(const s of D.stands){if(s.nip&&s.sl.length<10){nipNorthStand(D.stad);continue}const r0=s.sl[0].r[0],lv=s.nip?terrH(D.stad.cx,D.stad.cz):pitchLv(r0[0][0],r0[0][1]);
     const SR_=[];   /* V364 the rows of each Nippert stand become one walkable deck (standDeck in 07) */
-    for(const q of s.sl){const r=R2(q.r);if(s.nip)SR_.push([r[0],lv+q.h]);const east=s.nip&&(()=>{let a=0;for(const[x,z]of r[0])a+=(x-D.stad.cx)*D.stad.vx+(z-D.stad.cz)*D.stad.vz;return a/r[0].length>8})(),gry=east&&q.h>7.5,col=gry?(q.c?0x9a9da3:0x84878d):(q.c?0xa8192e:0x861828);const m=prism(r[0],lv,q.h,col,col,{holes:r.slice(1),mh:q.h});m.userData.ts=1}
-    if(SR_.length)standDeck(SR_);
-    for(const[x0,z0,x1,z1]of s.w){if(s.nip&&nipRailSeg(x0,z0,x1,z1,lv+s.top))continue;const L=Math.hypot(x1-x0,z1-z0),wh=s.top+1.4;const w=new THREE.Mesh(boxUV(new THREE.BoxGeometry(L+.3,wh+3,.5),L+.3,wh+3,.5,16),fm('arcade'));w.position.set((x0+x1)/2,lv+(wh-3)/2,(z0+z1)/2);w.rotation.y=Math.atan2(-(z1-z0),x1-x0);w.castShadow=true;w.userData.ts=1;sc.add(w)}}
+    for(const q of s.sl){const r=R2(q.r);if(s.nip)SR_.push([r[0],lv+q.h]);const east=s.nip&&(()=>{let a=0;for(const[x,z]of r[0])a+=(x-D.stad.cx)*D.stad.vx+(z-D.stad.cz)*D.stad.vz;return a/r[0].length>8})(),gry=east&&q.h>7.5,col=gry?(q.c?0x9a9da3:0x84878d):(q.c?0xa8192e:0x861828);const m=prism(r[0],lv,q.h,col,col,{holes:r.slice(1),mh:q.h,solid:!s.nip});if(s.nip)standMark(r[0],q.h);m.userData.ts=1}
+    const SD=SR_.length?standDeck(SR_):null;
+    for(const[X0,Z0,X1,Z1]of s.w){if(s.nip&&nipRailSeg(X0,Z0,X1,Z1,lv+s.top))continue;const LL=Math.hypot(X1-X0,Z1-Z0)||1;   /* V529 the wall opens wherever a row of seats is level with the ground outside it: a walk-out */
+     for(const[a0,a1]of(SD?stOpen(X0,Z0,X1,Z1,SD):[[0,LL]])){if(a1-a0<.4)continue;const x0=X0+(X1-X0)*a0/LL,z0=Z0+(Z1-Z0)*a0/LL,x1=X0+(X1-X0)*a1/LL,z1=Z0+(Z1-Z0)*a1/LL;if(s.nip)STWALL.push([x0,z0,x1,z1]);
+     const L=Math.hypot(x1-x0,z1-z0),wh=s.top+1.4;const w=new THREE.Mesh(boxUV(new THREE.BoxGeometry(L+.3,wh+3,.5),L+.3,wh+3,.5,16),fm('arcade'));w.position.set((x0+x1)/2,lv+(wh-3)/2,(z0+z1)/2);w.rotation.y=Math.atan2(-(z1-z0),x1-x0);w.castShadow=true;w.userData.ts=1;sc.add(w)}}}
   const iFree=sc.children.length;
   // ------------------------------------------------ Nippert Stadium on Carson Field (lines are painted on the ground texture)
   {STAD=Object.assign({},D.stad);const L=(u,v)=>fromField(u,v);
