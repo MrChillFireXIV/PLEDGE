@@ -198,9 +198,17 @@ function c4Hype(h){const C=c4Stands();C.hype=h;for(const k of['home','away'])for
 function c4Storm(){const C=c4Stands();C.storm=1;C.stT=0;for(const d of C.home.data){if(rnd()<.55)continue;d.x0=d.x;d.z0=d.z;d.y00=d.y;const[u]=c4UV(d.x,d.z);const[x,z]=c4F(clamp(u*.6+(rnd()-.5)*8,-28,28),-(rnd()*11+1));d.gx=x;d.gz=z;d.gy=terrH(x,z);d.dl=rnd()*2.5}}
 function c4StandUpd(dt){const C=C4.stand;if(!C||!C.home.g.visible)return;if(C.storm){C.stT+=dt;for(const d of C.home.data){if(d.x0==null)continue;const k=clamp((C.stT-d.dl)/3.2,0,1),e=k*k*(3-2*k);d.x=lerp(d.x0,d.gx,e);d.z=lerp(d.z0,d.gz,e);d.y=lerp(d.y00,d.gy,e)+Math.sin(e*PI)*1.2}}
   c4FanUpd(C.home,TT);c4FanUpd(C.away,TT)}
-function c4Band(on){if(!C4.band){const sp=[];for(let r=0;r<4;r++)for(let c=0;c<6;c++)sp.push([0,0,0]);const C=c1Crowd(sp,{k:'c4band',SH:[0xc8202e],PA:[0xf2f2ee],HA:[0x151515],fem:.3});C.data.forEach((d,i)=>{d.r=Math.floor(i/6);d.c=i%6;d.amp=.05;d.sp=6});sc.add(C.g);C.g.visible=false;C4.band=C}
+/* V531 the marching band reads as a band: red shako hats with white plumes, gold horns in the front rows and drums in the back row, and it marches up
+   and down the far side of the field (behind everyone on the field) turning round at each end, instead of looping through the houses' lines */
+function c4Band(on){if(!C4.band){const sp=[];for(let r=0;r<4;r++)for(let c=0;c<6;c++)sp.push([0,0,0]);const C=c1Crowd(sp,{k:'c4band',SH:[0xc8202e],PA:[0xf2f2ee],HA:[0x151515],fem:.3});C.data.forEach((d,i)=>{d.r=Math.floor(i/6);d.c=i%6;d.amp=.05;d.sp=6});
+    const prop=(geo,col,who)=>{const L=C.data.filter(who),m=new THREE.InstancedMesh(geo,mt(col,.5,.2),L.length);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.userData.noMerge=1;L.forEach((d,j)=>d.ms.push([m,j]));C.g.add(m);C.meshes.push(m)},
+      T=(g,x,y,z)=>{g.translate(x,y,z);return g},all=()=>true,horn=d=>d.r<3,drum=d=>d.r===3;
+    prop(T(new THREE.CylinderGeometry(.13,.12,.26,10),0,1.86,0),0x9e1020,all);prop(T(new THREE.CylinderGeometry(.135,.135,.04,10),0,1.75,0),0xd9b44a,all);prop(T(new THREE.ConeGeometry(.05,.22,6),0,2.08,0),0xf6f4ee,all);
+    prop(T(new THREE.CylinderGeometry(.05,.13,.22,10).rotateX(PI/2),0,1.45,.62),0xd9b44a,horn);prop(T(new THREE.CylinderGeometry(.025,.025,.5,6).rotateX(PI/2),0,1.42,.36),0xc9a440,horn);
+    prop(T(new THREE.CylinderGeometry(.24,.24,.3,14).rotateX(PI/2),0,1.0,.3),0xf2f2ee,drum);prop(T(new THREE.CylinderGeometry(.245,.245,.06,14).rotateX(PI/2),0,1.0,.3),0xc8202e,drum);
+    sc.add(C.g);C.g.visible=false;C4.band=C}
   C4.band.g.visible=!!on;C4.band.t=0;c4Song(on)}
-function c4BandUpd(dt){const C=C4.band;if(!C||!C.g.visible)return;C.t+=dt;const y=c4FY(),u0=-18+((C.t*1.1)%36);for(const d of C.data){const[x,z]=c4F(u0-d.r*1.4,-5+d.c*1.6);d.x=x;d.z=z;d.y=y;d.a=c4A(1,0)}c1CrowdUpd(C,TT)}
+function c4BandUpd(dt){const C=C4.band;if(!C||!C.g.visible)return;C.t+=dt;const y=c4FY(),L=34;for(const d of C.data){const p=((C.t*1.1-d.r*1.4)%(2*L)+2*L)%(2*L),dir=p<L?1:-1;const[x,z]=c4F(-17+(p<L?p:2*L-p),9+d.c*1.6);d.x=x;d.z=z;d.y=y;d.a=c4A(dir,0)}/* each row follows the one ahead, so they wheel round at the end one row at a time */c1CrowdUpd(C,TT)}
 
 // ---------------------------------------------------------------- props
 const c4M=(geo,col,x,y,z,par)=>{const m=new THREE.Mesh(geo,typeof col==='number'?mt(col,.6):col);m.position.set(x,y,z);m.userData.noMerge=1;m.castShadow=true;(par||sc).add(m);return m};
