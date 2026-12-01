@@ -78,7 +78,17 @@ function musStart(){if(!AC||MUS.loading||MUS.buf||typeof MUSIC_B64==='undefined'
       bad=()=>{MUS.loading=false};const p=AC.decodeAudioData(u.buffer,ok,bad);if(p&&p.catch)p.catch(bad)}catch(e){MUS.loading=false}}
 function musGameplay(){try{return!!SET.musOn&&(mode==='play'||mode==='wheel'||mode==='planner')&&!CINE&&!(typeof SCENE!=='undefined'&&SCENE)&&!document.hidden}catch(e){return false}}
 const MUS_LEVEL=.3;   // full music slider = 30% of the master volume, so footsteps and voices stay on top
-function musTick(){if(!AC)return;if(!MUS.buf){musStart();return}const tgt=musGameplay()?SET.mus*MUS_LEVEL:0;if(Math.abs(tgt-MUS.cur)<.001)return;
+/* V533 the Greek Games march: a second looping track, played softly from the afternoon of the Games until the Cup is handed out (on Nippert, in the scenes too).
+   The usual music steps aside while it plays. Decoded only when it is first wanted and let go of once the Games are over. */
+const MARCH={g:null,src:null,buf:null,loading:false,cur:0,off:0};
+function marchWant(){try{if(!SET.musOn||document.hidden||!AM||P.inside||typeof C4==='undefined'||typeof MARCH_B64==='undefined')return false;const id=AM.m.id;return(id==='c4games'&&AM.i>=3)||id==='c4stars'}catch(e){return false}}
+function marchTick(){const want=marchWant();if(want&&!MARCH.buf&&!MARCH.loading){MARCH.loading=true;try{const bin=atob(MARCH_B64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      const ok=b=>{MARCH.buf=b;MARCH.loading=false;MARCH.g=AC.createGain();MARCH.g.gain.value=0;MARCH.g.connect(MST||MGN);const s=AC.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.03;s.loopEnd=Math.max(1,b.duration-.06);s.connect(MARCH.g);s.start();MARCH.src=s;MARCH.cur=0;MARCH.off=0},
+        bad=()=>{MARCH.loading=false};const p=AC.decodeAudioData(u.buffer,ok,bad);if(p&&p.catch)p.catch(bad)}catch(e){MARCH.loading=false}}
+  if(!MARCH.buf)return false;const tgt=want?SET.mus*MUS_LEVEL*.55:0;if(Math.abs(tgt-MARCH.cur)>.001){MARCH.g.gain.cancelScheduledValues(AC.currentTime);MARCH.g.gain.setTargetAtTime(tgt,AC.currentTime,tgt>MARCH.cur?1.2:.5);MARCH.cur=tgt}
+  if(!want&&!(typeof AM!=='undefined'&&AM&&/^c4(games|stars)$/.test(AM.m.id))){MARCH.off+=1;if(MARCH.off>600){try{MARCH.src.stop();MARCH.src.disconnect();MARCH.g.disconnect()}catch(e){}MARCH.buf=null;MARCH.src=null;MARCH.g=null}}else MARCH.off=0;   /* the Games are over: free the decoded audio */
+  return want}
+function musTick(){if(!AC)return;const mw=marchTick();if(!MUS.buf){musStart();return}const tgt=musGameplay()&&!mw?SET.mus*MUS_LEVEL:0;if(Math.abs(tgt-MUS.cur)<.001)return;
   MUS.g.gain.cancelScheduledValues(AC.currentTime);MUS.g.gain.setTargetAtTime(tgt,AC.currentTime,tgt>MUS.cur?.9:.25);MUS.cur=tgt}
 
 // ================================================================ V103 "babble" voices: a fast, faint string of pitched blips per letter while someone talks
