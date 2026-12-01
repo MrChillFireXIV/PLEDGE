@@ -186,7 +186,7 @@ async function c4Kickoff(done){const so=c4Soro();try{
   await c1Line(gr,'See that Cup? It goes on our mantel, right where the Old Guard\'s portrait used to hang. Tomorrow you run, you pull, and you do not drop anything.');
   }catch(e){console.warn('c4Kickoff',e)}
   /* V412 the kickoff used to hand straight over to the Games scene; since V366 there is a night in between, so it has to end its own cutscene and give Danny back (it froze on Grant's last line) */
-  try{await c4Fade(async()=>{c4Band(0);c4KickCast(0);c4Hype(0);c4CamOff();const[x,z]=c4F(-27,-3);P.x=x;P.z=z;P.vx=P.vz=0})}catch(e){try{c4CamOff()}catch(_){}}
+  try{await c4Fade(async()=>{c4Band(0);c4KickCast(0);c4Hype(0);c4StandsOn(0);/* V529 the stands empty out overnight and fill again when the Games start */c4CamOff();const[x,z]=c4F(-27,-3);P.x=x;P.z=z;P.vx=P.vz=0})}catch(e){try{c4CamOff()}catch(_){}}
   toast('The Greek Games are tomorrow at 2:00 PM, here at Nippert.',4200);done()}
 // ---- Friday afternoon: the Games
 function c4GamesScene(){if(c4Live(C4.cast['Derek Vance'])&&C4.cast['Derek Vance'].c4tag==='games')return;c4Off('games');const so=c4Soro(),F0=c4A(0,-1),side=-9;C4.gm={};
@@ -202,7 +202,7 @@ function c4GamesScene(){if(c4Live(C4.cast['Derek Vance'])&&C4.cast['Derek Vance'
   [0,2,3].forEach((l,i)=>{const n=C4.gm.leg[i],[x,z]=c4F(C4RU0,C4LANE[l]);n.x=x;n.z=z;c4To(n,x,z);c4Face(n,c4A(1,0));const a=C4.gm.anc[i],[ax,az]=c4F(C4RU1+.8,C4LANE[l]);a.x=ax;a.z=az;c4To(a,ax,az);c4Face(a,c4A(-1,0))});
   const m=C4.gm.mem[0],[mx,mz]=c4F(C4RU1+.8,C4LANE[1]);m.x=mx;m.z=mz;c4To(m,mx,mz);c4Face(m,c4A(-1,0))}
 async function c4GamesDay(done){const so=c4Soro();try{
-  await c4Fade(async()=>{c4Band(0);c4KickCast(0);if(S.gt<14)S.gt=14;c4Hype(.15);c4GamesSet(1);c4GamesScene();if(!C4.cam)c4CamOn();c4DanAt(...c4F(-2.5,-7.6),c4A(0,-1));c4ShotF(-30,-18,9,0,0,0,0)});
+  await c4Fade(async()=>{c4Band(0);c4KickCast(0);if(S.gt<14)S.gt=14;c4StandsOn(1);c4Hype(.15);c4GamesSet(1);c4GamesScene();if(!C4.cam)c4CamOn();c4DanAt(...c4F(-2.5,-7.6),c4A(0,-1));c4ShotF(-30,-18,9,0,0,0,0)});
   big('FRIDAY · THE GREEK GAMES',2600);c4ShotF(-14,-16,6,-2,-6,1,.5);await c4Wt(2.6);const em=C4.gm.em,g=C4.gm.grant;
   c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,1.6);await c4Wt(.8);$('cineskip').hidden=true;
   await c1Line(em,'Event one: the relay! Fifty yards out, fifty yards back! Runners, find your lanes!');
@@ -230,7 +230,7 @@ function c4StarsScene(){if(c4Live(C4.cast['Trey Lawson'])&&C4.cast['Trey Lawson'
 async function c4StarsArrive(done){try{c4GamesSet(1);c4GamesScene();c4StandsOn(1);c4KickSet(1);c4CamOn();c4DanAt(...c4F(-2.5,-7.6),c4A(1,0));c4StarsScene();
   C4.st.forEach((n,i)=>{const[x,z]=c4F(-34-i*1.2,-2+i*1.5);n.x=x;n.z=z;c4To(n,x,z)});c4ShotF(-24,-8,2.6,-34,-1,1.4,0);c4Hype(.6);
   await c4Wt(.3);C4.st.forEach((n,i)=>c4ToF(n,-4+i*1.5,-6.2,3.1));c1Say(C4.gm.mem[3],'Oh my god. Is that Trey Lawson?',2.2);c4Roar(.1,2.2);await c4Wt(1.6);c1Say(C4.st[0],'Relax, relax. Autographs after.',2.2);c4Follow((tp,tl)=>{const n=C4.st[1],[u,v]=c4UV(n.x,n.z),y=c4FY(),[x,z]=c4F(u+5,v-4.5),[lx,lz]=c4F(u,v);tp.set(x,y+2.2,z);tl.set(lx,y+1.4,lz)},1.5);
-  await c4Wt(4.4);c1Sub(null);c4Follow(null);c4ShotF(-2.5,-11,2.4,-1,-6.6,1.5,1.5);await c4Wt(1.4);c1Say(C4.gm.grant,'The football team came to watch. Danny, those are their three best players. Go say hi. Do NOT be weird.',3);await c4Wt(2.6)}catch(e){console.warn('c4StarsArrive',e)}c4CamOff();done()}
+  await c4Wt(4.4);c1Sub(null);c4Follow(null);c4ShotF(-2.5,-11,2.4,-1,-6.6,1.5,1.5);await c4Wt(1.4);c4Beside(C4.gm.grant);await c4Wt(.3);await c1Line(C4.gm.grant,'The football team came to watch. Danny, those are their three best players. Go say hi. Do NOT be weird.')}catch(e){console.warn('c4StarsArrive',e)}c4CamOff();done()}
 const c4StarN=()=>[0,1,2].filter(i=>c4S().stars&&c4S().stars[i]).length;
 function c4Star(i){const s=c4S();s.stars=s.stars||{};const[nm,ti,line]=C4STAR[i],n=C4.cast[nm];if(!c4Live(n))return;
   card({title:'The All-Stars',sp:nm+' · '+ti,text:line,focus:n,ch:[['"Danny Kowalski. Big fan."',()=>{s.stars[i]=1;bubble(n,pick(['Course you are.','Appreciate you, pledge.','Love the hat, man.']),2.4);updObj()}],['"I deliver pizza to your dorm. You tip two dollars."',()=>{s.stars[i]=1;bubble(n,pick(['…That was YOU?','Okay, that\'s fair.','Bro.']),2.4);updObj()}]]})}
@@ -252,7 +252,7 @@ async function c4CupCine(done){const so=c4Soro(),gm=C4.gm;try{c4CamOn();c4DanAt(
   if(C4.cup){const p=gm.pres,[x,z]=c4F(1.4,-10.6);p.x=x;p.z=z;c4To(p,x,z);c4Face(p,c4A(0,1));p.pup.st='wave';C4.cupHome={par:C4.cup.parent,pos:C4.cup.position.clone()};C4.cup.parent.remove(C4.cup);sc.add(C4.cup);C4.cupHeld=p}
   c4ShotF(1.6,-5.6,1.8,1.4,-10.6,2.3,1.6);for(const n of[gm.grant,gm.tank,...gm.mem])n.pup.st='wave';await c4Wt(3);c4Hype(.3);for(const n of[gm.grant,gm.tank,...gm.mem])n.pup.st='';
   const t=C4.st[0];t.x=c4F(3,-7.8)[0];t.z=c4F(3,-7.8)[1];c4To(t,t.x,t.z);c4Look(t,P.x,P.z);await c1Line(t,'Okay, ΑΣΡ. You\'re having a party tonight?');
-  await c1Line(gm.grant,'The biggest party of the year. Every sorority on the Row is coming.');await c1Line(C4.st[1],'Coach said no parties the night before a game.');
+  c4Beside(gm.grant,-1.1);await c4Wt(.3);await c1Line(gm.grant,'The biggest party of the year. Every sorority on the Row is coming.');await c1Line(C4.st[1],'Coach said no parties the night before a game.');
   await c1Line(t,'Coach says a lot of things. We\'ll be there. Ten o\'clock.')}catch(e){console.warn('c4CupCine',e)}C4.cupHeld=null;if(C4.cupHome&&C4.cup){sc.remove(C4.cup);C4.cupHome.par.add(C4.cup);C4.cup.position.copy(C4.cupHome.pos);C4.cupHome=null}c4CamOff();done()}
 function c4FaceSteps(k){if(k==='race')return[{t:'cond',lab:()=>{const R=C4.relay;return!R||R.state==='wait'?'Line up next to Deion for the forty':R.state==='count'?'On your mark…':'Beat Deion to the far line (hold Shift)'},ok:()=>C4.relay&&C4.relay.state==='done',
     goal:()=>{const R=C4.relay;return!R||R.state==='wait'?c4F(C4RU0,C4LANE[1]):c4F(C4RU1,C4LANE[1])},start:()=>{const d=C4.cast['Deion Carter'];c4RelayStart({opp:[d],lanes:[C4LANE[2]],sp:[5.2],label:'DANNY vs DEION'})},tick:dt=>c4RelayTick(dt),done:()=>{C4.relay=null;c4S().face='race'}},
@@ -546,7 +546,7 @@ function c4FieldClear(){for(const n of NP){if(n.c4tag||n.c4fr||n.grab||n.int||!n
 function c4CleanAll(){c4Off();c4Section(0);c4StandsOn(0);c4Band(0);c4Song(0);for(const k in C4.props)C4.props[k].visible=false;if(C4.partyOn){c3Party(0);C4.partyOn=0}if(C4.carry)c4CarryQB(0);C4FB.on=0;c4Board(null);c4Tags(0);if(C4FB.ball)C4FB.ball.visible=false;for(const r of C4FB.rings)r.visible=false;c4Jersey(0);C4.relay=null;if(C4.secSign){sc.remove(C4.secSign);C4.secSign=null}if(C4.ambM)C4.ambM.visible=false;C4.amb=null;c1Hud(null)}
 function c4Tick(dt){if(mode==='title'||mode==='loading')return;if(C4FB.on||C4.stand&&C4.stand.home.g.visible||C4.props.games&&C4.props.games.visible)c4FieldClear();c4PupUpd(dt);c4DanUpd(dt);c4FxUpd(dt);c4StandUpd(dt);c4BandUpd(dt);c4SongUpd(dt);c4AmbUpd(dt);c4BubUpd(dt);
   if(C4.tugUpd)C4.tugUpd(dt);if(C4.eggUpd)C4.eggUpd(dt);if(C4.cprUpd)C4.cprUpd(dt);if(C4FB.on)c4FbUpd(dt);if(C4.carry)c4CarryUpd(dt);
-  if(C4.cupHeld&&C4.cup&&c4Live(C4.cupHeld)){const p=C4.cupHeld;C4.cup.position.set(p.x,p.y+2.25+Math.sin(TT*4)*.05,p.z)}
+  if(C4.cupHeld&&C4.cup&&c4Live(C4.cupHeld)){const p=C4.cupHeld,P_=p.g&&p.g.P;/* V529 the Cup sits in her raised hand (it floated over her head) */let h=null;if(P_&&P_.hL&&P_.hR){p.g.updateMatrixWorld(true);const a=new THREE.Vector3(),b=new THREE.Vector3();P_.hL.getWorldPosition(a);P_.hR.getWorldPosition(b);h=a.y>b.y?a:b}if(h)C4.cup.position.set(h.x,h.y-.02,h.z);else C4.cup.position.set(p.x,(p.g?p.g.position.y:c4FY())+2.05,p.z)}
   if((C4.T-=dt)>0)return;C4.T=1.5;if(S.ch>=4&&!C4.applied)c4Apply(1);else if(S.ch<4&&C4.applied)c4Apply(0);
   if(!CINE&&mode==='play'&&(!AM||!C4IDS.includes(AM.m.id)&&!C5IDS.includes(AM.m.id)&&!C6IDS.includes(AM.m.id)&&!C7IDS.includes(AM.m.id)&&!C8IDS.includes(AM.m.id)&&!C9IDS.includes(AM.m.id)&&!C10IDS.includes(AM.m.id))&&TT-C4.chainT>8&&(C4.mine.length||C4.partyOn||C4.stand&&C4.stand.home.g.visible))c4CleanAll()}
 function c4Migrate(d){if(!d)return;if(S.done.final&&S.ch<11)S.ch=11;if(S.ch>=5)for(const id of C4IDS)S.done[id]=1;const s=c4S();s.hold=null;

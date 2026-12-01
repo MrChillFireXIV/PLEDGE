@@ -2,6 +2,19 @@
 // A deck is a centreline with a height at each vertex. The player walks on it between its parapets and steps off only where the
 // ground (or another deck) meets it; NPCs keep to the ground (they walk under the bridges, never through the stair masses).
 const DECKS=[];
+/* V529 the stadium stands: STCELL = collision cells that only the stand blocks themselves fill (Danny ignores them: the stand deck decides where he
+   can climb on and step off, so he is no longer stopped half a metre short of every edge), STWALL = the stands' outer walls (no stepping through them) */
+const STCELL=new Set(),STWALL=[];
+function standMark(p,h){const[x0,z0,x1,z1]=bbox(p);cells(x0,z0,x1,z1,(k,x,z)=>{if(inPoly(x,z,p)){if(WG[k]!==1)STCELL.add(k);WG[k]=1;const v=Math.min(255,Math.ceil(h));if(v>HG[k])HG[k]=v}})}
+/* the parts of a stand's outer wall to keep: it is left open wherever the row inside is within a step of the ground outside (runs of 1.5 m or more) */
+function stOpen(x0,z0,x1,z1,d){const L=Math.hypot(x1-x0,z1-z0)||1,ux=(x1-x0)/L,uz=(z1-z0)/L,nx=-uz,nz=ux,G=[];let g0=null;
+  for(let t=.25;t<=L;t+=.5){const px=x0+ux*t,pz=z0+uz*t,yA=standY(d,px+nx*.7,pz+nz*.7),yB=standY(d,px-nx*.7,pz-nz*.7),y=yA!=null?yA:yB,s=yA!=null?-1:1,ox=px+nx*.9*s,oz=pz+nz*.9*s;
+    const op=y!=null&&(yA==null||yB==null)&&standY(d,ox,oz)==null&&Math.abs(y-terrH(ox,oz))<.8;if(op&&g0==null)g0=t-.25;if((!op||t+.5>L)&&g0!=null){const e=op?L:t-.25;if(e-g0>=1.5)G.push([g0,e]);g0=null}}
+  return wpFree(L,G)}
+function standAt(x,z){for(const e of DECKS)if(e.rows&&inBB(e,x,z)&&standY(e,x,z)!=null)return e;return null}
+const freeP=(x,z,r=.35)=>{for(const[a,b]of[[x,z],[x-r,z-r],[x+r,z-r],[x-r,z+r],[x+r,z+r]])if(solid(a,b)&&!STCELL.has(cidx(a,b)))return false;return CIRC_OFF||!circHit(x,z,r*.85)};
+function wallX(ax,az,bx,bz){const cr=(px,pz,qx,qz,rx,rz)=>(qx-px)*(rz-pz)-(qz-pz)*(rx-px);for(const[x0,z0,x1,z1]of STWALL){if(Math.max(ax,bx)<Math.min(x0,x1)-.3||Math.min(ax,bx)>Math.max(x0,x1)+.3||Math.max(az,bz)<Math.min(z0,z1)-.3||Math.min(az,bz)>Math.max(z0,z1)+.3)continue;
+  const d1=cr(x0,z0,x1,z1,ax,az),d2=cr(x0,z0,x1,z1,bx,bz),d3=cr(ax,az,bx,bz,x0,z0),d4=cr(ax,az,bx,bz,x1,z1);if(d1*d2<0&&d3*d4<0)return true}return false}
 function deckMk(P,ys,w,k,o={}){const n=P.length,s=[0];for(let i=1;i<n;i++)s.push(s[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const[x,z]of P){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
   const d={P,ys,s,L:s[n-1],hw:w/2,w,k,cov:o.cov||0,bb:[x0-w,z0-w,x1+w,z1+w],t0:0,t1:s[n-1]};DECKS.push(d);return d}
 function deckY(d,t){const s=d.s,y=d.ys;if(t<=0)return y[0];for(let i=1;i<s.length;i++)if(t<=s[i])return y[i-1]+(y[i]-y[i-1])*(t-s[i-1])/((s[i]-s[i-1])||1);return y[y.length-1]}
@@ -20,10 +33,12 @@ const inBB=(e,x,z)=>x>=e.bb[0]&&x<=e.bb[2]&&z>=e.bb[1]&&z<=e.bb[3];
 function deckEnter(x,z){const g=terrH(x,z);for(let k=0;k<DECKS.length;k++){const e=DECKS[k];if(!inBB(e,x,z))continue;const q=deckQ(e,x,z);if(deckOn(e,q)&&Math.abs(q.y-g)<(e.step||.75)&&(q.t<e.t0+1.8||q.t>e.t1-1.8))return k}return null}
 function mvOK(x,z,r){if(P.inside||P.kart)return freeAt(x,z,r);
   if(P.dk!=null){const d=DECKS[P.dk],q=deckQ(d,x,z);if(deckOn(d,q))return true;const y=deckQ(d,P.x,P.z).y;
-    for(let k=0;k<DECKS.length;k++){if(k===P.dk)continue;const e=DECKS[k];if(!inBB(e,x,z))continue;const q2=deckQ(e,x,z);if(deckOn(e,q2)&&Math.abs(q2.y-y)<Math.max(.6,(e.step||0),(d.step||0))){P.dk=k;return true}}
+    for(let k=0;k<DECKS.length;k++){if(k===P.dk)continue;const e=DECKS[k];if(!inBB(e,x,z))continue;const q2=deckQ(e,x,z);if(deckOn(e,q2)&&(Math.abs(q2.y-y)<Math.max(.6,(e.step||0),(d.step||0))||(d.rows&&q2.y<y&&y-q2.y<7&&!wallX(P.x,P.z,x,z)))){P.dk=k;return true}}   /* V529 from a stand he can also drop down onto a lower stair or walkway */
     if(q.out===0&&q.t>=d.t0&&q.t<=d.t1&&q.off<d.hw+.8)return false;          // the parapet
-    {const g=terrH(x,z);if((Math.abs(g-y)<(d.step||.75)||(d.rows&&g<y))&&freeAt(x,z,r)){P.dk=null;return true}}return false}   /* V364 from the front row of a stand Danny can hop down onto the field */
-  if(freeAt(x,z,r)){const k=deckEnter(x,z);if(k!=null)P.dk=k;return true}
+    if(d.rows){const g=terrH(x,z);if(g<y+d.step&&freeP(x,z,r)&&!standAt(x,z)&&!wallX(P.x,P.z,x,z)){P.dk=null;return true}return false}   /* V529 off any edge of a stand that has no wall, onto whatever ground is below */
+    {const g=terrH(x,z);if(Math.abs(g-y)<(d.step||.75)&&freeAt(x,z,r)){P.dk=null;return true}}return false}   /* V364 from the front row of a stand Danny can hop down onto the field */
+  if(STCELL.size&&standAt(x,z)){const k=deckEnter(x,z);if(k!=null&&!wallX(P.x,P.z,x,z)){P.dk=k;return true}return false}   /* V529 onto a stand from the ground: wherever its row is a step up */
+  if(freeP(x,z,r)){const k=deckEnter(x,z);if(k!=null)P.dk=k;return true}
   const k=deckEnter(x,z);if(k!=null){P.dk=k;return true}return false}
 function deckHere(){if(P.dk==null)return null;if(P.kart){P.dk=null;return null}const d=DECKS[P.dk];if(!d){P.dk=null;return null}const q=deckQ(d,P.x,P.z);if(q.off>d.hw+1.5||q.t<-1.5||q.t>d.L+1.5){P.dk=null;return null}return q.y}
 function bridges(D){
