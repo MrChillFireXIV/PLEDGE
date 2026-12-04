@@ -11,6 +11,24 @@ function stOpen(x0,z0,x1,z1,d){const L=Math.hypot(x1-x0,z1-z0)||1,ux=(x1-x0)/L,u
   for(let t=.25;t<=L;t+=.5){const px=x0+ux*t,pz=z0+uz*t,yA=standY(d,px+nx*.7,pz+nz*.7),yB=standY(d,px-nx*.7,pz-nz*.7),y=yA!=null?yA:yB,s=yA!=null?-1:1,ox=px+nx*.9*s,oz=pz+nz*.9*s;
     const op=y!=null&&(yA==null||yB==null)&&standY(d,ox,oz)==null&&Math.abs(y-terrH(ox,oz))<.8;if(op&&g0==null)g0=t-.25;if((!op||t+.5>L)&&g0!=null){const e=op?L:t-.25;if(e-g0>=1.5)G.push([g0,e]);g0=null}}
   return wpFree(L,G)}
+/* V536 Nippert's stands dressed like a real stadium: grey concrete treads and risers, a red front wall, and a red bench seat with a seat back along
+   the front of every row (silver aluminium benches on the high east rows), so the bowl reads as seating instead of stacked red blocks */
+const STDR={get con(){return GC.stdrC||(GC.stdrC=mt(0x8b8780,.92))},get tread(){return GC.stdrT||(GC.stdrT=mt(0xa29d94,.95))},get fas(){return GC.stdrF||(GC.stdrF=mt(0x9e1a2c,.8))},
+  get seat(){return GC.stdrS||(GC.stdrS=mt(0xb81d33,.55,.05))},get seat2(){return GC.stdrS2||(GC.stdrS2=mt(0x9c1729,.55,.05))},get alu(){return GC.stdrA||(GC.stdrA=mt(0xb9bcc2,.35,.6))},get leg(){return GC.stdrL||(GC.stdrL=mt(0x3b3d42,.6,.3))}};
+function standDress(d,st){const lo=d.rows.reduce((m,w)=>Math.min(m,w.y),1e9);let n=0;
+  const add=(geo,mat,x,y,z,ry)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.y=ry;m.receiveShadow=true;m.userData.ts=1;sc.add(m);n++};
+  for(const w of d.rows){const r=w.r,N=r.length,hi=w.y-lo>9.4&&st&&(()=>{const[cx,cz]=[(w.bb[0]+w.bb[2])/2,(w.bb[1]+w.bb[3])/2];return(cx-st.cx)*st.vx+(cz-st.cz)*st.vz>8})();
+    for(let i=0;i<N;i++){const[ax,az]=r[i],[bx,bz]=r[(i+1)%N],L=Math.hypot(bx-ax,bz-az);if(L<.5)continue;const tx=(bx-ax)/L,tz=(bz-az)/L;let nx=-tz,nz=tx;const mx=(ax+bx)/2,mz=(az+bz)/2;if(inPoly(mx+nx*.15,mz+nz*.15,r)){nx=-nx;nz=-nz}   /* n points out of the row */
+      const k=Math.max(1,Math.round(L/2.4)),pl=L/k,ry=Math.atan2(-tz,tx);
+      for(let j=0;j<k;j++){const px=ax+tx*pl*(j+.5),pz=az+tz*pl*(j+.5),oy=standY(d,px+nx*.35,pz+nz*.35),iy=standY(d,px-nx*.5,pz-nz*.5),iy2=standY(d,px-nx*.75,pz-nz*.75);
+        const og=oy!=null?oy:terrH(px+nx*.35,pz+nz*.35),top=standY(d,px-nx*.05,pz-nz*.05);
+        if(oy==null&&top!=null&&Math.abs(top-w.y)<.01&&w.y-og>1.2){const hh=w.y-og+.3;add(bgeo(pl+.02,hh,.05),STDR.fas,px+nx*.03,og-.3+hh/2,pz+nz*.03,ry)}   /* the wall along the field: red */
+        if(iy==null||Math.abs(iy-w.y)>.01||iy2==null||Math.abs(iy2-w.y)>.01||og>w.y-.3)continue;   /* seats only where the row's front edge steps down */
+        const len=pl-.12,seat=hi?STDR.alu:((j+i)%2?STDR.seat:STDR.seat2);
+        add(GC.stdrB&&GC.stdrB.parameters.width===len?GC.stdrB:bgeo(len,.07,.42),seat,px-nx*.36,w.y+.42,pz-nz*.36,ry);
+        if(!hi)add(bgeo(len,.34,.06),seat,px-nx*.6,w.y+.62,pz-nz*.6,ry);
+        for(const s of[-1,1])add(GC.stdrLg||(GC.stdrLg=bgeo(.06,.4,.3)),STDR.leg,px-nx*.38+tx*s*(len/2-.15),w.y+.2,pz-nz*.38+tz*s*(len/2-.15),ry)}}}
+  return n}
 function standAt(x,z){for(const e of DECKS)if(e.rows&&inBB(e,x,z)&&standY(e,x,z)!=null)return e;return null}
 const freeP=(x,z,r=.35)=>{for(const[a,b]of[[x,z],[x-r,z-r],[x+r,z-r],[x-r,z+r],[x+r,z+r]])if(solid(a,b)&&!STCELL.has(cidx(a,b)))return false;return CIRC_OFF||!circHit(x,z,r*.85)};
 function wallX(ax,az,bx,bz){const cr=(px,pz,qx,qz,rx,rz)=>(qx-px)*(rz-pz)-(qz-pz)*(rx-px);for(const[x0,z0,x1,z1]of STWALL){if(Math.max(ax,bx)<Math.min(x0,x1)-.3||Math.min(ax,bx)>Math.max(x0,x1)+.3||Math.max(az,bz)<Math.min(z0,z1)-.3||Math.min(az,bz)>Math.max(z0,z1)+.3)continue;
