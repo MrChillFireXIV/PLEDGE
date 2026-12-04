@@ -74,12 +74,12 @@ function wpavConcourse(D){const S=D.stands.find(s=>s.nip&&s.sl.length>20);if(!S)
 
 
 // the little north bleachers below the scoreboard: seven clean rows facing the field, each riser clear of the grass bank, aisle steps, concrete cheeks
-function nipNorthStand(st){const F=(u,v)=>[st.cx+st.ux*u+st.vx*v,st.cz+st.uz*u+st.vz*v],ry=Math.atan2(-st.vz,st.vx),RED=mt(0xa8192e,.8),TRD=mt(0x8f8c86,.9),CON=mt(0xc9c3b6,.9),SEAT=mt(0xb81d33,.6);
+function nipNorthStand(st){const F=(u,v)=>[st.cx+st.ux*u+st.vx*v,st.cz+st.uz*u+st.vz*v],ry=Math.atan2(-st.vz,st.vx),RED=STDR.con,TRD=STDR.tread,CON=mt(0xc9c3b6,.9),SEAT=STDR.seat;/* V536 the same concrete and seats as the big stands */
   /* V535 the rows run on west under the balcony to the west stand (that pocket was a dead-end path under the balcony railing) */
   const V0=-24,V1=15,VC=(V0+V1)/2,U0=41.6,D=1.05,gF=terrH(...F(U0,0));let prev=gF;const RW=[];
   for(let k=0;k<7;k++){const u0=U0+k*D,uc=u0+D/2;let g=-1e9,gl=1e9;for(let v=-15;v<=V1;v+=3){const t=terrH(...F(uc,v));g=Math.max(g,t);gl=Math.min(gl,t)}
     const top=Math.max(gF+.5+k*.55,g+.45,prev+.4);prev=top;RW.push([[F(u0,V0-.5),F(u0+D,V0-.5),F(u0+D,V1+.5),F(u0,V1+.5)],top]);const base=gl-.6,[x,z]=F(uc,VC);
-    const b=box(x,(top+base)/2,z,V1-V0,top-base,D,RED);b.rotation.y=ry;b.userData.ts=1;
+    const b=box(x,(top+base)/2,z,V1-V0,top-base,D,k?RED:STDR.fas);b.rotation.y=ry;b.userData.ts=1;
     const t=box(x,top+.02,z,V1-V0,.06,D,TRD);t.rotation.y=ry;t.userData.ts=1;
     {const[sx,sz]=F(u0+.32,VC);const s=box(sx,top+.24,sz,V1-V0-.2,.1,.42,SEAT);s.rotation.y=ry;s.userData.ts=1;for(const v of[-20,-13,-6,1,8,13]){const[px,pz]=F(u0+.32,v);const l=box(px,top+.1,pz,.08,.2,.08,TRD,0);l.userData.ts=1}}
     for(const v of[V0-.25,V1+.25]){const[cx,cz]=F(uc,v);const c=box(cx,(top+.3+base)/2,cz,.5,top+.3-base,D,CON);c.rotation.y=ry;c.userData.ts=1}
