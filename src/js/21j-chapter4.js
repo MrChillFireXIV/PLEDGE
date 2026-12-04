@@ -70,7 +70,7 @@ function c4Person(cl,x,z,a,o={}){const int=o.int!==undefined?o.int:(P.inside||nu
   const n=spawn(cl,int||o.zone||'greek',Object.assign({x,z,a,temp:1,mode:'idle',lvl:o.lvl||4,fem:false},o,{int:int||undefined}));
   n.hx=x;n.hz=z;n.ha=a;n.a=a;n.c4tag=o.tag||'scene';if(n.g){n.g.rotation.y=a;n.g.visible=true}if(o.name)C4.cast[o.name]=n;C4.mine.push(n);return n}
 // a puppet: positioned, turned and animated by this file every frame (npcUpd skips anyone with n.grab)
-function c4Pup(cl,x,z,a,o={}){const n=c4Person(cl,x,z,a,o);n.grab=1;n.actor=1;n.noTalk=1;n.pup={tx:x,tz:z,v:o.v||3.4,st:o.st||'',y:o.y,t:rnd()*9,face:a,lean:0,lie:0};if(n.g)n.g.rotation.order='YXZ';C4.pups.push(n);c4PupPlace(n,0);return n}
+function c4Pup(cl,x,z,a,o={}){const n=c4Person(cl,x,z,a,o);n.grab=1;n.actor=1;n.noTalk=1;n.pup={tx:x,tz:z,v:o.v||3.4,st:o.st||'',y:o.y,t:rnd()*9,face:a,lean:0,lie:0};if(n.g){if(n.g.userData.lazy)bodyBuild(n.g);n.g.rotation.order='YXZ'}/* V537 a puppet's body is built at once: nothing else builds it (it skips the crowd update), and one that stood still stayed invisible */C4.pups.push(n);c4PupPlace(n,0);return n}
 function c4PupPlace(n,dt){const p=n.pup,g=n.g;if(!g)return;const y=p.y!=null?p.y:terrH(n.x,n.z);n.y=y;
   g.position.set(n.x,y+(p.lie?.16:0)+(p.dy||0),n.z);g.rotation.x=p.lie?-PI/2*p.lie:-p.lean;g.rotation.z=p.shake?Math.sin(TT*31+p.t)*.05*p.shake:0}
 function c4To(n,x,z,v){if(!n||!n.pup)return;n.pup.tx=x;n.pup.tz=z;if(v)n.pup.v=v}
@@ -153,17 +153,20 @@ function c4Roar(v=.09,d=1.8){noise(d,v,650);noise(d*.8,v*.6,1400)}
 // the Harrowgate fight song, square-wave brass and a bass drum, looping while the band is out
 const C4SONG=[[392,.25],[523,.25],[659,.25],[784,.5],[659,.25],[523,.25],[587,.5],[659,.25],[523,.25],[440,.25],[494,.25],[523,.75],[0,.25],[392,.25],[440,.25],[494,.25],[523,.25],[587,.25],[659,.25],[698,.25],[784,.75],[659,.25],[587,.25],[523,1]];
 function c4Song(on){C4.song=on?{t:0,i:0,next:0}:null}
-function c4SongUpd(dt){const s=C4.song;if(!s||typeof AC==='undefined'||!AC)return;s.t+=dt;while(s.t>=s.next){const[f,d]=C4SONG[s.i];if(f){tone(f,d*.9,'square',.035);tone(f/2,d*.9,'triangle',.03)}if(s.i%2===0)noise(.07,.1,140);s.next+=d*.55;s.i=(s.i+1)%C4SONG.length;if(s.i===0)s.next+=.6}}
+function c4SongUpd(dt){const s=C4.song;if(!s||typeof AC==='undefined'||!AC)return;s.t+=dt;while(s.t>=s.next){const[f,d]=C4SONG[s.i];/* V537 no 8-bit fight song: the band is heard through the stadium crowd, just its bass drum */if(s.i%2===0)noise(.07,.08,120);s.next+=d*.55;s.i=(s.i+1)%C4SONG.length;if(s.i===0)s.next+=.6}}
 
 // ---------------------------------------------------------------- the stadium crowd (instanced fans on the stands, both sides) and the band
 /* V527 seats: every bleacher row is a walkable stand-deck polygon (07 standDeck). Along each line across the stand, the front edge of each row is found,
    and a fan sits in the middle of each tread (between that row's front edge and the next row's), not on the lip or floating over the step */
 function c4Seats(s){const rows=[];for(const d of DECKS)if(d.k==='stand')for(const w of d.rows)rows.push(w);const out=[];/* the aisle stairs are their own decks ('st'): nobody sits on them */const ST=DECKS.filter(d=>d.k==='st'&&d.P&&d.P.length>1),segD=(x,z,a,b)=>{const ex=b[0]-a[0],ez=b[1]-a[1],L2=ex*ex+ez*ez||1,t=clamp(((x-a[0])*ex+(z-a[1])*ez)/L2,0,1);return Math.hypot(x-a[0]-ex*t,z-a[1]-ez*t)},onStair=(x,z)=>ST.some(d=>{for(let i=0;i+1<d.P.length;i++)if(segD(x,z,d.P[i],d.P[i+1])<(d.hw||1)+.3)return true;return false});
-  const lv=(u,v)=>c4F(u,v);for(let u=-33;u<=33;u+=.64){const[ax,az]=lv(u,0),dx=STAD.vx,dz=STAD.vz,edges=[];
+  const lv=(u,v)=>c4F(u,v);for(let u=-66;u<=42;u+=.64){   /* V537 the whole length of the stands, end zones too */const[ax,az]=lv(u,0),dx=STAD.vx,dz=STAD.vz,edges=[];
     for(const w of rows){const r=w.r,ts=[];for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length],ex=q[0]-p[0],ez=q[1]-p[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)continue;const t=((p[0]-ax)*ez-(p[1]-az)*ex)/den,k=((p[0]-ax)*dz-(p[1]-az)*dx)/den;if(k>=0&&k<1)ts.push(t)}
       const fr=ts.filter(t=>t*s>0).map(t=>Math.abs(t));if(fr.length)edges.push([w.y,Math.min(...fr)])}
     const by=new Map();for(const[y,e]of edges){const k=y.toFixed(2);if(!by.has(k)||by.get(k)[1]>e)by.set(k,[y,e])}const L=[...by.values()].sort((a,b)=>a[0]-b[0]);
-    for(let i=0;i+1<L.length;i++){const[y,e0]=L[i],e1=L[i+1][1],w=e1-e0;if(w<.45||w>1.6||e0<23||e0>44)continue;if(rnd()<.1)continue;const v=(e0+w*.42)*s,[x,z]=c4F(u+(rnd()-.5)*.12,v);if(onStair(x,z))continue;out.push([x,z,c4A(0,-s),y])}}
+    for(let i=0;i+1<L.length;i++){const[y,e0]=L[i],e1=L[i+1][1],w=e1-e0;if(w<.45||w>1.6||e0<20||e0>58)continue;if(rnd()<.03)continue;const v=(e0+w*.42)*s,[x,z]=c4F(u+(rnd()-.5)*.12,v);if(onStair(x,z))continue;out.push([x,z,c4A(0,-s),y])}}
+  /* V537 the north bleachers fill up too: they face the field along u */
+  if(s<0){const nd=DECKS.find(d=>d.k==='stand'&&d.rows.length===7);if(nd)for(const w of nd.rows){const uv=w.r.map(p=>c4UV(p[0],p[1])),u0=Math.min(...uv.map(a=>a[0])),v0=Math.min(...uv.map(a=>a[1])),v1=Math.max(...uv.map(a=>a[1]));
+    for(let v=v0+.5;v<=v1-.5;v+=.62){if(rnd()<.03)continue;const[x,z]=c4F(u0+.45,v+(rnd()-.5)*.1);if(standY(nd,x,z)!==w.y||onStair(x,z))continue;out.push([x,z,c4A(-1,0),w.y])}}}
   return out}
 /* fans: detailed instanced people in two poses (seated / standing, for jumping up and storming the field) */
 function c4FanGeo(){if(C4.fanG)return C4.fanG;const T=(g,m)=>{g.applyMatrix4(m);return g},M=(x,y,z,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(1,1,1));
@@ -283,7 +286,7 @@ async function c4Tug(cfg){C4.noskip=1;const uc=cfg.u||0,vt=cfg.v||7.5,y=c4FY(),o
 // ---- egg toss: the egg arcs over; press when the shrinking ring meets the circle (Space / E / tap)
 async function c4Egg(cfg){C4.noskip=1;const thrower=cfg.thrower,rounds=cfg.rounds||5,ue=cfg.u!=null?cfg.u:-15.5,ve=cfg.v!=null?cfg.v:6.5,y=c4FY();let ok=0;
   if(!C4.cam)c4CamOn();$('cineskip').hidden=true;const egg=c4M(GC.c4egg||(GC.c4egg=new THREE.SphereGeometry(.07,10,8)),mt(0xf6f0e2,.5),0,0,0);egg.scale.set(1,1.3,1);
-  const ring=c4Ui('');ring.innerHTML=`<div style="margin-bottom:6px">${cfg.title||'PARTNER EGG TOSS'} · press <b>Space</b> when the rings meet</div><div style="position:relative;width:110px;height:110px;margin:0 auto"><div id="c4rt" style="position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;border:3px solid #e2b64c"></div><div id="c4ro" style="position:absolute;border-radius:50%;border:3px solid #f6efe0"></div></div><div id="c4rs" style="margin-top:4px;font-size:13px;color:#cfc6b0"></div>`;
+  const ring=c4Ui('');ring.innerHTML=`<div style="margin-bottom:6px">${cfg.title||'PARTNER EGG TOSS'} · press <b>Space</b> when the rings meet</div><div style="position:relative;width:110px;height:110px;margin:0 auto"><div id="c4rt" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:46px;height:46px;border-radius:50%;border:3px solid #e2b64c"></div><div id="c4ro" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;border-radius:50%;border:3px solid #f6efe0"></div></div><div id="c4rs" style="margin-top:4px;font-size:13px;color:#cfc6b0"></div>`;
   let pressed=null;const press=()=>{if(pressed===null)pressed=TT};ring.appendChild(c4Btn('CATCH',press));C4.keys=(code,dn,ev)=>{if(dn&&!ev.repeat&&(code==='Space'||code==='KeyE'||code==='Enter'))press()};
   const ro=$('c4ro'),rs=$('c4rs');let slips=0;
   /* V532 between tosses the egg is in her hand (it hung in the air where it landed while she walked back) */
@@ -298,7 +301,7 @@ async function c4Egg(cfg){C4.noskip=1;const thrower=cfg.thrower,rounds=cfg.round
     // the throw
     C4.eggUpd=null;thrower.pup.st='throw';setTimeout(()=>{if(thrower.pup)thrower.pup.st=''},450);const fl=.75+d*.07,win=Math.max(.09,(cfg.w0||.24)-r*.03);pressed=null;const t0=TT+.3;let caught=null;
     await new Promise(res=>{C4.eggUpd=()=>{const k=clamp((TT-t0)/fl,0,1.15),A=c4P3(ue+d-.3,ve,1.35),Bp=c4P3(ue+.35,ve,1.2);egg.position.set(lerp(A[0],Bp[0],k),lerp(A[1],Bp[1],k)+Math.sin(Math.min(k,1)*PI)*(1+d*.25),lerp(A[2],Bp[2],k));egg.rotation.x+=.3;
-        const left=t0+fl-TT,s=40+Math.max(0,left)*70;ro.style.width=ro.style.height=s+'px';ro.style.left=ro.style.top=(55-s/2-3)+'px';ro.style.borderColor=Math.abs(left)<win?'#7fe07a':'#f6efe0';
+        const left=t0+fl-TT,s=40+Math.max(0,left)*70;ro.style.width=ro.style.height=(s+6)+'px';/* V537 both rings are centred the same way (the moving one sat a few pixels off) */ro.style.borderColor=Math.abs(left)<win?'#7fe07a':'#f6efe0';
         if(C4.auto&&pressed===null&&Math.abs(TT-(t0+fl))<.04)pressed=TT;if(pressed!==null&&caught===null){caught=Math.abs(pressed-(t0+fl))<win}if(TT>t0+fl+win+.05||caught!==null&&TT>t0+fl-.02){C4.eggUpd=null;res()}}});
     if(caught){ok++;sfx('ok');C4.dan.arms=-1.1;rs.textContent='Caught!';const P3=c4P3(ue+.35,ve,1.2);egg.position.set(...P3);await c1Wait(.5);C4.dan.arms=null;C4.dan.st='throw';
       // Danny tosses it back

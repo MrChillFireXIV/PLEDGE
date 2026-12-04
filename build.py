@@ -47,7 +47,7 @@ mid, post = rest.split('{{JS}}')
 css = rd(S('style.css'))[:-1]                      # drop the one trailing "\n"
 names = [l.strip() for l in rd(S('order.txt')).split('\n') if l.strip()]
 FAST = '--fast' in sys.argv
-rdp = lambda n: ('/* music left out of the --fast test build */\n' if FAST and (n.endswith('music.js') or n.endswith('march.js')) else rd(S(n)))
+rdp = lambda n: ('/* music left out of the --fast test build */\n' if FAST and (n.endswith('music.js') or n.endswith('crowd.js')) else rd(S(n)))
 js = '\n'.join(rdp(n)[:-1] for n in names)       # parts are joined by "\n"
 
 # V442 (console branch): keep the page pure ASCII. A few thousand Greek letters, dots and dashes made the browser keep the whole 5 MB page and
