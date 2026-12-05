@@ -34,11 +34,14 @@ else:
         return src.replace(a, b)
     _lz = lambda k, mk: ('Object.defineProperty(Ce.prototype,"%s",{configurable:!0,get(){const v=%s;Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0});return v},'
                          'set(v){Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0})}});' % (k, mk, k, k))
-    lib = _p(lib, ',modelViewMatrix:{value:new se},normalMatrix:{value:new yt}', '')
-    lib = _p(lib, ',this.up=Ce.DefaultUp.clone()', '')
-    lib = _p(lib, 'this.uuid=ct(),this.name="",this.type="Object3D"', 'this.name="",this.type="Object3D"')
-    lib = _p(lib, 'Ce.DefaultUp=new Lt(0,1,0),Ce.DefaultMatrixAutoUpdate=!0,Ce.prototype.isObject3D=!0;',
-             'Ce.DefaultUp=new Lt(0,1,0),Ce.DefaultMatrixAutoUpdate=!0,Ce.prototype.isObject3D=!0;' + _lz('modelViewMatrix', 'new se') + _lz('normalMatrix', 'new yt') + _lz('up', 'Ce.DefaultUp.clone()') + _lz('uuid', 'ct()'))
+    # V538: the same patch on three.js r187 (Object3D is "oe" in the bundle, Matrix4 "Vt", Matrix3 "Wt", generateUUID "En")
+    _lz = lambda k, mk: ('Object.defineProperty(oe.prototype,"%s",{configurable:!0,get(){const v=%s;Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0});return v},'
+                         'set(v){Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0})}});' % (k, mk, k, k))
+    lib = _p(lib, ',modelViewMatrix:{value:new Vt},normalMatrix:{value:new Wt}', '')
+    lib = _p(lib, ',this.up=s.DEFAULT_UP.clone()', '')
+    lib = _p(lib, 'this.uuid=En(),this.name="",this.type="Object3D"', 'this.name="",this.type="Object3D"')
+    lib = _p(lib, 'oe.DEFAULT_UP=new C(0,1,0);',
+             'oe.DEFAULT_UP=new C(0,1,0);' + _lz('modelViewMatrix', 'new Vt') + _lz('normalMatrix', 'new Wt') + _lz('up', 'oe.DEFAULT_UP.clone()') + _lz('uuid', 'En()'))
     three = '<script>\n' + lib + '\n</script>'
 tpl = tpl.replace('{{THREE}}', three)
 pre, rest = tpl.split('{{CSS}}')

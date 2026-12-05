@@ -83,11 +83,8 @@ const GFX=(()=>{const ok=v=>v==='classic'||v==='enhanced';try{const m=/gfx=(clas
 /* V449 console: the enhanced characters (rounded bodies, real proportions, faces) with the classic surroundings. The full enhanced look stopped the
    Xbox's graphics after ~75 s; the characters are a small part of that cost */
 const CHRX=GFX==='enhanced'||LITE;
-const R=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance',stencil:false});
-const PRCAP=LITE?1:MOB?1.25:1.75;const QL=[['High',Math.min(devicePixelRatio,PRCAP)],['Balanced',Math.min(devicePixelRatio,PRCAP)*.75],['Performance',Math.min(devicePixelRatio,PRCAP)*.55]];const QLB=QL.map(q=>q[1]);let GQ=0,CPUMS=0,FPSMIN=0;try{FPSMIN=localStorage.getItem('pledge.fpsmin')==='1'}catch(e){}
-const GFX=(()=>{const ok=v=>v==='classic'||v==='enhanced';try{const m=/gfx=(classic|enhanced)/.exec(location.hash||'');if(m)return m[1]}catch(e){}try{const m=/pledge-gfx=(classic|enhanced)/.exec(window.name||'');if(m)return m[1]}catch(e){}try{const v=localStorage.getItem('pledge.gfx');if(ok(v))return v}catch(e){}return MOB?'classic':'enhanced'})();
 const R=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance',stencil:false});R.outputColorSpace=THREE.LinearSRGBColorSpace;/* V538 r128 wrote colours out as they were */
-const PRCAP=MOB?1.25:1.75;const QL=[['High',Math.min(devicePixelRatio,PRCAP)],['Balanced',Math.min(devicePixelRatio,PRCAP)*.75],['Performance',Math.min(devicePixelRatio,PRCAP)*.55]];const QLB=QL.map(q=>q[1]);let GQ=0,CPUMS=0,FPSMIN=0;try{FPSMIN=localStorage.getItem('pledge.fpsmin')==='1'}catch(e){}
+const PRCAP=LITE?1:MOB?1.25:1.75;const QL=[['High',Math.min(devicePixelRatio,PRCAP)],['Balanced',Math.min(devicePixelRatio,PRCAP)*.75],['Performance',Math.min(devicePixelRatio,PRCAP)*.55]];const QLB=QL.map(q=>q[1]);let GQ=0,CPUMS=0,FPSMIN=0;try{FPSMIN=localStorage.getItem('pledge.fpsmin')==='1'}catch(e){}
 
 // ---- adaptive performance governor: watches the frame rate and steps resolution, TAA, shadows and post-processing down (and back up) to hold ~60 fps
 const ADP={lv:0,acc:0,cnt:0,since:0,good:0,up:0,noup:0,skip:0,shf:3,taa0:null};
