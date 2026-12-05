@@ -3,14 +3,14 @@
 
 Usage:  python3 build.py            # build
         python3 build.py --check    # build + syntax-check the JS with node
-        python3 build.py --cdn      # load THREE.js from the CDN instead of inlining vendor/three-r128.min.js
+        python3 build.py --cdn      # load THREE.js from the CDN instead of inlining vendor/three-r187.min.js (the r187 CDN is ES-module only, so --cdn loads the bundled file from the repo's own Pages copy)
         python3 build.py --fast     # test build: dist/PLEDGE-fast.html without the 1 MB music (open it with ?test&fast; used by tools/live.js)
         python3 build.py --baseline # first save the current dist/PLEDGE.html as dist/baseline.html (do this at the START of a change)
 
 Baseline: tools/run.js --compare diffs dist/PLEDGE.html against dist/baseline.html. If there is no baseline yet, the build that is about
 to be overwritten becomes it automatically. --baseline replaces it with the current build (the "before" of the change you're starting).
 
-THREE.js r128 is inlined from vendor/ by default, so dist/PLEDGE.html works offline and in sandboxes
+THREE.js r187 (V538, was r128) is inlined from vendor/ by default, so dist/PLEDGE.html works offline and in sandboxes
 without internet (fonts still come from Google Fonts and fall back to system fonts when offline).
 """
 import os, sys, shutil, subprocess, tempfile
@@ -20,11 +20,11 @@ rd = lambda p: open(p, encoding='utf-8', newline='').read()
 
 tpl = rd(S('template.html'))
 assert tpl.count('{{CSS}}') == 1 and tpl.count('{{JS}}') == 1 and tpl.count('{{THREE}}') == 1
-CDN = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>'
+CDN = '<script src="vendor/three-r187.min.js"></script>'
 if '--cdn' in sys.argv:
     three = CDN
 else:
-    lib = rd(os.path.join(ROOT, 'vendor', 'three-r128.min.js'))
+    lib = rd(os.path.join(ROOT, 'vendor', 'three-r187.min.js'))
     assert '</script' not in lib.lower()
     three = '<script>\n' + lib + '\n</script>'
 tpl = tpl.replace('{{THREE}}', three)
@@ -34,7 +34,7 @@ mid, post = rest.split('{{JS}}')
 css = rd(S('style.css'))[:-1]                      # drop the one trailing "\n"
 names = [l.strip() for l in rd(S('order.txt')).split('\n') if l.strip()]
 FAST = '--fast' in sys.argv
-rdp = lambda n: ('/* music left out of the --fast test build */\n' if FAST and (n.endswith('music.js') or n.endswith('crowd.js')) else rd(S(n)))
+rdp = lambda n: ('/* music left out of the --fast test build */\n' if FAST and (n.endswith('music.js') or n.endswith('data/crowd.js')) else rd(S(n)))
 js = '\n'.join(rdp(n)[:-1] for n in names)       # parts are joined by "\n"
 
 out = (pre + '<style>\n' + css + '\n</style>' + mid
