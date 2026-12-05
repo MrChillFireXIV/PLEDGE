@@ -34,14 +34,18 @@ else:
         return src.replace(a, b)
     _lz = lambda k, mk: ('Object.defineProperty(Ce.prototype,"%s",{configurable:!0,get(){const v=%s;Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0});return v},'
                          'set(v){Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0})}});' % (k, mk, k, k))
-    # V538: the same patch on three.js r187 (Object3D is "oe" in the bundle, Matrix4 "Vt", Matrix3 "Wt", generateUUID "En")
-    _lz = lambda k, mk: ('Object.defineProperty(oe.prototype,"%s",{configurable:!0,get(){const v=%s;Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0});return v},'
-                         'set(v){Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0})}});' % (k, mk, k, k))
-    lib = _p(lib, ',modelViewMatrix:{value:new Vt},normalMatrix:{value:new Wt}', '')
-    lib = _p(lib, ',this.up=s.DEFAULT_UP.clone()', '')
-    lib = _p(lib, 'this.uuid=En(),this.name="",this.type="Object3D"', 'this.name="",this.type="Object3D"')
-    lib = _p(lib, 'oe.DEFAULT_UP=new C(0,1,0);',
-             'oe.DEFAULT_UP=new C(0,1,0);' + _lz('modelViewMatrix', 'new Vt') + _lz('normalMatrix', 'new Wt') + _lz('up', 'oe.DEFAULT_UP.clone()') + _lz('uuid', 'En()'))
+    # V538/V540: the same patch on three.js r187. The bundle's short names change whenever it is rebuilt, so they are read from the bundle itself
+    import re as _re
+    _m = _re.search(r'(\w+)\.DEFAULT_UP=new (\w+)\(0,1,0\);', lib); _O = _m.group(1); _dup = _m.group(0)
+    _m = _re.search(r',modelViewMatrix:\{value:new (\w+)\},normalMatrix:\{value:new (\w+)\}', lib); _M4, _M3, _mv = _m.group(1), _m.group(2), _m.group(0)
+    _m = _re.search(r'this\.uuid=(\w+)\(\),this\.name="",this\.type="Object3D"', lib); _U, _uu = _m.group(1), _m.group(0)
+    _m = _re.search(r',this\.up=\w+\.DEFAULT_UP\.clone\(\)', lib); _up = _m.group(0)
+    _lz = lambda k, mk: ('Object.defineProperty(%s.prototype,"%s",{configurable:!0,get(){const v=%s;Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0});return v},'
+                         'set(v){Object.defineProperty(this,"%s",{value:v,writable:!0,configurable:!0,enumerable:!0})}});' % (_O, k, mk, k, k))
+    lib = _p(lib, _mv, '')
+    lib = _p(lib, _up, '')
+    lib = _p(lib, _uu, 'this.name="",this.type="Object3D"')
+    lib = _p(lib, _dup, _dup + _lz('modelViewMatrix', 'new ' + _M4) + _lz('normalMatrix', 'new ' + _M3) + _lz('up', _O + '.DEFAULT_UP.clone()') + _lz('uuid', _U + '()'))
     three = '<script>\n' + lib + '\n</script>'
 tpl = tpl.replace('{{THREE}}', three)
 pre, rest = tpl.split('{{CSS}}')
