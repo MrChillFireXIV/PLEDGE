@@ -1,4 +1,4 @@
-# PLEDGE (THREE.js r128 college game): read this first
+# PLEDGE (THREE.js r187 college game): read this first
 
 Read `MAP.md` next (about 3k tokens). Open only the files you need. The whole game is about 1.5 MB (about 460k tokens), so never read it all.
 
@@ -10,6 +10,7 @@ Read `MAP.md` next (about 3k tokens). Open only the files you need. The whole ga
   - Check before adding a name: `grep -nw NAME src/js/*.js`.
   - A new file must be added to `order.txt` with its `js/` prefix.
 - Most code is written as one-line functions. Never put a `//` comment inside one; it silently comments out the rest of the line. Use `/* */`.
+- **three.js r187 (since V538, was r128).** `vendor/three-r187.min.js` is three's module build bundled by esbuild into a global `THREE` (a plain object copy). The game keeps r128's look through two shims at the top of `01-core-audio-renderer.js`: colour management off with linear output, r128 light units (PI scale, linear point-light falloff) patched into `ShaderChunk.lights_pars_begin`, and every `onBeforeCompile` wrapped so `gl_FragColor = …` (now inside `#include <opaque_fragment>`) and `vUv` (now `vMapUv` for maps) still match. Write new shader tweaks against r187's chunk names. Step 2 (planned): port the custom shaders to TSL and switch to `WebGPURenderer`.
 - The shared geometry cache `GC.*` and the material helpers `mt()`/`bm()` are caches. Prefix new `GC` keys with your feature name.
 
 ## Test

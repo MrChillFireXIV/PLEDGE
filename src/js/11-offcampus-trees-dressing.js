@@ -264,7 +264,7 @@ function drGrass(D){const sp=1.2,CS=48,ch=new Map(),mask=new Uint8Array(DRGW*DRG
       m.compose(V3(x,terrH(x,z)-.02,z),new THREE.Quaternion(),V3(w,sy,w));im.setMatrixAt(i,m);
       col.setRGB(.36*(deep[0]+(dry[0]-deep[0])*t*.9)*k,.58*(deep[1]+(dry[1]-deep[1])*t*.9)*k,.27*(deep[2]+(dry[2]-deep[2])*t*.9)*k);im.setColorAt(i,col)}
     im.receiveShadow=true;im.castShadow=false;im.userData.cx=cx;im.userData.cz=cz;sc.add(im);DRCH.push(im)}
-  const tex=new THREE.DataTexture(mask,DRGW,DRGW,THREE.LuminanceFormat,THREE.UnsignedByteType);tex.minFilter=tex.magFilter=THREE.LinearFilter;tex.unpackAlignment=1;tex.needsUpdate=true;DRMASK=tex;
+  const tex=new THREE.DataTexture(mask,DRGW,DRGW,THREE.RedFormat,THREE.UnsignedByteType);tex.minFilter=tex.magFilter=THREE.LinearFilter;tex.unpackAlignment=1;tex.needsUpdate=true;DRMASK=tex;
   drFlowers(D,flowers)}
 function drFlowers(D,spots){const pals=[[[1,.35,.5],[1,.78,.2],[.95,.5,.2],[.92,.2,.28]],[[.62,.52,1],[.42,.62,1],[.92,.5,.9],[.95,.95,1]],[[1,1,.9],[1,.9,.3],[1,.7,.85],[.9,.95,1]]],geos=pals.map(drFlowerGeo),mat=drWindMat({}),lists=[[],[],[]];
   for(const[x,z]of spots)lists[(rnd()*3)|0].push([x,z]);

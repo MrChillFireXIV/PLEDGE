@@ -1,4 +1,20 @@
 // ================================================================ CORE UTILS
+/* V538 three.js r187 (was r128). The game's colours, lights and shaders were all tuned for r128, so r128's look is kept:
+   - no colour management (colours and textures are used as given, the output is not converted): THREE.ColorManagement off, linear output (set on R below)
+   - r128's light units: direct, ambient and hemisphere light are scaled by PI again, and point/spot lights fade out linearly to their distance with
+     their decay as before (r187 uses physical inverse-square falloff). Done by editing r187's shader chunks once, before any material compiles. */
+(()=>{try{THREE.ColorManagement.enabled=false;const C=THREE.ShaderChunk;let s=C.lights_pars_begin;const R_=(a,b)=>{if(s.indexOf(a)<0)console.warn('r128 light shim: missing',a);s=s.split(a).join(b)};
+  R_('light.color = directionalLight.color;','light.color = directionalLight.color * PI;');R_('light.color = pointLight.color;','light.color = pointLight.color * PI;');
+  R_('light.color = spotLight.color * spotAttenuation;','light.color = spotLight.color * spotAttenuation * PI;');R_('vec3 irradiance = ambientLightColor;','vec3 irradiance = ambientLightColor * PI;');
+  R_('vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight );','vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight ) * PI;');
+  const i=s.indexOf('float getDistanceAttenuation('),j=s.indexOf('\n}',i);if(i>=0&&j>i)s=s.slice(0,i)+'float getDistanceAttenuation( const in float lightDistance, const in float cutoffDistance, const in float decayExponent ) {\n\tif ( cutoffDistance > 0.0 && decayExponent > 0.0 ) return pow( saturate( - lightDistance / cutoffDistance + 1.0 ), decayExponent );\n\treturn 1.0;'+s.slice(j);
+  C.lights_pars_begin=s}catch(e){console.warn('r128 light shim failed',e)}})();
+/* V538 the game's shader tweaks (onBeforeCompile) were written against r128's shader code. Two things moved in r187, so every tweak is wrapped once:
+   the final line (gl_FragColor = ...) now sits inside an include, so that include is expanded first for the tweak to find it, and the map
+   texture coordinate is called vMapUv instead of vUv, so vUv is defined as vMapUv for materials with a map */
+(()=>{try{const MP=THREE.Material.prototype,OF=THREE.ShaderChunk.opaque_fragment,PRE='#ifdef USE_MAP\n#define vUv vMapUv\n#endif\n',noop=()=>{};
+  Object.defineProperty(MP,'onBeforeCompile',{configurable:true,get(){return this._obc||noop},set(fn){if(!fn||fn===noop){this._obc=null;return}if(fn._w)fn=fn._w;
+    const w=function(sh,r){sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',OF);fn.call(this,sh,r);sh.vertexShader=PRE+sh.vertexShader;sh.fragmentShader=PRE+sh.fragmentShader};w._w=fn;w.toString=()=>fn.toString();this._obc=w}})}catch(e){console.warn('r128 shader shim failed',e)}})();
 // V122 ?test&seed=N: seeded Math.random (mulberry32) so every test load builds the identical world (trees, NPCs, decor). tools/run.js seeds
 // before the page loads (window.__SEEDED), in which case this does nothing. Normal play (no ?test) is untouched.
 (()=>{try{const q=new URLSearchParams(location.search),s=q.get('seed');if(!q.has('test')||s==null||window.__SEEDED)return;let a=(parseInt(s,10)|0)^0x9e3779b9;
@@ -69,6 +85,9 @@ const GFX=(()=>{const ok=v=>v==='classic'||v==='enhanced';try{const m=/gfx=(clas
 const CHRX=GFX==='enhanced'||LITE;
 const R=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance',stencil:false});
 const PRCAP=LITE?1:MOB?1.25:1.75;const QL=[['High',Math.min(devicePixelRatio,PRCAP)],['Balanced',Math.min(devicePixelRatio,PRCAP)*.75],['Performance',Math.min(devicePixelRatio,PRCAP)*.55]];const QLB=QL.map(q=>q[1]);let GQ=0,CPUMS=0,FPSMIN=0;try{FPSMIN=localStorage.getItem('pledge.fpsmin')==='1'}catch(e){}
+const GFX=(()=>{const ok=v=>v==='classic'||v==='enhanced';try{const m=/gfx=(classic|enhanced)/.exec(location.hash||'');if(m)return m[1]}catch(e){}try{const m=/pledge-gfx=(classic|enhanced)/.exec(window.name||'');if(m)return m[1]}catch(e){}try{const v=localStorage.getItem('pledge.gfx');if(ok(v))return v}catch(e){}return MOB?'classic':'enhanced'})();
+const R=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance',stencil:false});R.outputColorSpace=THREE.LinearSRGBColorSpace;/* V538 r128 wrote colours out as they were */
+const PRCAP=MOB?1.25:1.75;const QL=[['High',Math.min(devicePixelRatio,PRCAP)],['Balanced',Math.min(devicePixelRatio,PRCAP)*.75],['Performance',Math.min(devicePixelRatio,PRCAP)*.55]];const QLB=QL.map(q=>q[1]);let GQ=0,CPUMS=0,FPSMIN=0;try{FPSMIN=localStorage.getItem('pledge.fpsmin')==='1'}catch(e){}
 
 // ---- adaptive performance governor: watches the frame rate and steps resolution, TAA, shadows and post-processing down (and back up) to hold ~60 fps
 const ADP={lv:0,acc:0,cnt:0,since:0,good:0,up:0,noup:0,skip:0,shf:3,taa0:null};
