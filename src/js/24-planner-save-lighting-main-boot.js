@@ -16,6 +16,7 @@ function setPage(){const seg=(id,opts,cur)=>`<div class="seg" data-s="${id}">${o
   return`<h2>Settings</h2><div class="setsub"><button class="setsb" data-sub="controls"><b>Controls</b><small>Every key and button</small></button><button class="setsb" data-sub="bug"><b>Report a Bug</b><small>Tell us what broke</small></button></div>
   <h3>Graphics</h3><div class="setg">
    <label>Look</label>${seg('gfx',[['enhanced','Enhanced'],['classic','Classic']],GFX)}<small>Changing this reloads the game. Progress since your last save is lost.</small>
+   ${navigator.gpu?`<label>Renderer</label>${seg('rdr',[['webgl','WebGL'],['webgpu','WebGPU (beta)']],GPU?'webgpu':'webgl')}<small>WebGPU is the newer graphics engine. Changing this reloads the game.</small>`:''}
    <label>Resolution</label>${seg('gq',QL.map((q,i)=>[i,q[0]]),GQ)}
    <label>Shadows</label>${seg('sh',[[1,'On'],[0,'Off']],sun.castShadow?1:0)}
    <label>Performance stats</label>${seg('fps',[[0,'Show'],[1,'Hide']],FPSMIN?1:0)}</div>
@@ -37,6 +38,7 @@ function setPage(){const seg=(id,opts,cur)=>`<div class="seg" data-s="${id}">${o
   <h3>Quit</h3><p>The game saves on its own when you sleep in your bunk at the ΑΣΡ house. Saving here keeps your day, money, grades and friendships; a task you're partway through starts over when you continue, back at the house.</p>
   <div class="setq" id="setq"><button class="btn" id="qsave">Save and quit to title</button><button class="btn ghost" id="qnos">Quit without saving</button></div>`}
 function setWire(p){p.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=g.dataset.s,v=b.dataset.v;sfx('ui');
+    if(id==='rdr'){if((v==='webgpu')===GPU)return;try{localStorage.setItem('pledge.renderer',v)}catch(e){}toast('Renderer: '+(v==='webgpu'?'WebGPU':'WebGL')+' (reloading…)',1500);setTimeout(()=>{try{const u=new URL(location.href);u.searchParams.delete('webgpu');u.searchParams.delete('webgl');u.searchParams.delete('gpu');location.replace(u.toString())}catch(e){location.reload()}},500);return}
     if(id==='gfx'){if(v===GFX)return;GFXSAVE(v);g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const sm=g.parentNode.querySelector('small');if(sm)sm.textContent='Switching to '+(v==='enhanced'?'Enhanced':'Classic')+'… reloading now.';toast('Graphics: '+(v==='enhanced'?'Enhanced':'Classic')+' (reloading…)',1500);setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href.split('#')[0]+'#gfx='+v}},500);return}
     if(id==='gq'){GQ=+v;R.setPixelRatio(QL[GQ][1])}else if(id==='sh'){sun.castShadow=v==='1';R.shadowMap.needsUpdate=true}else if(id==='fps')setFpsMin(v==='1');else if(id==='inv')setSave('inv',+v);else if(id==='terr')setSave('terr',+v);else if(id==='musOn'){setSave('musOn',+v);audioInit();setApplyVol()}
     g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
@@ -251,7 +253,7 @@ async function boot(){BOOTT.scriptStart=Math.round(performance.now());if(TEST==n
   $('chapback').onclick=chapSelClose;slotsBoot();$('bhow').onclick=()=>ctrlShow();
   if(MOB&&GFX==='enhanced')adpSet(1);
   if(TEST!=null)testBoot();
-  let last=NOW(),fpsN=0,fpsT=0;(function tick(){requestAnimationFrame(tick);if(C1B)try{c1BalPos()}catch(e){}if(TESTPAUSE){last=NOW();return}const t=NOW(),rdt=t-last,dt=Math.min(.05,rdt);last=t;fpsN++;fpsT+=rdt;if(rdt>.4)ADP.skip=1;if(fpsT>=.5){const f=Math.round(fpsN/fpsT),e=$('fps');adpTick(f,rdt);if(!FPSMIN)e.textContent=f+' FPS · '+R.info.render.calls+' draws · cpu '+CPUMS.toFixed(1)+' ms';if(!FPSMIN)e.style.color=f>=50?'#a6e597':f>=30?'#ffcf6a':'#ff8a7a';fpsN=0;fpsT=0}const c0=performance.now();try{update(dt)}catch(err){console.error(err)}CPUMS=CPUMS*.9+(performance.now()-c0)*.1;if((SHF++%ADP.shf)===0)R.shadowMap.needsUpdate=true;try{musTick()}catch(e){}renderFrame()})()}
+  let last=NOW(),fpsN=0,fpsT=0;(function tick(){requestAnimationFrame(tick);if(C1B)try{c1BalPos()}catch(e){}if(TESTPAUSE){last=NOW();return}const t=NOW(),rdt=t-last,dt=Math.min(.05,rdt);last=t;fpsN++;fpsT+=rdt;if(rdt>.4)ADP.skip=1;if(fpsT>=.5){const f=Math.round(fpsN/fpsT),e=$('fps');adpTick(f,rdt);if(!FPSMIN)e.textContent=f+' FPS · '+(GPU?GPUDC:R.info.render.calls)+' draws · cpu '+CPUMS.toFixed(1)+' ms';if(!FPSMIN)e.style.color=f>=50?'#a6e597':f>=30?'#ffcf6a':'#ff8a7a';fpsN=0;fpsT=0}const c0=performance.now();try{update(dt)}catch(err){console.error(err)}CPUMS=CPUMS*.9+(performance.now()-c0)*.1;if((SHF++%ADP.shf)===0)R.shadowMap.needsUpdate=true;try{musTick()}catch(e){}renderFrame()})()}
 // V296 lost graphics context (the graphics card ran out of memory or reset): instead of a white/blank screen, save if in free play,
 // say what happened, and reload straight back into the save. A second loss within a day switches to Classic graphics (less memory).
 function ctxGuard(){const cv=R.domElement;let fired=0;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(fired||TEST!=null)return;fired=1;

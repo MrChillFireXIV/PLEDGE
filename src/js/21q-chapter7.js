@@ -242,7 +242,7 @@ function c7BuildNexus(){let sd=91;const R_=()=>(sd=sd*16807%2147483647)/21474836
   // the edge of the world: a low glowing ribbon along the (invisible) walls
   for(const[x,z,w,d]of[[cx,I.z0+.3,W,.1],[cx,I.z1-.3,W,.1],[I.x0+.3,cz,.1,D],[I.x1-.3,cz,.1,D]]){const m=add(new THREE.Mesh(new THREE.BoxGeometry(w||.1,.5,d||.1),c7Glow(0x9a5aff,.35)));m.position.set(x,.25,z)}
   // the sky: a swirling purple dome
-  const dm=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{t:{value:0}},vertexShader:'varying vec3 vp;void main(){vp=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  const dmU={t:{value:0}},dm=GPU?Object.assign(gpuNexusDome(dmU),{uniforms:dmU}):new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:dmU,vertexShader:'varying vec3 vp;void main(){vp=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
     fragmentShader:'uniform float t;varying vec3 vp;void main(){vec3 d=normalize(vp);float a=atan(d.z,d.x);float r=acos(clamp(d.y,-1.0,1.0));float s=sin(a*5.0+r*9.0-t*1.1)*.5+.5;float s2=sin(a*3.0-r*13.0+t*1.7)*.5+.5;float sw=s*s2;vec3 c=mix(vec3(.05,.015,.1),vec3(.42,.16,.7),sw);c+=vec3(1.0,.62,1.0)*pow(sw,9.0)*.9;c+=vec3(.75,.45,1.0)*pow(max(0.0,d.y),7.0)*1.3;c=mix(c,vec3(.02,.01,.04),smoothstep(.1,-.35,d.y));gl_FragColor=vec4(c,1.0);}'});
   const dome=add(new THREE.Mesh(new THREE.SphereGeometry(54,40,24),dm));dome.position.set(cx,0,cz);dome.frustumCulled=false;R.dome=dome;
   // the vortex funnel overhead
