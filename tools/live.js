@@ -69,7 +69,9 @@ async function boot() {
   const t0 = Date.now();
   build();
   if (crashed && browser) { await browser.close().catch(() => {}); browser = null; crashed = false; }   // a crash can leave the GPU process dead: start a fresh browser
-  if (!browser || !browser.isConnected()) browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const GPUT = !!process.env.LV_GPU;   // LV_GPU=1: WebGPU (software adapter) over http, ?webgpu
+  if (!browser || !browser.isConnected()) browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'].concat(GPUT ? ['--enable-unsafe-webgpu'] : []) });
+  if (GPUT && !global.__lvHttp) global.__lvHttp = http.createServer((q, r) => { const f = path.join(ROOT, 'dist', path.basename(decodeURIComponent(q.url.split('?')[0]))); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html' }); fs.createReadStream(f).pipe(r); }).listen(PORT + 1);
   if (page) await page.close().catch(() => {});
   errs = [];
   page = await browser.newPage({ viewport: process.env.LV_VP ? { width: +process.env.LV_VP.split('x')[0], height: +process.env.LV_VP.split('x')[1] } : { width: 800, height: 450 } });   // LV_VP=1920x911 tools/lv start: test at another screen size
@@ -78,7 +80,7 @@ async function boot() {
   page.on('crash', () => { errs.push('page crashed (software renderer); the next command reloads it'); page = null; crashed = true; });
   await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.addInitScript(INIT);
-  await page.goto('file://' + FILE + '?test&seed=1' + (FULL ? '' : '&fast'), { waitUntil: 'commit', timeout: 0 });
+  await page.goto((GPUT ? 'http://localhost:' + (PORT + 1) + '/' + path.basename(FILE) : 'file://' + FILE) + '?test&seed=1' + (FULL ? '' : '&fast') + (GPUT ? '&webgpu' : ''), { waitUntil: 'commit', timeout: 0 });
   await page.waitForFunction(() => window.PLEDGE_READY, null, { timeout: 600000, polling: 250 });
   await page.evaluate(HELP); await page.evaluate(() => RT.init());
   await page.evaluate(() => { try { PP.ready = false; R.toneMapping = THREE.ACESFilmicToneMapping; } catch (e) {} });   // lite: no post (memory)
