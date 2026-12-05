@@ -539,4 +539,5 @@ function bikeRiderTick(n){const r=bikeRider();if(r!==n){if(n.riding){n.riding=0;
   n.riding=1;const fx=Math.sin(P.face),fz=Math.cos(P.face);n.x=P.x-fx*.54;n.z=P.z-fz*.54;n.a=P.face;n.sp=0;n.aggro=0;n.tgt=null;n.path=null;return true}
 
 /* V453 one person's update going wrong no longer stops the whole frame (the camera, the other people): it is caught, reported once per person */
-function npcSafe(n,dt){try{npcUpd(n,dt)}catch(e){if(!n.updErr){n.updErr=1;console.error('npc '+(n.name||'?')+': '+(e&&e.message))}}}
+/* V541 people 30-60 m away (out of sight range, nobody fighting, chasing, following or acting) think and animate every other frame with a double step: they were half the walking crowd's cost */
+let NPF=0;function npcSafe(n,dt){if(n===NP[NP.length-1])NPF++;if(n.dp>30&&n.dp<60&&!(n.aggro||n.chase||n.follow||n.def||n.actor||n.grab||n.rob||n.down>0||n.stun>0||n.temp||n.statue)){n.skDt=(n.skDt||0)+dt;if(n.skPh==null)n.skPh=rnd()<.5?0:1;if(((NPF+n.skPh)&1)||n.skDt>.1){}else return;dt=n.skDt;n.skDt=0}else if(n.skDt){dt+=n.skDt;n.skDt=0}try{npcUpd(n,dt)}catch(e){if(!n.updErr){n.updErr=1;console.error('npc '+(n.name||'?')+': '+(e&&e.message))}}}

@@ -7,6 +7,9 @@
 /* a uniform node that follows one of the game's {value:x} uniform objects (numbers are read each frame; colours/vectors are the same object) */
 function gpuU(o){const v=o.value;if(typeof v==='number')return TSL.uniform(v).onRenderUpdate(()=>o.value);return TSL.uniform(v)}
 /* material.clone() doesn't know about node properties: carry them across (statues clone the character material) */
+/* V541 a classic material's shader cache key ignores its node props, so two MeshLambertMaterials, one with a positionNode and one without, shared
+   whichever shader was built first (the crowd shader showed up on the wrong meshes, or not at all). The key now includes the nodes. */
+if(GPU){try{const MP=THREE.Material.prototype,ck=MP.customProgramCacheKey;MP.customProgramCacheKey=function(){let k=ck.call(this);if(!this.isNodeMaterial)for(const p in this)if(p.length>4&&p.endsWith('Node')&&this[p]&&this[p].isNode)k+='|'+p+':'+this[p].getCacheKey(true);return k}}catch(e){}}
 if(GPU){try{const MP=THREE.Material.prototype,cl=MP.clone;MP.clone=function(){const c=cl.call(this);for(const k in this)if(/Node$/.test(k)&&this[k]&&!c[k])c[k]=this[k];return c}}catch(e){}}
 
 // ---- sky dome and the environment-light sky (were ShaderMaterials)
@@ -120,6 +123,9 @@ function gpuNexusDome(u){const{Fn,vec3,vec4,sin,pow,max,mix,smoothstep,clamp,nor
 //      depth), bloom, the game's own grade (AO tint, bloom, ACES with its exposure, saturation/vibrance, contrast, night tint,
 //      vignette, lift) and FXAA. The grade's numbers are uniforms fed each frame from the same PP settings the WebGL chain reads.
 let PPG=null,PPGU=null,PPGBAD=0;
+/* V541 upscaling (WebGPU only): the scene renders at UPS of full size and FSR 1 (EASU upscale + RCAS sharpen) brings it back to full size. 1 = off. */
+let UPS=(()=>{try{const v=parseFloat(localStorage.getItem('pledge.upscale'));return v>=.5&&v<1?v:1}catch(e){return 1}})();
+function upsSet(v){v=+v>=.5&&+v<1?+v:1;UPS=v;try{localStorage.setItem('pledge.upscale',String(v))}catch(e){}if(PPG){try{PPG.dispose&&PPG.dispose()}catch(e){}PPG=null;PPGBAD=0}}
 function ppGPUInit(){if(PPG||PPGBAD||!GPU||!GPUOK||!PP.on)return;try{const T=TSL,{pass,mrt,output,normalView,directionToColor,colorToDirection,uniform,Fn,vec2,vec3,vec4,float,mix,clamp,dot,max,min,pow,uv,screenUV,select}=T;
     const sp=pass(sc,cam);const col=sp.getTextureNode('output'),dep=sp.getTextureNode('depth');
     const U=PPGU={bk:uniform(.5),aok:uniform(.6),sat:uniform(1.16),vig:uniform(.46),nt:uniform(0),vib:uniform(.22),con:uniform(.42),lift:uniform(.05),exps:uniform(1.18)};
@@ -133,7 +139,8 @@ function ppGPUInit(){if(PPG||PPGBAD||!GPU||!GPUOK||!PP.on)return;try{const T=TSL
       const l=dot(c,vec3(.2126,.7152,.0722)),sp_=max(c.x,max(c.y,c.z)).sub(min(c.x,min(c.y,c.z)));c.assign(clamp(mix(vec3(l),c,U.sat.add(U.vib.mul(clamp(sp_.mul(1.6),0,1).oneMinus()))),0,1));
       c.assign(mix(c,c.mul(c).mul(c.mul(-2).add(3)),U.con));c.mulAssign(vec3(1.015,1,.985).add(vec3(-.02,-.005,.04).mul(U.nt)));
       const q=screenUV.sub(.5);c.mulAssign(dot(q,q).mul(U.vig).oneMinus());c.assign(c.mul(U.lift.oneMinus()).add(vec3(.62,.58,.86).mul(U.lift)));return vec4(c,1)})();
-    PPG=new(THREE.RenderPipeline||THREE.PostProcessing)(R);PPG.outputColorTransform=false;PPG.outputNode=T.fxaa(graded);R.toneMapping=THREE.NoToneMapping;console.log('WebGPU post-processing on')}
+    let out;if(UPS<1&&T.fsr1&&T.rtt){/* low-res scene, grade and FXAA, then FSR 1 up to full size */sp.setResolutionScale(UPS);const lo={type:THREE.HalfFloatType,resolutionScale:UPS};out=T.fsr1(T.rtt(T.fxaa(T.rtt(graded,null,null,lo)),null,null,lo),.25)}else out=T.fxaa(graded);
+    PPG=new(THREE.RenderPipeline||THREE.PostProcessing)(R);PPG.outputColorTransform=false;PPG.outputNode=out;R.toneMapping=THREE.NoToneMapping;console.log('WebGPU post-processing on'+(UPS<1?', FSR 1 upscaling from '+Math.round(UPS*100)+'%':''))}
   catch(e){PPGBAD=1;PPG=null;R.toneMapping=THREE.ACESFilmicToneMapping;console.warn('WebGPU post-processing off:',e)}}
 function ppGPUFrame(){const U=PPGU;U.bk.value=PP.bloomK*(.55+NIGHT*.9);U.aok.value=PP.aoK*(P&&P.inside?.8:1);U.sat.value=PP.sat;U.nt.value=NIGHT;U.exps.value=(R.toneMappingExposure||1.18)*.9;
   let cu=0;try{if(mode!=='cine'&&mode!=='title'&&mode!=='loading'&&P&&P.x!=null){const fd=Math.hypot(cam.position.x-P.x,cam.position.y-(P.y+(P.jy||0)+1.55),cam.position.z-P.z);cu=Math.min(1,Math.max(0,(9-fd)/5.5))}}catch(e){}
@@ -161,3 +168,32 @@ function gpuDrift(n,sd,u){const{Fn,vec2,vec3,vec4,float,sin,cos,mod,smoothstep,l
   const a=Fn(()=>{const v=smoothstep(.55,1,length(xz).div(28)).oneMinus().toVar();const b=sin(uT.mul(S.w.mul(1.5).add(1.2)).add(S.w.mul(60))).mul(.5).add(.5);v.mulAssign(uBl.greaterThan(.5).select(smoothstep(.2,.95,b),float(1)));
     return smoothstep(.5,.05,length(uv().sub(.5))).mul(v).mul(uA)})();m.colorNode=vec4(uCol.mul(a),a);
   const sp=new THREE.Sprite(m);sp.count=n;sp.frustumCulled=false;sp.renderOrder=3;sp.visible=false;return sp}
+/* V541 instanced crowds (party / block crowds via c1CrowdUpd, the stadium fans via c4FanUpd) animate on the graphics card on WebGPU.
+   Each instance's spot, facing, phase, speed, bounce, size and standing flag sit in three per-mesh instance buffers that are only rewritten
+   when they change (a fan stands up, the band marches, hype changes the bounce); the bob, sway, lean and seat/stand swap are worked out
+   in the vertex shader from one time uniform per crowd, so no instance matrices are rebuilt and re-uploaded every frame.
+   The (static) instance matrix still holds spot + facing + size so the lighting normals stay right. */
+function gpuCrowdMesh(C,m,kind,pose){const T=TSL,{Fn,vec3,float,sin,cos,abs,mix,positionGeometry,instancedBufferAttribute}=T,n=m.count;
+  const A=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4),B=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4),Uu=new THREE.InstancedBufferAttribute(new Float32Array(n),1);
+  A.setUsage(THREE.DynamicDrawUsage);B.setUsage(THREE.DynamicDrawUsage);Uu.setUsage(THREE.DynamicDrawUsage);m.userData.gA=A;m.userData.gB=B;m.userData.gU=Uu;
+  const uT=C.gT,iA=instancedBufferAttribute(A),iB=instancedBufferAttribute(B),up=instancedBufferAttribute(Uu),c4=kind==='c4';
+  m.material=m.material.clone();/* the looks / mt() materials are shared caches */const ok=m.material.customProgramCacheKey,tag='|gcr'+m.id;/* one shader state per mesh: its instance buffers are baked into the built node state */m.material.customProgramCacheKey=function(){return ok.call(this)+tag};
+  m.material.positionNode=Fn(()=>{const ph=iB.x,sp=iB.y,amp=iB.z;let g=positionGeometry.mul(iB.w);if(pose==='seat')g=g.mul(up.oneMinus());else if(pose==='stand')g=g.mul(up);
+    const b=abs(sin(uT.mul(sp).add(ph))).mul(amp).mul(c4?mix(float(.35),float(1),up):float(1));
+    const yaw=iA.w.add(sin(uT.mul(c4?.9:1.1).add(ph)).mul(c4?mix(float(.12),float(.25),up):float(.3)));
+    let x=g.x,y=g.y;if(!c4){const r=sin(uT.mul(sp).mul(.5).add(ph)).mul(.04),cr=cos(r),sr=sin(r);x=g.x.mul(cr).sub(g.y.mul(sr));y=g.x.mul(sr).add(g.y.mul(cr))}
+    const cy=cos(yaw),sy=sin(yaw);
+    return vec3(iA.x.add(x.mul(cy)).add(g.z.mul(sy)),iA.y.add(y).add(b).add(c4?up.mul(.9):float(0)),iA.z.sub(x.mul(sy)).add(g.z.mul(cy)))})();
+  m.material.needsUpdate=true}
+const _gcm=new THREE.Matrix4(),_gcq=new THREE.Quaternion(),_gcv=new THREE.Vector3(),_gcs=new THREE.Vector3(),_gcy=new THREE.Vector3(0,1,0);
+function gpuCrowdSync(C,t,kind){if(!C.gT)C.gT=TSL.uniform(0);C.gT.value=t;
+  if(C.gmN!==C.meshes.length){/* new meshes (the band's instruments are added after the crowd is made) */const pose=new Map();for(const d of C.data){for(const[m]of d.ms)pose.set(m,kind==='c4'?'seat':'c1');if(d.mt)for(const[m]of d.mt)pose.set(m,'stand')}
+    C.gset=C.gset||new Set();for(const[m,p]of pose)if(!C.gset.has(m)){gpuCrowdMesh(C,m,kind,p);C.gset.add(m)}C.gmN=C.meshes.length;C.gc=new Float32Array(C.N*9).fill(NaN)}
+  const gc=C.gc,hy=kind==='c4'?((C4.stand&&C4.stand.hype)||0):0,dirty=C.gdirty||(C.gdirty=new Set());
+  for(let i=0;i<C.N;i++){const d=C.data[i],o=i*9,up=kind==='c4'&&(d.x0!=null||(hy>.45&&d.up0))?1:0,y=d.y||0;
+    if(gc[o]===Math.fround(d.x)&&gc[o+1]===Math.fround(y)&&gc[o+2]===Math.fround(d.z)&&gc[o+3]===Math.fround(d.a)&&gc[o+4]===Math.fround(d.ph)&&gc[o+5]===Math.fround(d.sp)&&gc[o+6]===Math.fround(d.amp)&&gc[o+7]===Math.fround(d.s)&&gc[o+8]===up)continue;
+    gc[o]=d.x;gc[o+1]=y;gc[o+2]=d.z;gc[o+3]=d.a;gc[o+4]=d.ph;gc[o+5]=d.sp;gc[o+6]=d.amp;gc[o+7]=d.s;gc[o+8]=up;
+    _gcq.setFromAxisAngle(_gcy,d.a);_gcv.set(d.x,y,d.z);_gcs.set(d.s,d.s,d.s);_gcm.compose(_gcv,_gcq,_gcs);
+    const put=L=>{if(L)for(const[m,k]of L){const u=m.userData;if(!u.gA)continue;u.gA.array.set([d.x,y,d.z,d.a],k*4);u.gB.array.set([d.ph,d.sp,d.amp,d.s],k*4);u.gU.array[k]=up;m.setMatrixAt(k,_gcm);dirty.add(m)}};put(d.ms);put(d.mt)}
+  for(const m of dirty){const u=m.userData;u.gA.needsUpdate=u.gB.needsUpdate=u.gU.needsUpdate=true;m.instanceMatrix.needsUpdate=true}dirty.clear()}
+function gpuCrowdOff(C,e){C.noGpu=1;console.warn('GPU crowd off:',e);for(const m of C.meshes)if(m.material&&m.material.positionNode){m.material.positionNode=null;m.material.needsUpdate=true}}

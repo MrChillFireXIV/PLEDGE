@@ -190,7 +190,7 @@ function c4FanCrowd(spots,pal){const N=spots.length,G=c4FanGeo(),g=new THREE.Gro
     for(let i=0;i<N;i++){m.setColorAt(i,col.setHex(cols[i][k]));(pose==='seat'?data[i].ms:data[i].mt).push([m,i])}m.instanceColor.needsUpdate=true;g.add(m);meshes.push(m)}
   const C={g,meshes,N,data,fan:1,hype:0};c4FanUpd(C,0);return C}
 const _c4z=new THREE.Matrix4().makeScale(0,0,0);
-function c4FanUpd(C,t){const hy=(C4.stand&&C4.stand.hype)||0;for(let i=0;i<C.N;i++){const d=C.data[i],up=d.x0!=null||(hy>.45&&d.up0),b=Math.abs(Math.sin(t*d.sp+d.ph))*d.amp*(up?1:.35);
+function c4FanUpd(C,t){if(GPU&&!C.noGpu){try{gpuCrowdSync(C,t,'c4');return}catch(e){gpuCrowdOff(C,e)}}const hy=(C4.stand&&C4.stand.hype)||0;for(let i=0;i<C.N;i++){const d=C.data[i],up=d.x0!=null||(hy>.45&&d.up0),b=Math.abs(Math.sin(t*d.sp+d.ph))*d.amp*(up?1:.35);
     _c1e.set(0,d.a+Math.sin(t*.9+d.ph)*(up?.25:.12),0);_c1q.setFromEuler(_c1e);_c1v.set(d.x,(d.y||0)+b+(up?.9:0),d.z);_c1s.set(d.s,d.s,d.s);_c1m.compose(_c1v,_c1q,_c1s);
     for(const[m,k]of d.ms)m.setMatrixAt(k,up?_c4z:_c1m);for(const[m,k]of d.mt)m.setMatrixAt(k,up?_c1m:_c4z)}for(const m of C.meshes)m.instanceMatrix.needsUpdate=true}
 function c4Stands(){if(C4.stand)return C4.stand;const mk=(s,pal)=>{const C=c4FanCrowd(c4Seats(s),pal);C.data.forEach(d=>{d.amp0=d.amp;d.sp0=d.sp});sc.add(C.g);C.g.visible=false;return C};
