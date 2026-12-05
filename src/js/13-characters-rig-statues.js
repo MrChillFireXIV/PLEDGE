@@ -11,7 +11,7 @@ function palFor(o){const V=(c,r,ds,dl)=>{const q=c&&c.isColor?c:chrGrade(c,ds,dl
   if(o.stone||o.metal){const base=o.stone?[0x7a7c80,0x6e7075,0x72747a]:[0xb08a50,0xa47e46,0xb89458];for(let i=0;i<24;i++){const q=new THREE.Color(base[i%3]);P[i]=new THREE.Vector4(q.r,q.g,q.b,o.stone?.95:.32)}
     const dk=new THREE.Color(base[1]).multiplyScalar(.72);P[PS.dark]=new THREE.Vector4(dk.r,dk.g,dk.b,P[0].w);P[25].set(0,0,0,0);P[27].w=1}
   return P}
-function chrMat(pal,o){const m=new THREE.MeshStandardMaterial({vertexColors:true,skinning:true,roughness:.8,metalness:o.metal?.65:0,envMapIntensity:.5}),F=faceTex();m.userData.pal=pal;m.userData.dust={value:0};
+function chrMat(pal,o){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:o.metal?.65:0,envMapIntensity:.5}),F=faceTex();m.userData.pal=pal;m.userData.dust={value:0};
   m.onBeforeCompile=sh=>{sh.uniforms.uPal={value:pal};sh.uniforms.uRim=CHR_RIM;sh.uniforms.uRimS=CHR_RIMS;sh.uniforms.uRimC=CHR_RIMC;sh.uniforms.uBnc=CHR_BNC;sh.uniforms.uSky=CHR_SKY;sh.uniforms.uFT1={value:F[0]};sh.uniforms.uFT2={value:F[1]};sh.uniforms.uDust=m.userData.dust;
     sh.vertexShader='attribute float pid;attribute vec3 hd;uniform vec4 uPal['+NPAL+'];varying float vRough;varying float vPid;varying vec3 vHd;varying vec3 vRest;varying float vShade;\n'+sh.vertexShader.replace('#include <color_vertex>','#include <color_vertex>\n{vec4 pc=uPal[int(pid+.5)];vShade=vColor.r;vColor.rgb*=pc.rgb;vRough=pc.a;vPid=pid;vHd=hd;vRest=position;}');
     sh.fragmentShader=CHR_FRAG_HEAD+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+CHR_FRAG_COL)

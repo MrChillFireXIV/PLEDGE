@@ -8,7 +8,7 @@ const PP={on:GFX==='enhanced',w:0,h:0,ready:false,bloomK:.5,aoK:.85,sat:1.3,
 const OUTL={on:false,res:{value:new THREE.Vector2(1920,1080)},w:{value:1.7},mats:{}};
 // thin dark coloured outline for characters: an inverted hull pushed out by a constant number of screen pixels
 function outlineMat(hex){const k=hex|0;if(OUTL.mats[k])return OUTL.mats[k];
-  const m=new THREE.MeshBasicMaterial({color:k,skinning:true,side:THREE.BackSide,fog:false});
+  const m=new THREE.MeshBasicMaterial({color:k,side:THREE.BackSide,fog:false});
   m.onBeforeCompile=sh=>{sh.uniforms.uOR=OUTL.res;sh.uniforms.uOW=OUTL.w;
     sh.vertexShader='uniform vec2 uOR;uniform float uOW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#if !defined(USE_ENVMAP)&&!defined(USE_SKINNING)\n#include <beginnormal_vertex>\n#include <skinnormal_vertex>\n#endif\n#include <begin_vertex>').replace('#include <project_vertex>','#include <project_vertex>\n{vec3 vn=normalize(normalMatrix*objectNormal);vec2 dd=(projectionMatrix*vec4(vn,0.)).xy*uOR;float dl=length(dd);dd=dl>1e-4?dd/dl:vec2(0.);float wd=uOW*clamp(1.45-gl_Position.w*.017,.85,1.25);gl_Position.xy+=dd*(wd*2./uOR)*gl_Position.w;}')};
   m.customProgramCacheKey=()=>'outl68';return OUTL.mats[k]=m}
