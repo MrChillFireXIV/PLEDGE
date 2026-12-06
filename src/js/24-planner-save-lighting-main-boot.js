@@ -245,13 +245,29 @@ function prewarmSteps(){const q=[()=>{gfxReady();for(const id in INT)INT[id].g.v
   return q}
 function prewarm(){PREWQ=prewarmSteps();prewarmFlush()}
 function prewarmFlush(){const q=PREWQ;PREWQ=[];for(const f of q)try{f()}catch(e){console.warn(e)}}
-function prewarmLater(){setTimeout(()=>{try{bodyWarm()}catch(e){}},2500);PREWQ=prewarmSteps();const t0=performance.now(),step=()=>{const f=PREWQ.shift();if(!f){BOOTT.prewarmDone=Math.round(performance.now()-t0);return}try{f()}catch(e){console.warn(e)}setTimeout(step,40)};setTimeout(step,300)}
+/* V542 WebGPU builds each shader the first time it's drawn (the 1 FPS hitches at start-up and the first time you walk somewhere new). On WebGPU
+   the loading screen stays up while every shader is built ahead of time: every part of the scene (interiors, all the people, the truck, a name tag,
+   the stadium crowd, the Chapter 5 fire pool) is made visible for a moment and compiled for the post-processing pass, a slice at a time. */
+async function gpuPrewarm(prog){const t0=performance.now();for(let i=0;i<400&&!GPUOK;i++)await new Promise(r=>setTimeout(r,25));if(!GPUOK||!GPU)return;
+  try{gfxReady()}catch(e){console.warn(e)}try{ppGPUInit()}catch(e){}try{renderFrame()}catch(e){}
+  const restore=[],show=o=>{if(o&&!o.visible){restore.push(o);o.visible=true}};let d=null,n0=null;
+  try{d=mkDad();sc.add(d)}catch(e){}show(TRUCK);try{const S_=c4Stands();show(S_.home.g);show(S_.away.g)}catch(e){}try{c5Pool()}catch(e){}
+  for(const id in INT)show(INT[id].g);/* a few built people of each kind is enough: they share a handful of shaders */{let k=0;for(const n of NP)if(!n.g.userData.lazy&&k++<80)show(n.g)}try{n0=NP.find(n=>!n.tag&&!n.g.userData.lazy);if(n0)mkTag(n0)}catch(e){}
+  GPUWARM=1;const fc=[];sc.traverse(o=>{if(o.frustumCulled){fc.push(o);o.frustumCulled=false}});
+  const rt=PPGPASS?PPGPASS.renderTarget:null,kids=sc.children.slice(),proms=[];let i=0;
+  while(i<kids.length){const ts=performance.now(),prev=R.getRenderTarget();try{if(rt)R.setRenderTarget(rt);while(i<kids.length&&performance.now()-ts<40){const k=kids[i++];if(k.visible)try{proms.push(R.compileAsync(k,cam,sc).catch(e=>{}))}catch(e){}}}finally{R.setRenderTarget(prev)}
+    if(prog)prog(i/kids.length*.8);await new Promise(r=>setTimeout(r,0))}
+  for(const o of restore)o.visible=false;for(const o of fc)o.frustumCulled=true;GPUWARM=0;if(d)sc.remove(d);if(n0)try{tagDrop(n0)}catch(e){}
+  let left=proms.length;for(const p of proms)p.then(()=>{left--;if(prog)prog(.8+.2*(1-left/Math.max(1,proms.length)))});
+  await Promise.all(proms);/* compileAsync puts back the render target it was called with (the post pass) once it finishes: back to the screen */R.setRenderTarget(null);BOOTT.gpuWarm=Math.round(performance.now()-t0);console.log('WebGPU shaders built ahead in',BOOTT.gpuWarm,'ms ('+kids.length+' parts)')}
+function prewarmLater(){setTimeout(()=>{try{bodyWarm()}catch(e){}},2500);PREWQ=GPU?(/[?&]nowarm/.test(location.search)?[()=>gfxReady()]:[]):prewarmSteps();const t0=performance.now(),step=()=>{const f=PREWQ.shift();if(!f){BOOTT.prewarmDone=Math.round(performance.now()-t0);return}try{f()}catch(e){console.warn(e)}setTimeout(step,40)};setTimeout(step,300)}
 function begin(fresh){prewarmFlush();SAVEBLOCK=0;audioInit();window.__played=1;try{const pn=document.querySelector('#title .pennant');TC.pr=fresh&&pn&&!$('title').hidden?pn.getBoundingClientRect():null}catch(e){}$('title').hidden=true;if(matchMedia('(pointer:coarse)').matches)$('touch').hidden=false;$('hud').hidden=false;mode='play';
   if(fresh){S=S0();setHat(0);try{localStorage.removeItem(SAVEK)}catch(e){}P.x=77.9;P.z=76.9;P.face=PI/2;yaw=-PI/2;refreshNamed();renderInv();/* V519/V520 a new save makes Danny in the character creator: it opens inside the intro, once the camera has flown through the pennant (c1IntroCine → lookIntro) */S.lookNew=TEST==null&&!window.__nolook?1:0;startMission(M[0])}
   else{if(!loadGame()){begin(true);return}yaw=-PI/2;toast(`Welcome back. ${DAYN[(S.day-1)%7]}, ${fmtT(S.gt)}.`)}}
 async function boot(){BOOTT.scriptStart=Math.round(performance.now());if(TEST==null)try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))])}catch(e){}BOOTT.afterFonts=Math.round(performance.now());
   bootT('world',buildWorld);bootT('optimize',optimizeScene);mkMarkers();mkPlayer();bootT('spawn',spawnAll);prWorldInit();carsInit();TRUCK=mkTruck();try{lootBuild()}catch(e){console.warn('loot',e)}bootT('prewarm',()=>{if(TEST!=null)testPrewarm();else if(/[?&]eagerbodies/.test(location.search))prewarm();else prewarmLater()});refreshNamed();renderInv();setupTouch();
   BOOTT.ready=Math.round(performance.now());$('loading').hidden=true;$('title').hidden=false;$('touch').hidden=true;mode='title';
+  if(GPU&&TEST==null&&!/[?&]nowarm/.test(location.search)){const L=$('loading'),T_=$('title');L.hidden=false;T_.hidden=true;L.textContent='PREPARING GRAPHICS…';gpuPrewarm(f=>{L.textContent='PREPARING GRAPHICS… '+Math.round(f*100)+'%'}).catch(e=>console.warn('gpu prewarm',e)).finally(()=>{GPUWARM=0;try{R.setRenderTarget(null)}catch(e){}L.hidden=true;if(mode==='title')T_.hidden=false;L.textContent='LOADING CAMPUS…'})}
   $('chapback').onclick=chapSelClose;slotsBoot();$('bhow').onclick=()=>ctrlShow();
   if(MOB&&GFX==='enhanced')adpSet(1);
   if(TEST!=null)testBoot();

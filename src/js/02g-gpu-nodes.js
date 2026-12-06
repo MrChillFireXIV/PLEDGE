@@ -88,7 +88,7 @@ function gpuGround(m,det,GT_,PT_){const{Fn,uv,texture,vec2,vec3,vec4,float,mix,s
     const ex=normalize(cameraViewMatrix.mul(vec4(1,0,0,0)).xyz),ez=normalize(cameraViewMatrix.mul(vec4(0,0,1,0)).xyz);return normalize(normalView.add(ex.mul(gg.x)).add(ez.mul(gg.y)))})()}
 
 // ---- facades: fine grain multiplied over the wall texture at arm's length
-function gpuFacadeDetail(m,FD){const{uv,texture,vec3,vec4,mix,materialColor}=TSL;const t=texture(m.map).mul(materialColor);m.colorNode=vec4(t.xyz.mul(mix(vec3(1),texture(FD,uv().mul(14)).xyz.mul(2),.3)),t.w)}
+function gpuFacadeDetail(m,FD){gpuUniq(m);/* V542 its node reads this material's own map, so it can't share a shader state with the other 'fdet' facades */const{uv,texture,vec3,vec4,mix,materialColor}=TSL;const t=texture(m.map).mul(materialColor);m.colorNode=vec4(t.xyz.mul(mix(vec3(1),texture(FD,uv().mul(14)).xyz.mul(2),.3)),t.w)}
 
 // ---- trees: tri-planar leaf texture and a top-lit/bottom-shaded tint over the vertex colours
 function gpuTree(m,lt){const{Fn,texture,attribute,positionGeometry,normalGeometry,vec3,vec4,mix,smoothstep,pow,abs,normalize,materialColor}=TSL;
@@ -122,12 +122,12 @@ function gpuNexusDome(u){const{Fn,vec3,vec4,sin,pow,max,mix,smoothstep,clamp,nor
 // ---- post-processing on WebGPU: the same look as the WebGL chain (ppInit/renderPost) built from three's nodes: ambient occlusion (GTAO from
 //      depth), bloom, the game's own grade (AO tint, bloom, ACES with its exposure, saturation/vibrance, contrast, night tint,
 //      vignette, lift) and FXAA. The grade's numbers are uniforms fed each frame from the same PP settings the WebGL chain reads.
-let PPG=null,PPGU=null,PPGBAD=0;
+let PPG=null,PPGU=null,PPGBAD=0,PPGPASS=null,GPUWARM=0;
 /* V541 upscaling (WebGPU only): the scene renders at UPS of full size and FSR 1 (EASU upscale + RCAS sharpen) brings it back to full size. 1 = off. */
 let UPS=(()=>{try{const v=parseFloat(localStorage.getItem('pledge.upscale'));return v>=.5&&v<1?v:1}catch(e){return 1}})();
 function upsSet(v){v=+v>=.5&&+v<1?+v:1;UPS=v;try{localStorage.setItem('pledge.upscale',String(v))}catch(e){}if(PPG){try{PPG.dispose&&PPG.dispose()}catch(e){}PPG=null;PPGBAD=0}}
 function ppGPUInit(){if(PPG||PPGBAD||!GPU||!GPUOK||!PP.on)return;try{const T=TSL,{pass,mrt,output,normalView,directionToColor,colorToDirection,uniform,Fn,vec2,vec3,vec4,float,mix,clamp,dot,max,min,pow,uv,screenUV,select}=T;
-    const sp=pass(sc,cam);const col=sp.getTextureNode('output'),dep=sp.getTextureNode('depth');
+    const sp=PPGPASS=pass(sc,cam);const col=sp.getTextureNode('output'),dep=sp.getTextureNode('depth');
     const U=PPGU={bk:uniform(.5),aok:uniform(.6),sat:uniform(1.16),vig:uniform(.46),nt:uniform(0),vib:uniform(.22),con:uniform(.42),lift:uniform(.05),exps:uniform(1.18)};
     const aoN=T.ao(dep,null,cam);/* normals rebuilt from depth (no second render target for every material) */aoN.resolutionScale=.5;try{aoN.radius.value=1.1;aoN.thickness.value=1}catch(e){}
     const blm=T.bloom(col,1,.45,uniform(1).onRenderUpdate(()=>1.05-NIGHT*.25));
@@ -163,7 +163,7 @@ function gpuWind(m){const{Fn,vec3,sin,cos,clamp,smoothstep,length,max,step,abs,d
 function gpuDrift(n,sd,u){const{Fn,vec2,vec3,vec4,float,sin,cos,mod,smoothstep,length,uv,instancedBufferAttribute}=TSL;const S=instancedBufferAttribute(new THREE.InstancedBufferAttribute(sd,4));
   const uT=gpuU(u.uT),uA=gpuU(u.uA),uDr=gpuU(u.uDr),uBl=gpuU(u.uBl),uSz=gpuU(u.uSz),uC=TSL.uniform(u.uC.value),uCol=TSL.uniform(u.uCol.value);
   const box=56,xz=Fn(()=>{const q=S.xz.mul(box).add(vec2(sin(uT.mul(.31).add(S.w.mul(40))),cos(uT.mul(.27).add(S.w.mul(23)))).mul(1.4)).add(vec2(.16,.08).mul(uT).mul(uDr));return mod(q.sub(uC.xz).add(box*.5),box).sub(box*.5)})();
-  const m=new THREE.SpriteNodeMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+  const m=gpuUniq(new THREE.SpriteNodeMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
   m.positionNode=vec3(uC.x.add(xz.x),uC.y.sub(.6).add(S.y.mul(3.6)).add(sin(uT.mul(.8).add(S.w.mul(17))).mul(.3)),uC.z.add(xz.y));m.scaleNode=uSz;
   const a=Fn(()=>{const v=smoothstep(.55,1,length(xz).div(28)).oneMinus().toVar();const b=sin(uT.mul(S.w.mul(1.5).add(1.2)).add(S.w.mul(60))).mul(.5).add(.5);v.mulAssign(uBl.greaterThan(.5).select(smoothstep(.2,.95,b),float(1)));
     return smoothstep(.5,.05,length(uv().sub(.5))).mul(v).mul(uA)})();m.colorNode=vec4(uCol.mul(a),a);
@@ -197,3 +197,38 @@ function gpuCrowdSync(C,t,kind){if(!C.gT)C.gT=TSL.uniform(0);C.gT.value=t;
     const put=L=>{if(L)for(const[m,k]of L){const u=m.userData;if(!u.gA)continue;u.gA.array.set([d.x,y,d.z,d.a],k*4);u.gB.array.set([d.ph,d.sp,d.amp,d.s],k*4);u.gU.array[k]=up;m.setMatrixAt(k,_gcm);dirty.add(m)}};put(d.ms);put(d.mt)}
   for(const m of dirty){const u=m.userData;u.gA.needsUpdate=u.gB.needsUpdate=u.gU.needsUpdate=true;m.instanceMatrix.needsUpdate=true}dirty.clear()}
 function gpuCrowdOff(C,e){C.noGpu=1;console.warn('GPU crowd off:',e);for(const m of C.meshes)if(m.material&&m.material.positionNode){m.material.positionNode=null;m.material.needsUpdate=true}}
+/* V542 WebGPU draws THREE.Points as 1-pixel dots (no point size), so on WebGPU every Points object (Chapter 5 fire / smoke / glow, the stars,
+   the fountain, confetti, fireworks, vigil candles, the framing sparkle) gets a child sprite batch that draws one camera-facing quad per point,
+   sized like the WebGL point would be. The Points itself stays as the data holder (its code keeps writing positions / colours) on a layer the
+   camera never draws. Colour, opacity and size are read from its material every frame, so fades and colour changes still work. */
+const GPTS=new Set();
+/* a node material whose nodes read a particular buffer (instancedBufferAttribute) needs its own shader state: the built state remembers the
+   buffers, and two materials with the same node graph would otherwise share it (and draw from the first one's buffer) */
+let GPUQ=0;function gpuUniq(mt){const k='|gq'+(++GPUQ),ck=mt.customProgramCacheKey;mt.customProgramCacheKey=function(){return ck.call(this)+k};return mt}
+if(GPU){try{const PO=THREE.Points;THREE.Points=class extends PO{constructor(g,m){super(g,m);gpuPtsReg(this)}}}catch(e){console.warn('GPU points',e)}}
+function gpuPtsReg(p){if(!GPU||p.__gpr)return;p.__gpr=1;p.layers.set(31);p.addEventListener('added',()=>GPTS.add(p));p.addEventListener('removed',()=>GPTS.delete(p));if(p.parent)GPTS.add(p)}
+if(GPU&&typeof stars!=='undefined'&&stars)gpuPtsReg(stars);
+function gpuPtsBuild(p){const T=TSL,{float,vec3,vec4,min,max,step,distance,tan,cameraPosition,modelWorldMatrix,instancedBufferAttribute,uniform,texture,uv}=T,m=p.material,g=p.geometry,pa=g.attributes.position,ca=g.attributes.color;
+  if(p.__gs){p.remove(p.__gs);try{p.__gs.material.dispose()}catch(e){}}
+  const c5=!!(m.uniforms&&m.uniforms.scale&&m.uniforms.size),U=m.uniforms||{},map=c5?(U.map&&U.map.value):m.map;
+  const sm=new THREE.SpriteNodeMaterial({transparent:m.transparent!==false,depthWrite:!!m.depthWrite,depthTest:m.depthTest!==false,blending:m.blending,fog:m.fog!==false&&!c5,sizeAttenuation:true});
+  /* the node needs real per-instance buffers: wrap the Points' own arrays (gpuPtsCount re-uploads when the game bumps the originals) */
+  const wr=a=>{const w=new THREE.InstancedBufferAttribute(a.array,a.itemSize);w.setUsage(THREE.DynamicDrawUsage);w._src=a;w._v=a.version;return w},wp=wr(pa),wc=ca?wr(ca):null;p.__gw=[wp,wc];
+  const P=instancedBufferAttribute(wp);sm.positionNode=P;
+  const uO=uniform(1).onRenderUpdate(()=>c5?U.opacity.value:m.opacity),uC=uniform(new THREE.Color(1,1,1)).onRenderUpdate(()=>c5?_gpW:m.color||_gpW);
+  let col=vec3(uC),a=float(uO);if(wc&&(c5||m.vertexColors))col=col.mul(instancedBufferAttribute(wc));
+  if(map){const t=texture(map,uv());col=col.mul(t.rgb);a=a.mul(t.a);sm.alphaTest=.01}
+  sm.colorNode=vec4(col,a);
+  /* WebGL point size in pixels -> world size at the point's distance d (H = drawing-buffer height, th = tan(fov/2)) */
+  const uS=uniform(1).onRenderUpdate(()=>c5?U.size.value*U.scale.value:m.size*R.getPixelRatio()),uK=uniform(1).onRenderUpdate(()=>2*Math.tan((cam.fov||60)*Math.PI/360)/Math.max(1,innerHeight*R.getPixelRatio())),uTh=uniform(.5).onRenderUpdate(()=>Math.tan((cam.fov||60)*Math.PI/360));
+  const d=distance(cameraPosition,modelWorldMatrix.mul(vec4(P,1)).xyz);
+  sm.scaleNode=c5?min(uS,d.mul(90)).mul(uK).mul(step(.3,d)):m.sizeAttenuation!==false?uS.mul(uTh):uS.mul(d).mul(uK);
+  gpuUniq(sm);const s=new THREE.Sprite(sm);s.frustumCulled=false;s.renderOrder=p.renderOrder;s.userData.noMerge=1;s.raycast=()=>{};p.add(s);p.__gs=s;p.__gpa=pa;p.__gm=m;gpuPtsCount(p)}
+const _gpW=new THREE.Color(1,1,1);
+function gpuPtsCount(p){for(const w of p.__gw)if(w){if(w._src.array!==w.array){p.__gpa=null;return}if(w._src.version!==w._v){w._v=w._src.version;w.needsUpdate=true}}const s=p.__gs,pa=p.__gpa,dr=p.geometry.drawRange;s.count=Math.max(0,Math.min(pa.count-(dr.start||0),dr.count===Infinity?pa.count:dr.count));s.renderOrder=p.renderOrder}
+function gpuPtsTick(){for(const p of GPTS){try{const pa=p.geometry&&p.geometry.attributes.position;if(!pa)continue;if(!p.__gs||p.__gpa!==pa||p.__gm!==p.material)gpuPtsBuild(p);else gpuPtsCount(p)}catch(e){console.warn('GPU points',e);GPTS.delete(p)}}}
+/* V542 WebGPU ignores material.envMapIntensity when the light comes from scene.environment (it uses scene.environmentIntensity instead), so
+   every wall got the full sky reflection (blue brick at noon). Scene intensity = the game's usual .55, and materials asking for anything else
+   get the environment map set on them directly, which makes WebGPU honour their own envMapIntensity. */
+function gpuEnvMats(tex){if(!GPU||!tex)return;sc.environmentIntensity=.55;const f=m=>{if(!m||!m.isMeshStandardMaterial||m.isNodeMaterial)return;const ei=m.envMapIntensity;if(m.userData.envAuto||(!m.envMap&&Math.abs(ei-.55)>.01)){if(m.envMap!==tex){m.envMap=tex;m.userData.envAuto=1;m.needsUpdate=true}}};
+  sc.traverse(o=>{const m=o.material;if(Array.isArray(m))m.forEach(f);else f(m)})}
