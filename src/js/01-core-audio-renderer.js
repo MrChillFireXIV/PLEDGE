@@ -87,10 +87,10 @@ function adpSet(lv){if(ADP.taa0==null)ADP.taa0=PP.taa;ADP.lv=lv;const k=[1,.8,.6
   if(lv>=3&&sun.shadow.mapSize.x>1024){sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
   if(lv>=4&&PP.ready){PP.ready=false;try{cam.clearViewOffset()}catch(_){}R.setRenderTarget(null);R.toneMapping=THREE.ACESFilmicToneMapping}
   console.log('perf level',lv)}
-function adpTick(f,rdt){if(!MOB)return;if(mode!=='play'||document.hidden){ADP.acc=ADP.cnt=0;return}if(ADP.skip){ADP.skip=0;ADP.acc=ADP.cnt=0;return}
+function adpTick(f,rdt){const G_=GPU&&!MOB;if(!MOB&&!(G_&&UPSAUTO))return;if((mode!=='play'&&!(G_&&mode==='title'))||document.hidden||(G_&&!document.hasFocus())){ADP.acc=ADP.cnt=0;return}if(ADP.skip){ADP.skip=0;ADP.acc=ADP.cnt=0;return}
   ADP.acc+=f;if(++ADP.cnt<4)return;const a=ADP.acc/ADP.cnt;ADP.acc=ADP.cnt=0;ADP.since++;
-  if(a<45&&ADP.lv<4&&ADP.since>=2){if(ADP.up)ADP.noup=1;ADP.up=0;adpSet(ADP.lv+1);ADP.since=0;ADP.good=0}
-  else if(a>=57){if(++ADP.good>=4&&ADP.lv>0&&ADP.lv<4&&ADP.since>=6&&!ADP.noup){ADP.up=1;adpSet(ADP.lv-1);ADP.since=0;ADP.good=0}}else ADP.good=0}
+  if(a<45&&ADP.lv<4&&ADP.since>=2){if(ADP.up)ADP.noup=1;ADP.up=0;(G_?adpSetGPU:adpSet)(ADP.lv+1);ADP.since=0;ADP.good=0}
+  else if(a>=57){if(++ADP.good>=4&&ADP.lv>0&&(ADP.lv<4||G_)&&ADP.since>=6&&!ADP.noup){ADP.up=1;(G_?adpSetGPU:adpSet)(ADP.lv-1);ADP.since=0;ADP.good=0}}else ADP.good=0}
 function setFpsMin(v){FPSMIN=v;const e=$('fps');e.classList.toggle('min',!!v);e.textContent=v?'📊 Stats':'… FPS';e.title=v?'Click to show performance stats':'Click to hide performance stats';try{localStorage.setItem('pledge.fpsmin',v?'1':'0')}catch(err){}}R.setPixelRatio(QL[0][1]);R.shadowMap.autoUpdate=false;let SHF=0;R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;R.shadowMap.type=GFX==='enhanced'?THREE.PCFShadowMap:THREE.PCFShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.18;R.domElement.id='gl';R.domElement.tabIndex=0;document.body.prepend(R.domElement);
 const SM=o=>{o=Object.assign({},o);delete o.flatShading;if(GFX==='enhanced'){if(o.roughness==null)o.roughness=.88;if(o.metalness==null)o.metalness=0;o.envMapIntensity=.55;return new THREE.MeshStandardMaterial(o)}delete o.roughness;delete o.metalness;return new THREE.MeshLambertMaterial(o)};
 // basketball: pebbled orange leather with black channel seams
