@@ -62,6 +62,39 @@ function gpuChr(m,pal,F){const T=TSL,{Fn,If,uniformArray,attribute,positionGeome
         const n=mix(.5,n0,S3(.985,.88,normalize(r).y));col.assign(mix(col,P.element(1).xyz.mul(n.mul(.62).add(.62)).mul(vShade),cov));cRough.assign(mix(cRough,.55,cov));cSkin.mulAssign(cov.oneMinus())});
       {const pn=vn3(positionGeometry.mul(46)).mul(.55).add(vn3(positionGeometry.mul(160)).mul(.3)).add(vn3(positionGeometry.mul(480)).mul(.15));
         const dd=clamp(uDust.mul(pn.mul(1.15).add(.3)),0,.8).mul(cov.oneMinus()).mul(dkp);col.assign(mix(col,vec3(.93,.93,.9).mul(vShade.mul(.18).add(.82)),dd));cRough.assign(mix(cRough,.92,dd))}});
+    /* V545 the eyeballs (pid 7): iris, pupil, catch-lights and blink drawn from each eyeball's own direction, as in the GLSL (this part was missing, so WebGPU eyes were blank white) */
+    If(cid.equal(7).and(dot(hdA,hdA).greaterThan(.25)),()=>{const d=normalize(hdA),sg=T.sign(positionGeometry.x),c=normalize(vec3(sg.mul(.05).add(PA.z.mul(.34)),PA.w.mul(.22).add(.04),1)),ang=T.acos(clamp(dot(d,c),-1,1));
+      const ri=.6,rp=.26,ic=P.element(8).xyz.mul(S3(ri,.08,ang).mul(S3(-.4,.3,dot(d.sub(c),vec3(0,-1,0)).add(.1))).mul(.9).add(.5)).toVar();ic.assign(mix(ic,ic.mul(.3),S3(ri*.78,ri,ang)));
+      const aw=clamp(T.fwidth(ang).mul(1.25),.014,.09),e=P.element(7).xyz.toVar();e.assign(mix(e,ic,S3(aw.add(ri),aw.negate().add(ri),ang)));e.assign(mix(e,P.element(9).xyz,S3(aw.mul(.9).add(rp),aw.mul(-.9).add(rp),ang)));e.mulAssign(S3(-.05,.65,d.y).mul(-.4).add(1));
+      const hl=S3(.972,.984,dot(d,normalize(vec3(.34,.44,1)))).add(S3(.988,.994,dot(d,normalize(vec3(-.3,-.24,1)))).mul(.65)).mul(PF.w.oneMinus());e.assign(mix(e,vec3(1),hl));cRough.assign(.07);
+      If(PA.x.greaterThan(.5),()=>{e.assign(mix(P.element(0).xyz.mul(S3(-.2,.6,d.y).mul(.15).add(.85)),P.element(9).xyz,S3(.07,.025,abs(d.y.add(.02)))));cRough.assign(.5)});col.assign(e)});
+    /* V545 the rest of the GLSL clothing / hair detail that the first port missed: hair strands, the collar skin cut, plaid, close-up cloth grain, folds, seams and stitches */
+    {const vR=positionGeometry,cDist=T.positionView.length(),cidV=cid.toVar();
+    If(cidV.equal(1),()=>{const r=vR.sub(vec3(0,1.76,-.02)),a=atan(r.x,r.z),n0=vn3(vec3(a.mul(34),r.y.mul(11),length(r.xz).mul(5))).mul(.6).add(vn3(vec3(a.mul(96),r.y.mul(30),1)).mul(.4)),n=mix(.5,n0,S3(.985,.88,normalize(r).y));col.mulAssign(n.mul(.62).add(.62));cRough.assign(n.oneMinus().mul(.3).add(.38))});
+    If(cidV.equal(2).and(PB.z.greaterThan(.5)),()=>{const ax=abs(vR.x),th=select(vR.z.greaterThan(0),1.452,1.5);const m=max(S3(.152,.166,ax).mul(S3(1.355,1.375,vR.y)),S3(.078,.066,ax).mul(S3(th,th.add(.012),vR.y)));col.assign(mix(col,P.element(0).xyz.mul(vShade),m));cSkin.assign(max(cSkin,m.mul(PF.w.oneMinus())));cRough.assign(mix(cRough,.5,m));If(m.greaterThan(.5),()=>{cidV.assign(0)})});
+    If(cidV.equal(2).or(cidV.equal(3)).and(PB.w.greaterThan(.5)),()=>{const a1=vR.x.add(vR.z.mul(.6)),a2=vR.y,s1=step(.6,fract(a1.mul(6.5))),s2=step(.6,fract(a2.mul(6.5))),l1=step(.9,fract(a1.mul(13).add(.27))),l2=step(.9,fract(a2.mul(13).add(.27)));col.mulAssign(float(1).sub(max(s1,s2).mul(.42)).sub(s1.mul(s2).mul(.2)));col.assign(mix(col,vec3(.78,.62,.36).mul(vShade),max(l1,l2).mul(.32).mul(max(s1,s2).oneMinus())))});
+    If(cidV.greaterThanEqual(2).and(cidV.lessThanEqual(4)).and(cDist.lessThan(9)),()=>{const n=vn3(vR.mul(240)).mul(.6).add(vn3(vR.mul(vec3(40,520,40))).mul(.4));col.mulAssign(n.sub(.5).mul(.12).mul(S3(9,3,cDist)).add(1))});
+    If(PF.w.lessThan(.5).and(cidV.equal(2).or(cidV.equal(3)).or(cidV.equal(4)).or(cidV.equal(0).and(dot(hdA,hdA).lessThan(.25)))),()=>{
+      const ax=abs(vR.x),ry=vR.y,rz=vR.z,nr=S3(9,3,cDist),c0=vec3(col).toVar(),cc=vec3(col).toVar();
+      const isS=select(cidV.equal(2).or(cidV.equal(3)),1,0),isT=select(cidV.equal(2),1,0),isL=select(cidV.equal(3),1,0),isP=select(cidV.equal(4),1,0);
+      cc.mulAssign(mix(1,mix(.86,1.07,S3(.95,1.5,ry)),isS).mul(mix(1,mix(.88,1.05,S3(.1,.95,ry)),isP)));
+      const tor=isS.mul(S3(.3,.26,ax)).mul(S3(.9,.95,ry)).mul(S3(1.58,1.54,ry));
+      const wr=T.sin(ry.mul(47).add(vn3(vR.mul(vec3(8,2,8))).mul(6)).add(T.sin(ax.mul(10).add(rz.mul(6))).mul(1.3))),wm=S3(1.19,1.04,ry).mul(S3(.93,.99,ry)).mul(tor);
+      cc.mulAssign(S3(.25,.95,wr).mul(wm).mul(-.12).add(1));cc.mulAssign(S3(-.2,-.95,wr).mul(wm).mul(.045).add(1));
+      const fm=tor.mul(S3(.1,.2,ax)).mul(S3(.27,.22,ax)).mul(S3(1.13,1.25,ry)).mul(S3(1.42,1.33,ry)),fd=abs(fract(ry.mul(6.2).sub(ax.mul(4.4)).add(rz.mul(2)).add(vn3(vR.mul(7)).mul(.6))).sub(.5));
+      cc.mulAssign(S3(.1,.02,fd).mul(fm).mul(-.085).add(1));
+      const side=S3(.14,.03,abs(rz)),ap=S3(.2,.26,ax).mul(S3(.35,.3,ax)).mul(S3(1.2,1.29,ry)).mul(S3(1.42,1.34,ry)).mul(side);cc.mulAssign(ap.mul(-.4).add(1));
+      cc.mulAssign(isT.mul(S3(1.49,1.552,ry)).mul(S3(.26,.1,ax)).mul(-.34).add(1));
+      cc.mulAssign(isT.mul(S3(.014,0,abs(ry.sub(.992)))).mul(-.16).add(1));
+      const q=ry.sub(.5).div(.035);cc.mulAssign(isP.mul(T.exp(q.mul(q).negate())).mul(S3(.01,-.07,rz)).mul(-.2).add(1));
+      cc.mulAssign(isP.mul(S3(.9,.78,ry)).mul(S3(.58,.7,ry)).mul(S3(.1,.02,abs(fract(ry.mul(9).add(ax.mul(5)).add(rz.mul(3))).sub(.5)))).mul(-.07).add(1));
+      const th=c0.mul(1.4).add(vec3(.09,.08,.06)),qs=select(vR.x.greaterThan(0),1,-1);
+      const stT=isT.mul(S3(.0028,.0008,abs(ry.sub(.972)))).mul(step(.5,fract(atan(vR.x,rz).mul(44))));
+      const aa=atan(vR.x.sub(qs.mul(.35)),rz.add(.015));
+      const stS=isL.mul(S3(.0028,.0008,abs(ry.sub(1.296))).add(S3(.0028,.0008,abs(ry.sub(1.418))))).mul(step(.5,fract(aa.mul(36))));
+      const ss=isT.mul(S3(.005,.0016,abs(rz))).mul(S3(.16,.19,ax)).mul(S3(.95,.99,ry)).mul(S3(1.3,1.25,ry)).mul(step(.5,fract(ry.mul(60))));
+      const stP=isP.mul(S3(.0028,.0008,abs(ry.sub(.172)))).mul(step(.5,fract(atan(vR.x.sub(qs.mul(.108)),rz).mul(42))));
+      cc.assign(mix(cc,th,clamp(stT.add(stS).add(ss).add(stP),0,1).mul(nr).mul(.8)));col.assign(cc)})}
     return select(want.equal(0),vec4(col,cRough),vec4(cSkin,PF.w,0,0))});
   const C=core(int(0)),K=core(int(1));
   m.colorNode=C.xyz;m.roughnessNode=C.w;
