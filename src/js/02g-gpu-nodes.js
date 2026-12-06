@@ -130,7 +130,11 @@ function ppGPUInit(){if(PPG||PPGBAD||!GPU||!GPUOK||!PP.on)return;try{const T=TSL
     const sp=PPGPASS=pass(sc,cam);const col=sp.getTextureNode('output'),dep=sp.getTextureNode('depth');
     const U=PPGU={bk:uniform(.5),aok:uniform(.6),sat:uniform(1.16),vig:uniform(.46),nt:uniform(0),vib:uniform(.22),con:uniform(.42),lift:uniform(.05),exps:uniform(1.18)};
     const aoN=T.ao(dep,null,cam);/* normals rebuilt from depth (no second render target for every material) */aoN.resolutionScale=.5;try{aoN.radius.value=1.1;aoN.thickness.value=1}catch(e){}
-    const blm=T.bloom(col,1,.45,uniform(1).onRenderUpdate(()=>1.05-NIGHT*.25));
+    /* V543 the WebGL bright pass: only the part ABOVE the threshold (soft knee) goes into the glow. three's bloom node passes the whole colour of
+       anything over its threshold, so the bright title sky turned into a white haze over the whole picture. */
+    const bTh=uniform(1).onRenderUpdate(()=>1.05-NIGHT*.25);
+    const bright=Fn(()=>{const c=clamp(col.xyz,vec3(0),vec3(64)),l=max(c.x,max(c.y,c.z)),k=clamp(l.sub(bTh).add(.35).div(.7),0,1),kk=k.mul(k).mul(.5),w=max(l.sub(bTh),0).add(kk.mul(.35));return vec4(c.mul(w.div(max(l,.0001))),1)})();
+    const blm=T.bloom(bright,.65,0,0);
     const RRT=v=>v.mul(v.add(.0245786)).sub(.000090537).div(v.mul(v.mul(.983729).add(.4329510)).add(.238081));
     const graded=Fn(()=>{let c=max(col.xyz,vec3(0)).toVar();const ao=aoN.getTextureNode().x;c.mulAssign(mix(vec3(1),vec3(pow(ao,1.18),ao,pow(ao,.82)),U.aok));c.addAssign(blm.xyz.mul(U.bk));
       /* ACES fit (same matrices as the WebGL grade) */c.assign(c.mul(U.exps.div(.6)));
