@@ -124,19 +124,23 @@ function gpuNexusDome(u){const{Fn,vec3,vec4,sin,pow,max,mix,smoothstep,clamp,nor
 //      vignette, lift) and FXAA. The grade's numbers are uniforms fed each frame from the same PP settings the WebGL chain reads.
 let PPG=null,PPGU=null,PPGBAD=0,PPGPASS=null,GPUWARM=0;
 /* V541 upscaling (WebGPU only): the scene renders at UPS of full size and FSR 1 (EASU upscale + RCAS sharpen) brings it back to full size. 1 = off. */
-let UPS=(()=>{try{const v=parseFloat(localStorage.getItem('pledge.upscale'));return v>=.5&&v<1?v:1}catch(e){return 1}})();
-function upsSet(v){v=+v>=.5&&+v<1?+v:1;UPS=v;try{localStorage.setItem('pledge.upscale',String(v))}catch(e){}if(PPG){try{PPG.dispose&&PPG.dispose()}catch(e){}PPG=null;PPGBAD=0}}
+/* V544 'auto' (the default) lets the frame-rate watcher (adpTick) pick the scale; a number is the player's fixed choice */
+let UPSAUTO=1,PPNOAO=0;let UPS=(()=>{try{const r=localStorage.getItem('pledge.upscale');if(r==null||r==='auto'||r==='1')return 1;/* '1' was the old Off default: now Auto */UPSAUTO=0;if(r==='off')return 1;const v=parseFloat(r);return v>=.5&&v<1?v:1}catch(e){return 1}})();
+function ppGPURebuild(){if(PPG){try{PPG.dispose&&PPG.dispose()}catch(e){}PPG=null;PPGBAD=0}}
+function upsSet(v){if(v==='auto'){UPSAUTO=1;try{localStorage.setItem('pledge.upscale','auto')}catch(e){}return}UPSAUTO=0;v=+v>=.5&&+v<1?+v:1;UPS=v;PPNOAO=0;ADP.lv=0;ADP.shf=3;try{localStorage.setItem('pledge.upscale',v<1?String(v):'off')}catch(e){}ppGPURebuild()}
+/* the automatic steps on WebGPU: full size, then FSR 1 from 77 / 67 / 50 %, then also no ambient occlusion and slower shadow refresh */
+function adpSetGPU(lv){ADP.lv=lv;const s=[1,.77,.67,.5,.5][lv],na=lv>=4?1:0;ADP.shf=lv>=3?6:3;if(s!==UPS||na!==PPNOAO){UPS=s;PPNOAO=na;ppGPURebuild()}console.log('perf level',lv,'scale',s,na?'no AO':'')}
 function ppGPUInit(){if(PPG||PPGBAD||!GPU||!GPUOK||!PP.on)return;try{const T=TSL,{pass,mrt,output,normalView,directionToColor,colorToDirection,uniform,Fn,vec2,vec3,vec4,float,mix,clamp,dot,max,min,pow,uv,screenUV,select}=T;
     const sp=PPGPASS=pass(sc,cam);const col=sp.getTextureNode('output'),dep=sp.getTextureNode('depth');
     const U=PPGU={bk:uniform(.5),aok:uniform(.6),sat:uniform(1.16),vig:uniform(.46),nt:uniform(0),vib:uniform(.22),con:uniform(.42),lift:uniform(.05),exps:uniform(1.18)};
-    const aoN=T.ao(dep,null,cam);/* normals rebuilt from depth (no second render target for every material) */aoN.resolutionScale=.5;try{aoN.radius.value=1.1;aoN.thickness.value=1}catch(e){}
+    const aoN=PPNOAO?null:T.ao(dep,null,cam);if(aoN){/* normals rebuilt from depth (no second render target for every material) */aoN.resolutionScale=.5;try{aoN.radius.value=1.1;aoN.thickness.value=1}catch(e){}}
     /* V543 the WebGL bright pass: only the part ABOVE the threshold (soft knee) goes into the glow. three's bloom node passes the whole colour of
        anything over its threshold, so the bright title sky turned into a white haze over the whole picture. */
     const bTh=uniform(1).onRenderUpdate(()=>1.05-NIGHT*.25);
     const bright=Fn(()=>{const c=clamp(col.xyz,vec3(0),vec3(64)),l=max(c.x,max(c.y,c.z)),k=clamp(l.sub(bTh).add(.35).div(.7),0,1),kk=k.mul(k).mul(.5),w=max(l.sub(bTh),0).add(kk.mul(.35));return vec4(c.mul(w.div(max(l,.0001))),1)})();
     const blm=T.bloom(bright,.65,0,0);
     const RRT=v=>v.mul(v.add(.0245786)).sub(.000090537).div(v.mul(v.mul(.983729).add(.4329510)).add(.238081));
-    const graded=Fn(()=>{let c=max(col.xyz,vec3(0)).toVar();const ao=aoN.getTextureNode().x;c.mulAssign(mix(vec3(1),vec3(pow(ao,1.18),ao,pow(ao,.82)),U.aok));c.addAssign(blm.xyz.mul(U.bk));
+    const graded=Fn(()=>{let c=max(col.xyz,vec3(0)).toVar();const ao=aoN?aoN.getTextureNode().x:float(1);c.mulAssign(mix(vec3(1),vec3(pow(ao,1.18),ao,pow(ao,.82)),U.aok));c.addAssign(blm.xyz.mul(U.bk));
       /* ACES fit (same matrices as the WebGL grade) */c.assign(c.mul(U.exps.div(.6)));
       const i0=vec3(.59719,.35458,.04823),i1=vec3(.07600,.90834,.01566),i2=vec3(.02840,.13383,.83777);c.assign(vec3(dot(i0,c),dot(i1,c),dot(i2,c)));c.assign(RRT(c));
       const o0=vec3(1.60475,-.53108,-.07367),o1=vec3(-.10208,1.10813,-.00605),o2=vec3(-.00327,-.07276,1.07602);c.assign(clamp(vec3(dot(o0,c),dot(o1,c),dot(o2,c)),0,1));
