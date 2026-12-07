@@ -56,6 +56,9 @@ names = [l.strip() for l in rd(S('order.txt')).split('\n') if l.strip()]
 FAST = '--fast' in sys.argv
 rdp = lambda n: ('/* music left out of the --fast test build */\n' if FAST and (n.endswith('music.js') or n.endswith('data/crowd.js')) else rd(S(n)))
 js = '\n'.join(rdp(n)[:-1] for n in names)       # parts are joined by "\n"
+import re as _re
+_hv = _re.findall(r'^- (V\d+)', rd(os.path.join(ROOT, 'docs', 'HISTORY.md')), _re.M)
+js = "const PLEDGEV='" + (_hv[-1] if _hv else '?') + "';\n" + js   # V549 build version for the performance log
 
 # V442 (console branch): keep the page pure ASCII. A few thousand Greek letters, dots and dashes made the browser keep the whole 5 MB page and
 # its script as 2-byte text (twice the memory, several copies). Same characters, written as escapes: \uXXXX in the script, \XXXXXX in CSS,
