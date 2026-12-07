@@ -241,23 +241,44 @@ function c4GamesSet(on){return c4Group('games',on,g=>{const y=c4FY()+.03,cone=mt
 // ---- relay: a real race (Danny runs it himself, hold Shift to sprint); the anchor leg is a cutscene
 // cfg: {opp:[pup...], lanes:[v of each opp], sp:[speeds], anchor:{mate, opps}, win, label}
 function c4RelayStart(cfg){const R=C4.relay={cfg,state:'wait',t:0};c4RelayReset();return R}
-function c4RelayReset(){const R=C4.relay;if(!R)return;R.state='wait';R.t=0;R.first=null;const c=R.cfg;c.opp.forEach((n,i)=>{const[x,z]=c4F(C4RU0,c.lanes[i]);n.x=x;n.z=z;c4To(n,x,z,c.sp[i]);c4Face(n,c4A(1,0));n.pup.st=''})}
+function c4RelayReset(){const R=C4.relay;if(!R)return;R.state='wait';R.t=0;R.first=null;R.arr=[];R.ancFin=null;const c=R.cfg;c.opp.forEach((n,i)=>{n.rl=null;if(n.pup)n.pup.lie=0;const[x,z]=c4F(C4RU0,c.lanes[i]);n.x=x;n.z=z;c4To(n,x,z,c.sp[i]);c4Face(n,c4A(1,0));n.pup.st=''});
+  /* V554 the anchors (and Madison) go back to the handoff line on a re-run */if(c.anchor){const a=c.anchor;a.opps.forEach((n,i)=>{n.rl=null;if(n.pup)n.pup.lie=0;const[x,z]=c4F(C4RU1+.8,c.lanes[i]);n.x=x;n.z=z;c4To(n,x,z);c4Face(n,c4A(-1,0))});if(a.mate){const[x,z]=c4F(C4RU1+.8,C4LANE[1]);a.mate.x=x;a.mate.z=z;c4To(a.mate,x,z);c4Face(a.mate,c4A(-1,0))}}}
 function c4RelayGo(){const R=C4.relay;if(!R||R.state!=='wait')return;R.state='count';R.t=3.4;R.cd=4;P.bike=0;S.sta=staMax();const[x,z]=c4F(C4RU0,C4LANE[1]);if(P.inside)goOut(x,z);else{P.x=x;P.z=z;P.y=terrH(x,z)}P.face=c4A(1,0);yaw=P.face+PI;R.px=x;R.pz=z}
+/* V554 every runner on the track: the first-leg opponents, plus any anchor already running */
+function c4RelayRunners(R){const c=R.cfg,o=c.opp.slice();if(c.anchor)c.anchor.opps.forEach((n,i)=>{if(R.arr&&R.arr[i])o.push(n)});return o}
+/* V554 Danny can get in the way: running into a runner trips him for a moment, a punch or kick puts him on the turf. A downed runner gets up and carries on */
+function c4RelayContact(R,dt){for(const n of c4RelayRunners(R)){if(!c4Live(n)||!n.pup)continue;const p=n.pup;
+    if(n.rl){n.rl.t-=dt;p.tx=n.x;p.tz=n.z;if(n.rl.t<=0){p.lie=0;p.st='';c4To(n,n.rl.tx,n.rl.tz,n.rl.v);n.rl=null}continue}
+    const dx=n.x-P.x,dz=n.z-P.z,d=Math.hypot(dx,dz);if(d>2.2)continue;
+    const hit=P.atk&&P.atk.t<.25&&P.atk!==n.rlAtk&&d<1.9&&(dx*Math.sin(P.face)+dz*Math.cos(P.face))/(d||1)>.3;
+    if(hit){n.rlAtk=P.atk;n.rl={t:2.4,tx:p.tx,tz:p.tz,v:p.v};p.lie=1;p.st='';const l=d||1;n.x+=dx/l*.8;n.z+=dz/l*.8;sfx('hit');try{c4Roar(.06,.8)}catch(e){}bubble(n,pick(['OW! That\'s a FOUL!','Ref! REF!','Are you serious?!','Cheap shot, pledge!']),2.2);continue}
+    if(d<.8){n.rl={t:.9,tx:p.tx,tz:p.tz,v:p.v};p.st='';const l=d||1;n.x+=dx/l*.55;n.z+=dz/l*.55;P.x-=dx/l*.2;P.z-=dz/l*.2;sfx('bump');bubble(n,pick(['Hey! Watch it!','Stay in your lane!','Get OFF me!']),1.8)}}}
 function c4RelayTick(dt){const R=C4.relay;if(!R||mode!=='play')return;const c=R.cfg;
   if(R.state==='count'){R.t-=dt;P.x=R.px;P.z=R.pz;PM.position.set(P.x,P.y,P.z);P.face=c4A(1,0);const k=Math.ceil(R.t-.4);if(k!==R.cd&&k>=1&&k<=3){R.cd=k;big(String(k),700);tone(440,.12,'square',.08)}
-    if(R.t<=.4){R.state='run';R.t=0;big('GO!',800);sfx('whistle');c.opp.forEach((n,i)=>{const[x,z]=c4F(C4RU1+.6,c.lanes[i]);c4To(n,x,z,c.sp[i])})}return}
+    if(R.t<=.4){R.state='run';R.t=0;R.arr=[];big('GO!',800);sfx('whistle');c.opp.forEach((n,i)=>{const[x,z]=c4F(C4RU1+.6,c.lanes[i]);c4To(n,x,z,c.sp[i])})}return}
   if(C4.auto&&R.state==='wait')c4RelayGo();if(R.state!=='run')return;R.t+=dt;if(C4.auto){const[au,av]=c4UV(P.x,P.z),[x,z]=c4F(au+6.6*dt,av);P.x=x;P.z=z}const[u]=c4UV(P.x,P.z);c1Hud(`${c.label||'RELAY'} · ${Math.max(0,Math.round((C4RU1-u)/.6076))} YARDS TO GO`);
-  for(const n of c.opp){const[ou]=c4UV(n.x,n.z);if(ou>=C4RU1-.05&&!R.first)R.first=n}
-  if(u>=C4RU1-.3){c1Hud(null);R.state=R.first?'lost':'won';if(R.state==='lost'){sfx('bad');R.state='lostc';card({title:c.label||'The Relay',sp:R.first.name+' · '+(R.first.title||''),text:'"'+pick(['Too slow, pledge!','Was that your sprint? That was your SPRINT?','Better luck next year.'])+'"',ch:[['Line up again',()=>{c4RelayReset()}]]})}
-    else{sfx('ok');c4Roar();if(c.anchor)c4RelayAnchor();else R.state='done'}}}
-async function c4RelayAnchor(){const R=C4.relay,a=R.cfg.anchor;R.state='anchor';try{c4CamOn();$('cineskip').hidden=true;c4DanAt(P.x,P.z,c4A(1,0));
-  const ops=a.opps,lanes=R.cfg.lanes;// the anchors wait at the handoff line and run back to the start
-  const[mx,mz]=c4F(C4RU1+.8,C4LANE[1]);a.mate.x=mx;a.mate.z=mz;c4Face(a.mate,c4A(-1,0));ops.forEach((n,i)=>{const[x,z]=c4F(C4RU1+.8+(i+1)*.35,lanes[i]);n.x=x;n.z=z;c4Face(n,c4A(-1,0))});
+  c4RelayContact(R,dt);
+  c.opp.forEach((n,i)=>{if(n.rl)return;const[ou]=c4UV(n.x,n.z);if(ou>=C4RU1-.05){if(!R.first)R.first=n;
+      /* V554 each anchor goes the moment his own teammate gets there, even while Danny is still running */if(c.anchor&&!R.arr[i]){R.arr[i]=1;const a=c.anchor.opps[i];if(c4Live(a)){const[x,z]=c4F(C4RU0-1.5,c.lanes[i]);c4To(a,x,z,c4RelayASp(i));c4Face(a,c4A(-1,0));bubble(n,'GO GO GO!',1.4)}}}});
+  if(c.anchor)c.anchor.opps.forEach((a,i)=>{if(R.arr[i]&&!a.rl&&!R.ancFin){const[au]=c4UV(a.x,a.z);if(au<=C4RU0-1)R.ancFin=a}});
+  const lose=()=>{c1Hud(null);sfx('bad');R.state='lostc';const w=R.ancFin||R.first;card({title:c.label||'The Relay',sp:w.name+' · '+(w.title||''),text:'"'+pick(['Too slow, pledge!','Was that your sprint? That was your SPRINT?','Better luck next year.'])+'"',ch:[['Line up again',()=>{c4RelayReset()}]]})};
+  if(R.ancFin){lose();return}
+  if(u>=C4RU1-.3){if(c.anchor){c1Hud(null);c4RelayAnchor();return}
+    c1Hud(null);if(R.first)lose();else{sfx('ok');c4Roar();R.state='done'}}}
+function c4RelayASp(i){return 5.6-i*.25}
+async function c4RelayAnchor(){const R=C4.relay,c=R.cfg,a=c.anchor;R.state='anchor';let won=1;try{c4CamOn();$('cineskip').hidden=true;c4DanAt(P.x,P.z,c4A(1,0));
+  const ops=a.opps,lanes=c.lanes;/* V554 the anchors who already left keep running from where they are; the rest only go when their own first leg gets there */
+  const[mx,mz]=c4F(C4RU1+.8,C4LANE[1]);a.mate.x=mx;a.mate.z=mz;c4Face(a.mate,c4A(-1,0));
+  for(const n of c.opp.concat(ops))if(n.rl){if(n.pup){n.pup.lie=0;n.pup.st=''}c4To(n,n.rl.tx,n.rl.tz,n.rl.v);n.rl=null}
   c4Follow((tp,tl)=>{const[u]=c4UV(a.mate.x,a.mate.z),y=c4FY();const[x,z]=c4F(u-1,-15);tp.set(x,y+4,z);const[lx,lz]=c4F(u-3,0);tl.set(lx,y+1,lz)},3);
   c1Say(a.mate,'GO GO GO!',2);await c4Wt(.5);sfx('ok');
-  const[ex,ez]=c4F(C4RU0-1.5,C4LANE[1]);c4To(a.mate,ex,ez,6.1);ops.forEach((n,i)=>{const[x,z]=c4F(C4RU0-1.5,lanes[i]);c4To(n,x,z,5.6+i*-.25)});
-  await c4Wt(4.2);c4Roar(.12,2.2);big(R.cfg.win||'RELAY WON',2400);c1Say(a.mate,'That\'s how it\'s DONE!',2.4);{const[cx,cz]=c4F(C4RU0,0);c4Confetti(cx,c4FY(),cz,500,10)}await c4Wt(2.6)}catch(e){console.warn('relay anchor',e)}
-  c4CamOff();R.state='done'}
+  const[ex,ez]=c4F(C4RU0-1.5,C4LANE[1]);c4To(a.mate,ex,ez,6.1);
+  let win=null;for(let k=0;k<200&&!win;k++){c.opp.forEach((n,i)=>{const[ou]=c4UV(n.x,n.z);if(ou>=C4RU1-.05&&!R.arr[i]){R.arr[i]=1;const[x,z]=c4F(C4RU0-1.5,lanes[i]);c4To(ops[i],x,z,c4RelayASp(i));c4Face(ops[i],c4A(-1,0))}});
+    const fin=n=>c4UV(n.x,n.z)[0]<=C4RU0-1;if(fin(a.mate))win=a.mate;else{const o=ops.find((n,i)=>R.arr[i]&&fin(n));if(o)win=o}if(!win)await c4Wt(.05)}
+  won=!win||win===a.mate;
+  if(won){c4Roar(.12,2.2);big(c.win||'RELAY WON',2400);c1Say(a.mate,'That\'s how it\'s DONE!',2.4);{const[cx,cz]=c4F(C4RU0,0);c4Confetti(cx,c4FY(),cz,500,10)}await c4Wt(2.6)}
+  else{sfx('bad');big(win.name.split(' (')[0].toUpperCase()+' TAKES IT',2200);c1Say(a.mate,'No no no… they had a head start!',2.4);await c4Wt(2.4)}}catch(e){console.warn('relay anchor',e)}
+  c4CamOff();if(won)R.state='done';else{R.state='lostc';card({title:c.label||'The Relay',sp:a.mate.name||'Madison',text:'"They got the jump on us at the handoff. Run it again, faster this time."',ch:[['Line up again',()=>{c4RelayReset()}]]})}}
 
 // ---- tug-of-war: mash A / D (or tap PULL). ours pull toward -u; o > 0 means the rope is coming our way
 async function c4Tug(cfg){C4.noskip=1;const uc=cfg.u||0,vt=cfg.v||7.5,y=c4FY(),ours=cfg.ours,theirs=cfg.theirs,T={o:0,vel:0,t:0,surge:0,sT:1.5,done:0};
@@ -274,7 +295,7 @@ async function c4Tug(cfg){C4.noskip=1;const uc=cfg.u||0,vt=cfg.v||7.5,y=c4FY(),o
   let last='';const pull=()=>{if(T.done||T.t<0)return;T.vel+=.2;tone(150+rnd()*40,.04,'square',.03)};
   C4.keys=(code,dn,ev)=>{if(!dn||ev.repeat)return;if(['KeyA','KeyD','ArrowLeft','ArrowRight','Space','KeyE'].includes(code)){if(code!==last||code==='Space'||code==='KeyE')pull();last=code}};
   big('READY…',900);await c1Wait(1);big('PULL!',800);sfx('whistle');
-  const res=await new Promise(res=>{C4.tugUpd=dt=>{T.t+=dt;if(C4.auto)T.vel+=2.1*dt;T.sT-=dt;if(T.sT<=0){T.surge=.75+rnd()*.5;T.sT=1.6+rnd()*1.6;const n=pick(theirs);if(n&&n.pup)bubble(n,pick(cfg.taunts||['HEAVE!','PULL!','Again!']),1)}const sv=T.surge>0?(T.surge-=dt,.9):0;
+  const res=await new Promise(res=>{C4.tugUpd=dt=>{T.t+=dt;if(C4.auto)T.vel+=2.1*dt;T.sT-=dt;if(T.sT<=0){T.surge=.75+rnd()*.5;T.sT=1.6+rnd()*1.6;const n=pick(theirs);if(n&&n.pup)bubble(n,pick(cfg.taunts||['HEAVE!','PULL!','Again!']),1)}const sv=T.surge>0?(T.surge-=dt,cfg.surge||.9):0;/* V554 cfg.surge: how hard their heaves hit */
       T.vel-=(cfg.base||.5)*dt+sv*dt;T.vel*=Math.pow(.18,dt);T.o+=T.vel*dt*1.6;place();const bb=e.firstChild&&e.firstChild.nextSibling&&e.firstChild.nextSibling.firstChild;if(bb)bb.style.left=clamp(50-T.o/2.4*32,2,98)+'%';
       if(T.o>=2.4||T.o<=-2.4||T.t>30){T.done=1;C4.tugUpd=null;res(T.o>0)}}});
   C4.keys=null;c4Ui(null);for(const n of[rope,flagM,...lines])sc.remove(n);

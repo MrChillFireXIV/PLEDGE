@@ -121,7 +121,7 @@ function c1Dir(n){const tx=86,tz=76,dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);
 // ================================================================ b) MEET THE BROTHERS: what the pledges say about the house
 const C1LORE={hunter:'"Founded 1952. Oldest house on the Row. The brothers say the Lantern Walk at the end of pledging makes you family for life. Nobody will tell me what it actually is."',
   felix:'"Honestly? Best parties on campus, best alumni network, and the brothers mostly treat us okay. Mostly."',
-  andre:'"Once you pledge, it\'s roll call every night at six on the front lawn. I\'m Pledge Captain, so I call the roll, and Grant wants it run like the army. Miss it and the Pledgemaster comes and gets you. Personally."',
+  andre:'"Once you pledge, it\'s roll call every Monday at six on the front lawn. I\'m Pledge Captain, so I call the roll, and Grant wants it run like the army. Miss it and the Pledgemaster comes and gets you. Personally."',
   ben:'"Every pledge gets a job. A pledge job. You find out what yours is when you pledge. Some of them are… a lot."',
   cody:'"Grant says ΑΣΡ makes men out of boys. So far it\'s mostly made sandwiches out of me. For the brothers. At three in the morning."',
   sanjay:'"There\'s a basement. Door\'s padlocked, and nobody talks about it. You hear stuff down there at night."',
@@ -131,7 +131,7 @@ const C1LORE={hunter:'"Founded 1952. Oldest house on the Row. The brothers say t
   brock:'"Kappa Theta Omega across the street hates us. Like, actually hates us. Watch your back on the Row."',
   marcus:'"It\'s… a lot. It\'s a lot, and it\'s great, and sometimes it\'s terrible. Grant says that\'s the point."',
   gavin:'"I\'m the mascot pledge. I wear horns. I bleat. I regret nothing. Okay, I regret a little."'};
-const C1SUM={hunter:'a Lantern Walk nobody will explain',felix:'great parties and brothers who mostly behave',andre:'roll call every night at six',ben:'a pledge job nobody will describe',cody:'sandwiches for the brothers at three in the morning',sanjay:'a padlocked basement',miles:'a charter on its final warning with the Dean',kofi:'free food for pledges',nate:'alumni money from the Lodge by the lake',brock:'a feud with Kappa Theta Omega',marcus:'a house that is a lot',gavin:'a mascot pledge in horns'};
+const C1SUM={hunter:'a Lantern Walk nobody will explain',felix:'great parties and brothers who mostly behave',andre:'roll call every Monday at six',ben:'a pledge job nobody will describe',cody:'sandwiches for the brothers at three in the morning',sanjay:'a padlocked basement',miles:'a charter on its final warning with the Dean',kofi:'free food for pledges',nate:'alumni money from the Lodge by the lake',brock:'a feud with Kappa Theta Omega',marcus:'a house that is a lot',gavin:'a mascot pledge in horns'};
 const C1GEN=[['\"The brothers are intense. But when they\'ve got your back, they\'ve REALLY got your back.\"','brothers who are intense but loyal'],['\"Rush week is the easy part. Ask me again in a month.\"','a rush week that is only the easy part'],['\"Best decision I ever made. Probably. Ask me after the Lantern Walk.\"','a pledge who will tell you after the Lantern Walk']];
 function c1Lore(id){return C1LORE[id]||pick(C1GEN)[0]}
 // what this pledge said + a short phrase for the wrap-up card
