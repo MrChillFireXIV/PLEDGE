@@ -17,7 +17,7 @@ function setPage(){const seg=(id,opts,cur)=>`<div class="seg" data-s="${id}">${o
   <h3>Graphics</h3><div class="setg">
    <label>Look</label>${seg('gfx',[['enhanced','Enhanced'],['classic','Classic']],GFX)}<small>Changing this reloads the game. Progress since your last save is lost.</small>
    ${navigator.gpu?`<label>Renderer</label>${seg('rdr',[['webgl','WebGL'],['webgpu','WebGPU (beta)']],GPU?'webgpu':'webgl')}<small>WebGPU is the newer graphics engine. Changing this reloads the game.</small>`:''}
-   ${GPU?`<label>Upscaling</label>${seg('ups',[['auto','Auto'],[1,'Off'],[.77,'Quality'],[.67,'Balanced'],[.5,'Performance']],UPSAUTO?'auto':UPS)}<small>Draws the 3D scene smaller and sharpens it back up to full size (AMD FSR 1). Auto only does this when the frame rate drops below about 45, one step at a time, and goes back up when there is room. Big gain on laptops and the Steam Deck; Quality looks almost the same.</small>`:''}
+   ${GPU?`<label>Upscaling</label>${seg('ups',[[1,'Off'],['auto','Auto'],[.77,'Quality'],[.67,'Balanced'],[.5,'Performance']],UPSAUTO?'auto':UPS)}<small>Draws the 3D scene smaller and sharpens it back up to full size (AMD FSR 1). Off by default. Auto (only if you pick it) lowers the 3D resolution when the frame rate drops below about 45 and raises it again when there is room. Big gain on laptops and the Steam Deck; Quality looks almost the same.</small>`:''}
    <label>Resolution</label>${seg('gq',QL.map((q,i)=>[i,q[0]]),GQ)}
    <label>Shadows</label>${seg('sh',[[1,'On'],[0,'Off']],sun.castShadow?1:0)}
    <label>Performance stats</label>${seg('fps',[[0,'Show'],[1,'Hide']],FPSMIN?1:0)}</div>
