@@ -285,8 +285,8 @@ const C4JOB=[['keg','Tap the fresh keg in the kitchen',56,24.5],['crash','Throw 
 function c4PartyScene(){if(C4.pt&&c4Live(C4.pt.marcus)&&C4.pt.marcus.c4tag==='party')return;c4Off('party');c4Off('stars');const I=INT.asr,so=c4Soro(),W=(x,z)=>c3Free(I.x0+x,I.z0+z),o={tag:'party',int:'asr'};c3Party(1);C4.partyOn=1;C4.pt={};
   const fx=(x,z,a)=>Object.assign({},o,a);
   C4.pt.trey=c4Person('athletes',...W(39.5,8.6),PI,fx(0,0,{name:'Trey Lawson',title:'Quarterback · #12',house:'hawks',scale:1.06,lvl:9}));
-  C4.pt.marcus=c4Person('athletes',...W(30,26),0,fx(0,0,{name:'Marcus Booker',title:'Running Back · #22',house:'hawks',scale:1.14,lvl:9}));
-  C4.pt.deion=c4Person('athletes',...W(32.2,27),-PI/2,fx(0,0,{name:'Deion Carter',title:'Wide Receiver · #1',house:'hawks',lvl:9}));
+  C4.pt.marcus=c4Person('athletes',...W(34.2,32.4),0,/* V558 was inside the staircase */fx(0,0,{name:'Marcus Booker',title:'Running Back · #22',house:'hawks',scale:1.14,lvl:9}));
+  C4.pt.deion=c4Person('athletes',...W(35.4,33.2),-PI/2,fx(0,0,{name:'Deion Carter',title:'Wide Receiver · #1',house:'hawks',lvl:9}));
   C4.pt.side=C4SIDE.map(([nm],i)=>c4Person('sororities',...W([18.5,43,24][i],[27.5,9.5,21][i]),rnd()*TAU,fx(0,0,{name:nm,title:'Party guest',fem:true,lvl:4})));
   C4.pt.soro=[so.pres,...C4MEM.map(m=>m[0])].map((nm,i)=>c4Person('sororities',...W(8+i*2.2,22+(i%2)*1.6),rnd()*TAU,fx(0,0,{name:nm,title:i?so.L:so.L+' President',house:so.id,fem:true,lvl:5})));
   C4.pt.crash=[0,1].map(i=>c4Person('legacies',...W(45.4+i*1.4,4.4),PI,fx(0,0,{name:pick(MN)+' (ΔΤΩ)',title:'Delta Tau Omega',house:'dto',lvl:5})));
@@ -392,7 +392,9 @@ function c4CarryQB(on){const t=C4.pt&&C4.pt.trey;if(on){if(!c4Live(t)||C4.carry)
   else{const c=C4.carry;if(!c)return;C4.carry=null;const n=c.t;if(n.g.parent)n.g.parent.remove(n.g);const I=INT[P.inside]||null;(I&&I.g?I.g:sc).add(n.g);n.int=P.inside||undefined;n.pup.carried=0;n.g.rotation.set(0,0,0);n.g.rotation.order='YXZ';const[x,z]=c3Free(P.x+Math.sin(P.face)*1.1,P.z+Math.cos(P.face)*1.1);n.x=x;n.z=z;c4To(n,x,z);n.pup.lie=1;n.pup.face=P.face}}
 function c4CarryUpd(dt){const c=C4.carry;if(!c||!c4Live(c.t))return;c.t.x=P.x;c.t.z=P.z;c.t.pup.tx=P.x;c.t.pup.tz=P.z;if(mode==='play'){const sp=Math.hypot(P.x-c.px,P.z-c.pz)/Math.max(dt,1e-3);try{animP(PM,Math.min(sp,4),TT,'carry');/* V557 both hands up on him, holding him across the shoulders */const p=PM.P;if(p&&p.aL&&p.aR){p.aL.rotation.set(-2.7,0,-.55);p.aR.rotation.set(-2.7,0,.55);if(p.eL)p.eL.rotation.set(-1.3,0,0);if(p.eR)p.eR.rotation.set(-1.3,0,0)}}catch(e){}}c.px=P.x;c.pz=P.z}
 async function c4Ambulance(done){const I=INT.asr,pt=C4.pt;try{c4CamOn();const m=pt.marcus,d=pt.deion,t=pt.trey;c4DanAt(P.x,P.z,P.face);c4Song(0);
-  c4Shot([P.x+3.2,2.2,P.z+2.6],[m.x,1.3,m.z],0);$('cineskip').hidden=true;await c1Line(m,'TREY! No no no no. Trey, wake up, man. WAKE UP.');
+  /* V558 the scene is set on the open floor by the front door (Marcus used to stand inside the staircase, so he talked from under the stairs) */await c4Fade(async()=>{const W=(x,z)=>[I.x0+x,I.z0+z],put=(n,[x,z],a)=>{if(!c4Live(n))return;n.x=x;n.z=z;n.mode='idle';n.alt=null;n.job=null;n.path=null;n.hx=x;n.hz=z;n.a=a;if(n.pup){n.pup.tx=x;n.pup.tz=z;n.pup.face=a}if(n.g){n.g.position.set(x,terrH(x,z),z);n.g.rotation.y=n.a}};
+    const T=W(34.4,30.6);if(c4Live(t)){put(t,T,0);if(t.pup)t.pup.lie=1}const[dx,dz]=W(33.6,29.2);c4DanAt(dx,dz,Math.atan2(T[0]-dx,T[1]-dz));put(m,W(35.6,31.2),Math.atan2(T[0]-W(35.6,31.2)[0],T[1]-W(35.6,31.2)[1]));put(d,W(34.4,32.8),PI);
+    c4Shot([I.x0+33.9,2.5,I.z0+26.2],[I.x0+34.8,.8,I.z0+31.4],0)});$('cineskip').hidden=true;await c1Line(m,'TREY! No no no no. Trey, wake up, man. WAKE UP.');
   c1Sub('Deion Carter','…Yes. Alpha Sigma Rho house, Greek Row. He\'s breathing but he won\'t wake up. Please hurry.');bubble(d,'911? Yeah…',2.6);await c4Wt(3);c1Sub(null);
   const g=c4Dup('grant',...c3Free(I.x0+28.5,I.z0+31),0,{tag:'party',int:'asr'}),tk=c4Dup('tank',...c3Free(I.x0+26.8,I.z0+31.4),0,{tag:'party',int:'asr'});if(g){await c1Line(g,'What happened? What is— Tank. Upstairs bedroom. Lock it. Right now. Nobody goes in there.');bubble(tk,'On it.',1.6);if(tk){tk.mode='wander';setTimeout(()=>{if(c4Live(tk))despawn(tk)},1800)}}
   // outside: the ambulance
