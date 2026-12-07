@@ -20,7 +20,7 @@ function gpuEnvSkyMat(u){const{uniform,mix,pow,clamp,normalize,positionLocal,sel
   m.colorNode=select(h.greaterThan(0),mix(bot,top,pow(clamp(h.mul(1.6),0,1),.7)),mix(bot.mul(.8),gnd,clamp(h.negate().mul(4),0,1)));return m}
 
 // ---- characters: palette colours per body part, painted face (eyes, brows, lips, stubble), hair cap with strands, dust, rim/bounce light, toon steps
-function gpuChr(m,pal,F){const T=TSL,{Fn,If,uniformArray,attribute,positionGeometry,normalView,positionViewDirection,cameraViewMatrix,vec2,vec3,vec4,float,int,mix,smoothstep,clamp,pow,abs,normalize,dot,fract,floor,length,step,max,min,atan,texture,select,output}=T;
+function gpuChr(m,pal,F){gpuUniq(m);/* V548 each character's palette is baked into its built shader state: shared 'chr70' states gave everyone the first character's palette (Danny's eye colour never changed) */const T=TSL,{Fn,If,uniformArray,attribute,positionGeometry,normalView,positionViewDirection,cameraViewMatrix,vec2,vec3,vec4,float,int,mix,smoothstep,clamp,pow,abs,normalize,dot,fract,floor,length,step,max,min,atan,texture,select,output}=T;
   const P=uniformArray(pal,'vec4'),uRim=gpuU(CHR_RIM),uRimS=gpuU(CHR_RIMS),uRimC=gpuU(CHR_RIMC),uBnc=gpuU(CHR_BNC),uSky=gpuU(CHR_SKY),uDust=T.uniform(0).onRenderUpdate(()=>m.userData.dust.value);
   const pidA=attribute('pid','float'),hdA=attribute('hd','vec3'),colA=attribute('color','vec3');
   const S3=(a,b,x)=>smoothstep(a,b,x);
