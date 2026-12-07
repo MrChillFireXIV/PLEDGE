@@ -78,7 +78,18 @@ function musStart(){if(!AC||MUS.loading||MUS.buf||typeof MUSIC_B64==='undefined'
       bad=()=>{MUS.loading=false};const p=AC.decodeAudioData(u.buffer,ok,bad);if(p&&p.catch)p.catch(bad)}catch(e){MUS.loading=false}}
 function musGameplay(){try{return!!SET.musOn&&(mode==='play'||mode==='wheel'||mode==='planner')&&!CINE&&!(typeof SCENE!=='undefined'&&SCENE)&&!document.hidden}catch(e){return false}}
 const MUS_LEVEL=.3;   // full music slider = 30% of the master volume, so footsteps and voices stay on top
-function musTick(){if(!AC)return;if(!MUS.buf){musStart();return}const tgt=musGameplay()?SET.mus*MUS_LEVEL:0;if(Math.abs(tgt-MUS.cur)<.001)return;
+/* V533/V537 the stadium crowd: a looping recording-like bed of a full stadium cheering, under everything at Nippert whenever the stands are full (the kickoff,
+   the Greek Games, the All-Stars, the football game) and from the afternoon of the Games until the Cup is handed out. It swells with the crowd's hype.
+   The usual music steps aside while it plays. Decoded only when first wanted and let go of once the Games are over. */
+const MARCH={g:null,src:null,buf:null,loading:false,cur:0,off:0};
+function marchWant(){try{if(!SET.musOn||document.hidden||P.inside||typeof C4==='undefined'||typeof CROWD_B64==='undefined')return false;if(C4.stand&&C4.stand.home&&C4.stand.home.g.visible)return true;if(!AM)return false;const id=AM.m.id;return(id==='c4games'&&AM.i>=3)||id==='c4stars'}catch(e){return false}}
+function marchTick(){const want=marchWant();if(want&&!MARCH.buf&&!MARCH.loading){MARCH.loading=true;try{const bin=atob(CROWD_B64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      const ok=b=>{MARCH.buf=b;MARCH.loading=false;MARCH.g=AC.createGain();MARCH.g.gain.value=0;MARCH.g.connect(MST||MGN);const s=AC.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.03;s.loopEnd=Math.max(1,b.duration-.06);s.connect(MARCH.g);s.start();MARCH.src=s;MARCH.cur=0;MARCH.off=0},
+        bad=()=>{MARCH.loading=false};const p=AC.decodeAudioData(u.buffer,ok,bad);if(p&&p.catch)p.catch(bad)}catch(e){MARCH.loading=false}}
+  if(!MARCH.buf)return false;const hy=(C4.stand&&C4.stand.hype)||0,tgt=want?SET.mus*MUS_LEVEL*Math.min(1.6,.75+hy*.9):0;if(Math.abs(tgt-MARCH.cur)>.001){MARCH.g.gain.cancelScheduledValues(AC.currentTime);MARCH.g.gain.setTargetAtTime(tgt,AC.currentTime,tgt>MARCH.cur?1.2:.5);MARCH.cur=tgt}
+  if(!want&&!(typeof AM!=='undefined'&&AM&&/^c4/.test(AM.m.id))){MARCH.off+=1;if(MARCH.off>600){try{MARCH.src.stop();MARCH.src.disconnect();MARCH.g.disconnect()}catch(e){}MARCH.buf=null;MARCH.src=null;MARCH.g=null}}else MARCH.off=0;   /* the Games are over: free the decoded audio */
+  return want}
+function musTick(){if(!AC)return;const mw=marchTick();if(!MUS.buf){musStart();return}const tgt=musGameplay()&&!mw?SET.mus*MUS_LEVEL:0;if(Math.abs(tgt-MUS.cur)<.001)return;
   MUS.g.gain.cancelScheduledValues(AC.currentTime);MUS.g.gain.setTargetAtTime(tgt,AC.currentTime,tgt>MUS.cur?.9:.25);MUS.cur=tgt}
 
 // ================================================================ V103 "babble" voices: a fast, faint string of pitched blips per letter while someone talks
@@ -87,7 +98,7 @@ function musTick(){if(!AC)return;if(!MUS.buf){musStart();return}const tgt=musGam
 const BAB_F={a:[800,1250],e:[480,1900],i:[320,2300],o:[520,900],u:[340,820],y:[320,2200]};
 const BAB={dlg:null,amb:[]};
 /* V109: men's voices pitched down ~15% */
-function babVoice(n){if(!n)return{p:310,fem:0};if(n.isP)return{p:310,fem:0};let h=0;const k=String(n.uid!=null?n.uid:(n.name||n.key||'x'));for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;
+function babVoice(n){if(!n)return{p:310,fem:0};if(n.isP)return{p:310*((S&&S.look&&S.look.vp)||1),fem:0};let h=0;const k=String(n.uid!=null?n.uid:(n.name||n.key||'x'));for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;
   const fem=!!(n.fem||n.cl==='sororities'),old=n.cl==='oldguard'||n.cl==='staff'||n.auth;return{p:(fem?540:old?245:300)*(.9+(h%17)*.0125),fem}}
 // the words actually spoken: quoted parts if the text has quotes, else the whole line (for story narration with no quotes: nothing)
 function babWords(t,story){t=String(t||'').replace(/[♪★]/g,'');const q=t.match(/[“"]([^”"]+)[”"]/g);if(q)return q.map(s=>s.slice(1,-1)).join(' ');return story?'':t}

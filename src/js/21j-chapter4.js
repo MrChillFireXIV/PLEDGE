@@ -4,7 +4,7 @@
 //  c4welcome Welcome to Homecoming  meet the sorority president, introduce yourself to four members, help Grant plan the weekend
 //  c4games   Greek Games            the kickoff at Nippert, the relay, the tug-of-war, the partner egg toss
 //  c4stars   The All-Stars          meet the three stars, keep the games organized, keep the stars happy, face one of them
-//  c4party   Homecoming Party       help Grant run the party, find a side piece, find Brett, the disturbance upstairs (last)
+//  c4party   Homecoming Party       help Grant run the party, find someone to spend the party with, find Brett, the disturbance upstairs (last)
 //  c4qb      Quarterback Crack      CPR on Trey Lawson, carry him down to Marcus and Deion, the ambulance
 //  c4game    The Unexpected Starter the practice facility, Coach Brennan, three plays, the opening drive, the last-second touchdown
 // This file: renumbering, the new houses, shared helpers, effects and the small games. The football engine and the quests are in 21k.
@@ -16,7 +16,7 @@ const c4S=()=>S.c4||(S.c4={soro:null,met:{},org:{},fun:{},party:{},clue:{},face:
 for(const m of M)if(m.ch===4)m.ch=5;
 CHN[4]='Homecoming';CHN[5]='The Lantern Walk';CHN[6]='Epilogue';
 CHT[5]=CHT[4];
-CHT[4]='Four houses on Greek Row went dark. Four new ones opened in the same buildings before the police tape hit the ground.\n\nHomecoming week. Every chapter gets paired with a sorority, the Games run all Friday, and on Saturday the whole campus packs into Nippert.\n\nGrant wants the Homecoming Cup on the mantel.';
+CHT[4]='Four houses on Greek Row went dark. Four new ones opened in the same buildings before the police tape hit the ground.\n\nHomecoming week. Every chapter gets paired with a sorority, the Greek Games pick a winner, and on Saturday the whole campus packs into Nippert.\n\nGrant wants the Homecoming Cup on the mantel.';
 XPM[5]=XPM[4];XPM[4]=100;
 
 // ---------------------------------------------------------------- the four new chapters (in the shut-down houses) and the teams
@@ -70,13 +70,17 @@ function c4Person(cl,x,z,a,o={}){const int=o.int!==undefined?o.int:(P.inside||nu
   const n=spawn(cl,int||o.zone||'greek',Object.assign({x,z,a,temp:1,mode:'idle',lvl:o.lvl||4,fem:false},o,{int:int||undefined}));
   n.hx=x;n.hz=z;n.ha=a;n.a=a;n.c4tag=o.tag||'scene';if(n.g){n.g.rotation.y=a;n.g.visible=true}if(o.name)C4.cast[o.name]=n;C4.mine.push(n);return n}
 // a puppet: positioned, turned and animated by this file every frame (npcUpd skips anyone with n.grab)
-function c4Pup(cl,x,z,a,o={}){const n=c4Person(cl,x,z,a,o);n.grab=1;n.actor=1;n.noTalk=1;n.pup={tx:x,tz:z,v:o.v||3.4,st:o.st||'',y:o.y,t:rnd()*9,face:a,lean:0,lie:0};if(n.g)n.g.rotation.order='YXZ';C4.pups.push(n);c4PupPlace(n,0);return n}
+function c4Pup(cl,x,z,a,o={}){const n=c4Person(cl,x,z,a,o);n.grab=1;n.actor=1;n.noTalk=1;n.pup={tx:x,tz:z,v:o.v||3.4,st:o.st||'',y:o.y,t:rnd()*9,face:a,lean:0,lie:0};if(n.g){if(n.g.userData.lazy)bodyBuild(n.g);n.g.rotation.order='YXZ'}/* V537 a puppet's body is built at once: nothing else builds it (it skips the crowd update), and one that stood still stayed invisible */C4.pups.push(n);c4PupPlace(n,0);return n}
 function c4PupPlace(n,dt){const p=n.pup,g=n.g;if(!g)return;const y=p.y!=null?p.y:terrH(n.x,n.z);n.y=y;
   g.position.set(n.x,y+(p.lie?.16:0)+(p.dy||0),n.z);g.rotation.x=p.lie?-PI/2*p.lie:-p.lean;g.rotation.z=p.shake?Math.sin(TT*31+p.t)*.05*p.shake:0}
 function c4To(n,x,z,v){if(!n||!n.pup)return;n.pup.tx=x;n.pup.tz=z;if(v)n.pup.v=v}
 function c4ToF(n,u,v,s){const[x,z]=c4F(u,v);c4To(n,x,z,s)}
 function c4Face(n,a){if(n&&n.pup){n.pup.face=a;n.pup.look=null}}
 function c4Look(n,x,z){if(n&&n.pup)n.pup.look=[x,z]}
+/* V529 someone who talks to Danny in a scene steps up beside him first (they were often across the field): both turn to each other, and the camera cuts to an over-the-shoulder two-shot */
+function c4Beside(n,side=1.1,dist=1.4){if(!c4Live(n))return;const DX=PM.position.x,DZ=PM.position.z;if(Math.hypot(n.x-DX,n.z-DZ)>2.6){const f=PM.rotation.y+side,x=DX+Math.sin(f)*dist,z=DZ+Math.cos(f)*dist;n.x=x;n.z=z;if(n.pup){n.pup.tx=x;n.pup.tz=z}if(n.g)n.g.position.set(x,terrH(x,z),z)}
+  const fa=Math.atan2(n.x-DX,n.z-DZ);if(C4.dan){C4.dan.look=[n.x,n.z];C4.dan.face=fa}PM.rotation.y=fa;P.face=fa;if(n.pup)n.pup.look=[DX,DZ];
+  const dx=DX-n.x,dz=DZ-n.z,L=Math.hypot(dx,dz)||1,y0=PM.position.y;c4Shot([DX+dx/L*1.9-dz/L*.9,y0+2.05,DZ+dz/L*1.9+dx/L*.9],[n.x,y0+1.55,n.z],0)}
 function c4PupUpd(dt){for(let i=C4.pups.length-1;i>=0;i--){const n=C4.pups[i];if(!c4Live(n)){C4.pups.splice(i,1);continue}const p=n.pup;
   if(n.bub&&n.bub.visible&&n.bubT!=null){n.bubT-=dt;if(n.bubT<=0){n.bub.visible=false;n.c1talk=0}}if(p.carried)continue;
   const dx=p.tx-n.x,dz=p.tz-n.z,d=Math.hypot(dx,dz);let sp=0;if(d>.04&&dt>0){const s=Math.min(d,p.v*dt);n.x+=dx/d*s;n.z+=dz/d*s;sp=s/dt;if(!p.back)p.face=Math.atan2(dx,dz)}
@@ -108,7 +112,7 @@ addEventListener('keydown',e=>{if(!C4.keys){if(C4.noskip&&mode==='cine'&&(e.code
 addEventListener('keyup',e=>{if(!C4.keys)return;C4.keys(e.code,0,e);e.stopImmediatePropagation()},true);
 // one panel at the bottom of the screen for the games' controls
 function c4Ui(html,cls){let e=$('c4ui');if(!e){e=document.createElement('div');e.id='c4ui';e.style.cssText='position:fixed;left:50%;bottom:4%;transform:translateX(-50%);z-index:33;max-width:min(860px,94vw);padding:10px 16px;border-radius:12px;background:rgba(14,16,24,.86);border:1px solid #e2b64c;color:#f2e6c8;font:600 15px Archivo,Arial,sans-serif;text-align:center;box-shadow:0 6px 24px #0008';document.body.appendChild(e)}
-  if(!html){e.hidden=true;e.innerHTML='';return e}e.hidden=false;e.innerHTML=html;e.className=cls||'';return e}
+  if(html==null||html===false){e.hidden=true;e.innerHTML='';return e}/* V530 '' opens an empty panel to fill (the egg toss and push panels were staying hidden) */e.hidden=false;e.innerHTML=html;e.className=cls||'';return e}
 function c4Btn(label,f){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='margin:6px 5px 0;padding:9px 16px;border-radius:9px;border:1px solid #e2b64c;background:#2a2230;color:#f6efe0;font:700 15px Archivo,Arial,sans-serif;cursor:pointer;touch-action:manipulation';b.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();f()};return b}
 // a phone notification sliding down from the top (texts are shown, not narrated)
 function c4Phone(from,text,ms=4200){const e=document.createElement('div');e.style.cssText='position:fixed;left:50%;top:-140px;transform:translateX(-50%);z-index:40;width:min(380px,90vw);padding:12px 14px;border-radius:16px;background:rgba(245,245,248,.97);color:#16161c;font:500 15px -apple-system,Segoe UI,Arial,sans-serif;box-shadow:0 10px 30px #0009;transition:top .45s cubic-bezier(.2,.9,.3,1.2)';
@@ -149,21 +153,65 @@ function c4Roar(v=.09,d=1.8){noise(d,v,650);noise(d*.8,v*.6,1400)}
 // the Harrowgate fight song, square-wave brass and a bass drum, looping while the band is out
 const C4SONG=[[392,.25],[523,.25],[659,.25],[784,.5],[659,.25],[523,.25],[587,.5],[659,.25],[523,.25],[440,.25],[494,.25],[523,.75],[0,.25],[392,.25],[440,.25],[494,.25],[523,.25],[587,.25],[659,.25],[698,.25],[784,.75],[659,.25],[587,.25],[523,1]];
 function c4Song(on){C4.song=on?{t:0,i:0,next:0}:null}
-function c4SongUpd(dt){const s=C4.song;if(!s||typeof AC==='undefined'||!AC)return;s.t+=dt;while(s.t>=s.next){const[f,d]=C4SONG[s.i];if(f){tone(f,d*.9,'square',.035);tone(f/2,d*.9,'triangle',.03)}if(s.i%2===0)noise(.07,.1,140);s.next+=d*.55;s.i=(s.i+1)%C4SONG.length;if(s.i===0)s.next+=.6}}
+function c4SongUpd(dt){const s=C4.song;if(!s||typeof AC==='undefined'||!AC)return;s.t+=dt;while(s.t>=s.next){const[f,d]=C4SONG[s.i];/* V537 no 8-bit fight song: the band is heard through the stadium crowd, just its bass drum */if(s.i%2===0)noise(.07,.08,120);s.next+=d*.55;s.i=(s.i+1)%C4SONG.length;if(s.i===0)s.next+=.6}}
 
 // ---------------------------------------------------------------- the stadium crowd (instanced fans on the stands, both sides) and the band
-function c4Stands(){if(C4.stand)return C4.stand;const mk=(s,pal)=>{const sp=[],ys=[];for(let v=25.4;v<=38.5;v+=1.3)for(let u=-33;u<=33;u+=1.12){if(rnd()<.1)continue;const[x,z]=c4F(u+(rnd()-.5)*.3,s*(v+(rnd()-.5)*.25));let y0,y1;try{y0=terrH(x,z);y1=camTop(x,z)}catch(e){continue}if(!(y1-y0>=1.5&&y1-y0<=13))continue;sp.push([x,z,c4A(0,-s)+(rnd()-.5)*.5]);ys.push(y1)}
-    const C=c1Crowd(sp,pal);C.data.forEach((d,i)=>{d.y=ys[i];d.amp0=d.amp;d.sp0=d.sp});sc.add(C.g);C.g.visible=false;return C};
+/* V527 seats: every bleacher row is a walkable stand-deck polygon (07 standDeck). Along each line across the stand, the front edge of each row is found,
+   and a fan sits in the middle of each tread (between that row's front edge and the next row's), not on the lip or floating over the step */
+function c4Seats(s){const rows=[];for(const d of DECKS)if(d.k==='stand')for(const w of d.rows)rows.push(w);const out=[];/* the aisle stairs are their own decks ('st'): nobody sits on them */const ST=DECKS.filter(d=>d.k==='st'&&d.P&&d.P.length>1),segD=(x,z,a,b)=>{const ex=b[0]-a[0],ez=b[1]-a[1],L2=ex*ex+ez*ez||1,t=clamp(((x-a[0])*ex+(z-a[1])*ez)/L2,0,1);return Math.hypot(x-a[0]-ex*t,z-a[1]-ez*t)},onStair=(x,z)=>ST.some(d=>{for(let i=0;i+1<d.P.length;i++)if(segD(x,z,d.P[i],d.P[i+1])<(d.hw||1)+.3)return true;return false});
+  const lv=(u,v)=>c4F(u,v);for(let u=-66;u<=42;u+=.64){   /* V537 the whole length of the stands, end zones too */const[ax,az]=lv(u,0),dx=STAD.vx,dz=STAD.vz,edges=[];
+    for(const w of rows){const r=w.r,ts=[];for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length],ex=q[0]-p[0],ez=q[1]-p[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)continue;const t=((p[0]-ax)*ez-(p[1]-az)*ex)/den,k=((p[0]-ax)*dz-(p[1]-az)*dx)/den;if(k>=0&&k<1)ts.push(t)}
+      const fr=ts.filter(t=>t*s>0).map(t=>Math.abs(t));if(fr.length)edges.push([w.y,Math.min(...fr)])}
+    const by=new Map();for(const[y,e]of edges){const k=y.toFixed(2);if(!by.has(k)||by.get(k)[1]>e)by.set(k,[y,e])}const L=[...by.values()].sort((a,b)=>a[0]-b[0]);
+    for(let i=0;i+1<L.length;i++){const[y,e0]=L[i],e1=L[i+1][1],w=e1-e0;if(w<.45||w>1.6||e0<20||e0>58)continue;if(rnd()<.03)continue;const v=(e0+w*.42)*s,[x,z]=c4F(u+(rnd()-.5)*.12,v);if(onStair(x,z))continue;out.push([x,z,c4A(0,-s),y])}}
+  /* V537 the north bleachers fill up too: they face the field along u */
+  if(s<0){const nd=DECKS.find(d=>d.k==='stand'&&d.rows.length===7);if(nd)for(const w of nd.rows){const uv=w.r.map(p=>c4UV(p[0],p[1])),u0=Math.min(...uv.map(a=>a[0])),v0=Math.min(...uv.map(a=>a[1])),v1=Math.max(...uv.map(a=>a[1]));
+    for(let v=v0+.5;v<=v1-.5;v+=.62){if(rnd()<.03)continue;const[x,z]=c4F(u0+.45,v+(rnd()-.5)*.1);if(standY(nd,x,z)!==w.y||onStair(x,z))continue;out.push([x,z,c4A(-1,0),w.y])}}}
+  return out}
+/* fans: detailed instanced people in two poses (seated / standing, for jumping up and storming the field) */
+function c4FanGeo(){if(C4.fanG)return C4.fanG;const T=(g,m)=>{g.applyMatrix4(m);return g},M=(x,y,z,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(1,1,1));
+  const cyl=(r0,r1,h,x,y,z,rx=0,rz=0,sx=1,sz=1)=>{const g=new THREE.CylinderGeometry(r1,r0,h,8,1);g.scale(sx,1,sz);return T(g,M(x,y,z,rx,0,rz))},sph=(r,x,y,z,sx=1,sy=1,sz=1,ws=12,hs=9,t0=0,t1=PI)=>{const g=new THREE.SphereGeometry(r,ws,hs,0,TAU,t0,t1);g.scale(sx,sy,sz);g.translate(x,y,z);return g};
+  const merge=gs=>{const p=[],n=[];for(const g0 of gs){const g=g0.index?g0.toNonIndexed():g0;p.push(...g.attributes.position.array);n.push(...g.attributes.normal.array)}const r=new THREE.BufferGeometry();r.setAttribute('position',new THREE.Float32BufferAttribute(p,3));r.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));return r};
+  const head=(y,z=0)=>[sph(.115,0,y,z,.9,1.05,.95,14,10),sph(.022,0,y-.01,z+.105,1,1,1,6,4)],hair=(y,z=0)=>[sph(.122,0,y+.012,z-.01,.95,1,1,14,8,0,PI*.5),sph(.11,0,y-.01,z-.04,.95,.9,.9,10,6,PI*.35,PI*.4)];
+  /* seated: seat at y 0, facing +z; thighs forward, shins down to the row below, hands on knees */
+  const seat={shirt:merge([cyl(.15,.17,.5,0,.33,-.02,0,0,1.15,.75),cyl(.05,.045,.28,-.21,.42,.04,-.5,.12),cyl(.05,.045,.28,.21,.42,.04,-.5,-.12)]),
+    pants:merge([cyl(.15,.15,.12,0,.08,-.02,0,0,1.15,.8),cyl(.07,.06,.42,-.09,.06,.2,PI/2),cyl(.07,.06,.42,.09,.06,.2,PI/2),cyl(.055,.05,.44,-.09,-.17,.42),cyl(.055,.05,.44,.09,-.17,.42)]),
+    skin:merge([...head(.72),cyl(.045,.045,.08,0,.6,-.01),cyl(.04,.036,.24,-.22,.24,.2,-1.25,.05),cyl(.04,.036,.24,.22,.24,.2,-1.25,-.05),sph(.045,-.2,.18,.33),sph(.045,.2,.18,.33)]),
+    hair:merge(hair(.72)),shoe:merge([sph(.06,-.09,-.42,.46,1,.6,1.7,8,6),sph(.06,.09,-.42,.46,1,.6,1.7,8,6)])};
+  /* standing: feet at y -.9 below the seat level, so the same instance position works for both poses */
+  const sy=-.9,stand={shirt:merge([cyl(.15,.17,.52,0,sy+1.24,0,0,0,1.15,.75),cyl(.05,.045,.3,-.23,sy+1.33,0,0,.15),cyl(.05,.045,.3,.23,sy+1.33,0,0,-.15)]),
+    pants:merge([cyl(.15,.15,.12,0,sy+.92,0,0,0,1.15,.8),cyl(.07,.055,.86,-.09,sy+.45,0),cyl(.07,.055,.86,.09,sy+.45,0)]),
+    skin:merge([...head(sy+1.64),cyl(.045,.045,.08,0,sy+1.52,0),cyl(.04,.036,.28,-.26,sy+1.05,0,0,.08),cyl(.04,.036,.28,.26,sy+1.05,0,0,-.08),sph(.045,-.27,sy+.88,0),sph(.045,.27,sy+.88,0)]),
+    hair:merge(hair(sy+1.64)),shoe:merge([sph(.06,-.09,sy+.03,.05,1,.6,1.7,8,6),sph(.06,.09,sy+.03,.05,1,.6,1.7,8,6)])};
+  return C4.fanG={seat,stand}}
+function c4FanCrowd(spots,pal){const N=spots.length,G=c4FanGeo(),g=new THREE.Group(),meshes=[],col=new THREE.Color(),data=spots.map(([x,z,a,y])=>({x,z,a,y,ph:rnd()*TAU,sp:2.4+rnd()*2.4,amp:.01+rnd()*.03,s:.94+rnd()*.12,up0:rnd()<.45,ms:[],mt:[]}));
+  const cols=data.map(()=>{const sh=pick(pal.SH);return{shirt:sh,pants:pick(pal.PA),skin:pick(SKIN),hair:pick(HAIR),shoe:pick([0xeae8e2,0x23242a,0xeae8e2,0x8a2a2a,0x2c3a5a])}});
+  for(const pose of['seat','stand'])for(const k of['shirt','pants','skin','hair','shoe']){const m=new THREE.InstancedMesh(G[pose][k],new THREE.MeshLambertMaterial({color:0xffffff}),N);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.userData.noMerge=1;
+    for(let i=0;i<N;i++){m.setColorAt(i,col.setHex(cols[i][k]));(pose==='seat'?data[i].ms:data[i].mt).push([m,i])}m.instanceColor.needsUpdate=true;g.add(m);meshes.push(m)}
+  const C={g,meshes,N,data,fan:1,hype:0};c4FanUpd(C,0);return C}
+const _c4z=new THREE.Matrix4().makeScale(0,0,0);
+function c4FanUpd(C,t){if(GPU&&!C.noGpu){try{gpuCrowdSync(C,t,'c4');return}catch(e){gpuCrowdOff(C,e)}}const hy=(C4.stand&&C4.stand.hype)||0;for(let i=0;i<C.N;i++){const d=C.data[i],up=d.x0!=null||(hy>.45&&d.up0),b=Math.abs(Math.sin(t*d.sp+d.ph))*d.amp*(up?1:.35);
+    _c1e.set(0,d.a+Math.sin(t*.9+d.ph)*(up?.25:.12),0);_c1q.setFromEuler(_c1e);_c1v.set(d.x,(d.y||0)+b+(up?.9:0),d.z);_c1s.set(d.s,d.s,d.s);_c1m.compose(_c1v,_c1q,_c1s);
+    for(const[m,k]of d.ms)m.setMatrixAt(k,up?_c4z:_c1m);for(const[m,k]of d.mt)m.setMatrixAt(k,up?_c1m:_c4z)}for(const m of C.meshes)m.instanceMatrix.needsUpdate=true}
+function c4Stands(){if(C4.stand)return C4.stand;const mk=(s,pal)=>{const C=c4FanCrowd(c4Seats(s),pal);C.data.forEach(d=>{d.amp0=d.amp;d.sp0=d.sp});sc.add(C.g);C.g.visible=false;return C};
   C4.stand={home:mk(-1,{block:1,k:'c4home',SH:[0xc8202e,0xc8202e,0xc8202e,0x1d1d22,0xf2f2ee,0xe2b64c,0x7d1f2c],PA:[0x2e3d5c,0x1d1f24,0x34486e,0x4a4038],fem:.45}),away:mk(1,{block:1,k:'c4away',SH:[0xc8202e,0xc8202e,0xf2f2ee,0x1f5a3a,0x1d1d22,0xc8202e],PA:[0x2e3d5c,0x1d1f24,0x34486e],fem:.4}),hype:0,storm:0};return C4.stand}
 function c4StandsOn(on){const C=c4Stands();for(const k of['home','away'])C[k].g.visible=!!on;if(!on){C.storm=0;c4Hype(0);for(const k of['home','away'])for(const d of C[k].data)if(d.x0!=null){d.x=d.x0;d.z=d.z0;d.y=d.y00;d.x0=null}}}
 function c4Hype(h){const C=c4Stands();C.hype=h;for(const k of['home','away'])for(const d of C[k].data){d.amp=d.amp0*(1+h*6);d.sp=d.sp0*(1+h*.8)}}
 // the student section pours down onto the field
 function c4Storm(){const C=c4Stands();C.storm=1;C.stT=0;for(const d of C.home.data){if(rnd()<.55)continue;d.x0=d.x;d.z0=d.z;d.y00=d.y;const[u]=c4UV(d.x,d.z);const[x,z]=c4F(clamp(u*.6+(rnd()-.5)*8,-28,28),-(rnd()*11+1));d.gx=x;d.gz=z;d.gy=terrH(x,z);d.dl=rnd()*2.5}}
 function c4StandUpd(dt){const C=C4.stand;if(!C||!C.home.g.visible)return;if(C.storm){C.stT+=dt;for(const d of C.home.data){if(d.x0==null)continue;const k=clamp((C.stT-d.dl)/3.2,0,1),e=k*k*(3-2*k);d.x=lerp(d.x0,d.gx,e);d.z=lerp(d.z0,d.gz,e);d.y=lerp(d.y00,d.gy,e)+Math.sin(e*PI)*1.2}}
-  c1CrowdUpd(C.home,TT);c1CrowdUpd(C.away,TT)}
-function c4Band(on){if(!C4.band){const sp=[];for(let r=0;r<4;r++)for(let c=0;c<6;c++)sp.push([0,0,0]);const C=c1Crowd(sp,{k:'c4band',SH:[0xc8202e],PA:[0xf2f2ee],HA:[0x151515],fem:.3});C.data.forEach((d,i)=>{d.r=Math.floor(i/6);d.c=i%6;d.amp=.05;d.sp=6});sc.add(C.g);C.g.visible=false;C4.band=C}
+  c4FanUpd(C.home,TT);c4FanUpd(C.away,TT)}
+/* V531 the marching band reads as a band: red shako hats with white plumes, gold horns in the front rows and drums in the back row, and it marches up
+   and down the far side of the field (behind everyone on the field) turning round at each end, instead of looping through the houses' lines */
+function c4Band(on){if(!C4.band){const sp=[];for(let r=0;r<4;r++)for(let c=0;c<6;c++)sp.push([0,0,0]);const C=c1Crowd(sp,{k:'c4band',SH:[0xc8202e],PA:[0xf2f2ee],HA:[0x151515],fem:.3});C.data.forEach((d,i)=>{d.r=Math.floor(i/6);d.c=i%6;d.amp=.05;d.sp=6});
+    const prop=(geo,col,who)=>{const L=C.data.filter(who),m=new THREE.InstancedMesh(geo,mt(col,.5,.2),L.length);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.userData.noMerge=1;L.forEach((d,j)=>d.ms.push([m,j]));C.g.add(m);C.meshes.push(m)},
+      T=(g,x,y,z)=>{g.translate(x,y,z);return g},all=()=>true,horn=d=>d.r<3,drum=d=>d.r===3;
+    prop(T(new THREE.CylinderGeometry(.13,.12,.26,10),0,1.86,0),0x9e1020,all);prop(T(new THREE.CylinderGeometry(.135,.135,.04,10),0,1.75,0),0xd9b44a,all);prop(T(new THREE.ConeGeometry(.05,.22,6),0,2.08,0),0xf6f4ee,all);
+    prop(T(new THREE.CylinderGeometry(.05,.13,.22,10).rotateX(PI/2),0,1.45,.62),0xd9b44a,horn);prop(T(new THREE.CylinderGeometry(.025,.025,.5,6).rotateX(PI/2),0,1.42,.36),0xc9a440,horn);
+    prop(T(new THREE.CylinderGeometry(.24,.24,.3,14).rotateX(PI/2),0,1.0,.3),0xf2f2ee,drum);prop(T(new THREE.CylinderGeometry(.245,.245,.06,14).rotateX(PI/2),0,1.0,.3),0xc8202e,drum);
+    sc.add(C.g);C.g.visible=false;C4.band=C}
   C4.band.g.visible=!!on;C4.band.t=0;c4Song(on)}
-function c4BandUpd(dt){const C=C4.band;if(!C||!C.g.visible)return;C.t+=dt;const y=c4FY(),u0=-18+((C.t*1.1)%36);for(const d of C.data){const[x,z]=c4F(u0-d.r*1.4,-5+d.c*1.6);d.x=x;d.z=z;d.y=y;d.a=c4A(1,0)}c1CrowdUpd(C,TT)}
+function c4BandUpd(dt){const C=C4.band;if(!C||!C.g.visible)return;C.t+=dt;const y=c4FY(),L=34;for(const d of C.data){const p=((C.t*1.1-d.r*1.4)%(2*L)+2*L)%(2*L),dir=p<L?1:-1;const[x,z]=c4F(-17+(p<L?p:2*L-p),9+d.c*1.6);d.x=x;d.z=z;d.y=y;d.a=c4A(dir,0)}/* each row follows the one ahead, so they wheel round at the end one row at a time */c1CrowdUpd(C,TT)}
 
 // ---------------------------------------------------------------- props
 const c4M=(geo,col,x,y,z,par)=>{const m=new THREE.Mesh(geo,typeof col==='number'?mt(col,.6):col);m.position.set(x,y,z);m.userData.noMerge=1;m.castShadow=true;(par||sc).add(m);return m};
@@ -174,7 +222,7 @@ function c4Cup(par,x,y,z){const g=new THREE.Group(),gold=mt(0xe2b64c,.25,.85);co
 function c4KickSet(on){return c4Group('kick',on,g=>{const y=c4FY(),[x,z]=c4F(0,-12.6),a=c4A(0,1);const s=new THREE.Group();s.position.set(x,y,z);s.rotation.y=a;g.add(s);
   c4M(bgeo(7,.5,3.2),0x2a2a32,0,.25,0,s);c4M(bgeo(.8,1.1,.5),0x7d1f2c,-1.4,1.05,.6,s);
   const bn=signMesh('HOMECOMING · HARROWGATE',6.4,1.2,'#c8202e','#f6efe0','Archivo');bn.position.set(0,3.1,-1.5);s.add(bn);for(const q of[-3.1,3.1])c4M(bgeo(.1,3.6,.1),0xcfcfcf,q,1.8,-1.5,s);
-  c4M(bgeo(1.4,.06,.7),0xf2f2ee,1.6,1.25,.4,s);for(const q of[[-.6,-.25],[.6,-.25],[-.6,.25],[.6,.25]])c4M(bgeo(.05,.75,.05),0xbcbcbc,1.6+q[0],.87,.4+q[1],s);C4.cup=c4Cup(s,1.6,1.28,.4)})}
+  /* V532 the Cup's table stands at the back right of the stage, out of the line between Danny and the emcee (it hid her) */c4M(bgeo(1.4,.06,.7),0xf2f2ee,2.3,1.25,-.5,s);for(const q of[[-.6,-.25],[.6,-.25],[-.6,.25],[.6,.25]])c4M(bgeo(.05,.75,.05),0xbcbcbc,2.3+q[0],.87,-.5+q[1],s);C4.cup=c4Cup(s,2.3,1.28,-.5)})}
 // the Greek Games: four relay lanes, the tug-of-war rope, egg crates, the snack sideline
 const C4LANE=[-4.2,-1.4,1.4,4.2],C4RU0=-25,C4RU1=21;
 function c4GamesSet(on){return c4Group('games',on,g=>{const y=c4FY()+.03,cone=mt(0xf07a1a,.6),white=bm(0xf6f6f0);
@@ -238,15 +286,22 @@ async function c4Tug(cfg){C4.noskip=1;const uc=cfg.u||0,vt=cfg.v||7.5,y=c4FY(),o
 // ---- egg toss: the egg arcs over; press when the shrinking ring meets the circle (Space / E / tap)
 async function c4Egg(cfg){C4.noskip=1;const thrower=cfg.thrower,rounds=cfg.rounds||5,ue=cfg.u!=null?cfg.u:-15.5,ve=cfg.v!=null?cfg.v:6.5,y=c4FY();let ok=0;
   if(!C4.cam)c4CamOn();$('cineskip').hidden=true;const egg=c4M(GC.c4egg||(GC.c4egg=new THREE.SphereGeometry(.07,10,8)),mt(0xf6f0e2,.5),0,0,0);egg.scale.set(1,1.3,1);
-  const ring=c4Ui('');ring.innerHTML=`<div style="margin-bottom:6px">${cfg.title||'PARTNER EGG TOSS'} · press <b>Space</b> when the rings meet</div><div style="position:relative;width:110px;height:110px;margin:0 auto"><div id="c4rt" style="position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;border:3px solid #e2b64c"></div><div id="c4ro" style="position:absolute;border-radius:50%;border:3px solid #f6efe0"></div></div><div id="c4rs" style="margin-top:4px;font-size:13px;color:#cfc6b0"></div>`;
+  const ring=c4Ui('');ring.innerHTML=`<div style="margin-bottom:6px">${cfg.title||'PARTNER EGG TOSS'} · press <b>Space</b> when the rings meet</div><div style="position:relative;width:110px;height:110px;margin:0 auto"><div id="c4rt" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:46px;height:46px;border-radius:50%;border:3px solid #e2b64c"></div><div id="c4ro" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;border-radius:50%;border:3px solid #f6efe0"></div></div><div id="c4rs" style="margin-top:4px;font-size:13px;color:#cfc6b0"></div>`;
   let pressed=null;const press=()=>{if(pressed===null)pressed=TT};ring.appendChild(c4Btn('CATCH',press));C4.keys=(code,dn,ev)=>{if(dn&&!ev.repeat&&(code==='Space'||code==='KeyE'||code==='Enter'))press()};
-  const ro=$('c4ro'),rs=$('c4rs');
+  const ro=$('c4ro'),rs=$('c4rs');let slips=0;
+  /* V532 between tosses the egg is in her hand (it hung in the air where it landed while she walked back) */
+  const inHand=()=>{C4.eggUpd=()=>{const P_=thrower.g&&thrower.g.P;if(P_&&P_.hR){thrower.g.updateMatrixWorld(true);P_.hR.getWorldPosition(egg.position)}else egg.position.set(thrower.x,(thrower.g?thrower.g.position.y:y)+1.1,thrower.z)}};
   for(let r=0;r<rounds;r++){const d=(cfg.d0||3)+r*(cfg.dd||1.5),[dx,dz]=c4F(ue,ve),[tx,tz]=c4F(ue+d,ve);if(!r){c4DanAt(dx,dz,c4A(1,0));thrower.x=tx;thrower.z=tz}else if(!C4.dan)c4DanAt(P.x,P.z,P.face);c4DanTo(dx,dz,3);C4.dan.look=[tx,tz];c4To(thrower,tx,tz,3);c4Look(thrower,dx,dz);thrower.a=Math.atan2(dx-tx,dz-tz);   /* V367 she faces Danny even while the last conversation still holds her (SCENE uses n.a) */
-    c4ShotF(ue+d/2,ve+6+d*.55,2.6+d*.12,ue+d/2,ve,1,r?2:0);rs.textContent=`Toss ${r+1} of ${rounds}`+(cfg.need?` · catch all ${rounds}`:'');await c1Wait(r?1.1:.6);
+    egg.visible=true;inHand();c4ShotF(ue+d/2,ve+6+d*.55,2.6+d*.12,ue+d/2,ve,1,r?2:0);rs.textContent=`Toss ${r+1} of ${rounds}`+(cfg.need?` · catch all ${rounds}`:'');await c1Wait(r?1.1:.6);
+    /* V532 three times in ten her own toss slips: the egg drops short, she owns it and throws that one again (at most three slips a game) */
+    if(slips<3&&rnd()<.3){slips++;thrower.pup.st='throw';setTimeout(()=>{if(thrower.pup)thrower.pup.st=''},450);const t1=TT+.2,A=c4P3(ue+d-.3,ve,1.35),Bq=c4P3(ue+d*.62,ve+.4,.05);
+      await new Promise(res=>{C4.eggUpd=()=>{const k=clamp((TT-t1)/.55,0,1);egg.position.set(lerp(A[0],Bq[0],k),lerp(A[1],Bq[1],k)+Math.sin(k*PI)*.35,lerp(A[2],Bq[2],k));egg.rotation.x+=.3;if(k>=1){C4.eggUpd=null;res()}}});
+      sfx('bad');{const s2=new THREE.Mesh(GC.c3puff||(GC.c3puff=new THREE.SphereGeometry(1,12,8)),new THREE.MeshBasicMaterial({color:0xf2d24a,transparent:true,opacity:.8,depthWrite:false}));s2.scale.setScalar(.3);s2.position.set(Bq[0],Bq[1]+.05,Bq[2]);sc.add(s2);puffs.push([s2,0])}egg.visible=false;
+      rs.textContent='Her slip. That one doesn\'t count.';c1Say(thrower,pick(['Oops, it slipped!','Oops! It slipped. My bad!','Okay, that one\'s on me. It slipped!']),2.2);await c1Wait(2);r--;continue}
     // the throw
-    thrower.pup.st='throw';setTimeout(()=>{if(thrower.pup)thrower.pup.st=''},450);const fl=.75+d*.07,win=Math.max(.09,(cfg.w0||.24)-r*.03);pressed=null;const t0=TT+.3;let caught=null;
+    C4.eggUpd=null;thrower.pup.st='throw';setTimeout(()=>{if(thrower.pup)thrower.pup.st=''},450);const fl=.75+d*.07,win=Math.max(.09,(cfg.w0||.24)-r*.03);pressed=null;const t0=TT+.3;let caught=null;
     await new Promise(res=>{C4.eggUpd=()=>{const k=clamp((TT-t0)/fl,0,1.15),A=c4P3(ue+d-.3,ve,1.35),Bp=c4P3(ue+.35,ve,1.2);egg.position.set(lerp(A[0],Bp[0],k),lerp(A[1],Bp[1],k)+Math.sin(Math.min(k,1)*PI)*(1+d*.25),lerp(A[2],Bp[2],k));egg.rotation.x+=.3;
-        const left=t0+fl-TT,s=40+Math.max(0,left)*70;ro.style.width=ro.style.height=s+'px';ro.style.left=ro.style.top=(55-s/2-3)+'px';ro.style.borderColor=Math.abs(left)<win?'#7fe07a':'#f6efe0';
+        const left=t0+fl-TT,s=40+Math.max(0,left)*70;ro.style.width=ro.style.height=(s+6)+'px';/* V537 both rings are centred the same way (the moving one sat a few pixels off) */ro.style.borderColor=Math.abs(left)<win?'#7fe07a':'#f6efe0';
         if(C4.auto&&pressed===null&&Math.abs(TT-(t0+fl))<.04)pressed=TT;if(pressed!==null&&caught===null){caught=Math.abs(pressed-(t0+fl))<win}if(TT>t0+fl+win+.05||caught!==null&&TT>t0+fl-.02){C4.eggUpd=null;res()}}});
     if(caught){ok++;sfx('ok');C4.dan.arms=-1.1;rs.textContent='Caught!';const P3=c4P3(ue+.35,ve,1.2);egg.position.set(...P3);await c1Wait(.5);C4.dan.arms=null;C4.dan.st='throw';
       // Danny tosses it back

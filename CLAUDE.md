@@ -1,4 +1,4 @@
-# PLEDGE (THREE.js r128 college game): read this first
+# PLEDGE (THREE.js r187 college game): read this first
 
 Read `MAP.md` next (about 3k tokens). Open only the files you need. The whole game is about 1.5 MB (about 460k tokens), so never read it all.
 
@@ -10,6 +10,8 @@ Read `MAP.md` next (about 3k tokens). Open only the files you need. The whole ga
   - Check before adding a name: `grep -nw NAME src/js/*.js`.
   - A new file must be added to `order.txt` with its `js/` prefix.
 - Most code is written as one-line functions. Never put a `//` comment inside one; it silently comments out the rest of the line. Use `/* */`.
+- **three.js r187 (since V538, was r128).** `vendor/three-r187.min.js` is three's module build bundled by esbuild into a global `THREE` (a plain object copy). The game keeps r128's look through two shims at the top of `01-core-audio-renderer.js`: colour management off with linear output, r128 light units (PI scale, linear point-light falloff) patched into `ShaderChunk.lights_pars_begin`, and every `onBeforeCompile` wrapped so `gl_FragColor = …` (now inside `#include <opaque_fragment>`) and `vUv` (now `vMapUv` for maps) still match. Write new shader tweaks against r187's chunk names.
+- **WebGPU (since V540).** WebGPU is opt-in since V552 (Settings → Renderer, or `?webgpu`); WebGL is the default because the user's AMD logs showed it clearly faster. With it on, the game uses `THREE.WebGPURenderer` (`GPU` flag in 01; `?webgl` / `?webgpu` and the Renderer setting override it; if WebGPU can't start it reloads on WebGL). GLSL can't run there, so **every shader tweak needs a TSL twin** in `src/js/02g-gpu-nodes.js` (gpuChr, gpuGround, gpuTree, gpuWind, gpuDecal, gpuFacadeDetail, gpuOutline, gpuSkyMat, gpuEnvSkyMat, gpuConeMat, gpuDrift, gpuNexusDome) and the post chain is `ppGPUInit/ppGPUFrame` (GTAO, bloom, the same grade, FXAA). When you add an `onBeforeCompile` or `ShaderMaterial`, add its `if(GPU)` node version too. r128 light units on WebGPU come from a `Light.intensity` accessor (×PI) in 01. Headless WebGPU (`tools/gpucheck.js`, `LV_GPU=1 tools/lv start`) uses a software adapter that loses its device on the full scene, so check WebGPU visuals on the preview in the user's browser.
 - The shared geometry cache `GC.*` and the material helpers `mt()`/`bm()` are caches. Prefix new `GC` keys with your feature name.
 
 ## Test
@@ -87,3 +89,15 @@ Testing runs in headless Chromium.
 - Every story beat should be visualized and animated, not just a text card. Talking uses conversation boxes.
 - Keep `docs/HISTORY.md` growing: add one line per version (`- V212 (files): what changed`).
 - Earlier, the user asked for a correctional-facility crowd that was 80% dark-skinned. That was declined, so don't reintroduce it.
+
+## Standing rules (for any new Claude session picking this up)
+- Start by reading this file and `MAP.md`. Write `.git/ship-trailer` (your commit trailer lines) once, then use `tools/ship.sh` for every change.
+- Every change goes to the test servers first (`next` → PC preview, merged into `console` → console preview). "Push" means merge `next` into `main`: only when the user says so. No force pushes.
+- Never put console / LITE / controller work on the PC preview.
+- Never rename the save keys.
+- The developer password exists only as its hash (`DEVH`); never write the plain word anywhere.
+- The owner's email address is private: never put it in the repo or share it.
+- Don't copy protected characters or brands (draw original ones). The declined correctional-facility crowd stays declined.
+- Never lower graphics quality automatically when the frame rate drops (user rule since V546): upscaling defaults to Off; Auto exists only as a setting the player picks.
+- All speech uses the conversation box; Danny's answers are reply buttons; story beats are animated, not text cards.
+- For story / cutscene fixes, film the scene first (`tools/lv film`), fix, film again.

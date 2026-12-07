@@ -32,7 +32,7 @@ const C5NF=2400,C5NS=960,C5NG=64,C5BK=16;
 function c5Mats(){if(C5.mat)return C5.mat;const add=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
   const soft=(k,a,b)=>GC[k]||(GC[k]=ctex(64,64,(q,w,h)=>{const g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,a);g.addColorStop(.45,b);g.addColorStop(1,'rgba(0,0,0,0)');q.clearRect(0,0,w,h);q.fillStyle=g;q.fillRect(0,0,w,h)}));
   /* point sprites with a capped size: a particle right at the camera would otherwise ask for a point thousands of pixels wide (that crashes software GL) */
-  const pm=(map,size,addB,op)=>new THREE.ShaderMaterial({uniforms:{map:{value:map},size:{value:size},scale:{value:360},opacity:{value:op}},transparent:true,depthWrite:false,blending:addB?THREE.AdditiveBlending:THREE.NormalBlending,
+  const pm=(map,size,addB,op)=>/* V542 on WebGPU the Points become sprites (gpuPtsBuild reads these uniforms) */new THREE.ShaderMaterial({uniforms:{map:{value:map},size:{value:size},scale:{value:360},opacity:{value:op}},transparent:true,depthWrite:false,blending:addB?THREE.AdditiveBlending:THREE.NormalBlending,
     vertexShader:'attribute vec3 color;varying vec3 vC;uniform float size;uniform float scale;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;gl_PointSize=d>.3?min(size*scale/d,90.):0.;}',
     fragmentShader:'uniform sampler2D map;uniform float opacity;varying vec3 vC;void main(){vec4 t=texture2D(map,gl_PointCoord);if(t.a<.01)discard;gl_FragColor=vec4(vC*t.rgb,t.a*opacity);}'});
   return C5.mat={f1:add(0xff6a12,.85),f2:add(0xffc23a,.8),glowG:new THREE.SphereGeometry(1,10,6),char:mt(0x2a2624,.95),

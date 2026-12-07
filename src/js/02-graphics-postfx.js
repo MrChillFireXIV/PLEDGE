@@ -8,16 +8,16 @@ const PP={on:GFX==='enhanced',w:0,h:0,ready:false,bloomK:.5,aoK:.85,sat:1.3,
 const OUTL={on:false,res:{value:new THREE.Vector2(1920,1080)},w:{value:1.7},mats:{}};
 // thin dark coloured outline for characters: an inverted hull pushed out by a constant number of screen pixels
 function outlineMat(hex){const k=hex|0;if(OUTL.mats[k])return OUTL.mats[k];
-  const m=new THREE.MeshBasicMaterial({color:k,skinning:true,side:THREE.BackSide,fog:false});
+  const m=new THREE.MeshBasicMaterial({color:k,side:THREE.BackSide,fog:false});
   m.onBeforeCompile=sh=>{sh.uniforms.uOR=OUTL.res;sh.uniforms.uOW=OUTL.w;
-    sh.vertexShader='uniform vec2 uOR;uniform float uOW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#ifndef USE_ENVMAP\n#include <beginnormal_vertex>\n#include <skinnormal_vertex>\n#endif\n#include <begin_vertex>').replace('#include <project_vertex>','#include <project_vertex>\n{vec3 vn=normalize(normalMatrix*objectNormal);vec2 dd=(projectionMatrix*vec4(vn,0.)).xy*uOR;float dl=length(dd);dd=dl>1e-4?dd/dl:vec2(0.);float wd=uOW*clamp(1.45-gl_Position.w*.017,.85,1.25);gl_Position.xy+=dd*(wd*2./uOR)*gl_Position.w;}')};
-  m.customProgramCacheKey=()=>'outl68';return OUTL.mats[k]=m}
+    sh.vertexShader='uniform vec2 uOR;uniform float uOW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#if !defined(USE_ENVMAP)&&!defined(USE_SKINNING)\n#include <beginnormal_vertex>\n#include <skinnormal_vertex>\n#endif\n#include <begin_vertex>').replace('#include <project_vertex>','#include <project_vertex>\n{vec3 vn=normalize(normalMatrix*objectNormal);vec2 dd=(projectionMatrix*vec4(vn,0.)).xy*uOR;float dl=length(dd);dd=dl>1e-4?dd/dl:vec2(0.);float wd=uOW*clamp(1.45-gl_Position.w*.017,.85,1.25);gl_Position.xy+=dd*(wd*2./uOR)*gl_Position.w;}')};
+  if(GPU)gpuOutline(m);m.customProgramCacheKey=()=>'outl68';return OUTL.mats[k]=m}
 function addOutline(mesh,sk,tint){if(!OUTL.on)return;const c=new THREE.Color(0x151021);if(tint!=null)try{c.lerp(new THREE.Color(tint),.2)}catch(e){}
   const m=new THREE.SkinnedMesh(mesh.geometry,outlineMat(c.getHex()));m.bind(sk,mesh.bindMatrix);m.castShadow=false;m.receiveShadow=false;m.userData.noMerge=1;m.userData.outline=1;m.frustumCulled=mesh.frustumCulled;mesh.add(m);return m}
 let ppRT=null,ppAO=null,ppAO2=null,ppD=null,ppH=[],ppB=[],ppT=[],ppLDR=null,ppQ=null,ppS=null,ppC=null,ppM={};
 function ppMat(fs,u){return new THREE.ShaderMaterial({uniforms:u,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:fs,depthTest:false,depthWrite:false})}
 const PPH=`varying vec2 vUv;`;
-function ppInit(){if(!PP.on)return;const gl2=R.capabilities.isWebGL2,half=gl2&&(R.extensions.get('EXT_color_buffer_float')||R.extensions.get('EXT_color_buffer_half_float'));PP.type=half?THREE.HalfFloatType:THREE.UnsignedByteType;PP.hdr=!!half;
+function ppInit(){if(!PP.on||GPU)return;/* V540 WebGPU draws without the post-processing chain for now (ppGPU) */const gl2=R.capabilities.isWebGL2,half=gl2&&(R.extensions.get('EXT_color_buffer_float')||R.extensions.get('EXT_color_buffer_half_float'));PP.type=half?THREE.HalfFloatType:THREE.UnsignedByteType;PP.hdr=!!half;
   ppS=new THREE.Scene();ppC=new THREE.OrthographicCamera(-1,1,1,-1,0,1);ppQ=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null);ppQ.frustumCulled=false;ppS.add(ppQ);
   ppM.ao=ppMat(PPH+`uniform sampler2D tD;uniform mat4 pInv;uniform float pS,rad,str,mob;uniform vec2 res;
     vec3 vp(vec2 u){float d=texture2D(tD,u).x;vec4 p=pInv*vec4(u*2.-1.,d*2.-1.,1.);return p.xyz/p.w;}
@@ -77,7 +77,7 @@ function outsideOn(){for(const o of OUTHID)o.visible=true;OUTHID.length=0;R.setC
 // the scene root has an identity transform, so getWorldPosition on a parked group still gives the right answer.
 function sceneSync(){try{for(const n of NP){const g=n.g;if(!g)continue;if(g.visible){if(g.userData.parked&&!g.parent){sc.add(g);g.userData.parked=0}}else if(g.parent===sc){sc.remove(g);g.userData.parked=1}}
   for(const id in INT){const g=INT[id].g;if(!g)continue;if(g.visible){if(g.userData.parked&&!g.parent){sc.add(g);g.userData.parked=0}}else if(g.parent===sc){sc.remove(g);g.userData.parked=1}}}catch(e){console.warn('sceneSync',e)}}
-function renderFrame(){if(GLLOST)return;sceneSync();fdCull();try{dressTick()}catch(e){}try{treeLod()}catch(e){}const hid=outsideOff();try{if(!PP.ready){R.render(sc,cam);return}try{renderPost()}catch(e){console.warn('post-processing off:',e);PP.ready=false;try{cam.clearViewOffset()}catch(_){}R.toneMapping=THREE.ACESFilmicToneMapping;R.setRenderTarget(null);R.render(sc,cam)}}finally{if(hid)outsideOn()}}
+function renderFrame(){if(GLLOST||!GPUOK)return;if(!GPU&&R.info.autoReset){R.info.autoReset=false}if(!GPU)R.info.reset();/* V552 count the whole frame's draw calls (the post passes used to reset it to 1) */sceneSync();fdCull();try{dressTick()}catch(e){}try{treeLod()}catch(e){}const hid=outsideOff();try{if(GPU){if(GPUWARM)return;if(GPTS.size)gpuPtsTick();if(!PPG)ppGPUInit();if(PPG){try{ppGPUFrame();return}catch(e){console.warn('WebGPU post-processing off:',e);PPGBAD=1;PPG=null;R.toneMapping=THREE.ACESFilmicToneMapping}}R.render(sc,cam);GPUDC=R.info.render.drawCalls;return}if(!PP.ready){R.render(sc,cam);return}try{renderPost()}catch(e){console.warn('post-processing off:',e);PP.ready=false;try{cam.clearViewOffset()}catch(_){}R.toneMapping=THREE.ACESFilmicToneMapping;R.setRenderTarget(null);R.render(sc,cam)}}finally{if(hid)outsideOn()}}
 const HAL=[[.5,.3333],[.25,.6667],[.75,.1111],[.125,.4444],[.625,.7778],[.375,.2222],[.875,.5556],[.0625,.8889]];
 function renderPost(){ppResize();
   if(!PP.vp){PP.vp=new THREE.Matrix4();PP.ivp=new THREE.Matrix4();PP.pvp=new THREE.Matrix4();PP.pcam=new THREE.Vector3()}
@@ -106,12 +106,12 @@ function renderPost(){ppResize();
   ppM.fxaa.uniforms.t.value=src.texture;ppM.fxaa.uniforms.px.value.set(1/PP.w,1/PP.h);{const far=Math.min(1,Math.max(0,(PP.fd-5)/8));ppM.fxaa.uniforms.sh.value=.55+.55*far;ppM.fxaa.uniforms.mk.value=jit?.55:.9}ppPass(ppM.fxaa,null)}
 // ---- image-based light: the sky colours baked into a PMREM environment, refreshed as the day turns
 let ENVS=null,ENVT=null,ENVK=-1,PMG=null,ENVBAD=0;
-function envUpdate(force){if(GFX!=='enhanced'||ENVBAD)return;try{envUpdate_(force)}catch(e){ENVBAD=1;console.warn('environment light off:',e)}}
-function envUpdate_(force){const k=Math.round((1-NIGHT)*12);if(!force&&k===ENVK)return;ENVK=k;
+let ENVC=0;function envUpdate(force){if(GFX!=='enhanced'||ENVBAD)return;if(GPU&&ENVT&&++ENVC%240===0)try{gpuEnvMats(ENVT.texture)}catch(e){}/* catches materials made since the last update */try{envUpdate_(force)}catch(e){ENVBAD=1;console.warn('environment light off:',e)}}
+function envUpdate_(force){if(!GPUOK){ENVK=-9;return}/* V540 WebGPU: wait until the renderer is up */const k=Math.round((1-NIGHT)*12);if(!force&&k===ENVK)return;ENVK=k;
   if(!ENVS){ENVS=new THREE.Scene();const u={top:{value:new THREE.Color()},bot:{value:new THREE.Color()},gnd:{value:new THREE.Color()}};ENVS.userData.u=u;
-    ENVS.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),new THREE.ShaderMaterial({uniforms:u,side:THREE.BackSide,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top,bot,gnd;varying vec3 p;void main(){float h=p.y;vec3 c=h>0.?mix(bot,top,pow(clamp(h*1.6,0.,1.),.7)):mix(bot*.8,gnd,clamp(-h*4.,0.,1.));gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}'})));PMG=new THREE.PMREMGenerator(R)}
+    ENVS.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),GPU?gpuEnvSkyMat(u):new THREE.ShaderMaterial({uniforms:u,side:THREE.BackSide,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top,bot,gnd;varying vec3 p;void main(){float h=p.y;vec3 c=h>0.?mix(bot,top,pow(clamp(h*1.6,0.,1.),.7)):mix(bot*.8,gnd,clamp(-h*4.,0.,1.));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'})));PMG=new THREE.PMREMGenerator(R)}
   const u=ENVS.userData.u;u.top.value.copy(skyU.top.value);u.bot.value.copy(skyU.bot.value);u.gnd.value.setRGB(.36,.29,.19).multiplyScalar(.35+.65*(1-NIGHT));
-  const rt=PMG.fromScene(ENVS,0,.1,100);if(ENVT)ENVT.dispose();ENVT=rt;sc.environment=rt.texture}
+  const rt=PMG.fromScene(ENVS,0,.1,100);if(ENVT)ENVT.dispose();ENVT=rt;sc.environment=rt.texture;if(GPU)gpuEnvMats(rt.texture)}
 // ---- WebGL context loss (V118): a second WebGL tab/game can make the browser drop this page's GL context (blank frame). three.js re-uploads
 // textures/programs on restore, but render-target CONTENTS are gone: the PMREM environment map and the shadow map came back empty (terrain
 // rendered black). So skip drawing while lost, then rebuild the post targets, environment map and shadow map when the context returns.
@@ -136,7 +136,7 @@ function pbrize(m,o={}){if(GFX!=='enhanced'||!m||!m.map||!m.map.image||m.userDat
   m.roughnessMap=t;m.metalnessMap=t;m.roughness=1;m.metalness=1;if(!MOB){m.bumpMap=m.map;m.bumpScale=o.bump!=null?o.bump:.022}/* V242 no bump relief on phones: its screen-space derivatives drew moving black diagonal stripes on big flat walls */
   if(o.detail){// close-up grain: a fine tiling noise multiplied over the facade so walls stay crisp at arm's length
     if(!FDET)FDET=ctex(128,128,(q,w,h)=>{q.fillStyle='#808080';q.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const v=104+rnd()*48|0;q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(rnd()*w,rnd()*h,1+rnd()*2.5,1+rnd()*1.5)}for(let y=0;y<h;y+=16){q.fillStyle='rgba(60,60,60,.25)';q.fillRect(0,y,w,1)}});
-    m.onBeforeCompile=sh=>{sh.uniforms.fDet={value:FDET};sh.fragmentShader='uniform sampler2D fDet;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb*=mix(vec3(1.),texture2D(fDet,vUv*14.).rgb*2.,.3);')};m.customProgramCacheKey=()=>'fdet'}
+    m.onBeforeCompile=sh=>{sh.uniforms.fDet={value:FDET};sh.fragmentShader='uniform sampler2D fDet;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb*=sampledDiffuseColor.rgb;/* V553 match the WebGPU look (its node twin multiplies the map in twice: deeper, richer colours) */\n diffuseColor.rgb*=mix(vec3(1.),texture2D(fDet,vUv*14.).rgb*2.,.3);')};m.customProgramCacheKey=()=>'fdet';if(GPU)gpuFacadeDetail(m,FDET)}
   m.needsUpdate=true}
 let FDET=null;
 // ---- night: warm pools of lamplight on the ground, the nearest lamps as real lights, the stadium field washed with floodlight

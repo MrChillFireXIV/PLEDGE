@@ -223,7 +223,7 @@ function drTreeMat(){const m=SM({vertexColors:true,roughness:.92});
   m.onBeforeCompile=sh=>{sh.uniforms.lMap={value:drLeafTex()};
     sh.vertexShader='varying vec3 vOp;varying vec3 vOn;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvOp=position;vOn=normal;');
     sh.fragmentShader='uniform sampler2D lMap;varying vec3 vOp;varying vec3 vOn;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{vec3 an=pow(abs(normalize(vOn)),vec3(4.));an/=an.x+an.y+an.z+1e-4;vec3 op=vOp*1.7;float lf=texture2D(lMap,op.zy).r*an.x+texture2D(lMap,op.xz).r*an.y+texture2D(lMap,op.xy).r*an.z;diffuseColor.rgb*=mix(.6,1.3,lf)*mix(vec3(.8,.9,.82),vec3(1.12,1.08,.86),smoothstep(-.8,.9,vOp.y));}')};
-  m.customProgramCacheKey=()=>'tree67';return m}
+  m.customProgramCacheKey=()=>'tree67';if(GPU)gpuTree(m,drLeafTex());return m}
 // instanced wind material: sway grows with height, gusts roll across the field, the player tramples blades, far tufts shrink away
 function drWindMat(o){const m=new THREE.MeshLambertMaterial(Object.assign({vertexColors:true},o));
   m.onBeforeCompile=sh=>{sh.uniforms.uT=DRS.t;sh.uniforms.uPl=DRS.pl;sh.uniforms.uWd=DRS.wind;
@@ -234,7 +234,7 @@ float k=hh*hh;transformed.x+=sw*.10*k*uWd;transformed.z+=cos(uT*1.3+ph*1.1)*.05*
 vec2 dp=iw.xz-uPl.xz;float dl=length(dp);float tr=(1.-smoothstep(.2,1.3,dl))*step(abs(iw.y-uPl.y),2.2);
 transformed.xz+=dp/max(dl,.05)*tr*k*.4;transformed.y*=1.-tr*.45*hh;
 transformed*=1.-smoothstep(30.,48.,distance(iw.xz,cameraPosition.xz));}`)};
-  m.customProgramCacheKey=()=>'wind67';return m}
+  m.customProgramCacheKey=()=>'wind67';if(GPU)gpuWind(m);return m}
 function drGrassGeo(){if(GC.grs67)return GC.grs67;const P_=[],C_=[],N_=[],nb=6;
   const tri=(a,b,c,ca,cb,cc)=>{for(const[p,k]of[[a,ca],[b,cb],[c,cc]]){P_.push(...p);C_.push(...k);N_.push(0,1,0)}};
   for(let i=0;i<nb;i++){const an=i/nb*TAU+rnd()*.8,r=.03+rnd()*.13,cx=Math.cos(an)*r,cz=Math.sin(an)*r,h=.32+rnd()*.3,w=.032+rnd()*.018,ra=rnd()*TAU,ca=Math.cos(ra),sa=Math.sin(ra),ln=.05+rnd()*.14;
@@ -264,7 +264,7 @@ function drGrass(D){const sp=1.2,CS=48,ch=new Map(),mask=new Uint8Array(DRGW*DRG
       m.compose(V3(x,terrH(x,z)-.02,z),new THREE.Quaternion(),V3(w,sy,w));im.setMatrixAt(i,m);
       col.setRGB(.36*(deep[0]+(dry[0]-deep[0])*t*.9)*k,.58*(deep[1]+(dry[1]-deep[1])*t*.9)*k,.27*(deep[2]+(dry[2]-deep[2])*t*.9)*k);im.setColorAt(i,col)}
     im.receiveShadow=true;im.castShadow=false;im.userData.cx=cx;im.userData.cz=cz;sc.add(im);DRCH.push(im)}
-  const tex=new THREE.DataTexture(mask,DRGW,DRGW,THREE.LuminanceFormat,THREE.UnsignedByteType);tex.minFilter=tex.magFilter=THREE.LinearFilter;tex.unpackAlignment=1;tex.needsUpdate=true;DRMASK=tex;
+  const tex=new THREE.DataTexture(mask,DRGW,DRGW,THREE.RedFormat,THREE.UnsignedByteType);tex.minFilter=tex.magFilter=THREE.LinearFilter;tex.unpackAlignment=1;tex.needsUpdate=true;DRMASK=tex;
   drFlowers(D,flowers)}
 function drFlowers(D,spots){const pals=[[[1,.35,.5],[1,.78,.2],[.95,.5,.2],[.92,.2,.28]],[[.62,.52,1],[.42,.62,1],[.92,.5,.9],[.95,.95,1]],[[1,1,.9],[1,.9,.3],[1,.7,.85],[.9,.95,1]]],geos=pals.map(drFlowerGeo),mat=drWindMat({}),lists=[[],[],[]];
   for(const[x,z]of spots)lists[(rnd()*3)|0].push([x,z]);
@@ -293,8 +293,8 @@ function drDecals(D){const S=256,c=document.createElement('canvas');c.width=c.he
   const g=new THREE.PlaneGeometry(1,1).rotateX(-PI/2),tAttr=new Float32Array(L.length*4);g.setAttribute('aT',new THREE.InstancedBufferAttribute(tAttr,4));
   const mat=new THREE.MeshLambertMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
   mat.onBeforeCompile=sh=>{sh.vertexShader='attribute vec4 aT;varying float vFd;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvUv=uv*aT.zw+aT.xy;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFd=distance((instanceMatrix*vec4(0.,0.,0.,1.)).xz,cameraPosition.xz);');
-    sh.fragmentShader='varying float vFd;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.a*=(1.-smoothstep(42.,70.,vFd))*.92;')};
-  mat.customProgramCacheKey=()=>'decal67';
+    sh.fragmentShader='varying float vFd;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb*=sampledDiffuseColor.rgb;/* V553 match the WebGPU look (its node twin multiplies the map in twice: deeper, richer colours) */\ndiffuseColor.a*=(1.-smoothstep(42.,70.,vFd))*.92;')};
+  mat.customProgramCacheKey=()=>'decal67';if(GPU)gpuDecal(mat);
   const im=new THREE.InstancedMesh(g,mat,L.length),m=new THREE.Matrix4(),qq=new THREE.Quaternion(),qy=new THREE.Quaternion(),c3=new THREE.Color(),up=V3(0,1,0),nv=V3(0,1,0);
   L.forEach(([x,z,tile,sx,sz,yaw,col],i)=>{const h=terrH(x,z);nv.set(terrH(x-1,z)-terrH(x+1,z),2,terrH(x,z-1)-terrH(x,z+1)).normalize();qq.setFromUnitVectors(up,nv);qy.setFromAxisAngle(up,yaw);qq.multiply(qy);m.compose(V3(x,h+.035,z),qq,V3(sx,1,sz));im.setMatrixAt(i,m);c3.setRGB(col[0],col[1],col[2]);im.setColorAt(i,c3);const T=tiles[tile];tAttr[i*4]=T[0];tAttr[i*4+1]=T[1];tAttr[i*4+2]=.5;tAttr[i*4+3]=.5});
   im.frustumCulled=false;im.userData.chunk=80;im.receiveShadow=true;im.renderOrder=1;sc.add(im)}
@@ -335,13 +335,14 @@ vec3 wp=vec3(uC.x+xz.x,uC.y-.6+sd.y*3.6+sin(uT*.8+sd.w*17.)*.3,uC.z+xz.y);vA=1.-
 if(uMk>.5)vA*=texture2D(uM,vec2((wp.x-141.)/600.,wp.z/600.)).r;if(uBl>.5){float b=.5+.5*sin(uT*(1.2+sd.w*1.5)+sd.w*60.);vA*=smoothstep(.2,.95,b);}
 vec4 mv=viewMatrix*vec4(wp,1.);gl_Position=projectionMatrix*mv;gl_PointSize=max(uSz*projectionMatrix[1][1]*uS*.5/-mv.z,1.6);}`,
     fragmentShader:`uniform float uA;uniform vec3 uCol;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.05,d)*vA*uA;gl_FragColor=vec4(uCol*a,a);}`});
+  if(GPU){const u=m.uniforms;m.dispose();const p=gpuDrift(n,sd,u);p.material.uniforms=u;sc.add(p);return p}/* V540 WebGPU has 1-pixel points only: instanced sprites instead */
   const p=new THREE.Points(g,m);p.frustumCulled=false;p.renderOrder=3;p.visible=false;sc.add(p);return p}
 function drAtmos(){
   const g=new THREE.ConeGeometry(1,1,20,1,true).translate(0,-.5,0),
     mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,uniforms:{uI:{value:0}},
       vertexShader:`varying float vH;varying vec3 vN;varying vec3 vV;varying float vD;void main(){mat4 M=modelMatrix*instanceMatrix;vec4 wp=M*vec4(position,1.);vH=position.y;vN=normalize((M*vec4(normal,0.)).xyz);vV=normalize(cameraPosition-wp.xyz);vD=distance(wp.xz,cameraPosition.xz);gl_Position=projectionMatrix*viewMatrix*wp;}`,
       fragmentShader:`uniform float uI;varying float vH;varying vec3 vN;varying vec3 vV;varying float vD;void main(){float f=abs(dot(normalize(vN),normalize(vV)));float a=pow(clamp(1.+vH,0.,1.),1.4)*pow(f,1.7)*uI*smoothstep(0.,.1,-vH)*(1.-smoothstep(38.,72.,vD));gl_FragColor=vec4(vec3(1.,.78,.5)*1.5*a,a);}`});
-  const L=LAMPS.filter(([x,z])=>x>-50&&x<760&&z>-50);if(L.length){const im=new THREE.InstancedMesh(g,mat,L.length),m=new THREE.Matrix4();
+  const L=LAMPS.filter(([x,z])=>x>-50&&x<760&&z>-50);if(L.length){const im=new THREE.InstancedMesh(g,GPU?(()=>{const u=mat.uniforms,k=gpuConeMat(u.uI);k.uniforms=u;return k})():mat,L.length),m=new THREE.Matrix4();
     L.forEach(([x,z],i)=>{const disc=typeof DISCZ!=='undefined'&&x>=141&&x<=741&&z<=576&&DISCZ.some(b=>x>b[0]&&x<b[2]&&z>b[1]&&z<b[3]),hh=disc?5.9:3.95,H=disc?5.8:3.9,r=disc?5.2:3.4;m.compose(V3(x,terrH(x,z)+hh,z),new THREE.Quaternion(),V3(r,H,r));im.setMatrixAt(i,m)});im.frustumCulled=false;im.renderOrder=2;im.visible=false;sc.add(im);DRCONES=im}
   DRFLY=drPoints(420,0,1,[3.4,3.6,.9],.07,true);DRDUST=drPoints(380,1,0,[.95,.92,.8],.028,false)}
 function buildDressing(){if(GFX!=='enhanced')return;const D=UCD;

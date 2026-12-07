@@ -60,8 +60,9 @@ async function c7DanSay(t,d=2.8){c7Say(DANNY,t,d);await c4Wt(d);c7Unbub(DANNY);c
 // a line in the conversation box (V181: no duplicate bubble over the speaker)
 async function c7Line(n,t,ack){if(!c4Live(n)&&!NP.includes(n))return;await c1Line(n,t,ack)}
 // scripted dialogue: [n,text] conversation box + bubble, [n,text,secs] bubble only, [null,text,secs] narration, numbers wait, functions run
-async function c7Lines(L){for(const l of L){if(typeof l==='number'){await c4Wt(l);continue}if(typeof l==='function'){await l();continue}const[n,t,d]=l;
-  if(n===DANNY){await c7DanSay(t,d||2.8);continue}if(!n){c1Sub('',t);await c4Wt(d||2.6);c1Sub(null);continue}if(d){c7Say(n,t,d);await c4Wt(d);continue}await c7Line(n,t)}}
+async function c7Lines(L){for(let i=0;i<L.length;i++){const l=L[i];if(typeof l==='number'){await c4Wt(l);continue}if(typeof l==='function'){await l();continue}const[n,t,d]=l;
+  if(n===DANNY){await c7DanSay(t,d||2.8);continue}if(!n){c1Sub('',t);await c4Wt(d||2.6);c1Sub(null);continue}if(d){c7Say(n,t,d);await c4Wt(d);continue}
+  /* V525 Danny's answer to a conversation-box line is the reply button */const nx=L[i+1];if(Array.isArray(nx)&&nx[0]===DANNY&&typeof nx[1]==='string'&&nx[1][0]!=='('&&c4Live(n)){await c7Line(n,t,nx[1]);i++;continue}await c7Line(n,t)}}
 // a talk card for a checklist item: the quoted speech also shows in a bubble over the speaker; Danny's quoted reply pops over Danny
 function c7Talk(n,title,text,ch,fin,bub){if(!c4Live(n)){fin&&fin();return}const b=bub||((String(text).match(/"([^"]+)"/)||[])[1]);if(b)c7Bub(n,b,90);
   card({title,sp:n.name+(n.title?' · '+n.title:''),text,focus:n,ch:(ch||[['"Okay."',null]]).map(([l,f])=>[l,()=>{c7Unbub(n);const m=/^"(.+)"$/.exec(l);if(m)c7Bub(DANNY,m[1],2.4);if(f)f();if(fin)fin()}])})}
@@ -241,7 +242,7 @@ function c7BuildNexus(){let sd=91;const R_=()=>(sd=sd*16807%2147483647)/21474836
   // the edge of the world: a low glowing ribbon along the (invisible) walls
   for(const[x,z,w,d]of[[cx,I.z0+.3,W,.1],[cx,I.z1-.3,W,.1],[I.x0+.3,cz,.1,D],[I.x1-.3,cz,.1,D]]){const m=add(new THREE.Mesh(new THREE.BoxGeometry(w||.1,.5,d||.1),c7Glow(0x9a5aff,.35)));m.position.set(x,.25,z)}
   // the sky: a swirling purple dome
-  const dm=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{t:{value:0}},vertexShader:'varying vec3 vp;void main(){vp=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  const dmU={t:{value:0}},dm=GPU?Object.assign(gpuNexusDome(dmU),{uniforms:dmU}):new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:dmU,vertexShader:'varying vec3 vp;void main(){vp=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
     fragmentShader:'uniform float t;varying vec3 vp;void main(){vec3 d=normalize(vp);float a=atan(d.z,d.x);float r=acos(clamp(d.y,-1.0,1.0));float s=sin(a*5.0+r*9.0-t*1.1)*.5+.5;float s2=sin(a*3.0-r*13.0+t*1.7)*.5+.5;float sw=s*s2;vec3 c=mix(vec3(.05,.015,.1),vec3(.42,.16,.7),sw);c+=vec3(1.0,.62,1.0)*pow(sw,9.0)*.9;c+=vec3(.75,.45,1.0)*pow(max(0.0,d.y),7.0)*1.3;c=mix(c,vec3(.02,.01,.04),smoothstep(.1,-.35,d.y));gl_FragColor=vec4(c,1.0);}'});
   const dome=add(new THREE.Mesh(new THREE.SphereGeometry(54,40,24),dm));dome.position.set(cx,0,cz);dome.frustumCulled=false;R.dome=dome;
   // the vortex funnel overhead
