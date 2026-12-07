@@ -319,7 +319,7 @@ function perfStart(){PERF={t0:performance.now(),rows:[],spk:[],s:{n:0,sum:0,wors
 function perfWhere(){try{return P.inside?'inside '+P.inside:zoneAt(P.x,P.z)}catch(e){return'?'}}
 function perfFrame(ms,u,r){const R_=PERF,s=R_.s;if(ms>1000||document.hidden)return;const t=(performance.now()-R_.t0)/1000;s.n++;s.sum+=ms;s.u+=u;s.r+=r;if(ms>s.worst)s.worst=ms;s.fr.push(ms);
   if(ms>50&&R_.spk.length<2000)R_.spk.push([t.toFixed(1),ms.toFixed(0),u.toFixed(1),r.toFixed(1),mode,perfWhere(),(AM&&AM.id)||'',GPU?GPUDC:R.info.render.calls]);
-  if(s.sum>=1000){const f=s.fr.sort((a,b)=>b-a),k=Math.max(1,Math.floor(f.length*.01)),low=1000/(f.slice(0,k).reduce((a,b)=>a+b,0)/k);let near=0;try{for(const n of NP)if(n.g&&n.g.visible)near++}catch(e){}
+  if(s.sum>=1000){const f=s.fr.sort((a,b)=>b-a),k=Math.max(1,Math.floor(f.length*.01)),low=1000/(f.slice(0,k).reduce((a,b)=>a+b,0)/k);let near=0;try{for(const n of NP)if(n.g&&n.g.visible&&n.dp<60)near++}catch(e){}
     R_.rows.push([t.toFixed(0),(s.n*1000/s.sum).toFixed(1),(s.sum/s.n).toFixed(1),s.worst.toFixed(0),low.toFixed(1),(s.u/s.n).toFixed(2),(s.r/s.n).toFixed(2),GPU?GPUDC:R.info.render.calls,mode,perfWhere(),(AM&&AM.id)||'',near,(+S.gt||0).toFixed(1),Math.round(P.x),Math.round(P.z)]);
     if(R_.rows.length>7200)R_.rows.shift();R_.s={n:0,sum:0,worst:0,u:0,r:0,fr:[]}}}
 function perfSave(){const R_=PERF;PERF=null;if(!R_||!R_.rows.length)return 0;const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},L=[],rw=R_.rows;
@@ -328,7 +328,7 @@ function perfSave(){const R_=PERF;PERF=null;if(!R_||!R_.rows.length)return 0;con
     ['Graphics',GFX],['Upscaling',typeof UPS!=='undefined'?(UPSAUTO?'auto ':'')+Math.round(UPS*100)+'%':'-'],['Window',innerWidth+'x'+innerHeight+' @'+devicePixelRatio],['Drawn at',R.domElement.width+'x'+R.domElement.height],['Browser',navigator.userAgent],
     ['Seconds recorded',rw.length],['Average FPS',avg.toFixed(1)],['Lowest second FPS',Math.min(...fps).toFixed(1)],['Worst 1% low FPS',lows[0].toFixed(1)],['Slowest frame ms',worst],['Hitches over 50 ms',R_.spk.length],[]];
   for(const r of info)L.push(r.map(q).join(','));
-  L.push(['second','fps','avg frame ms','slowest frame ms','1% low fps','game logic ms','drawing ms (CPU)','draw calls','mode','where','quest','people visible','time of day','x','z'].join(','));for(const r of rw)L.push(r.map(q).join(','));
+  L.push(['second','fps','avg frame ms','slowest frame ms','1% low fps','game logic ms','drawing ms (CPU)','draw calls','mode','where','quest','people within 60 m','time of day','x','z'].join(','));for(const r of rw)L.push(r.map(q).join(','));
   L.push('');L.push('Hitches (frames over 50 ms)');L.push(['second','frame ms','game logic ms','drawing ms (CPU)','mode','where','quest','draw calls'].join(','));for(const r of R_.spk)L.push(r.map(q).join(','));
   const d=new Date(),pad=n=>String(n).padStart(2,'0'),name='pledge-perf-'+(typeof PLEDGEV!=='undefined'?PLEDGEV+'-':'')+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.csv';
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\n')],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}catch(e){console.warn('perf save',e)}return rw.length}
