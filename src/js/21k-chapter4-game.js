@@ -291,7 +291,72 @@ function c4PartyScene(){if(C4.pt&&c4Live(C4.pt.marcus)&&C4.pt.marcus.c4tag==='pa
   C4.pt.soro=[so.pres,...C4MEM.map(m=>m[0])].map((nm,i)=>c4Person('sororities',...W(8+i*2.2,22+(i%2)*1.6),rnd()*TAU,fx(0,0,{name:nm,title:i?so.L:so.L+' President',house:so.id,fem:true,lvl:5})));
   C4.pt.crash=[0,1].map(i=>c4Person('legacies',...W(45.4+i*1.4,4.4),PI,fx(0,0,{name:pick(MN)+' (ΔΤΩ)',title:'Delta Tau Omega',house:'dto',lvl:5})));
   // props: a keg, a DJ table with speakers
-  const g=c4Group('party',1,g=>{c4M(new THREE.CylinderGeometry(.3,.3,.75,14),mt(0xb8bcc2,.3,.8),I.x0+56,.38,I.z0+23.4,g);c4M(bgeo(1.8,.8,.7),0x1d1d22,I.x0+12.5,.4,I.z0+31.2,g);for(const s of[-1.1,1.1])c4M(bgeo(.5,1.2,.5),0x2a2a30,I.x0+12.5+s,.6,I.z0+31.6,g);c4M(bgeo(.6,.06,.4),0x6ad8ff,I.x0+12.5,.83,I.z0+31.1,g)});if(INT.asr.g&&g.parent!==INT.asr.g)INT.asr.g.add(g)}
+  const g=c4Group('party',1,g=>{c4M(new THREE.CylinderGeometry(.3,.3,.75,14),mt(0xb8bcc2,.3,.8),I.x0+56,.38,I.z0+23.4,g);c4M(bgeo(1.8,.8,.7),0x1d1d22,I.x0+12.5,.4,I.z0+31.2,g);for(const s of[-1.1,1.1])c4M(bgeo(.5,1.2,.5),0x2a2a30,I.x0+12.5+s,.6,I.z0+31.6,g);c4M(bgeo(.6,.06,.4),0x6ad8ff,I.x0+12.5,.83,I.z0+31.1,g)});if(INT.asr.g&&g.parent!==INT.asr.g)INT.asr.g.add(g);try{c4Floor(!!(c4S().party&&c4S().party.dj))}catch(e){}}
+/* V556 the three party jobs are played, not toasts: the keg is carried in and tapped, the crashers are a real fight and get walked out the back door, and the DJ table goes from a dead acoustic playlist to the whole room dancing */
+function c4JobScene(k){if(mode!=='play')return;const f=k==='keg'?c4KegCine:k==='crash'?c4CrashCine:c4DjCine;f(()=>{})}
+const c4CrashLeft=()=>((C4.pt&&C4.pt.crash)||[]).filter(c=>c4Live(c)&&!c.down).length;
+function c4JX(x,z){const I=INT.asr;return[I.x0+x,I.z0+z]}
+function c4PartyProp(m,x,y,z){const g=C4.props.party;m.userData.noMerge=1;const[X,Z]=c4JX(x,z);m.position.set(X,y,Z);(g||sc).add(m);return m}
+async function c4KegCine(done){const s=c4S();let kg=null,tap=null,b=null;const foam=[];try{c4CamOn();
+  const[kx,kz]=c4JX(56,23.4),[dx,dz]=c4JX(56.9,22.3);c4DanAt(dx,dz,Math.atan2(kx-dx,kz-dz));
+  b=c4Pup('brothers',...c4JX(54.8,22.6),PI/2,{tag:'party',int:'asr',name:'Wes Talbot',title:'ΑΣΡ Brother',house:'asr',lvl:6});c4Look(b,kx,kz);
+  c4Shot([kx+3.6,1.9,kz-3.4],[kx-.6,1.0,kz+.2],0);
+  b.pup.st='talk';await c1Line(b,'It\'s kicked, man. KICKED. Two hundred people in this house and the keg is dead.','"There\'s a fresh one in the back. Watch this."');b.pup.st='';
+  const old=C4.props.party&&C4.props.party.children.find(m=>m.geometry&&m.geometry.type==='CylinderGeometry');
+  /* the empty one goes over on its side, Danny brings the full one in from the back */
+  if(old){old.rotation.z=PI/2;old.position.x+=.9;old.position.y=.3}sfx('whiff');
+  kg=c4PartyProp(new THREE.Mesh(GC.c4keg||(GC.c4keg=new THREE.CylinderGeometry(.3,.3,.75,14)),mt(0xc8ccd2,.3,.45)),60.6,.38,21.2);
+  const[bx,bz]=c4JX(60,21.6);c4DanTo(bx,bz,3.2);c4Shot([kx+1.2,2.1,kz-4.2],[kx+3,1,kz-1.6],1.6);await c4Wt(.9);
+  C4.dan.st='carry';c4DanTo(dx,dz,2.2);for(let t=0;t<1.4;t+=.05){kg.position.set(P.x+Math.sin(P.face)*.45,1.05,P.z+Math.cos(P.face)*.45);await c4Wt(.05)}
+  C4.dan.st='';C4.dan.face=Math.atan2(kx-dx,kz-dz);kg.position.set(kx,.38,kz);sfx('hit');
+  /* the tap goes on and gets pumped */
+  tap=new THREE.Group();const hd=new THREE.Mesh(bgeo(.05,.22,.05),mt(0x2a2a30,.5));hd.position.y=.12;tap.add(new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.08,10),mt(0x2a2a30,.5)));tap.add(hd);tap.position.set(kx,1.2,kz);tap.userData.noMerge=1;(C4.props.party||sc).add(tap);
+  for(let t=0;t<.4;t+=.05){tap.position.y=1.2-(.42*t/.4);await c4Wt(.05)}tap.position.y=.78;tone(220,.08,'square',.05);
+  c4Shot([kx+1.7,1.5,kz-1.7],[kx,.85,kz],1.4);
+  for(let i=0;i<3;i++){C4.dan.arms=-1.45;hd.position.y=.04;noise(.12,.05,900);await c4Wt(.28);C4.dan.arms=-.9;hd.position.y=.12;await c4Wt(.22)}C4.dan.arms=null;
+  /* foam */
+  const fm=mt(0xf6f1e2,.9);for(let i=0;i<14;i++){const m=new THREE.Mesh(GC.c4foam||(GC.c4foam=new THREE.SphereGeometry(.07,8,6)),fm);m.userData.noMerge=1;m.position.set(kx,.9,kz);m.userData.v=[(rnd()-.5)*1.4,1.6+rnd()*1.6,(rnd()-.5)*1.4];(C4.props.party||sc).add(m);foam.push(m)}noise(.6,.07,3000);
+  dmgNum(kx,1.6,kz,'TAPPED','#e2b64c');sfx('ok');
+  const gs=[0,1,2].map(i=>c4Pup('brothers',...c4JX(46+i*1.2,20+i*.8),PI/2,{tag:'party',int:'asr',name:pick(MN),title:'Party guest',lvl:4}));
+  gs.forEach((g,i)=>{const[x,z]=c4JX(54.2+i*.9,21.2-i*.15);c4To(g,x,z,4.2)});c4Shot([kx+3.4,2.2,kz-3.8],[kx-1.2,1,kz-.4],1.2);
+  for(let t=0;t<1.6;t+=.05){for(const m of foam){const v=m.userData.v;v[1]-=6*.05;m.position.x+=v[0]*.05;m.position.y=Math.max(.02,m.position.y+v[1]*.05);m.position.z+=v[2]*.05;m.scale.setScalar(1+t*.6)}await c4Wt(.05)}
+  gs.forEach(g=>{g.pup.st='wave';c4Look(g,kx,kz)});c1Say(gs[1],'KEG\'S BACK!',2);c4Roar(.07,1.4);b.pup.st='wave';await c4Wt(1.6);
+  await c1Line(b,'Pledge. You beautiful, beautiful pledge.','"All in a day\'s work."');gs.forEach(g=>g.pup.st='')}catch(e){console.warn('c4KegCine',e)}
+  for(const m of foam)m.parent&&m.parent.remove(m);if(kg){const[kx,kz]=c4JX(56,23.4);kg.position.set(kx,.38,kz)}if(tap){const[kx,kz]=c4JX(56,23.4);tap.position.set(kx,.78,kz)}
+  s.party.keg=1;c4CamOff();updObj();done()}
+async function c4CrashCine(done){const s=c4S(),cr=(C4.pt&&C4.pt.crash||[]).filter(c4Live);if(!cr.length){s.party.crash=1;updObj();return done()}try{c4CamOn();
+  const[dx,dz]=c4JX(46.1,7.4);c4DanAt(dx,dz,PI);const[cx,cz]=c4JX(46.1,4.4);for(const c of cr){c.a=Math.atan2(dx-c.x,dz-c.z);if(c.g)c.g.rotation.y=c.a}
+  c4Shot([cx-3.6,1.8,cz+3.4],[cx+.3,1.2,(cz+dz)/2],0);
+  await c1Line(cr[0],'Look who it is. The pledge with the helicopter hat. Relax, we\'re just borrowing some beer.','"You\'re not on the list. Back door. Now."');
+  if(cr[1])await c1Line(cr[1],'Make us, pledge.','"Gladly."');}catch(e){console.warn('c4CrashCine',e)}
+  c4CamOff();s.crashFight=1;for(const c of cr){c.lvl=Math.min(c.lvl||5,S.lvl+1);c.foe=1;c.aggro=1;c.tgt='P';c.chase=1}big('THROW THEM OUT',1400);updObj();done()}
+function c4JobTick(dt){const s=c4S();if(!s.crashFight||s.party.crash||mode!=='play'||C4.crashOut)return;if(c4CrashLeft()>0)return;C4.crashOut=1;c4CrashOut(()=>{C4.crashOut=0})}
+async function c4CrashOut(done){const s=c4S(),cr=(C4.pt&&C4.pt.crash||[]).filter(c4Live);try{c4CamOn();const[ox,oz]=c4JX(46.5,1.4);
+  for(const c of cr){try{ragEnd(c)}catch(e){}c.down=0;c.foe=0;c.aggro=0;c.tgt=null;c.chase=0;c.hp=Math.max(1,c.hp||1);c.grab=1;c.actor=1;c.pup={tx:c.x,tz:c.z,v:1.6,st:'',t:0,face:c.a||0,lean:.25,lie:1};if(!C4.pups.includes(c))C4.pups.push(c)}
+  c4Shot([ox-3.4,1.9,oz+5.6],[ox,1,oz+2],0);await c4Wt(.7);
+  for(const c of cr){c.pup.lie=0;c.pup.shake=1}await c4Wt(.5);
+  if(cr[0])c1Say(cr[0],pick(['Okay! OKAY! We\'re going!','This party sucks anyway!']),2.2);
+  cr.forEach((c,i)=>{c4To(c,ox+(i-.5)*.5,oz,1.8)});c4DanTo(...c4JX(46.3,4.6),2);await c4Wt(2.2);
+  if(cr[1])c1Say(cr[1],'Tell Grant this isn\'t over!',2);cr.forEach((c,i)=>c4To(c,ox+(i-.5)*.5,oz-2.5,2.4));await c4Wt(1.4);sfx('hit');noise(.15,.1,300);
+  for(const c of cr)if(c4Live(c))despawn(c);dmgNum(P.x,2.4,P.z,'BOUNCED','#e2b64c');c4Roar(.06,1.2);await c4Wt(1)}catch(e){console.warn('c4CrashOut',e)}
+  for(const c of cr)if(c4Live(c))despawn(c);s.crashFight=0;s.party.crash=1;sfx('ok');c4CamOff();updObj();done()}
+/* the dance floor: dead while the acoustic playlist is on, packed and jumping after Danny fixes it */
+function c4Floor(on){const C=C3.party;if(!C)return;for(const d of C.data){if(d.amp0==null){d.amp0=d.amp;d.sp0=d.sp}d.amp=on?d.amp0*5.5+.12:d.amp0*.15;d.sp=on?d.sp0*1.7+2:d.sp0*.35}if(C3.disco)C3.disco.forEach((m,i)=>{if(i)m.visible=!!on});/* the guests themselves: on their phones while the playlist is on, dancing after */const keep=C4.pt?[C4.pt.trey,C4.pt.marcus,C4.pt.deion,...(C4.pt.crash||[])]:[];for(const n of NP)if(n.int==='asr'&&!n.pup&&!keep.includes(n)&&(!n.c4tag||n.c4tag==='party')&&typeof ambLiteOK==='function'&&ambLiteOK(n)){n.alt={k:'act',t:900,act:on?'dance':'phone',jog:0};n.alPose=n.alt.act}}
+async function c4DjCine(done){const s=c4S();let b=null;try{c4CamOn();const[tx,tz]=c4JX(12.5,31.2);const[dx,dz]=c4JX(14.2,29.6);c4DanAt(dx,dz,Math.atan2(tx-dx,tz-dz));
+  b=c4Pup('brothers',...c4JX(12.5,32.3),PI,{tag:'party',int:'asr',name:'Graham Pike',title:'ΑΣΡ Brother · self-appointed DJ',house:'asr',lvl:5});c4Look(b,dx,dz);
+  c4Shot([tx+2.4,1.9,tz-3.4],[tx,1.1,tz],0);c4Floor(0);for(let i=0;i<3;i++)tone([196,247,294][i],.5,'triangle',.04,i*.45);
+  await c1Line(b,'It\'s my acoustic covers playlist. Forty-one minutes of Wonderwall, but every one is a different guy. It\'s a VIBE.','"It\'s a funeral, Graham. Move."');
+  c4Shot([tx-4.5,2.6,tz-6.5],[tx+2,1,tz-4],1.4);await c4Wt(1.2);c1Say(b,'…they\'re just sad listening, it\'s a whole thing.',2);await c4Wt(1.6);
+  /* Danny takes the table */
+  const[px,pz]=c4JX(12.5,30.4);c4DanTo(px,pz,2.4);c4To(b,...c4JX(10.4,31.6),2);c4Shot([tx+1.8,1.6,tz-2.4],[tx,.9,tz],1.2);await c4Wt(1);C4.dan.face=0;
+  const scr=C4.props.party&&C4.props.party.children.find(m=>m.material&&m.material.color&&m.material.color.getHex()===0x6ad8ff);
+  noise(.35,.12,2600);tone(880,.12,'sawtooth',.05);tone(440,.18,'sawtooth',.05,.1);C4.dan.arms=-1.2;await c4Wt(.5);C4.dan.arms=null;
+  if(scr)scr.material=new THREE.MeshBasicMaterial({color:0xff3ad8});
+  /* the drop */
+  noise(.12,.18,90);c4Floor(1);c4Song(1);setTimeout(()=>{if(C4.song&&!C4.band)c4Song(0)},20000);big('DROP IT',1100);c4Roar(.09,2);
+  c4Shot([tx-1.6,2.9,tz+.8],[tx+5,.9,tz-5],1.1);await c4Wt(2.6);
+  b.pup.st='wave';await c1Line(b,'…Okay. Okay, that slaps. I\'ll allow it.','"You\'re welcome, Graham."');b.pup.st=''}catch(e){console.warn('c4DjCine',e)}
+  c4Floor(1);s.party.dj=1;c4CamOff();updObj();done()}
 const c4JobN=()=>C4JOB.filter(([k])=>c4S().party[k]).length;
 function c4Job(k){const s=c4S(),n=k==='crash'?C4.pt.crash:null;s.party[k]=1;sfx('ok');
   if(k==='keg'){toast('Fresh keg tapped. Somebody cheers like you saved a life.',2600);dmgNum(P.x,2.6,P.z,'TAPPED','#e2b64c')}
@@ -510,7 +575,7 @@ const C4M=[
    {t:'cond',lab:()=>'Go home to the ΑΣΡ house. The party starts at ten',ok:()=>P.inside==='asr',goal:()=>P.inside?c3Route({int:'asr',x:INT.asr.x0+24,z:INT.asr.z0+20}):SPOT.ASR,done:()=>{c4At(Math.max(22,S.gt));c4PartyScene()}},
    {t:'fx',f:()=>{c4At(Math.max(22,S.gt));c4PartyScene();const g=NN.grant;if(g)bubble(g,'Danny! Throne room!',2.4)}},
    C_('Homecoming Party','Grant Ashby · Chapter president','The house is shaking. Two hundred people, three football players, every sorority on the Row, and the Homecoming Cup on the coffee table wearing somebody\'s party hat.\n\n"One rule tonight: nothing happens in this house that ends up in the Herald. Now go make me look good."',[['"Making you look good."',null]]),
-   {t:'cond',lab:()=>'\nHelp Grant run the party\n'+C4JOB.map(([k,l])=>(c4S().party[k]?'✓ ':'○ ')+l).join('\n'),ok:()=>c4JobN()>=3,goal:()=>{const I=INT.asr,s=c4S();for(const[k,,x,z]of C4JOB)if(!s.party[k])return P.inside==='asr'?[I.x0+x,I.z0+z]:c3Route({int:'asr',x:I.x0+x,z:I.z0+z});return null},start:()=>c4PartyScene()},
+   {t:'cond',lab:()=>'\nHelp Grant run the party\n'+C4JOB.map(([k,l])=>(c4S().party[k]?'✓ ':'○ ')+(k==='crash'&&c4S().crashFight?'Knock out the ΔΤΩ crashers ('+c4CrashLeft()+' left)':l)).join('\n'),ok:()=>c4JobN()>=3,tick:dt=>c4JobTick(dt),goal:()=>{const I=INT.asr,s=c4S();if(s.crashFight&&!s.party.crash&&P.inside==='asr'){const c=C4.pt&&C4.pt.crash&&C4.pt.crash.find(c=>c4Live(c)&&!c.down);if(c)return[c.x,c.z]}for(const[k,,x,z]of C4JOB)if(!s.party[k])return P.inside==='asr'?[I.x0+x,I.z0+z]:c3Route({int:'asr',x:I.x0+x,z:I.z0+z});return null},start:()=>c4PartyScene()},
    {t:'cond',lab:()=>'\nFind someone to spend the party with\n'+C4SIDE.map(([n],i)=>((c4S().no||{})[i]?'✗ ':'○ ')+n).join('\n'),ok:()=>c4S().side!=null,goal:()=>{for(let i=0;i<3;i++){if((c4S().no||{})[i])continue;const n=C4.cast[C4SIDE[i][0]];if(c4Live(n))return[n.x,n.z]}return null},start:()=>c4PartyScene()},
    C_('Homecoming Party','Grant Ashby · Chapter president','Grant grabs your arm. "Where\'s Brett? Brett was supposed to be on the door an HOUR ago. There are Delta Tau Omega guys in my kitchen. Find him."',[['"Finding Brett."',()=>c4BrettOn()]]),
    {t:'cond',lab:()=>{const s=c4S();return!s.clue.coat?'Find Brett. Start with the coat pile by the front door':'Find Brett. His text says: "theatre. nap."'},ok:()=>!!c4S().clue.brett,goal:c4BrettGoal,start:()=>c4BrettOn()},
@@ -552,7 +617,7 @@ function c4Prompts(add){if(!AM||!C4IDS.includes(AM.m.id))return;const st=curStep
       if(!s.hold&&s.fun.wings!==2)add(sp.grill[0],sp.grill[1],2,'Grab a plate of wings',()=>{s.hold='wings';s.fun.wings=1;sfx('coin');updObj()},0);
       if(s.fun.music!==2)add(sp.speaker[0],sp.speaker[1],2,'Change the playlist',()=>{s.fun.music=2;c4Song(1);setTimeout(()=>{if(!C4.band||!C4.band.g.visible)c4Song(0)},14000);const d=C4.cast['Deion Carter'];if(c4Live(d)){bubble(d,'…Okay. OKAY. That\'s a song.',2.6);d.pup.st='wave';setTimeout(()=>{if(d.pup)d.pup.st=''},3000)}updObj()},0);
       for(const[k,,who]of C4FUN){if(s.hold!==k)continue;const n=C4.cast[who];if(c4Live(n))add(n.x,n.z,2.4,k==='gator'?'Hand Trey the Gatorade':'Give Marcus the wings',()=>{s.hold=null;s.fun[k]=2;sfx('ok');bubble(n,k==='gator'?'Blue. Correct. You might go places, pledge.':'Now THIS is a pairing.',2.8);updObj()},0)}}}
-  if(AM.m.id==='c4party'&&P.inside){const I=INT.asr;if(P.inside==='asr'&&st.t==='cond'&&/run the party/.test(st.lab()))for(const[k,l,x,z]of C4JOB)if(!s.party[k])add(I.x0+x,I.z0+z,2.4,l.replace(/ at the.*| in the.*| out the.*/,''),()=>c4Job(k),0);
+  if(AM.m.id==='c4party'&&P.inside){const I=INT.asr;if(P.inside==='asr'&&st.t==='cond'&&/run the party/.test(st.lab()))for(const[k,l,x,z]of C4JOB)if(!s.party[k]){if(k==='crash'&&s.crashFight)continue;add(I.x0+x,I.z0+z,2.4,{keg:'Tap the keg',crash:'Confront the ΔΤΩ crashers',dj:'Fix the music'}[k],()=>c4JobScene(k),0)}
     if(P.inside==='asr'&&st.t==='cond'&&/spend the party/.test(st.lab()))C4SIDE.forEach(([nm],i)=>{const n=C4.cast[nm];if(c4Live(n)&&!(s.no||{})[i])add(n.x,n.z,2.3,'Talk to '+nm,()=>c4Flirt(i),0)});
     if(st.t==='cond'&&/Find Brett/.test(st.lab())){if(P.inside==='asr'&&!s.clue.coat)add(I.x0+22,I.z0+32.5,2.4,'Check the coat pile',()=>{s.clue.coat=1;card({title:'Homecoming Party',sp:'The coat pile',text:C4CLUE[0][4],ch:[['"The theatre. Of course."',null]]});updObj()},0);
       const b=C4.cast['Brett Calloway'];if(P.inside==='asr_top'&&c4Live(b))add(b.x,b.z,2.4,'Wake Brett up',()=>{s.clue.brett=1;bubble(b,'Five more minutes, Mom…',2.4);setTimeout(()=>{if(c4Live(b))bubble(b,'…Is it Saturday? Did we win? I\'m going, I\'m GOING.',2.6)},1600);b.pup.lie=0;setTimeout(()=>{if(c4Live(b))despawn(b)},4200);updObj()},0)}}}
