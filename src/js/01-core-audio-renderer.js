@@ -67,7 +67,7 @@ const GFX=(()=>{const ok=v=>v==='classic'||v==='enhanced';try{const m=/gfx=(clas
 /* V540 WebGPU: on a computer whose browser has WebGPU, the game draws with three's WebGPURenderer; everywhere else (and with ?webgl, or the
    Renderer setting set to WebGL) it keeps the WebGL renderer. If WebGPU can't start (no adapter, or three falls back to its WebGL2 backend), the
    page reloads on WebGL and remembers that. The game's custom shader tweaks have TSL versions for WebGPU (gpuNodes in 02); ?webgpu forces it on. */
-const GPU=(()=>{try{const s=(location.search||'')+(location.hash||'');if(/[?&#]webgl\b/.test(s)||!navigator.gpu)return false;if(/[?&#](webgpu|gpu)\b/.test(s))return true;let v=null;try{v=localStorage.getItem('pledge.renderer')}catch(e){}if(v==='webgl')return false;if(v==='webgpu')return true;return !MOB&&!/[?&]test\b/.test(s)/* on by default on computers (phones and test runs stay on WebGL) */}catch(e){return false}})();
+const GPU=(()=>{try{const s=(location.search||'')+(location.hash||'');if(/[?&#]webgl\b/.test(s)||!navigator.gpu)return false;if(/[?&#](webgpu|gpu)\b/.test(s))return true;let v=null;try{v=localStorage.getItem('pledge.renderer')}catch(e){}if(v==='webgl')return false;if(v==='webgpu')return true;return false/* V552 WebGL is the default again: the AMD performance logs showed WebGL ~40% faster with a fifth of the hitches; WebGPU stays in Settings as a beta */}catch(e){return false}})();
 THREE.PMREMGenerator=GPU?THREE.PMREMGeneratorGPU:THREE.PMREMGeneratorGL;
 if(GPU){/* r128 light units on WebGPU: three reads light.intensity when it draws, so the stored value is handed back times PI (the game only ever sets it);
      point/spot lights get a gentle falloff close to r128's linear fade */
