@@ -33,7 +33,7 @@ Object.assign(PR,{
   perks:['Carries a brass bugle','T: Reveille. Everyone nearby is stunned and fights stop','Do it between 6 and 9 AM for a daily bonus']},
  delinquent:{n:'Delinquent Pledge',d:'He has to pull off at least one harmless bit of chaos somewhere on campus every day, and the brothers expect to hear about it.',c:'#c0302a',c2:'#ffd0cc',ab:'Mayhem',
   perks:['A can of red spray paint in your hand','Hold T: spray paint. Keep it on a wall and you leave a tag','Whoever owns that wall comes after you, and a tag that starts a fight counts for the job']},
- captain:{n:'Pledge Captain',d:'He runs roll call on the front lawn every night at 6 and keeps track of how the whole pledge class is holding up.',c:'#8a6a44',c2:'#f0e4cc',ab:'Rally',
+ captain:{n:'Pledge Captain',d:'He runs roll call on the front lawn every Monday at 6 and keeps track of how the whole pledge class is holding up.',c:'#8a6a44',c2:'#f0e4cc',ab:'Rally',
   perks:['A clipboard and a whistle','T: Rally the pledge class. Nearby pledges snap to attention','Class Spirit rises once a day when you rally']},
  hype:{n:'Hype Pledge',d:'He carries the boombox and keeps the energy up wherever the pledge class goes, and he has never once turned it off.',c:'#6a2a8a',c2:'#ecd0ff',ab:'Hype',
   perks:['A boombox on your shoulder','T: Hype. The beat drops and nearby fights cool off','Crowds like you, and Class Spirit goes up once a day']},

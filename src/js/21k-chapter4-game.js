@@ -214,7 +214,7 @@ async function c4TugCine(done){const so=c4Soro(),gm=C4.gm;try{c4CamOn();c4DanAt(
   await c4Fade(async()=>{c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,0)});$('cineskip').hidden=true;
   await c1Line(em,`Event two! Tug-of-war! Alpha Sigma Rho and ${so.name}… against Delta Tau Omega!`);
   const ours=[DANNY,gm.tank,gm.mem[0],gm.mem[1],gm.grant],theirs=gm.dto;c4ShotF(0,18,4,0,7.5,1,1.2);await c4Wt(.4);c1Say(gm.dto[0],'We took your old rival\'s house. Now we take your Cup.',2.6);await c4Wt(2.2);c1Sub(null);
-  let won=false,n=0;while(!won&&n++<6){won=await c4Tug({ours,theirs,title:'ΑΣΡ × '+so.L+' vs ΔΤΩ',col:'#2a6a8a',base:.5,taunts:['ΔΤΩ! HEAVE!','PULL, BOYS!','They\'re soft!'],win:'TUG-OF-WAR WON'});
+  let won=false,n=0;while(!won&&n++<6){won=await c4Tug({ours,theirs,title:'ΑΣΡ × '+so.L+' vs ΔΤΩ',col:'#2a6a8a',base:.95,surge:1.45,taunts:['ΔΤΩ! HEAVE!','PULL, BOYS!','They\'re soft!'],win:'TUG-OF-WAR WON'});
     if(!won){c4ShotF(0,12,2.4,-2,7.5,1.4,1.5);await c4Wt(.6);await c1Line(gm.grant,'AGAIN! Their anchor had his foot past the line. The ref says rematch. Pull like they owe you money.')}}
   c1Say(gm.tank,'THAT\'S WHAT I\'M TALKING ABOUT!',2);for(const q of[gm.tank,gm.mem[0],gm.mem[1],gm.grant])q.pup.st='wave';await c4Wt(2.2);for(const q of[gm.tank,gm.mem[0],gm.mem[1],gm.grant])q.pup.st=''}catch(e){console.warn('c4TugCine',e)}done()}
 async function c4EggCine(done){const so=c4Soro(),gm=C4.gm,m=gm.mem[0];try{if(!C4.cam)c4CamOn();c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,1.4);await c4Wt(.5);$('cineskip').hidden=true;

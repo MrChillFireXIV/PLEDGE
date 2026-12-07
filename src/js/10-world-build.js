@@ -1,6 +1,6 @@
 // ================================================================ V93 gold perimeter around the roll call area (ASR front lawn, 6 to 7 PM)
 let RCP=null;
-function rcPerim(){const on=!!(S.pledged&&S.day>=1&&S.gt>=17&&S.gt<19.2&&S.rcDone!==S.day&&!P.inside&&(mode==='play'||mode==='wheel'||mode==='card'));
+function rcPerim(){const on=!!(S.pledged&&S.day>=1&&rcDay(S.day)&&S.gt>=17&&S.gt<19.2&&S.rcDone!==S.day&&!P.inside&&(mode==='play'||mode==='wheel'||mode==='card'));
   if(!RCP){if(!on)return;const[X0,Z0,X1,Z1]=RC_BOX,pts=[],step=1.4,seg=(a,b,c,d)=>{const L=Math.hypot(c-a,d-b),n=Math.max(1,Math.ceil(L/step));for(let i=0;i<n;i++)pts.push([a+(c-a)*i/n,b+(d-b)*i/n])};
     seg(X0,Z0,X1,Z0);seg(X1,Z0,X1,Z1);seg(X1,Z1,X0,Z1);seg(X0,Z1,X0,Z0);pts.push(pts[0]);
     const cx=(X0+X1)/2,cz=(Z0+Z1)/2,Pp=[],Ui=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;let nx=-dz/l,nz=dx/l;if((a[0]-cx)*nx+(a[1]-cz)*nz<0){nx=-nx;nz=-nz}const w=.16,y0=terrH(a[0],a[1])+.1,y1=terrH(b[0],b[1])+.1;
