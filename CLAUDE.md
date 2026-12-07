@@ -98,5 +98,6 @@ Testing runs in headless Chromium.
 - The developer password exists only as its hash (`DEVH`); never write the plain word anywhere.
 - The owner's email address is private: never put it in the repo or share it.
 - Don't copy protected characters or brands (draw original ones). The declined correctional-facility crowd stays declined.
+- Never lower graphics quality automatically when the frame rate drops (user rule since V546): upscaling defaults to Off; Auto exists only as a setting the player picks.
 - All speech uses the conversation box; Danny's answers are reply buttons; story beats are animated, not text cards.
 - For story / cutscene fixes, film the scene first (`tools/lv film`), fix, film again.
