@@ -158,9 +158,10 @@ function gpuNexusDome(u){const{Fn,vec3,vec4,sin,pow,max,mix,smoothstep,clamp,nor
 let PPG=null,PPGU=null,PPGBAD=0,PPGPASS=null,GPUWARM=0;
 /* V541 upscaling (WebGPU only): the scene renders at UPS of full size and FSR 1 (EASU upscale + RCAS sharpen) brings it back to full size. 1 = off. */
 /* V544 'auto' (the default) lets the frame-rate watcher (adpTick) pick the scale; a number is the player's fixed choice */
-let UPSAUTO=1,PPNOAO=0;let UPS=(()=>{try{const r=localStorage.getItem('pledge.upscale');if(r==null||r==='auto'||r==='1')return 1;/* '1' was the old Off default: now Auto */UPSAUTO=0;if(r==='off')return 1;const v=parseFloat(r);return v>=.5&&v<1?v:1}catch(e){return 1}})();
+/* V546 user rule: never lower quality on its own. Off is the default; Auto only if the player picks it */
+let UPSAUTO=0,PPNOAO=0;let UPS=(()=>{try{const r=localStorage.getItem('pledge.upscale');if(r==='auto'&&localStorage.getItem('pledge.upsAutoPicked')==='1'){UPSAUTO=1;return 1}if(r==null||r==='auto'||r==='1'||r==='off')return 1;const v=parseFloat(r);return v>=.5&&v<1?v:1}catch(e){return 1}})();
 function ppGPURebuild(){if(PPG){try{PPG.dispose&&PPG.dispose()}catch(e){}PPG=null;PPGBAD=0}}
-function upsSet(v){if(v==='auto'){UPSAUTO=1;try{localStorage.setItem('pledge.upscale','auto')}catch(e){}return}UPSAUTO=0;v=+v>=.5&&+v<1?+v:1;UPS=v;PPNOAO=0;ADP.lv=0;ADP.shf=3;try{localStorage.setItem('pledge.upscale',v<1?String(v):'off')}catch(e){}ppGPURebuild()}
+function upsSet(v){if(v==='auto'){UPSAUTO=1;try{localStorage.setItem('pledge.upscale','auto');localStorage.setItem('pledge.upsAutoPicked','1')}catch(e){}return}if(UPSAUTO||ADP.lv){UPS=1}UPSAUTO=0;v=+v>=.5&&+v<1?+v:1;UPS=v;PPNOAO=0;ADP.lv=0;ADP.shf=3;try{localStorage.setItem('pledge.upscale',v<1?String(v):'off')}catch(e){}ppGPURebuild()}
 /* the automatic steps on WebGPU: full size, then FSR 1 from 77 / 67 / 50 %, then also no ambient occlusion and slower shadow refresh */
 function adpSetGPU(lv){ADP.lv=lv;const s=[1,.77,.67,.5,.5][lv],na=lv>=4?1:0;ADP.shf=lv>=3?6:3;if(s!==UPS||na!==PPNOAO){UPS=s;PPNOAO=na;ppGPURebuild()}console.log('perf level',lv,'scale',s,na?'no AO':'')}
 function ppGPUInit(){if(PPG||PPGBAD||!GPU||!GPUOK||!PP.on)return;try{const T=TSL,{pass,mrt,output,normalView,directionToColor,colorToDirection,uniform,Fn,vec2,vec3,vec4,float,mix,clamp,dot,max,min,pow,uv,screenUV,select}=T;
