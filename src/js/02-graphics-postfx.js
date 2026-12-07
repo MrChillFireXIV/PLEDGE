@@ -136,7 +136,7 @@ function pbrize(m,o={}){if(GFX!=='enhanced'||!m||!m.map||!m.map.image||m.userDat
   m.roughnessMap=t;m.metalnessMap=t;m.roughness=1;m.metalness=1;if(!MOB){m.bumpMap=m.map;m.bumpScale=o.bump!=null?o.bump:.022}/* V242 no bump relief on phones: its screen-space derivatives drew moving black diagonal stripes on big flat walls */
   if(o.detail){// close-up grain: a fine tiling noise multiplied over the facade so walls stay crisp at arm's length
     if(!FDET)FDET=ctex(128,128,(q,w,h)=>{q.fillStyle='#808080';q.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const v=104+rnd()*48|0;q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(rnd()*w,rnd()*h,1+rnd()*2.5,1+rnd()*1.5)}for(let y=0;y<h;y+=16){q.fillStyle='rgba(60,60,60,.25)';q.fillRect(0,y,w,1)}});
-    m.onBeforeCompile=sh=>{sh.uniforms.fDet={value:FDET};sh.fragmentShader='uniform sampler2D fDet;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb*=mix(vec3(1.),texture2D(fDet,vUv*14.).rgb*2.,.3);')};m.customProgramCacheKey=()=>'fdet';if(GPU)gpuFacadeDetail(m,FDET)}
+    m.onBeforeCompile=sh=>{sh.uniforms.fDet={value:FDET};sh.fragmentShader='uniform sampler2D fDet;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb*=sampledDiffuseColor.rgb;/* V553 match the WebGPU look (its node twin multiplies the map in twice: deeper, richer colours) */\n diffuseColor.rgb*=mix(vec3(1.),texture2D(fDet,vUv*14.).rgb*2.,.3);')};m.customProgramCacheKey=()=>'fdet';if(GPU)gpuFacadeDetail(m,FDET)}
   m.needsUpdate=true}
 let FDET=null;
 // ---- night: warm pools of lamplight on the ground, the nearest lamps as real lights, the stadium field washed with floodlight
