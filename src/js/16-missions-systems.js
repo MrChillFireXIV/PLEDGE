@@ -122,7 +122,7 @@ function fastSpots(){const L=[{id:'daniels',b:'uc49',name:'Daniels Hall',x:651.4
 function fastTo(t){const why=fastHomeWhy();if(why){toast(why,2800);return}if(mode==='planner')closePlanner();if(mode!=='play')return;sfx('ui');$('fade').style.opacity=1;
   setTimeout(()=>{P.bike=0;P.vx=P.vz=0;if(t.home){goIn('asr',10.6,27);P.face=0}else{const[x,z]=nearFree(t.x,t.z,.4);if(P.inside)goOut(x,z);P.x=x;P.z=z;P.face=t.face||0}
     yaw=P.face+PI;pitch=.3;camT=3;try{bringFollowers()}catch(e){}try{refreshGoal(true)}catch(e){}$('fade').style.opacity=0;toast(t.home?'Back on the ΑΣΡ living-room couch.':(t.msg||('Fast travelled to '+t.name+'.')),2400)},420)}
-function knockout(){if(P.med)toggleMed();if(mode!=='play')return;sfx('bad');const lost=Math.floor(S.money/2);
+function knockout(){if(P.med)toggleMed();if(mode!=='play')return;sfx('bad');try{feelHit('down')}catch(e){}const lost=Math.floor(S.money/2);
   /* V321: before Danny has ever been inside ΑΣΡ (chapter 1, before meeting Grant) nobody there knows him, so he wakes where he fell */
   /* V459 the first mission (Arrive on Campus) never fails: Danny wakes exactly where he fell, indoors or out, and keeps looking */
   const first=!!(AM&&AM.m.id==='c1arrive'),fresh=first||(!S.done.c1meet&&!P.inside),wk=fresh&&!P.inside?nearFree(P.x,P.z,.6):null;
