@@ -112,3 +112,7 @@ for(const ev of['keydown','mousedown','mousemove','touchstart'])addEventListener
 addEventListener('gamepaddisconnected',()=>{padRelease();PAD.on=0;document.body.classList.remove('padon');padRing();padHints()});
 addEventListener('blur',()=>{PAD.held={};PAD.joy=0});
 {let last=performance.now();const loop=t=>{const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{if(!PAD.manual)padFrame(dt)}catch(e){console.warn('pad',e)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
+// V559 controller rumble for the fight feel layer (FEEL in 21f0 calls padRumble on every hit: strong = low motor, weak = high motor, ms).
+// Dual-rumble through the standard Gamepad API (Xbox in Edge/Chrome, DualSense in Chrome); silently nothing where a pad has no motors.
+function padRumble(strong,weak,ms){if(!ms)return;const g=padGet();const a=g&&g.vibrationActuator;if(!a)return;try{if(a.playEffect)a.playEffect(a.type||'dual-rumble',{duration:ms,strongMagnitude:Math.min(1,strong||0),weakMagnitude:Math.min(1,weak||0)}).catch(()=>{});else if(a.pulse)a.pulse(Math.max(strong||0,weak||0),ms)}catch(e){}}
