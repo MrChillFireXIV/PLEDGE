@@ -131,9 +131,9 @@ function mkPersonX(o){o=Object.assign({},o);pickStyle(o);const fem=!!o.fem,BP=bo
   if(o.prop){const pg=GC.propg||(GC.propg=mergeParts([[PG.blade,0xf2c230,0,0,0],[PG.blade,0xd63a3a,0,0,0,PI/2]]));const pr=new THREE.Mesh(pg,PMAT);pr.position.set(0,2.135-BP.head[1],0);pr.castShadow=true;B.head.add(pr);g.P.prop=pr;PROPS.push(pr)}
   return g}
 /* V307 hands: fingers curl with the situation. c = curl (0 open .. 1 fist), smoothed; the thumb follows */
-const HPOSE={open:[.06,.1,0],relax:[.32,.15,.05],grip:[.95,.6,0],fist:[1.25,.95,0],tray:[.12,.2,.12]};
+const HPOSE={cup:[.62,.42,.02]/* V562 fingers curled round something big (the watermelon) */,open:[.06,.1,0],relax:[.32,.15,.05],grip:[.95,.6,0],fist:[1.25,.95,0],tray:[.12,.2,.12]};
 function handPose(g,p,st,dt){const F=p.fing;if(!F)return;const H=g.HOLD,hasR=p.hR&&p.hR.children.some(c=>!c.isBone),hasL=p.hL&&p.hL.children.some(c=>!c.isBone);
-  const want=s=>{if(g.HPF)return g.HPF;const R=s==='R';if(g.HPA)return(g.HPA==='palm'&&R)||g.HPA==='palmD'||(g.HPA==='chop'&&R)?'open':'fist';const fight=st==='punch'||st==='guard';if(fight)return'fist';if(st==='bike')return'grip';if(H==='tray')return'tray';
+  const want=s=>{if(s==='L'&&g.HPFL)return g.HPFL;if(g.HPF)return g.HPF;const R=s==='R';if(g.HPA)return(g.HPA==='palm'&&R)||g.HPA==='palmD'||(g.HPA==='chop'&&R)?'open':'fist';const fight=st==='punch'||st==='guard';if(fight)return'fist';if(st==='bike')return'grip';if(H==='tray')return'tray';
     if(H==='box'||H==='overhead')return'grip';if((H==='up'||H==='bucket')&&R)return'grip';if(R?hasR:hasL)return'grip';if(st==='wave'&&R)return'open';if(st==='talk'||g.TALK)return'open';if(st==='carry')return'grip';return'relax'};
   const k=Math.min(1,dt*12);
   for(const S of['L','R']){const h=F[S],s=S==='L'?-1:1,P_=HPOSE[want(S)];h.c+=(P_[0]-h.c)*k;h.cT+=(P_[1]-h.cT)*k;h.sp+=(P_[2]-h.sp)*k;const c=h.c;
