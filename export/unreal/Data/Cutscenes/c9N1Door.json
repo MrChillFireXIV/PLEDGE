@@ -1,0 +1,139 @@
+{
+ "id": "c9N1Door",
+ "function": "c9N1Door",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:136",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 1,
+   "line": 136,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(1);const f=c9F('f'+i),fr=C9.doorF&&C9.doorF[i];c4DanAt(...c9QX(5+i*5,13.4),PI);c9OpenDoor(fr,1);c4Shot(c9QW(5+i*5+1.4,1.9,15.6),c9QW(5+i*5,1.7,8),0);await c4Wt(.9);if(f)c4To(f,...c9QX(5+i*5,10.6),1.2);await c4Wt(1);\n  await c"
+    },
+    {
+     "expr": "fin"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 136,
+   "args": [
+    {
+     "expr": "...c9QX(5+i*5,13.4)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 136,
+   "args": [
+    {
+     "expr": "c9QW(5+i*5+1.4,1.9,15.6)"
+    },
+    {
+     "expr": "c9QW(5+i*5,1.7,8)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(5+i*5+1.4,1.9,15.6)",
+    "lookAt": "c9QW(5+i*5,1.7,8)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 136,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 4,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 136,
+   "args": [
+    {
+     "expr": "f"
+    },
+    {
+     "expr": "...c9QX(5+i*5,10.6)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 136,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 137,
+   "args": [
+    {
+     "expr": "[[f,C9VAL[i].charAt(0)+C9VAL[i].slice(1).toLowerCase()+'.']]"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 137,
+   "args": [
+    {
+     "expr": "[[f,'…Pass.']]"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 137,
+   "args": [
+    {
+     "expr": "f"
+    },
+    {
+     "expr": "...c9QX(5+i*5,7.6)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  }
+ ]
+}

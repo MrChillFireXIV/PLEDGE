@@ -1,0 +1,136 @@
+{
+ "id": "el2Demo",
+ "function": "el2Demo",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-elements.js:361",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 361,
+   "args": [
+    {
+     "expr": "async()=>{const s=dojoPup(1);s.x=x+1.4;s.z=z-1.6;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);c4DanAt(x-1,z-1.2,PI);\n    const tx=x+.4,tz=z-7.4,a=Math.atan2(tx-s.x,tz-s.z);s.pup.face=a;s.pup.look=null;C4.dan.look=[s.x,s.z];c4Shot([x-2.6,y+2.2,"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{dojoPup(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 361,
+   "args": [
+    {
+     "expr": "x-1"
+    },
+    {
+     "expr": "z-1.2"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 362,
+   "args": [
+    {
+     "expr": "[x-2.6,y+2.2,z+2.2]"
+    },
+    {
+     "expr": "[x+.6,y+1.2,z-4.5]"
+    }
+   ],
+   "camera": {
+    "position": "[x-2.6,y+2.2,z+2.2]",
+    "lookAt": "[x+.6,y+1.2,z-4.5]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 363,
+   "args": [
+    {
+     "expr": "[[s,EL2SAY[k][0][0]]]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 365,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 5,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 366,
+   "args": [
+    {
+     "text": "lvl"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "big",
+   "depth": 1,
+   "line": 366,
+   "args": [
+    {
+     "text": "{ELN[k]} LEARNED"
+    },
+    {
+     "text": "1800"
+    },
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 367,
+   "args": [
+    {
+     "text": "0.07"
+    }
+   ],
+   "wait": 0.07
+  },
+  {
+   "i": 8,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 368,
+   "args": [
+    {
+     "expr": "[[DANNY,EL2SAY[k][1][0]],[s,'Three targets. Go.']]"
+    }
+   ]
+  }
+ ]
+}

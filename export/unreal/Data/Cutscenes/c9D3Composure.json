@@ -1,0 +1,102 @@
+{
+ "id": "c9D3Composure",
+ "function": "c9D3Composure",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:165",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 165,
+   "args": [
+    {
+     "expr": "async()=>{const ca=c9K('carter'),lo=c9K('logan');if(ca)c4To(ca,P.x+1,P.z+.6,1.4);c4Shot([P.x+2.4,1.4,P.z+2.2],[P.x,1,P.z],0);await c4Wt(1);\n  await c8Lines([[ca,'Grant\\'s favorite. Gassed already? Andre would have done fifty.']]);\n  await c"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 165,
+   "args": [
+    {
+     "expr": "ca"
+    },
+    {
+     "text": "{P.x}1"
+    },
+    {
+     "text": "{P.z}0.6"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 165,
+   "args": [
+    {
+     "expr": "[P.x+2.4,1.4,P.z+2.2]"
+    },
+    {
+     "expr": "[P.x,1,P.z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[P.x+2.4,1.4,P.z+2.2]",
+    "lookAt": "[P.x,1,P.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 165,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 166,
+   "args": [
+    {
+     "expr": "[[ca,'Grant\\'s favorite. Gassed already? Andre would have done fifty.']]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "expr": "[[lo,'Time. That\\'s a pass.'],[ca,'…Whatever.']]"
+    }
+   ]
+  }
+ ]
+}

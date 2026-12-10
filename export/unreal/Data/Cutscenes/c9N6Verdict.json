@@ -1,0 +1,153 @@
+{
+ "id": "c9N6Verdict",
+ "function": "c9N6Verdict",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:260",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 260,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(6);const j=c9F('judge'),ac=c9F('acc'),gt=c9F('goat');c4DanAt(...c9QX(12,11),PI*.75);c4Shot(c9QW(14,1.9,13.6),c9QW(24,1.6,17.4),0);\n  await c8Choose(j,'Night 6 · The Court of Secrets','The Judge: \"Is the accused hiding the tru"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 260,
+   "args": [
+    {
+     "expr": "...c9QX(12,11)"
+    },
+    {
+     "expr": "PI*.75"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 260,
+   "args": [
+    {
+     "expr": "c9QW(14,1.9,13.6)"
+    },
+    {
+     "expr": "c9QW(24,1.6,17.4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(14,1.9,13.6)",
+    "lookAt": "c9QW(24,1.6,17.4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 262,
+   "args": [
+    {
+     "expr": "c9QW(13.4,1.8,12.6)"
+    },
+    {
+     "expr": "c9QW(20,2.6,2.2)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(13.4,1.8,12.6)",
+    "lookAt": "c9QW(20,2.6,2.2)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 262,
+   "args": [
+    {
+     "expr": "[[ac,'…'],[j,'Then the court asks you, associate.'],[j,'Would you tell the truth if doing so destroyed your own brotherhood?']]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 264,
+   "args": [
+    {
+     "expr": "[[DANNY,'There was another death. Andre Wallace. In the Haze Room. We—'],()=>{try{noise(.6,.3,90)}catch(e){}},[null,'Every light in the room goes out at once.',2.4],[gt,'(close, in the dark) Careful, Kowalski. Ezra and Marcus are standing r"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "noise",
+   "depth": 2,
+   "line": 264,
+   "args": [
+    {
+     "text": "0.6"
+    },
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "90"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 265,
+   "args": [
+    {
+     "expr": "c9QW(13,1.75,12.4)"
+    },
+    {
+     "expr": "c9QW(14,1.65,25.4)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(13,1.75,12.4)",
+    "lookAt": "c9QW(14,1.65,25.4)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 265,
+   "args": [
+    {
+     "expr": "[[DANNY,'(Thomas Reyes. The basement stairs. Twelve brothers with one story. They didn\\'t write this trial for the values. They wrote it for me.)'],[gt,'Sleep well, Kowalski.']]"
+    }
+   ]
+  }
+ ]
+}

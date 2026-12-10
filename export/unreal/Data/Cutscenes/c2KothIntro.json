@@ -1,0 +1,107 @@
+{
+ "id": "c2KothIntro",
+ "function": "c2KothIntro",
+ "quest": "",
+ "step": null,
+ "source": "js/21e-chapter2.js:474",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goIn",
+   "depth": 0,
+   "line": 474,
+   "args": [
+    {
+     "expr": "DUNG.id"
+    },
+    {
+     "expr": "C2KOTH[0]"
+    },
+    {
+     "text": "{C2KOTH[1]}2"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1CineOn",
+   "depth": 0,
+   "line": 475,
+   "args": [
+    {
+     "expr": "()=>{cam.position.set(I.x0+C2KOTH[0]+7,4.2,I.z0+C2KOTH[1]+9);cam.lookAt(I.x0+C2KOTH[0],1,I.z0+C2KOTH[1])}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 477,
+   "args": [
+    {
+     "text": "whistle"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 478,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "GENTLEMEN! The main event! King of the Hill!"
+    }
+   ],
+   "speaker": "g",
+   "text": "GENTLEMEN! The main event! King of the Hill!"
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 479,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Every pledge who wants his letters steps into that cage. Three rounds. Last pledge standing takes the hill, and our generous alumni take their winnings."
+    }
+   ],
+   "speaker": "g",
+   "text": "Every pledge who wants his letters steps into that cage. Three rounds. Last pledge standing takes the hill, and our generous alumni take their winnings."
+  },
+  {
+   "i": 5,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Kowalski. You're first in. Don't embarrass me in front of Mr. Pell."
+    },
+    {
+     "text": "\"Wait, what—\""
+    }
+   ],
+   "speaker": "g",
+   "text": "Kowalski. You're first in. Don't embarrass me in front of Mr. Pell.",
+   "reply": "\"Wait, what—\""
+  },
+  {
+   "i": 6,
+   "beat": "c1CineOff",
+   "depth": 1,
+   "line": 481,
+   "args": []
+  }
+ ]
+}

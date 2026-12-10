@@ -1,0 +1,651 @@
+Name,QuestId,Index,Type,Objective,Title,Speaker,Text,Choices,Location,HasLocation,RadiusCm,TimeWindow,SceneId,Fight,Logic
+c1arrive_00,c1arrive,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c1IntroCine,,
+c1arrive_01,c1arrive,1,go,Ask around campus how to get to Alpha Sigma Rho on Greek Row. No map: press E to ask people for directions.,,,,(),"(X=8440,Y=7900,Z=0)",true,280,(),,,"on start: ()=>{try{c1Locals()}catch(e){console.warn('c1Locals',e)}}"
+c1arrive_02,c1arrive,2,card,,Alpha Sigma Rho,Marcus Bell · ΑΣΡ Pledge,"A guy in a maroon pledge shirt and a propeller beanie looks up from the porch steps.\n\n""You lost? You've got the look. Duffel bag, no map, slightly sunburned. I'm Marcus. Pledge. Weather Pledge, technically. Don't ask.""","(""""""Danny Kowalski. My dad says he was the best brother this house ever had."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1arrive_03,c1arrive,3,card,,Alpha Sigma Rho,Marcus Bell · ΑΣΡ Pledge,"""Kowalski? Wait. BIG ED? The guy who drove a riding mower into the Dean's fountain? There's a picture of that in the house."" He grins. ""Okay. Grant's gonna want to meet you. He's inside, in the throne room.""","(""""""…A throne. Okay."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1meet_00,c1meet,0,go,"Find Grant Ashby, the chapter president. He's inside the ΑΣΡ house, in the throne room.",,,,(),"(X=3200,Y=136370,Z=0)",true,460,(),,,
+c1meet_01,c1meet,1,card,,Meet the Brothers,Grant Ashby · Chapter president,"Grant Ashby doesn't get up from the throne.\n\n""Kowalski. Big Ed's kid. Word is your old man drove a mower into a fountain. Legends don't pay dues, Kowalski, and they don't get you letters. It's rush week. You're nobody here until I say you're somebody.""\n\n""Go talk to my pledges. Find out what this house is. Then we'll see if you're worth a bid.""","(""""""Yes, sir."""""",""""""I'm not my dad."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1meet_02,c1meet,2,cond,Talk to the pledges about the fraternity (0/3). Look for the propeller hats.,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>!!(AM.c1pl&&AM.c1pl.size>=3)
+c1meet_03,c1meet,3,card,,Meet the Brothers,,"Three pledges, three different stories.\n\nGrant wants to see you again in the throne room.",(),"(X=0,Y=0,Z=0)",false,0,(),,,
+cater_00,cater,0,go,Go back to Grant in the throne room.,,,,(),"(X=3200,Y=136370,Z=0)",true,460,(),,,
+cater_01,cater,1,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+cater_02,cater,2,card,,First Task,Grant Ashby · Chapter president,"Grant pulls a folded campus map out of his back pocket and slaps it against your chest, then a crumpled twenty.\n\n""Take this. It's a map, and you're going to use it, because I'm not sending a search party after you. Now listen. Rush party is TONIGHT and this house has nothing. No chips, no Genesee, no decorations. Here's twenty bucks. That's every dollar the chapter can spare, so make it stretch. Bring it all back to the front yard, and don't embarrass me.""\n\nYour campus map is now unlocked. Press M any time to open it. (Tab opens your planner.)","(""Shop at Hank's Market downtown and make the money stretch"",""""""Borrow"""" supplies from the Tangeman Center loading dock after 9 PM"",""Ask the sisters of Delta Lambda Phi for help"")","(X=0,Y=0,Z=0)",false,0,(),,,
+cater_03,cater,3,go,Bring the party supplies back to the ΑΣΡ front yard,,,,(),"(X=8400,Y=7600,Z=0)",true,240,(),,,
+c1rival_00,c1rival,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c1RivalCine,,
+c1rival_01,c1rival,1,cond,Fight off Kappa Theta Omega. Knocked out: 0 of 8. Don't go down.,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>C1.ko>=C1.KON | on start: ()=>c1BrawlStart()
+c1rival_02,c1rival,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c1RivalEndCine,,
+c1rival_03,c1rival,3,card,,Survive the Rivalry,Tank Hale · ΑΣΡ Brother,"Tank Hale comes down off the porch steps and looks at you like he's seeing you for the first time.\n\n""Rushee! Where'd a scrawny kid like you learn to hit like that? Kappa Theta's gonna remember your face now. That's good AND bad.""","(""""""My dad taught me. Big Ed Kowalski."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1rival_04,c1rival,4,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c1rival_05,c1rival,5,card,,Frat Turf,Tank Hale · ΑΣΡ Brother,"Tank leans on the porch rail and nods out at the road.\n\n""Kappa Theta was never the only house with a chip on its shoulder, rushee. Every chapter on campus holds a piece of ground. We call it turf. A house's brothers stand on theirs, and nobody else's brothers set foot on it. Everyone who isn't in a house just cheers for whoever's ground they're standing on.""","(""""""Turf. Got it."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1rival_06,c1rival,6,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c1rival_07,c1rival,7,cond,"Look over your campus map. Press M to open it, and M again to close it.",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>TURFNOTE.done | on start: ()=>turfMapNote()
+c1party_00,c1party,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c1PartyOn,,
+c1party_01,c1party,1,cond,"○ Meet 3 brothers, +20 each (0/3)\n○ Find Dylan's phone\n○ Get help for the passed-out guy\n○ Beat a pledge at beer pong",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: function c1PartyDone(){return c1BroCount()>=3&&C1.phone&&C1.sleeper&&C1.pong}
+c1blackout_00,c1blackout,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c1PartyIntro,,
+c1blackout_01,c1blackout,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c1BlackoutCine,,
+c1blackout_02,c1blackout,2,card,,Blackout,Grant Ashby · Chapter president,"Grant finds you in the dark with his phone flashlight in your face.\n\n""Kowalski. The fuse box is in the basement. Door at the west end of the hall. Padlock's off; some of the brothers are already down there. The fuse room has a keypad. I change the code every semester and I never remember it, so don't ask me. Get the lights back on before these people walk across the street and tell Kappa Theta we can't throw a party.""\n\nHe lowers his voice. ""And whatever you see down there, you didn't see it.""","(""""""On it."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1blackout_03,c1blackout,3,go,Go down to the basement. The door is at the west end of the hallway.,,,,(),"(X=940,Y=137600,Z=0)",true,240,(),,,
+c1blackout_04,c1blackout,4,cond,Find the fuse room door with the keypad (north-west corner of the basement).,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>!!C1.fuseOpen | on start: ()=>c1HazeStart()
+c1blackout_05,c1blackout,5,go,Pull the main fuse lever.,,,,(),"(X=36660,Y=136140,Z=0)",true,180,(),,,
+c1blackout_06,c1blackout,6,go,Sneak back up the stairs. Two brothers are checking the basement (C to sneak).,,,,(),"(X=36900,Y=144910,Z=0)",true,160,(),,,on start: ()=>c1CheckersStart()
+c1blackout_07,c1blackout,7,card,,Lights On,Grant Ashby · Chapter president,"Grant is waiting at the top of the basement stairs. Behind him, the house is thumping again.\n\n""Lights are on, and the whole Row came back inside like nothing happened. Not bad, rushee."" His eyes go to the basement door. ""You went past the haze room to get there."" It isn't a question. ""Whatever you saw down there, you didn't see. Understood?""","(""""""I didn't see anything."""""",""""""I saw plenty."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1blackout_08,c1blackout,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c1NightEnd,,
+c1dean_00,c1dean,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c1DeanCine,,
+c1dean_01,c1dean,1,go,Go to the Dean's office in Van Wormer Hall.,,,,(),"(X=4000,Y=280620,Z=0)",true,180,(),,,
+c1dean_02,c1dean,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"runs: async function c1DeanOffice(done){$('fade').style.opacity=1;await new Promise(r=>setTimeout(r,350));c1DeanSync();goIn('deanoff',7,8.6);P.face=PI;yaw=P.face+PI;pitch=.32;camT=3;\n  /* the Dean was culled while she stood on the front steps; the card starts before the NPC loop can show her again, so reveal her in the office now */\n  {const d=NN.dean;if(d&&d.int==='deanoff'&&!d.hidden&&!d.down){d.g.visible=true;d.g.position.set(d.x,terrH(d.x,d.z),d.z);d.g.rotation.set(0,d.a,0);d.sp=0;d.vx=d.vz=0}}\n  $('fade').style.opacity=0;toast('The Dean\'s office, Van Wormer Hall.',2200);done()}"
+c1dean_03,c1dean,3,card,,Classes,Dean Margaret Halvorsen · Dean of Students,"""Sit. You're a scholarship student, Mr. Kowalski. That means this university is paying for you to be here, and it expects something back.""\n\n""Classes meet every weekday: nine in the morning and one in the afternoon. Curfew is eleven.""\n\nShe turns a form around and slides it across the desk. ""Which brings me to this. You never declared a major, Mr. Kowalski. Your major decides which three colleges will have you. Choose carefully. I don't process changes.""","(""""""Understood."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1dean_04,c1dean,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),mjPick,,
+c1dean_05,c1dean,5,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c1dean_06,c1dean,6,card,,A Question,Dean Margaret Halvorsen · Dean of Students,"""Now."" She folds her hands. ""You were in that house last night. You went down into that basement, didn't you? Don't look so surprised. Somebody always tells me.""\n\n""Have you seen anything I should know about?""","(""Tell her about the haze room in the basement"",""""""It's a good house. I didn't see anything."""""",""""""I just got here. Ask me in a month."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1decide_00,c1decide,0,go,Go to the throne room and give Grant your answer.,,,,(),"(X=3200,Y=136370,Z=0)",true,460,(),,,
+c1decide_01,c1decide,1,card,,Make Your Decision,Grant Ashby · Chapter president,"Grant leans forward on the throne.\n\n""Kowalski. You fought for this house. You fixed my lights. And the Dean had you in her office today."" He lets that hang. ""So. Are you in, or are you out?""","(""""""I'm in."""""",""""""My dad would kill me if I said no. …I'm in."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1decide_02,c1decide,2,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c1decide_03,c1decide,3,card,,The Propeller Hat,Grant Ashby · Chapter president,"""One more thing."" Grant reaches under the throne and tosses you a maroon beanie with a plastic propeller on top.\n\n""That's your propeller hat. Every pledge wears the propeller hat. Every day. Until the Lantern Walk. Take it off and I will hear about it.""","(""Put it on"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1gather_00,c1gather,0,go,Grant wants a word with the new pledge. Go see him in the throne room.,,,,(),"(X=3200,Y=136370,Z=0)",true,460,(),,,
+c1gather_01,c1gather,1,card,,Pledge Class Meeting,Grant Ashby · Chapter president,"The throne room goes quiet. Grant stands, and the propeller on your head hums when you turn.\n\n""Good. Pledge class, living room, now. I have something to tell all of you, and I'm only saying it once.""","(""""""Yes, sir."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c1gather_02,c1gather,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),pqIntro,,
+bb1_00,bb1,0,error,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+bb2_00,bb2,0,error,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c2prep_00,c2prep,0,card,,Pledge Labor,Grant Ashby · Chapter president,"""You heard the speech. Here's the actual work.""\n\n""One: nobody serves my alumni in a hoodie. Get a tux. Your own money. Two: make my house look like a ballroom. Three: champagne from Hank's, catering from Ruby's. Both go on the house account, so don't make me regret it. Four…"" He looks around the living room. ""…hide everything the alumni shouldn't see.""","(""""""On it."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c2prep_01,c2prep,1,cond,○ Buy a formal tux at the Lucky Pawn counter ($75 · you have $5)\n    ○ Champagne at Hank's (house account)\n    ○ Catering at Ruby's (house account)\n○ Decorate the ballroom (0/6)\n○ Gala supplies to the kitchen (0/2)\n○ Hide the house's questionable condition (0/4),,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: function c2PrepDone(){const p=C2.p||{};return p.suit&&c2Cnt(C2.deco)>=C2DECO.length&&p.unload>=2&&c2Cnt(C2.sore)>=4} | on start: ()=>c2PrepStart()
+c2prep_02,c2prep,2,go,Tell Grant the house is ready. He's on his throne in the throne room,,,,(),"(X=3200,Y=136370,Z=0)",true,460,(),,,
+c2prep_03,c2prep,3,card,,Pledge Labor,Grant Ashby · Chapter president,"Grant walks the house slowly. He straightens one tablecloth, nods at the champagne tower, and almost smiles.\n\n""It'll do. Gala starts at eight. Be in that tux and be invisible.""","(""""""Yes, sir."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c2room_00,c2room,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c2GalaIntro,,
+c2room_01,c2room,1,cond,○ Introduce yourself to three wealthy alumni (0/3)\n○ Learn who's likely to donate: ask what they do (0/4)\n○ Keep the champagne flowing (0/6)\n✓ Never admit the pledges did all the work,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: function c2RoomDone(){const r=C2.r;return r&&r.met.size>=3&&r.learn.size>=4&&r.pours>=6&&r.slips<2} | on start: ()=>c2RoomStart()
+c2pitch_00,c2pitch,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"runs: function c2PellScene(done){c2Ensure();const pell=C2.alums.find(n=>n.c2a==='pell');const I=INT.asr;$('fade').style.opacity=1;\n  setTimeout(()=>{goIn('asr',24,9.6);P.face=PI;yaw=0;pitch=.3;camT=3;if(pell){c2GiveFlute(pell);pell.x=I.x0+26.4;pell.z=I.z0+7.8;pell.hx=pell.x;pell.hz=pell.z;pell.a=-2.4;pell.g.position.set(pell.x,0,pell.z)}$('fade').style.opacity=0;done()},450)}"
+c2pitch_01,c2pitch,1,card,,Impress the Donor,Grant Ashby · Chapter president,"Grant waves you over to the throne room, where Augustus Pell is inspecting the throne like he's thinking of buying it back.\n\n""Mr. Pell, this is Kowalski. One of our most promising pledges."" Under his breath: ""Say something impressive.""",(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c2pitch_02,c2pitch,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"runs: d=>card({title:'Impress the Donor',sp:'Augustus Pell · Class of \'71',text:'""Well, pledge? Impress me.""',focus:C2.alums.find(n=>n.c2a==='pell'),ch:c2ImpressChoices().map(([l,f])=>[l,()=>{const ins=f();AM.steps.splice(AM.i+1,0,...ins);d()}])})"
+c2pitch_03,c2pitch,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c2PitchRun,,
+c2pitch_04,c2pitch,4,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c2pitch_05,c2pitch,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"runs: d=>{const amt=C2.pledge,pell=C2.alums.find(n=>n.c2a==='pell'),g=NN.grant;S.c2bet=amt;\n    const line=amt>=150?'I don\'t write checks at parties, son. But I like you. '+amt+' thousand. Not on the house. On YOU.':amt>=75?amt+' thousand. On the right horse. We\'ll see which one that is after dessert.':'Twenty-five thousand. On whoever\'s still standing at the end. I don\'t bet on pitches.';\n    const text=amt>=150?`Pell doesn't reach for his checkbook. He looks you up and down instead.\n\n""${line}"" He taps your chest with his glass. ""You'll understand after dessert.""\n\nGrant's smile freezes for "
+c2pitch_06,c2pitch,6,cond,"Find out why the alumni keep sizing up the pledges (0/3 clues). Ask alumni, and listen near the basement door.",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>C2.why&&(C2.why.n.size+(C2.why.ear?1:0))>=3 | on start: ()=>{c2Ensure();c2WhyStart()}
+c2pitch_07,c2pitch,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c2Reveal,,
+c2after_00,c2after,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,runs: d=>{c2Ensure();d()}
+c2after_01,c2after,1,go,Follow the alumni and brothers down into the basement.,,,,(),"(X=940,Y=137600,Z=0)",true,240,(),,,
+c2after_02,c2after,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c2AfterIntro,,
+c2after_03,c2after,3,cond,"○ Deliver champagne, towels and ice to the alumni (0/6)\n○ Fetch what the alumni need from your pouch (0/3)",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: function c2AfterDone(){const a=C2.a;if(!a)return false;return a.del>=6&&a.role>=3&&(a.roleK!=='stats'||a.wager.size>=3)} | on start: ()=>c2DownStart()
+c2koth_00,c2koth,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c2KothIntro,,
+c2koth_01,c2koth,1,cond,Become the last pledge standing.,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>C2.k&&C2.k.won | on start: ()=>c2KothStart()
+c2koth_02,c2koth,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c2KothWin,,
+c2koth_03,c2koth,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c2End,,
+yearbook_00,yearbook,0,card,,Say Cheese,Tess Okafor · Yearbook Editor,"""Hey. You. You've got a face that says 'has free time.' I'm Tess, I run the yearbook, and my entire photo staff just quit to start a podcast.""\n\nShe pushes a beat-up film camera into your hands. ""Every landmark on campus needs a shot before the book goes to print. I'll pay. Start with the fountain on Campus Green, it's the easy one.""","(""""""Fine. One photo."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+yearbook_01,yearbook,1,go,Take a yearbook photo of Campus Green fountain (press E there),,,,(),"(X=57986,Y=6107,Z=0)",true,240,(),,,
+yearbook_02,yearbook,2,card,,Say Cheese,,"You line up the shot, count to three, and the shutter clicks. Somewhere behind you a tour guide is explaining the fountain's history to nobody.","(""Take it back to Tess"")","(X=0,Y=0,Z=0)",false,0,(),,,
+yearbook_03,yearbook,3,go,Show Tess the photo outside the TUC,,,,(),"(X=19590,Y=11840.2,Z=0)",true,240,(),,,
+yearbook_04,yearbook,4,card,,Say Cheese,Tess Okafor · Yearbook Editor,"""Okay, that's actually good. Don't let it go to your head.""\n\nShe flips open a notebook full of landmark names. ""There are 58 shots I still need. Find them, press E, and I'll pay a bonus every ten. Your Planner has a Yearbook page now so you can keep track.""","(""""""Deal."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+keys_00,keys,0,card,,Lost Keys,Gus Pappas · Groundskeeper,"""Thirty-one years I've kept this campus, and today I lose the master key ring. I was fixing the west stadium bleachers this morning. Find 'em and I'll make it worth your while.""",(),"(X=0,Y=0,Z=0)",false,0,(),,,
+keys_01,keys,1,go,Search under the west stands at Nippert Stadium for Gus's keys,,,,(),"(X=38297.8,Y=34612,Z=0)",true,240,(),,,
+keys_02,keys,2,card,,Lost Keys,,"Under the bleachers: a ring of forty-one keys, two gum wrappers, and a tarnished Alpha Sigma Rho pin. Someone scratched a date on the back: 10/31/19.",(),"(X=0,Y=0,Z=0)",false,0,(),,,
+keys_03,keys,3,go,Bring the keys back to Gus on the quad,,,,(),"(X=57496,Y=5507,Z=0)",true,240,(),,,
+keys_04,keys,4,card,,Lost Keys,Gus Pappas · Groundskeeper,"""You're a lifesaver, kid. Here's twenty. And this one's a spare for the TUC basement. If anybody asks, you didn't get it from me.""",(),"(X=0,Y=0,Z=0)",false,0,(),,,
+tipjar_00,tipjar,0,card,,The Tip Jar,Marisol Vega · Waitress at Ruby's,"""Some rich kid in a sailing jacket grabbed my tip jar off the counter and ran. Two weeks of tips. He's out behind the Rusty Anchor bragging about it right now.""",(),"(X=0,Y=0,Z=0)",false,0,(),,,
+tipjar_01,tipjar,1,fight,Get the tip jar back from Chip Worthington behind the Rusty Anchor,,,,(),"(X=27300,Y=55200,Z=0)",true,0,(),,"[[""legacies"",2,""Chip Worthington""],[""legacies"",1,""Chip's buddy""]]",
+tipjar_02,tipjar,2,go,Return the tip jar to Marisol outside Ruby's,,,,(),"(X=17392.2,Y=59240,Z=0)",true,240,(),,,
+tipjar_03,tipjar,3,card,,The Tip Jar,Marisol Vega · Waitress at Ruby's,"""Every last dollar. You're all right, college boy. Take a burger, and don't let Lou tell you otherwise.""",(),"(X=0,Y=0,Z=0)",false,0,(),,,
+flyers_00,flyers,0,card,,Get Out the Vote,Priya Nair · Student Gov Treasurer,"""The dining hall vote is Thursday and nobody knows. Can you post flyers at the Herald, the Rec Center and Ruby's Diner? I have four committee meetings today.""",(),"(X=0,Y=0,Z=0)",false,0,(),,,
+flyers_01,flyers,1,go,Post a flyer at the Harrowgate Herald (1 of 3),,,,(),"(X=16600,Y=60770,Z=0)",true,240,(),,,
+flyers_02,flyers,2,go,Post a flyer at the Campus Rec Center (2 of 3),,,,(),"(X=45348.1,Y=25943.5,Z=0)",true,240,(),,,
+flyers_03,flyers,3,go,Post a flyer at Ruby's Diner (3 of 3),,,,(),"(X=16500,Y=59430,Z=0)",true,240,(),,,
+flyers_04,flyers,4,go,Report back to Priya on the quad,,,,(),"(X=34314.8,Y=29916.8,Z=0)",true,240,(),,,
+flyers_05,flyers,5,card,,Get Out the Vote,Priya Nair · Student Gov Treasurer,"""All three? You might be the most useful person on this campus. Here are my econ notes. They're color-coded.""",(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c3house_00,c3house,0,card,,New Lavish House,Grant Ashby · Chapter president,"""The alumni were generous. Very generous. So we're building a third floor: a game room, a theatre, and a basketball court, because I have always wanted to dunk on Tank indoors.""\n\n""The brothers already built the stairs. You're building everything else.""","(""""""Where do I start?"""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3house_01,c3house,1,cond,"○ Hang drywall on the new walls\n○ Lay the new floors (carpet, and hardwood for the court)\n○ Wire up the lights at the breaker panel\n○ Mount the theatre screen and speakers\n○ Set up the basketball hoops",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>C3B.every(([k])=>c3S().b[k]) | on start: function c3BuildStart(){c3ApplyFloor();const s=c3S(),I=INT.asr_top;I.objs=I.objs.filter(o=>!o.c3);\n  for(const[k,l,x,z]of C3B){if(s.b[k])continue;const o={x:I.x0+x,z:I.z0+z,r:2,label:l,c3:1,f:()=>{if(s.b[k])return;s.b[k]=1;advance(.5);sfx('ok');c3Part(k);I.objs=I.objs.filter(q=>q!==o);\n    toast(pic"
+c3house_02,c3house,2,card,,New Lavish House,Tank Hale · Big Brother,"""Walls up, floors down, lights on. Not bad for a pledge.""\n\n""Truck's on the front lawn. Couches, the theatre seats, the arcade, two paintings that cost more than your car. Up three flights. One at a time. Scratch anything and you're paying for it.""","(""""""Up three flights. Got it."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3house_03,c3house,3,cond,"○ Leather sectional → game room\n○ Theatre recliners → theatre\n○ Arcade cabinets → game room\n○ Painting: ""The Founders, 1952"" → game room wall\n○ Painting: Pell's yacht, The Lantern → theatre wall\nGrab the next load from the moving truck on the front lawn",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>C3F.every(([k])=>c3S().f[k]) | on start: function c3CarryStart(){c3Truck(1);const s=c3S();if(s.carry)c3CarryMesh(s.carry)}
+c3secret_00,c3secret,0,card,,The Executive Secret,Grant Ashby · Chapter president,"""Come here, Danny. Closer. What I'm about to say doesn't leave this house.\n\nThe floors, the arcade, the theatre screen. You really think one gala paid for all of that? The gala paid for the walls. Something else paid for everything inside them. There's a ring on this campus, and Alpha Sigma Rho sits at the middle of it. Cocaine. Five houses, one supply, and I am the one who holds it together.""","(""""""…Cocaine?"""""",""""""You're joking."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_01,c3secret,1,card,,The Executive Secret,Grant Ashby · Chapter president,"""Don't look at me like that. Half this campus is already buying it. The only question was ever who sells it, and whether they do it clean. We do. No freelancers, no stupid kids with a scale and a mouth.\n\nThe product moves through five chapters. The money comes back through me. Everybody takes a cut, and nobody has to get their own hands dirty. Mostly nobody.""","(""""""And I'm in this how?"""""",""""""I should walk away."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_02,c3secret,2,card,,The Executive Secret,Grant Ashby · Chapter president,"""You're in it because the house needs a new pair of hands, and yours are clean. Nobody has looked at you twice yet. That's worth more than money right now.\n\nThe people who make the ring work are on their way up. Time you met the board.""","(""""""Alright. I'm ready."""""",""""""Who are they?"""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_03,c3secret,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c3BoardCine,,
+c3secret_04,c3secret,4,card,,The Executive Secret,Grant Ashby · Chapter president,"Four men in good coats have filed in and stand in a loose half-circle around the throne. Nobody is sitting. Nobody is touching the silver tray at Grant's feet, where five bricks wrapped in plastic catch the light. Everybody is looking at it anyway.\n\nGrant does not get up.\n\n""Danny. Step up where they can see you. Gentlemen, this is the pledge I told you about.""","(""""""Gentlemen."""""",""""""You told them about me?"""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_05,c3secret,5,card,,The Executive Secret,Grant Ashby · Chapter president,"""Five houses. Every man in this room could ruin me with one phone call, and every one of them needs me more than they'd admit. Be polite. Let them talk first. Don't shake a hand that isn't offered.""","(""""""Got it."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_06,c3secret,6,card,,The Executive Secret,Preston Vanderhall · ΚΘΩ President,"Preston Vanderhall turns a crystal glass in his fingers, one he clearly brought from home. He does not offer you one.\n\n""Preston Vanderhall. Kappa Theta Omega, fourth generation. My grandfather's name is on the building you walked past to get here. We don't sell anything, Danny. We make introductions. A trustee takes your call. A bank forgets to ask a question. Old money never carries. It just knows exactly who does.""","(""""""Nice to meet you, sir."""""",""""""Your guys jumped me on our lawn."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_07,c3secret,7,card,,The Executive Secret,Milton Cho · ΩΨΔ President,"Milton Cho is writing in a leather planner and does not look up until he has finished the sentence. When he does, his smile is perfectly polite and completely empty.\n\n""Milton Cho. Omega Psi Delta, student government. Every event permit, every noise complaint, every room reservation on this campus crosses my desk. Paperwork only exists if somebody files it. I know which Dean is free on Thursdays, and which one isn't.""","(""""""Thursdays. Noted."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_08,c3secret,8,card,,The Executive Secret,Brock Ramirez · ΚΑΝ President,"Brock Ramirez crushes your hand, then pats it afterwards like he's sorry he broke something. He is grinning the whole time.\n\n""Brock! Kappa Alpha Nu! Bro. Every lacrosse guy, every linebacker, every Friday night in the county. Biggest crowd on campus, and nobody on my side is gonna ask where it came from. I just need it to show up. Cold. On time. Cool?""","(""""""Ow. Yeah. Cool."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_09,c3secret,9,card,,The Executive Secret,Dorian Vance · ΓΩΖ President,"Dorian Vance leans in the doorway, a key ring spinning on one finger. He has been watching your hands since you walked in.\n\n""Dorian Vance. Gamma Omega Zeta. I bring the wheels nobody pulls over, and a family lawyer who has never lost a case that mattered. If a bag has to move at three in the morning, it moves. If a cop gets curious, he gets a phone call. Try not to be the reason I need either.""","(""""""I'll be careful."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_10,c3secret,10,card,,The Executive Secret,Grant Ashby · Chapter president,"""And Alpha Sigma Rho brings the house. Five chapters, one supply, nobody steps on anybody's turf. The gala paid for the walls. This pays for everything else.""\n\nHe holds out a paper bag. ""Five eight-balls. Downtown, by the shops, there are people who will pay cash and never ask a question. I want eighty back. Whatever you get over that is yours. Don't get creative.""\n\n""Everybody starts at the bottom, Danny. Even me, once. Prove you can move it quietly, and you never stand on a sidewalk again.""","(""Take the bag"",""""""This is insane."""" (take it anyway)"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3secret_11,c3secret,11,cond,Sell the five 8 balls to the people sleeping rough downtown (0/5),,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>c3S().sold>=5 | on start: ()=>c3Homeless(1)
+c3secret_12,c3secret,12,go,Bring the money back to Grant at the house,,,,(),"(X=9100,Y=7600,Z=0)",true,300,(),,,on start: ()=>{const st=curStep();st.x=SPOT.ASR[0];st.z=SPOT.ASR[1]}
+c3secret_13,c3secret,13,card,,The Executive Secret,Grant Ashby · Chapter president,,"(""""""Great."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3missing_00,c3missing,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c3missing_01,c3missing,1,card,,Disappearance,Grant Ashby · Chapter president,"""Wes didn't come home Thursday. Phone's off, bed's untouched. That guy has never missed a night in his life.""\n\n""Start where he hides: the library, the fountain, the Union. And Danny? Wes doesn't go anywhere without the books. If you find them first, they come straight to me.""","(""""""On it."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3missing_02,c3missing,2,cond,Find what happened to Wes (0/3)\n○ A clue somewhere on campus\n○ A clue somewhere on campus\n○ A clue somewhere on campus,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>C3CLUES.every(([k])=>c3S().clue[k]) | on start: ()=>{c3ClueProps(1);C3.wesFreed=0}
+c3missing_03,c3missing,3,go,"Take the note to Grant. He's inside the ΑΣΡ house, in the throne room.",,,,(),"(X=3200,Y=136370,Z=0)",true,460,(),,,"on start: ()=>{const st=curStep(),g=NN.grant;if(g&&g.int==='asr'){st.x=g.x;st.z=g.z}}"
+c3missing_04,c3missing,4,card,,Disappearance,Grant Ashby · Chapter president,"He reads the note twice. Then he turns it over, like the back might have a signature on it.\n\n""No name. No letters. 'Bring the books.'"" He folds it into his pocket. ""Somebody on this campus knows exactly what my treasurer carries around.""","(""""""So who has him?"""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3missing_05,c3missing,5,card,,Disappearance,Reese Whitford · Brother,"""Who cares who? There are fourteen of us. We walk over to that loading dock right now and we take him back.""\n\nHalf the room is already standing up.","(""Continue"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3missing_06,c3missing,6,card,,Disappearance,Grant Ashby · Chapter president,"""Sit. Down.""\n\n""Whoever did this wears letters too. I send this whole house across campus in daylight and by tonight it's a war between fraternities, with every brother on the Row picking a side and the police taking pictures from the curb. That is exactly what somebody wants.""\n\n""So nobody goes. Nobody but two."" He points. ""Danny. They asked for you alone, so they get you. And Tank, because 'alone' is a suggestion.""","(""""""Just the two of us."""""",""""""Two against how many?"""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3missing_07,c3missing,7,card,,Disappearance,Tank Hale · Big Brother,"""Loading dock behind Tangeman. I know it."" He grabs his keys off the hook and heads for the door. ""Stay behind me until it starts. Then stay next to me.""","(""""""Let's go get Wes."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3missing_08,c3missing,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c3WesBackCine,,
+c3missing_09,c3missing,9,fight,Go to the loading dock behind the Tangeman Center with Tank,,,,(),"(X=31442,Y=38683,Z=0)",true,0,(),,"[[""legacies"",6,""Hooded Figure""],[""legacies"",5,""Hooded Figure""],[""legacies"",6,""Hooded Figure""],[""legacies"",5,""Hooded Figure""],[""legacies"",7,""Hooded Figure""]]",on start: ()=>{c3WesSpawn();c3TankAlly()}
+c3missing_10,c3missing,10,go,Untie Wes from the lawn chair,,,,(),"(X=31442,Y=38683,Z=0)",true,260,(),,,
+c3missing_11,c3missing,11,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c3WesTalk,,
+c3missing_12,c3missing,12,go,Walk Wes home to the ΑΣΡ house,,,,(),"(X=9100,Y=7600,Z=0)",true,400,(),,,
+c3missing_13,c3missing,13,card,,Disappearance,Detective Alana Ruiz · Harrowgate PD,"A police cruiser is parked on the ΑΣΡ lawn, lights turning slowly. A detective in a grey coat is standing very close to Grant.\n\n""A bag of cocaine was found at a Gamma Omega Zeta party this week, Mr. Ashby. The kid who had it says he got it downtown, and the man who sold it to him got it from 'a guy in a propeller hat'. You have a lot of those over here.""","(""Continue"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3missing_14,c3missing,14,card,,Disappearance,Grant Ashby · Chapter president,"""Detective, our pledges wear those hats so the whole campus can see them doing community service. It's a tradition. It builds character.""\n\nHe smiles. She doesn't.","(""Continue"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3missing_15,c3missing,15,card,,Disappearance,Detective Alana Ruiz · Harrowgate PD,"""I shut down a chapter in Ohio last spring for less than this."" She hands Grant a card. ""Call me when you remember something.""\n\nThe cruiser leaves. Grant waits until it turns the corner, then looks at Wes, then at you.\n\n""Inside. Now.""","(""Go inside"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_00,c3accuse,0,card,,Accusations,Grant Ashby · Chapter president,"The front door shuts on the cruiser's lights. Grant doesn't sit down.\n\n""My treasurer gets taken off the street on Thursday. On Friday there is a detective on my lawn. That is not two problems. That is one problem."" He looks at Wes. ""Who was under the hoods?""","(""Continue"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_01,c3accuse,1,card,,Accusations,Wes Morrow · ΑΣΡ Treasurer,"""I never saw a face. I told Danny. One of them did the talking, the rest just stood there."" He swallows. ""But it gets worse. I checked the safe the second I got upstairs.""","(""Continue"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_02,c3accuse,2,card,,Accusations,Owen Park · Big Brother,"Owen has a torn ledger page balled in his fist.\n\n""Four thousand dollars. That's what's missing from the ring fund. Wes counted it twice. And nobody broke that lock."" He looks around the room. ""Somebody used a key.""","(""Continue"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_03,c3accuse,3,card,,Accusations,Brett Calloway · Brother,"""Funny how YOU got a new truck last week, Tank.""","(""Continue"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_04,c3accuse,4,card,,Accusations,Tank Hale · Big Brother,"""It was a gift, Brett. Back off. You want to talk about money? Funny how Reese pulled up in a brand-new Range Rover on Monday.""","(""Continue"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_05,c3accuse,5,card,,Accusations,Reese Whitford · Brother,"""Don't look at me, Tank. My dad paid for the Range Rover. My dad paid for this FLOOR. If anyone's stealing, it's the pledge."" Everyone looks at you.","(""""""I gave Grant what I owed him. Ask him."""""",""""""Wow. Okay."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_06,c3accuse,6,card,,Accusations,,Somebody throws the first punch. Nobody remembers who. Then the whole living room is swinging.,"(""Break it up"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_07,c3accuse,7,cond,Break up the brawl: put down the four brothers swinging at you,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>{const st=curStep();return st&&st.foes_&&st.foes_.every(n=>n.down>0||!NP.includes(n))} | on start: ()=>{if(P.inside!=='asr')goIn('asr');c3Brawl()}
+c3accuse_08,c3accuse,8,card,,Accusations,Wes Morrow · ΑΣΡ Treasurer,"Wes is standing in the doorway with a laptop. ""Can everybody stop hitting each other? The safe upstairs has a camera. Nobody ever checks the camera.""","(""""""Show me."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_09,c3accuse,9,go,Check the safe and the security camera in the upstairs bedroom,,,,(),"(X=0,Y=0,Z=0)",true,220,(),,,"on start: ()=>{const st=curStep(),U=INT.asr_up;st.x=U.x0+C3SAFE[0];st.z=U.z0+C3SAFE[1]-1.1}"
+c3accuse_10,c3accuse,10,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c3CctvCine,,
+c3accuse_11,c3accuse,11,card,,Accusations,,"On the laptop, timestamped 3:12 AM Thursday: two guys in navy blazers walk into the bedroom with a key, open the safe, and fill a gym bag. One of them looks straight into the camera and gives it the finger.\n\nThe ring on his finger has three Greek letters on it. ΚΘΩ.","(""""""Kappa Theta Omega."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_12,c3accuse,12,card,,Accusations,Wes Morrow · ΑΣΡ Treasurer,"Wes has gone white. He leans in until his nose is almost on the screen.\n\n""That ring. Pause it. That RING."" He points with a hand that still has tape glue on the wrist. ""The one under the hood who did all the talking. He kept tapping it on the arm of my chair. All night. Tap, tap, tap.""\n\n""It was them. The money and me. The same guys.""","(""""""Preston."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_13,c3accuse,13,card,,Accusations,Grant Ashby · Chapter president,"""Kappa Theta Omega. They robbed my safe, they taped my treasurer to a lawn chair, and the same week there's a detective on my lawn asking about hats."" He cracks his knuckles. ""They wanted the books so they could hand us to the police and keep the Row for themselves. Fine. Now I know whose house to burn down.""\n\n""I told you this morning: fourteen brothers on their lawn is a war. So the brothers will be nowhere near that house. The pledges will.""\n\n""Get the pledge class together. Five of them. Tonight you storm ΚΘΩ.""","(""""""Five pledges. Tonight."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3accuse_14,c3accuse,14,cond,Recruit pledges for the hit on ΚΘΩ (0/5): find them around the house and campus,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>Object.keys(c3S().pl).length>=5
+c3accuse_15,c3accuse,15,go,Grab ten bags from Grant's stash: the footlocker beside the throne,,,,(),"(X=0,Y=0,Z=0)",true,190,(),,,"on start: ()=>{const st=curStep(),[x,z]=c3StashP();st.x=x;st.z=z+.9;c3Stash(1)}"
+c3empire_00,c3empire,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c3empire_01,c3empire,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c3WindowCine,,
+c3empire_02,c3empire,2,card,,Cocaine Empire,,"The six of you stand on the ΚΘΩ lawn. Through the windows you can see the party: navy blazers, a DJ, and on every flat surface, white powder.\n\nOne of your pledges finds a bag on the porch, does something to it with a car key, and passes it around. You don't take any. Everybody else does.","(""Kick the door in"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3empire_03,c3empire,3,cond,Storm ΚΘΩ: throw coke in their faces (0/10),,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>c3S().faces>=10 | on start: ()=>{if(P.inside!=='kto')goIn('kto');c3Storm()}
+c3empire_04,c3empire,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c3CopsCine,,
+c3empire_05,c3empire,5,card,,Cocaine Empire,,"Sirens. Somebody on the Row called it in. Then the front door opens and there is a lot of shouting about hands.\n\nTen ΚΘΩ brothers are sitting on their own floor with white faces, sneezing. The pledges are gone out the back. You are somehow standing behind a pillar.","(""Stay behind the pillar"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3empire_06,c3empire,6,card,,Cocaine Empire,Detective Alana Ruiz · Harrowgate PD,"She walks the room slowly, the way Grant walked the ballroom. She stops at Preston Vanderhall, who is sobbing into a throw pillow with his face dusted white.\n\n""Kappa Theta Omega. Possession with intent, on your own floor, in front of a detective."" She almost smiles. ""This chapter is closed.""","(""Slip out the back"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3frame_00,c3frame,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c3frame_01,c3frame,1,card,,Framing,Grant Ashby · Chapter president,"He has the Herald open on his lap. KTO SHUT DOWN IN COCAINE RAID. He looks happier than you have ever seen him.\n\n""One down. Three houses still know everything we know. ΩΨΔ, ΚΑΝ, ΓΩΖ."" He slides three small packages across the arm of the throne. ""Under the dining table, in each house. Then one anonymous phone call, and Alpha Sigma Rho is the only house left that knows anything.""","(""Take the packages"",""""""These are our partners."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c3frame_02,c3frame,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c3FrameBags,,
+c3frame_03,c3frame,3,cond,"Plant a stash in each ring house without being seen (0/3) · bags on you: 3\n○ ΩΨΔ house, under the dining table\n○ ΚΑΝ house, under the dining table\n○ ΓΩΖ house, under the dining table",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>C3PLANT.every(([k])=>c3S().plant[k])
+c3frame_04,c3frame,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c3FrameCine,,
+c3frame_05,c3frame,5,go,Go home. ΑΣΡ is throwing a party tonight,,,,(),"(X=9100,Y=7600,Z=0)",true,300,(),,,
+c3frame_06,c3frame,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c3CokeParty,,
+c3frame_07,c3frame,7,card,,Framing,Grant Ashby · Chapter president,"Grant climbs onto the coffee table, white to the eyebrows, and raises a glass. ""To the last house standing!""\n\nFourteen brothers and a pledge class roar back. You raise your glass too. It's water. Nobody notices.","(""""""To the last house standing."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4welcome_00,c4welcome,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"runs: done=>{const g=NN.grant;c8Lines([[g,'There he is. The pairings just came in.'],[DANNY,'For Homecoming? What do we do with them?'],[g,'Everything. We do the Greek Games with them, we throw the party with them, and on Saturday we sit with them at Nippert.'],[DANNY,'So who did we get?'],\n     [null,`He flicks an index card at you. It says ${so.L} in purple marker.`,2.6],[g,`${so.name}. Go introduce yourself to their president before anybody else from this house does.`],[DANNY,'And say what?'],[g,'Whatever makes her like us. Be the most charming pledge she has ever met.']]).then(done,done)}"
+c4welcome_01,c4welcome,1,card,,Welcome to Homecoming,Grant Ashby · Chapter president,"""Can you do that?""","(""""""I can be charming."""""",""""""Define charming."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4welcome_02,c4welcome,2,cond,Meet the ΦΣΡ president outside the Phi Sigma Rho house: Marin Eldridge,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>!!c4S().presMet | on start: ()=>{c4S().presMet=0;c4SoroCast(1)}
+c4welcome_03,c4welcome,3,card,,Welcome to Homecoming,Marin Eldridge · ΦΣΡ President,"""Marin Eldridge. You must be Alpha Sigma Rho's pledge."" She looks at the hat for a long time. ""We drew your house out of a hat. Half my girls wanted Delta Tau Omega.""\n\n""Here's how this works. My sisters show up, my sisters win the Games, and your party is the best party of the year. If one of my girls has a bad night, I end your house.""","(""""""Your house is beautiful. Did you pick the shutters?"""""",""""""We're going to win that Cup."""""",""""""Delta Tau Omega has been open for a week."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4welcome_04,c4welcome,4,cond,Charm four of the sisters on the lawn (0/4)\n○ Madison Cole\n○ Brooke Hayden\n○ Sienna Park\n○ Jordan Ellis\n○ Avery Quinn\n○ Taylor Nguyen\n○ Lena Ortiz,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>c4MeetN()>=4 | on start: ()=>c4SoroCast(1)
+c4welcome_05,c4welcome,5,card,,Welcome to Homecoming,Marin Eldridge · ΦΣΡ President,"""They like you. Mostly Jordan likes the hat."" She hands you a folded sheet of paper. ""Our schedule. Your schedule. Tell Grant to make them the same schedule.""","(""""""I'll tell him."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4welcome_06,c4welcome,6,go,Bring the sorority's schedule to Grant,,,,(),"(X=0,Y=0,Z=0)",true,360,(),,,
+c4welcome_07,c4welcome,7,card,,Welcome to Homecoming,Grant Ashby · Chapter president,"He holds their schedule next to his. They do not match. He pins both to the corkboard beside the throne, next to a magazine photo of the Homecoming Cup.\n\n""Kickoff, Games, party, game. Help me put it in order before I double-book us with somebody.""","(""Look at the corkboard"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4welcome_08,c4welcome,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,runs: done=>c4PlanBoard(()=>done())
+c4welcome_09,c4welcome,9,card,,Welcome to Homecoming,Grant Ashby · Chapter president,"""Kickoff at Nippert, six o'clock. Every house on the Row, the band, the cheerleaders. They read the pairings out loud.""\n\n""Don't be late. And Danny? Wear the hat.""","(""""""I always wear the hat."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4games_00,c4games,0,go,Go to Nippert Stadium for the Homecoming Kickoff at 6 PM,,,,(),"(X=38447,Y=37692.2,Z=0)",true,900,"(""17"",""23.9"")",,,
+c4games_01,c4games,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4Kickoff,,
+c4games_02,c4games,2,cond,"The Greek Games start tomorrow at 2:00 PM at Nippert. Rest up (sleep, or Z to meditate).",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>S.day>(C4.kickDay||S.day-1)&&S.gt>=14&&!P.inside&&Math.hypot(P.x-c4F(-27,-3)[0],P.z-c4F(-27,-3)[1])<14"
+c4games_03,c4games,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4GamesScene,,
+c4games_04,c4games,4,cond,Line up in lane 2 at the start of the relay,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4GamesScene,,"done when: ()=>C4.relay&&C4.relay.state==='done' | on start: ()=>{c4GamesScene();const so=c4Soro();c4RelayStart({opp:C4.gm.leg,lanes:[C4LANE[0],C4LANE[2],C4LANE[3]],sp:[5.15,4.9,4.75],anchor:{mate:C4.gm.mem[0],opps:C4.gm.anc},win:'ΑΣΡ × '+so.L+' WIN THE RELAY',label:'RELAY'})}"
+c4games_05,c4games,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4Tug,,
+c4games_06,c4games,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4Egg,,
+c4stars_00,c4stars,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4GamesScene,,
+c4stars_01,c4stars,1,cond,Meet the three star players (0/3)\n○ Trey Lawson\n○ Marcus Booker\n○ Deion Carter,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4GamesScene,,done when: ()=>c4StarN()>=3 | on start: ()=>{c4GamesScene();c4StarsScene()}
+c4stars_02,c4stars,2,card,,The All-Stars,Grant Ashby · Chapter president,"Grant has a clipboard in one hand and his phone in the other, and he is losing.\n\n""Delta Tau Omega took the rope. The cones are in the end zone. Gamma Gamma Eta walked off with the egg crate. Help me put this back together before the judges notice.""","(""""""On it."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4stars_03,c4stars,3,cond,Keep the Games organized\n○ Get the tug-of-war rope back from Delta Tau Omega\n○ Reset the relay cones at the far line\n○ Take the egg crate back from Gamma Gamma Eta,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>C4ORG.every(([k])=>c4S().org[k])
+c4stars_04,c4stars,4,card,,The All-Stars,Grant Ashby · Chapter president,"""Better. Now the athletes. If Trey Lawson leaves this field bored, he tells the whole team, and the whole team skips our party. Keep them happy, Danny. Whatever they want.""","(""""""Whatever they want."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4stars_05,c4stars,5,cond,Make sure the stars have a good time\n○ Get Trey a blue Gatorade from the cooler\n○ Bring Marcus a plate of wings from the grill table\n○ Fix the music at the speaker for Deion,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4StarsScene,,"done when: ()=>C4FUN.every(([k])=>c4S().fun[k]===2) | on start: ()=>{c4StarsScene();for(const[k,,who]of C4FUN){const n=C4.cast[who];if(c4Live(n)&&!c4S().fun[k])bubble(n,{gator:'Somebody get me a Gatorade. BLUE.',wings:'Is there food at this thing?',music:'Who picked this music? Who hurt you?'}[k],4)}}"
+c4stars_06,c4stars,6,card,,The All-Stars,Trey Lawson · Quarterback · #12,"""Alright, pledge. You've been running around for us all day. Let's see if you can do anything besides fetch."" He points at the field. ""Pick your poison.""","(""""""Race Deion. The forty."""""",""""""Tug-of-war. Me against Marcus."""""",""""""Egg toss. You throw."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4stars_07,c4stars,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4Spiral,,
+c4stars_08,c4stars,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4CupCine,,
+c4party_00,c4party,0,cond,Go home to the ΑΣΡ house. The party starts at ten,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='asr'
+c4party_01,c4party,1,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c4party_02,c4party,2,card,,Homecoming Party,Grant Ashby · Chapter president,"The house is shaking. Two hundred people, three football players, every sorority on the Row, and the Homecoming Cup on the coffee table wearing somebody's party hat.\n\n""One rule tonight: nothing happens in this house that ends up in the Herald. Now go make me look good.""","(""""""Making you look good."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4party_03,c4party,3,cond,Help Grant run the party\n○ Tap the fresh keg in the kitchen\n○ Throw the ΔΤΩ crashers out the back door\n○ Fix the music at the DJ table,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4PartyScene,,done when: ()=>c4JobN()>=3 | on start: ()=>c4PartyScene()
+c4party_04,c4party,4,cond,Find someone to spend the party with\n○ Camila Reyes\n○ Nora Whitfield\n○ Jess Tran,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4PartyScene,,done when: ()=>c4S().side!=null | on start: ()=>c4PartyScene()
+c4party_05,c4party,5,card,,Homecoming Party,Grant Ashby · Chapter president,"Grant grabs your arm. ""Where's Brett? Brett was supposed to be on the door an HOUR ago. There are Delta Tau Omega guys in my kitchen. Find him.""","(""""""Finding Brett."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4party_06,c4party,6,cond,Find Brett. Start with the coat pile by the front door,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>!!c4S().clue.brett | on start: ()=>c4BrettOn()
+c4party_07,c4party,7,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c4party_08,c4party,8,card,,Homecoming Party,Tessa Moore · Party guest,"A girl comes down the stairs so fast she nearly falls. Her face is grey.\n\n""There's a guy upstairs on the floor. He's SHAKING. He's not— somebody HELP!""","(""Run upstairs"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c4party_09,c4party,9,go,Investigate the disturbance in the upstairs bedroom,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),{U}=c4Stash();st.x=U.x0+8.6;st.z=U.z0+12.2;c4StashScene(1);c4TreyDown()}"
+c4party_10,c4party,10,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4Discover,,
+c4qb_00,c4qb,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c4qb_01,c4qb,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4CprCine,,
+c4qb_02,c4qb,2,go,Carry Trey downstairs to Marcus and Deion,,,,(),"(X=0,Y=0,Z=0)",true,280,(),,,"on start: ()=>{c4CarryQB(1);toast('You get Trey over your shoulders. He weighs a ton.',3000)}"
+c4qb_03,c4qb,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4Ambulance,,
+c4game_00,c4game,0,go,Visit the team's practice facility at the Armory Fieldhouse,,,,(),"(X=50217,Y=29745,Z=0)",true,550,(),,,
+c4game_01,c4game,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4CoachMeet,,
+c4game_02,c4game,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4PracticeCine,,
+c4game_03,c4game,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4Pregame,,
+c4game_04,c4game,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4Drive1,,
+c4game_05,c4game,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4Montage,,
+c4game_06,c4game,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4FinalCine,,
+c4game_07,c4game,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c4AfterParty,,
+c5incident_00,c5incident,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c5incident_01,c5incident,1,cond,Return to Alpha Sigma Rho,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='asr'||P.inside==='asr_up'||P.inside==='asr_top'
+c5incident_02,c5incident,2,cond,Gather the brothers inside the house\n○ Get Tank off the bench press on the third floor\n○ Find Reese upstairs\n○ Wake Brett up\n○ Get Owen out of the kitchen,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c5HouseCast()
+c5incident_03,c5incident,3,cond,Bring in the brothers still out on Greek Row\n○ Find Ben Whitaker\n○ Find Jaylen Brooks\n○ Find Andre Wallace,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c5OutCast()
+c5incident_04,c5incident,4,go,Watch the emergency news broadcast in the living room,,,,(),"(X=0,Y=0,Z=0)",true,260,(),,,"on start: ()=>{const st=curStep(),p=c5AP(11,27);st.x=p.x;st.z=p.z}"
+c5incident_05,c5incident,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5NewsCine,,
+c5incident_06,c5incident,6,go,Attend Grant's emergency meeting in the throne room,,,,(),"(X=0,Y=0,Z=0)",true,300,(),,,"on start: ()=>{const st=curStep(),p=c5AP(24,8);st.x=p.x;st.z=p.z}"
+c5incident_07,c5incident,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5MeetCine,,
+c5lost_00,c5lost,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c5lost_01,c5lost,1,card,,Brothers Lost,Grant Ashby · Chapter president,"Grant hasn't slept. There are three phones on the throne in front of him.\n\n""Sigma Delta Rho, Lambda Chi Alpha, Gamma Gamma Eta. They're closest to the south end. Go door to door with me. Find out who's home and who isn't.""","(""""""Let's go."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c5lost_02,c5lost,2,cond,Visit the neighboring fraternity houses\n○ Check on ΣΔΡ (Kappa Alpha Nu)\n○ Check on ΛΧΑ (Lambda Chi Alpha)\n○ Check on ΓΓΗ (Gamma Omega Zeta),,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c5VisitCast()
+c5lost_03,c5lost,3,card,,Brothers Lost,Your phone,"Danny's phone is buzzing nonstop. Four group chats: ΔΤΩ, ΣΔΡ, ΛΧΑ, ΓΓΗ. Grant wants a list of everyone nobody has heard from.","(""Go through the check-ins"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c5lost_04,c5lost,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,runs: done=>c5RollBoard(()=>done())
+c5lost_05,c5lost,5,go,Deliver Grant's message to the surviving members of Delta Tau Omega,,,,(),"(X=0,Y=0,Z=0)",true,360,(),,,"on start: ()=>{c5DtoCast();const st=curStep(),n=C4.cast['Derek Vance'];if(n){st.x=n.x;st.z=n.z}}"
+c5lost_06,c5lost,6,card,,Brothers Lost,Derek Vance · ΔΤΩ President,"Derek is sitting on the steps of the house that used to be Kappa Theta Omega's. He hasn't changed clothes since yesterday.\n\n""Kyle and Austin. And Sigma Delta Rho's Tyler. We found out an hour ago."" He doesn't look up. ""What does Alpha Sigma Rho want?""","(""""""Grant says whatever you need. Food, beds, people. It's yours."""""",""""""I'm sorry, Derek. I'm so sorry."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c5lost_07,c5lost,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5Vigil,,
+c5lost_08,c5lost,8,cond,Return to Alpha Sigma Rho,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='asr'||P.inside==='asr_up'||P.inside==='asr_top'
+c5lost_09,c5lost,9,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c5lost_10,c5lost,10,cond,Attend the emergency Greek meeting at the Student Union,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='union'
+c5lost_11,c5lost,11,cond,Meet the presidents of the other fraternities\n○ Meet Nolan Pike (ΒΛΕ)\n○ Meet Jace Moreno (ΣΔΡ)\n○ Meet Silas Okoro (ΓΓΗ)\n○ Meet Hunter Shaw (ΛΧΑ)\n○ Meet Beau Lancaster (ΣΑΕ),,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{if(!C4.cast['Nolan Pike']||C4.cast['Nolan Pike'].c4tag!=='c5union')c5UnionCast()}
+c5lost_12,c5lost,12,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5Argue,,
+c5lost_13,c5lost,13,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,runs: done=>c5PactBoard(()=>done())
+c5lost_14,c5lost,14,cond,Return to Alpha Sigma Rho with the Alliance's announcement,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='asr'||P.inside==='asr_up'||P.inside==='asr_top'
+c5lost_15,c5lost,15,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5Announce,,
+c5streets_00,c5streets,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c5streets_01,c5streets,1,card,,Streets of Chaos,Grant Ashby · Chapter president,"""The Alliance set up a gathering point on the Sigma Alpha Mu lawn. Every house sends whoever can walk. We find the people who are still stuck down there and we bring them up.""\n\n""Stay close to me tonight.""","(""""""Close. Got it."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c5streets_02,c5streets,2,go,Reach the Greek Alliance meeting point on the ΣΑΜ lawn,,,,(),"(X=6200,Y=40100,Z=0)",true,600,(),,,
+c5streets_03,c5streets,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5RallyCine,,
+c5streets_04,c5streets,4,cond,Locate the stranded members\n○ Find Ethan Kroll\n○ Find Lucas Ferrante\n○ Find Priya Raman,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c5StrCast()
+c5streets_05,c5streets,5,cond,Help the civilians escape the neighborhood\n○ Get Mrs. Alvarez out\n○ Get Mr. Delgado out\n○ Get A kid on a bike out\n○ Get Night-shift nurse out,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c5CivCast()
+c5streets_06,c5streets,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5SplitCine,,
+c5streets_07,c5streets,7,cond,Reunite with Grant at the ΦΔΘ house,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C5.w&&C5.w.done) | on start: ()=>{if(P.inside)goOut(90,580);c5WarStart({at:[84,606],label:'GET TO GRANT',waves:[[4,6]],allies:[],from:[-.4,1.2],win:'GRANT\'S OKAY'});const g=c4Dup('grant',...c3Free(84,606),0,{tag:'c5w'});if(g){g.ally=1;g.hp=g.mhp=300;C5.w.allies.push(g)}}"
+c5streets_08,c5streets,8,card,,Streets of Chaos,Grant Ashby · Chapter president,"Grant has a cut over his eye and somebody's hockey stick in his hand.\n\n""I told you to stay close."" He almost laughs. ""You did good. Back to the Alliance. This is about to get a lot worse.""","(""""""Worse how?"""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c5streets_09,c5streets,9,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c5streets_10,c5streets,10,go,Reunite with the Greek Alliance at the ΣΑΜ lawn,,,,(),"(X=6200,Y=40100,Z=0)",true,600,(),,,
+c5streets_11,c5streets,11,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5ArmorCine,,
+c5streets_12,c5streets,12,cond,Help evacuate the Alpha Sigma Rho house\n○ Get Owen out of the basement door\n○ Take the chapter charter off the wall\n○ Take the Homecoming Cup off the mantel\n○ Wake Brett up. Again.\n○ Load everything into the van out front,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c5Van(1)
+c5streets_13,c5streets,13,cond,Survive the confrontation with Hughes on the ΑΣΡ lawn,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>!!(C5.w&&C5.w.done) | on start: ()=>{if(P.inside)goOut(...cfg.at);c5WarStart(cfg)}
+c5streets_14,c5streets,14,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5RifleCine,,
+c5streets_15,c5streets,15,cond,"Take up the rifle: hold F (or left-click) to fire, Q to throw a molotov",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>!!(C5.w&&C5.w.done) | on start: ()=>{if(P.inside)goOut(...cfg.at);c5WarStart(cfg)}
+c5streets_16,c5streets,16,go,Reach the final rally point at Nippert Stadium,,,,(),"(X=38672.3,Y=37914.1,Z=0)",true,1200,(),,,on start: ()=>{c5Van(0)}
+c5streets_17,c5streets,17,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5NippertCine,,
+c5fall_00,c5fall,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c5fall_01,c5fall,1,card,,The Fall of Hughes,Grant Ashby · Chapter president,"""Nolan, Jace and Silas. They went to Hughes to talk. Whoever is running this let them in and didn't let them out.""\n\n""Find them. And Danny, find out who we're fighting.""","(""""""I'll find them."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c5fall_02,c5fall,2,cond,Find the missing fraternity representatives\n○ Find Nolan Pike\n○ Find Jace Moreno\n○ Find Silas Okoro,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c5RepCast()
+c5fall_03,c5fall,3,cond,Discover who is organizing the uprising\n○ Pick up the radio an inmate dropped on the lawn\n○ Look at the map taped to the police cruiser,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c5fall_04,c5fall,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5Reveal,,
+c5fall_05,c5fall,5,go,Get to the Alliance's forward camp by the evacuation buses,,,,(),"(X=7000,Y=46800,Z=0)",true,700,(),,,on start: ()=>c5CampCast()
+c5fall_06,c5fall,6,cond,Help Grant reunite the Greek Alliance\n○ Talk Derek Vance down\n○ Talk Beau Lancaster down\n○ Talk Hunter Shaw down,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{if(!C4.cast['Beau Lancaster']||C4.cast['Beau Lancaster'].c4tag!=='c5camp')c5CampCast()}
+c5fall_07,c5fall,7,card,,The Fall of Hughes,Grant Ashby · Chapter president,"Grant looks at the presidents, then at the buses, then at the smoke over Hughes.\n\n""Everybody out first. Preston can have the roof. ΦΔΘ is still in their house across from Hughes, four guys. Danny, bring them to the buses.""","(""""""Four guys. On it."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c5fall_08,c5fall,8,cond,Get the remaining ΦΔΘ brothers to the buses (0/4),,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>c5Safe()>=4 | on start: ()=>{if(!C5.pdt||!C5.pdt.some(c4Live))c5PdtCast()}
+c5fall_09,c5fall,9,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c5Collapse,,
+c6three_00,c6three,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6three_01,c6three,1,card,,Three Houses,Your phone,"Grant: ""Meet me at the ram. Bring your good attitude. Derek and Silas will be there and Derek is already in a mood.""","(""Head to the ram"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c6three_02,c6three,2,go,"Meet Grant, Derek and Silas Okoro at the ram",,,,(),"(X=5650,Y=3040,Z=0)",true,400,(),,,
+c6three_03,c6three,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6three_04,c6three,4,go,Attend the official coalition announcement at the ram,,,,(),"(X=5650,Y=3340,Z=0)",true,400,(),,,on start: ()=>c4At(19.5)
+c6three_05,c6three,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6three_06,c6three,6,cond,"Distribute the new ΔΓΡ shirts, hoodies and letters\n○ Give Tank Hale his ΔΓΡ gear\n○ Give Owen Park his ΔΓΡ gear\n○ Give Cody Vance his ΔΓΡ gear\n○ Give Eli Strand his ΔΓΡ gear\n○ Give Mason Pratt his ΔΓΡ gear\n○ Give Andre Okafor his ΔΓΡ gear",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c4At(11);c6ShirtCast()}
+c6three_07,c6three,7,cond,Replace the old banners at all three founding houses\n○ Hang the ΔΓΡ banner at Alpha Sigma Rho\n○ Hang the ΔΓΡ banner at Delta Tau Omega\n○ Hang the ΔΓΡ banner at Gamma Gamma Eta,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c4Off('c6sh')
+c6three_08,c6three,8,go,Attend the first official Delta Gamma Rho brotherhood gathering in the ΑΣΡ backyard,,,,(),"(X=12150,Y=7750,Z=0)",true,500,(),,,on start: ()=>c4At(21)
+c6three_09,c6three,9,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6perfect_00,c6perfect,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6perfect_01,c6perfect,1,card,,The Perfect Brother,Vincent Cross · ΔΓΡ Brother,"""Danny! Grant said you're the guy who gets things done. I'm throwing a joint cookout, all three houses, this afternoon. Help me set up? I want everybody to feel like they belong.""","(""""""Sure. What do you need?"""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c6perfect_02,c6perfect,2,cond,Help Vincent organize the joint ΔΓΡ cookout\n○ Light the grill\n○ Ice down the coolers\n○ Set up the folding tables\n○ Plug in the speaker,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c6CookSet();if(!C4.cast['Vincent Cross'])c6Vin(...c3Free(127,77),PI,{tag:'c6cook'})}"
+c6perfect_03,c6perfect,3,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6perfect_04,c6perfect,4,cond,Introduce Vincent to members from all three founding houses\n○ Introduce Vincent to Reese Whitford\n○ Introduce Vincent to Cody Vance\n○ Introduce Vincent to Andre Okafor,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6IntroCast,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c6IntroCast()
+c6perfect_05,c6perfect,5,go,Assist with the ΔΓΡ recruitment table on the quad,,,,(),"(X=28600,Y=30200,Z=0)",true,500,(),,,on start: ()=>{c4Off('c6in');c4At(13)}
+c6perfect_06,c6perfect,6,cond,Help recruit at the table\n○ Talk to a freshman with a skateboard\n○ Talk to a transfer student\n○ Talk to a sophomore in a lacrosse pinnie\n○ Talk to a guy who just wants the free pizza,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c6RecruitCast()
+c6perfect_07,c6perfect,7,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6perfect_08,c6perfect,8,go,Help resolve a disagreement between two founding-house members on Greek Row,,,,(),"(X=7600,Y=12250,Z=0)",true,400,(),,,
+c6perfect_09,c6perfect,9,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6establish_00,c6establish,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6establish_01,c6establish,1,card,,Establishing the Brotherhood,Grant Ashby · ΔΓΡ Founder,"""Delta Gamma Rho is the biggest Greek organization this campus has ever had. Now we act like it. Alumni, businesses, the whole city. Check on all three houses for me first. Something's off and I can't put my finger on it.""","(""""""Off how?"""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c6establish_02,c6establish,2,cond,Visit all three founding houses\n○ Check on the ΑΣΡ house\n○ Check on the ΔΤΩ house\n○ Check on the ΓΓΗ house,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c6establish_03,c6establish,3,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6establish_04,c6establish,4,cond,Help organize the massive joint ΔΓΡ party in the ΑΣΡ backyard\n○ String the lights over the backyard\n○ Set up the DJ booth\n○ Tap the kegs\n○ Check the guest list with Vincent,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c6Party(1);if(!C4.cast['Vincent Cross'])c6Vin(...c3Free(128,76),PI,{tag:'c6pset'})}"
+c6establish_05,c6establish,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6establish_06,c6establish,6,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6establish_07,c6establish,7,cond,Organize a Delta Gamma Rho presence at the Activities Fair\n○ Set up the ΔΓΡ booth\n○ Hang the ΔΓΡ banner\n○ Put out the sign-up sheet,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c6establish_08,c6establish,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6establish_09,c6establish,9,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6establish_10,c6establish,10,cond,Attend the presidents' joint meeting at the Student Union,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='union'
+c6establish_11,c6establish,11,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6favorite_00,c6favorite,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6favorite_01,c6favorite,1,card,,The Brotherhood's Favorite,Your phone,"Group chat, ΔΓΡ MEMBERS ONLY: ""Living room, 8pm. Let's talk about leadership. Bring your voice. — V""","(""Go to the meeting"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c6favorite_02,c6favorite,2,go,Attend the meeting in the ΑΣΡ living room where members discuss changing leadership,,,,(),"(X=0,Y=0,Z=0)",true,300,(),,,"on start: ()=>{const st=curStep(),p=c5AP(16,27);st.x=p.x;st.z=p.z}"
+c6favorite_03,c6favorite,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6favorite_04,c6favorite,4,cond,Ask brothers what they think of the three presidents\n○ Ask Tank Hale\n○ Ask Cody Vance\n○ Ask Mason Pratt\n○ Ask Brett,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c4At(11);c6OpinCast()}
+c6favorite_05,c6favorite,5,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6favorite_06,c6favorite,6,cond,Report the suspicious activity to Grant in the throne room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='asr'||P.inside==='asr_up'||P.inside==='asr_top'
+c6favorite_07,c6favorite,7,card,,The Brotherhood's Favorite,Grant Ashby · ΔΓΡ Founder,"You tell Grant everything. The identical sentences. The missing charter. The contracts. Vincent.\n\nGrant is quiet for a long time. ""I thought I was going crazy. I asked Tank what he thought of me yesterday and he said I'd forgotten who the brotherhood belongs to. Tank. TANK.""","(""""""Get Derek and Silas. Tonight."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c6favorite_08,c6favorite,8,go,Attend the private meeting between the three presidents at the ΓΓΗ house,,,,(),"(X=8900,Y=16400,Z=0)",true,500,(),,,on start: ()=>c4At(22.8)
+c6favorite_09,c6favorite,9,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6favorite_10,c6favorite,10,go,Confront Vincent privately at the ram,,,,(),"(X=5650,Y=3040,Z=0)",true,400,(),,,
+c6favorite_11,c6favorite,11,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6uprising_00,c6uprising,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6uprising_01,c6uprising,1,card,,The Brotherhood Uprising,Your phone,"EVERY ΔΓΡ group chat at once: ""EMERGENCY MEETING. ΑΣΡ LAWN. NOW. The presidents have something to explain.""","(""Run"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c6uprising_02,c6uprising,2,go,Attend the emergency Delta Gamma Rho meeting on the ΑΣΡ lawn,,,,(),"(X=8200,Y=8000,Z=0)",true,500,(),,,
+c6uprising_03,c6uprising,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6uprising_04,c6uprising,4,cond,"Find Grant, Derek and Silas\n○ Find Grant Ashby\n○ Find Derek Vance\n○ Find Silas Okoro",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c4At(21);c6FindCast()}
+c6uprising_05,c6uprising,5,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6uprising_06,c6uprising,6,cond,Locate the brothers who have stopped cooperating with the founding houses\n○ Find the ΔΓΡ brother at the library\n○ Find the ΔΓΡ brother at the diner\n○ Find the ΔΓΡ brother outside the Union,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c6HoldCast()
+c6uprising_07,c6uprising,7,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6uprising_08,c6uprising,8,cond,Confront the members organizing against the presidents on the quad,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>!!(C5.w&&C5.w.done) | on start: ()=>{if(P.inside)goOut(...cfg.at);c5WarStart(cfg)}
+c6uprising_09,c6uprising,9,cond,Discover who is coordinating the uprising\n○ Read the group chat on a dropped phone\n○ Look at the flyers\n○ Check the sign-in sheet,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c6uprising_10,c6uprising,10,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6down_00,c6down,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6down_01,c6down,1,card,,The Presidents Go Down,Your phone,Nothing from Grant since last night. Nothing from Derek. Nothing from Silas. The ΔΓΡ chat is quiet for the first time in weeks.,"(""Find Grant"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c6down_02,c6down,2,go,Find Grant in the throne room,,,,(),"(X=0,Y=0,Z=0)",true,300,(),,,"on start: ()=>{const st=curStep(),p=c5AP(24,8);st.x=p.x;st.z=p.z}"
+c6down_03,c6down,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6down_04,c6down,4,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6down_05,c6down,5,cond,Temporary leadership meeting at the Student Union,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='union'
+c6down_06,c6down,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6down_07,c6down,7,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6down_08,c6down,8,cond,Help coordinate activities between the three houses\n○ Deliver the new chore schedule to ΑΣΡ\n○ Deliver the new chore schedule to ΔΤΩ\n○ Deliver the new chore schedule to ΓΓΗ,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c6down_09,c6down,9,cond,Investigate who is making the unofficial decisions\n○ Ask the ΔΓΡ treasurer who approved the new spending\n○ Check the paperwork in the ΑΣΡ office\n○ Call the alumni chairman,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c6down_10,c6down,10,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6down_11,c6down,11,cond,Search Vincent's room on the second floor for evidence\n○ Search Vincent's desk\n○ Look under the bed\n○ Check the map on the wall,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c6down_12,c6down,12,card,,The Presidents Go Down,,"Someone, or something, has been helping Vincent. And tonight he is bringing them ""the three.""","(""""""Tuesday. Midnight. The Lake District."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c6ingredient_00,c6ingredient,0,cond,Follow Vincent without being noticed,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C6.tail&&C6.tail.done) | on start: ()=>{c4At(22.4);const[x0,z0]=C6PATH[0];goOut(70,1031);P.face=0;c4Off('c6tail');const v=c6Vin(x0,z0,0,{tag:'c6tail',v:2.2});C6.tail={v,i:1,pause:0,d:15,sus:0,done:0};toast('Vincent is heading into the Lake District woods. Keep up, stay out of sight.',4200)}"
+c6ingredient_01,c6ingredient,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6ingredient_02,c6ingredient,2,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c6ingredient_03,c6ingredient,3,cond,Discover the mysterious symbols and magical objects inside\n○ Look at the glowing circle on the floor\n○ Look at the floating books\n○ Look into the crystal ball\n○ Read the shelves,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c6Hut(1)
+c6ingredient_04,c6ingredient,4,go,Hide behind the woodpile and listen in on Vincent's meeting,,,,(),"(X=14500,Y=111900,Z=0)",true,260,(),,,
+c6ingredient_05,c6ingredient,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c6ingredient_06,c6ingredient,6,cond,Get the frog back to the ΑΣΡ house,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='asr'||P.inside==='asr_up'||P.inside==='asr_top'
+c6ingredient_07,c6ingredient,7,go,Return to Grant (the frog) in the throne room and reveal what you witnessed,,,,(),"(X=0,Y=0,Z=0)",true,300,(),,,"on start: ()=>{const st=curStep(),p=c5AP(24,6);st.x=p.x;st.z=p.z}"
+c6ingredient_08,c6ingredient,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c7price_00,c7price,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7price_01,c7price,1,card,,The Price of the Pact,Your phone,"Grant is a frog. Derek is on a leash. Silas is gone. And somebody just sent you a photo of Grant, in a tiny shirt, in a tank, in the ΑΣΡ house.","(""Find Grant"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c7price_02,c7price,2,cond,Head back inside the ΑΣΡ house,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>P.inside==='asr'||P.inside==='asr_up'||P.inside==='asr_top'
+c7price_03,c7price,3,cond,Locate Grant at the ΑΣΡ house\n○ Check the throne room\n○ Check Vincent's old room on the second floor\n○ Check the third floor,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c7TopTerr()
+c7price_04,c7price,4,go,Discover that Grant can still communicate: wait with him until dark,,,,(),"(X=0,Y=0,Z=0)",true,300,(),,,"on start: ()=>{const st=curStep(),p=C7.top||C7TOP();st.x=p.x;st.z=p.z;if(!c4Live(C4.cast['Grant Ashby']))c7TopTerr()}"
+c7price_05,c7price,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7FrogTalk,,
+c7price_06,c7price,6,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7price_07,c7price,7,go,Find Derek and witness his new relationship with the wizard on the quad,,,,(),"(X=28600,Y=30200,Z=0)",true,600,(),,,
+c7price_08,c7price,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7DerekQuad,,
+c7price_09,c7price,9,cond,Investigate what happened to the Gamma Gamma Eta president\n○ Look at the memorial on the ΓΓΗ lawn\n○ Look at the jar on the porch table\n○ Check Silas's phone on the steps,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c4At(15);c7Memorial(1)}
+c7price_10,c7price,10,cond,Speak with the surviving ΓΓΗ members\n○ Talk to Mason Pratt\n○ Talk to Andre Okafor\n○ Talk to Theo Banks,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c7GgeCast()
+c7price_11,c7price,11,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7price_12,c7price,12,cond,Find out when and where the party will take place\n○ Ask the ΔΓΡ brother on the old Kappa house lawn\n○ Read the flyer on the Delta Gamma Rho House door,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c7FlyerMesh(1);c4Off('c7door');const[x,z]=c7Free(...c6Lawn('kto',2,6));const n=c6Bro(x,z,c6Face('kto',x,z)+PI,{tag:'c7door',name:'Cody Vance'});n.c7k='q7a7'}"
+c7party_00,c7party,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7party_01,c7party,1,card,,Wizards and Sluts,Your phone,"ΔΓΡ MEMBERS ONLY: ""Brothers. The ram. 7 PM. Big news. 💙💛 — V""","(""Go"")","(X=0,Y=0,Z=0)",false,0,(),,,
+c7party_02,c7party,2,go,Observe Vincent announcing the party at the ram,,,,(),"(X=5650,Y=3340,Z=0)",true,400,(),,,
+c7party_03,c7party,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7AnnounceCine,,
+c7party_04,c7party,4,cond,Discover the wizard's expected arrival time\n○ Eavesdrop on Vincent behind the stage\n○ Read the run-of-show on the stage,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c4At(19.6);c7AnnCast()}
+c7party_05,c7party,5,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7party_06,c7party,6,cond,Find Derek and learn more about the magical leash\n○ Talk to Derek\n○ Touch the leash\n○ Follow the leash to where it ends,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c7LeashCast()
+c7party_07,c7party,7,cond,Investigate the wizard's spellbook\n○ Wait for the wizard to doze off\n○ Read the page he left open\n○ Read the note tucked in the back,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7party_08,c7party,8,cond,Identify the opportunity to approach the wizard during the party\n○ Talk to the ΚΚΓ sister the wizard hit on\n○ Talk to the DJ setting up for Saturday,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c4Off('c7op');const a=c6Pup_('townies',60,40,PI,{tag:'c7op',name:'Madison (ΚΚΓ)',title:'Sophomore',fem:true});a.c7k='q7b9';const b=c6Pup_('athletes',66,20,PI,{tag:'c7op',name:'DJ Sparkplug',title:'DJ · ΔΓΡ',shirt:0x1a1a1c,sleeve:0x1a1a1c});b.c7k='q7b10'}"
+c7party_09,c7party,9,card,,Wizards and Sluts,,"The plan: get into the party. Get Grant. Get close to the wizard when he dances, or in the tent at 11:40.\n\nAnd find a costume. Vincent knows your face.","(""""""Saturday."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c7guest_00,c7guest,0,go,Go to the Wizards and Sluts party on Greek Row,,,,(),"(X=6800,Y=5100,Z=0)",true,500,(),c7Party,,on start: ()=>{c4At(21.8);c7S().party=1;c7Party(1)}
+c7guest_01,c7guest,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7Party,,
+c7guest_02,c7guest,2,cond,Get a costume from the rack at the gate\n○ Put on a wizard costume,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7guest_03,c7guest,3,cond,Attend the party without attracting Vincent's attention,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C7.sneak&&C7.sneak.done) | on start: ()=>{c4Off('c7sn');if(cfg.pre)cfg.pre();const v=c7Vin(...C7VPATH[0],0,{tag:'c7sn',v:2.1});C7.sneak={v,i:1,done:0,from:cfg.from,cd:0};toast(cfg.tip||'Vincent is walking the party. Don\'t let him see you.',4200)}"
+c7guest_04,c7guest,4,go,"Locate Grant, who has been brought along as a party attraction",,,,(),"(X=5750,Y=3650,Z=0)",true,280,(),,,on start: ()=>c7TerrCast(C7TERR)
+c7guest_05,c7guest,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7FrogShow,,
+c7guest_06,c7guest,6,cond,Keep track of Derek and the wizard,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C7.track&&C7.track.done) | on start: ()=>{const r=cfg.mk();C7.track={w:r.w,d:r.d,i:1,k:0,far:0,done:0,lt:0}}"
+c7guest_07,c7guest,7,cond,Observe the wizard's magical abilities\n○ Watch him turn a keg into a fountain\n○ Watch him levitate the beer pong table\n○ Watch the fireworks from his staff\n○ Watch him turn a brother's hat into a dove,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7guest_08,c7guest,8,cond,Find an opportunity to access the wizard's staff\n○ Wait for him to start dancing\n○ Reach for the staff at the DJ booth,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7guest_09,c7guest,9,cond,Discover where the wizard keeps his spellbook\n○ Ask the DJ\n○ Check the VIP coat check tent,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7frog_00,c7frog,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7frog_01,c7frog,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7FrogMock,,
+c7frog_02,c7frog,2,go,Find Grant inside the party: they took him to the bar,,,,(),"(X=5810,Y=4060,Z=0)",true,280,(),,,"on start: ()=>{if(!c4Live(C4.cast['Grant Ashby']))c7TerrCast([C7BAR[0]+2.6,C7BAR[1]-1.8],'c7tr3')}"
+c7frog_03,c7frog,3,cond,Sneak him away from the brothers\n○ Turn the music all the way up at the DJ booth\n○ Grab Grant from the terrarium,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7frog_04,c7frog,4,cond,Locate the wizard's transformation spell\n○ Pick the tiny purple lock on the spellbook\n○ Find the transformation chapter,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7frog_05,c7frog,5,cond,Identify the counterspell required to restore Grant\n○ Read the counterspell,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7frog_06,c7frog,6,cond,Find the magical ingredient needed for the reversal\n○ Fill a cup from Merlin's Purple Punch,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7leash_00,c7leash,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7leash_01,c7leash,1,go,Locate Derek at the party,,,,(),"(X=7000,Y=3260,Z=0)",true,340,(),,,
+c7leash_02,c7leash,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7SummonCine,,
+c7leash_03,c7leash,3,cond,Find out how the magical leash works\n○ Ask the girl the wizard was talking to\n○ Watch what happens when he puts the staff down,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7leash_04,c7leash,4,cond,Investigate the wizard's staff\n○ Look at the runes on the staff (from a safe distance)\n○ Look into the orb,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7leash_05,c7leash,5,cond,Discover the binding spell in the wizard's book\n○ Read the binding chapter in the coat check tent,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7leash_06,c7leash,6,cond,Find out what conditions allow Derek to be released\n○ Work it out with Grant,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7leash_07,c7leash,7,cond,Arrange a private conversation with Derek\n○ Get the ΚΚΓ sisters to pull the wizard onto the dance floor\n○ Meet Derek behind the VIP tent,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7night_00,c7night,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7night_01,c7night,1,cond,Observe the wizard's activities throughout the party\n○ Watch him do the thing with the funnel\n○ Watch the dance-off\n○ Watch him serenade the crowd from the stage,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7night_02,c7night,2,cond,Find an opportunity to approach him without Vincent noticing,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C7.sneak&&C7.sneak.done) | on start: ()=>{c4Off('c7sn');if(cfg.pre)cfg.pre();const v=c7Vin(...C7VPATH[0],0,{tag:'c7sn',v:2.1});C7.sneak={v,i:1,done:0,from:cfg.from,cd:0};toast(cfg.tip||'Vincent is walking the party. Don\'t let him see you.',4200)}"
+c7night_03,c7night,3,cond,Recover the wizard's misplaced staff\n○ Ask around about the staff\n○ Search the ice tub next to the bar,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c4Group('c7tub',1,g=>{const x=C7BAR[0]+2.1,z=C7BAR[1],y=terrH(x,z);c4M(new THREE.CylinderGeometry(.5,.42,.5,16),mt(0x9aa0a8,.3,.7),x,y+.25,z,g);for(let i=0;i<8;i++)c4M(bgeo(.12,.1,.12),mt(0xe8f4ff,.1),x+(rnd()-.5)*.6,y+.48,z+(rnd()-.5)*.6,g)})"
+c7night_04,c7night,4,cond,Locate the relevant pages in his spellbook\n○ Tear out the reversal page\n○ Tear out the binding release page\n○ Tear out the page about interrupting a grand spell,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c7night_05,c7night,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7VortexCine,,
+c7duel_00,c7duel,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7duel_01,c7duel,1,cond,Defeat Merlin the Magnificent,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>!!(C7.boss&&C7.boss.done) | on start: ()=>c7BossStart()
+c7duel_02,c7duel,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7BossEnd,,
+c7vincent_00,c7vincent,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7vincent_01,c7vincent,1,card,,The Fall of Vincent,Grant Ashby · ΑΣΡ President,"""Danny. Vincent is on the Delta Gamma Rho House lawn right now, giving a speech about how he's the only leader we need. Let's go give him some feedback.""","(""""""Let's go."""""")","(X=0,Y=0,Z=0)",false,0,(),,,
+c7vincent_02,c7vincent,2,cond,Return to the Delta Gamma Rho house with Grant and Derek,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>{const E=C7.esc;if(!E)return false;const near=Math.hypot(P.x-cfg.to[0],P.z-cfg.to[1])<(cfg.r||4);return near&&E.fol.every(n=>!c4Live(n)||Math.hypot(n.x-P.x,n.z-P.z)<6)} | on start: ()=>{const fol=cfg.mk();C7.esc={fol}}"
+c7vincent_03,c7vincent,3,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c7vincent_04,c7vincent,4,go,Interrupt Vincent's gathering with the brothers,,,,(),"(X=5740,Y=3450,Z=0)",true,400,(),,,on start: ()=>c7Gather(1)
+c7vincent_05,c7vincent,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7Interrupt,,
+c7vincent_06,c7vincent,6,cond,Make the case to the brothers at the stage\n○ Present the evidence of Vincent's deal with the wizard\n○ Explain how the wizard manipulated the uprising\n○ Reveal that Vincent engineered the downfall of the three presidents\n○ Expose the magical transformations of Grant and Derek\n○ Explain what happened to the ΓΓΗ president,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c7Gather(1)
+c7vincent_07,c7vincent,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7Confront,,
+c7vincent_08,c7vincent,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7PersuadeCine,,
+c7vincent_09,c7vincent,9,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7VincentFalls,,
+c7vincent_10,c7vincent,10,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c7Ending,,
+c8invite_00,c8invite,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c8invite_01,c8invite,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8UntieCine,,
+c8invite_02,c8invite,2,cond,Look around the Haze Room\n○ Look at the chalkboard\n○ Look at the clock\n○ Look at the table of bottles\n○ Look at the paddles on the wall,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8invite_03,c8invite,3,cond,Identify the three other associates\n○ Talk to the associate on the end\n○ Talk to the associate who keeps looking at the door\n○ Talk to the associate who's laughing a little too much,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8invite_04,c8invite,4,cond,Examine the locked basement door\n○ Try the door\n○ Check the hinges,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8invite_05,c8invite,5,cond,"Speak with the Goat, the Sheep and the Pig\n○ Speak with the Goat\n○ Speak with the Sheep\n○ Speak with the Pig",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8invite_06,c8invite,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8NoExit,,
+c8rules_00,c8rules,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c8rules_01,c8rules,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8RulesCine,,
+c8rules_02,c8rules,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8QuizCine,,
+c8rules_03,c8rules,3,cond,"Ask the Sheep for clarification\n○ Ask the Sheep what ""permission"" means\n○ Ask him the same thing again",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8rules_04,c8rules,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8RuleChange,,
+c8drink_00,c8drink,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c8drink_01,c8drink,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8DrinkIntro,,
+c8drink_02,c8drink,2,cond,Participate in the drinking challenge (0/5 drinks),,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>(c8S().drinks||0)>=n | on start: ()=>{c8S().drinks=0}
+c8drink_03,c8drink,3,cond,Watch the other associates\n○ Watch Ezra\n○ Watch Marcus\n○ Watch Luke,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8drink_04,c8drink,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8Unwell,,
+c8drink_05,c8drink,5,cond,Attempt to get help for Luke\n○ Shout for the Goat\n○ Roll Luke onto his side\n○ Pound on the steel door\n○ Beg the Pig to call 911,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8drink_06,c8drink,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8Death,,
+c8wash_00,c8wash,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c8wash_01,c8wash,1,go,Follow the Keepers to the Washout Station,,,,(),"(X=0,Y=0,Z=0)",true,300,(),,,"on start: ()=>{const st=curStep(),p=c8P(32,7);st.x=p.x;st.z=p.z}"
+c8wash_02,c8wash,2,cond,Change into your underwear\n○ Strip down at the lockers,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8wash_03,c8wash,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8HoseIntro,,
+c8wash_04,c8wash,4,cond,Flee the freezing water,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C8.hz&&C8.hz.done) | on start: ()=>{const pig=c8K('pig');C8.hz={t:0,cold:0,done:0,a:pig?pig.pup.face:0,swing:0};toast('Keep moving. Don\'t stay in the spray.',3000)}"
+c8wash_05,c8wash,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8RefuseHose,,
+c8wash_06,c8wash,6,go,"Return to the Haze Room, soaked and shivering",,,,(),"(X=0,Y=0,Z=0)",true,300,(),,,"on start: ()=>{c8Cold(1);const st=curStep(),p=c8P(13,15);st.x=p.x;st.z=p.z}"
+c8dark_00,c8dark,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c8dark_01,c8dark,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8Separate,,
+c8dark_02,c8dark,2,go,Enter Danny's assigned room,,,,(),"(X=0,Y=0,Z=0)",true,260,(),,,"on start: ()=>{const st=curStep(),p=c8P(32,29);st.x=p.x;st.z=p.z}"
+c8dark_03,c8dark,3,cond,Examine the room and its surroundings\n○ Read the chalkboard\n○ Look at the speaker on the wall\n○ Try the door\n○ Look at the vent by the floor,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{C8.lock=C8ROOM.danny;c8Doors(1);c8Cold(0)}
+c8dark_04,c8dark,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8SpeakerCine,,
+c8dark_05,c8dark,5,cond,Find a way to communicate with the other survivors\n○ Tap on the vent\n○ Whisper through the vent,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8dark_06,c8dark,6,cond,Reunite with the other two associates\n○ Unscrew the vent cover with your belt buckle,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8dog_00,c8dog,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c8dog_01,c8dog,1,go,Discover the dog in the Haze Room,,,,(),"(X=0,Y=0,Z=0)",true,300,(),,,"on start: ()=>{const st=curStep(),p=c8P(12,11.5);st.x=p.x;st.z=p.z}"
+c8dog_02,c8dog,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8DogDemand,,
+c8dog_03,c8dog,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8RefuseDog,,
+c8dog_04,c8dog,4,cond,Protect the dog from the Keepers,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C8.prot&&C8.prot.done) | on start: ()=>{C8.prot={t:0,done:0,who:null,cd:1.5}}"
+c8dog_05,c8dog,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8Argue,,
+c8dog_06,c8dog,6,cond,Find a way to keep the dog safe\n○ Untie the dog\n○ Get the dog some water in the Washout\n○ Lead the dog into the crate in the storage room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8masks_00,c8masks,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c8masks_01,c8masks,1,cond,Find a way to keep the dog safe\n○ Latch the crate and cover it with a blanket,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8masks_02,c8masks,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8UnmaskCine,,
+c8masks_03,c8masks,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8Why,,
+c8masks_04,c8masks,4,cond,Hear Andre's explanation\n○ Ask Andre why he did it,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8masks_05,c8masks,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8VPCine,,
+c8masks_06,c8masks,6,cond,Discover that the Pledge Master organized the entire operation\n○ Read the clipboard on the table\n○ Look at Logan's phone\n○ Check the Santa sack in the corner,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c4Group('c8sack2',1,g=>{const[x,,z]=c8W(3,0,20.4);const b=new THREE.Mesh(GC.c3puff||(GC.c3puff=new THREE.SphereGeometry(1,12,8)),mt(0xc8202e,.85));b.scale.set(.6,.3,.5);b.position.set(x,.3,z);g.add(b)})"
+c8nomore_00,c8nomore,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c8nomore_01,c8nomore,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8Snap,,
+c8nomore_02,c8nomore,2,cond,Fight back against the Keepers,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C8.fight&&C8.fight.done) | on start: ()=>{c4Off('c8k');c4Off('c8a');const mk=(kind,x,z)=>{const[x_,z_]=c8X(x,z);let n;if(kind==='sheep')n=c4Dup('andre',x_,z_,0,{tag:'c8f',int:'c8haze',name:C8K[kind][0],title:C8K[kind][1],lvl:Math.max(2,S.lvl),lvAbs:1,house:null,prop:0,pin:0,cap:null,shirt:0x1a1a1c,sleeve:0x1a1a1c,pants:0x141416});else "
+c8nomore_03,c8nomore,3,cond,Help the other surviving associates\n○ Help Ezra up\n○ Pull Marcus away from the wall,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8nomore_04,c8nomore,4,go,Escape the immediate confrontation,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=c8P(13.5,23.6);st.x=p.x;st.z=p.z}"
+c8nomore_05,c8nomore,5,cond,Protect the dog\n○ Get the dog out of the crate,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8nomore_06,c8nomore,6,cond,Grab a paddle and beat Andre to death\n○ Grab a paddle off the wall\n○ Andre has Ezra pinned in the Washout: stop him,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8nomore_07,c8nomore,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8ConfrontPM,,
+c8deal_00,c8deal,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8GrantSearch,,
+c8deal_01,c8deal,1,cond,Discuss the circumstances of Andre's death\n○ Talk to Grant\n○ Talk to Ezra\n○ Talk to Marcus,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8deal_02,c8deal,2,cond,Hear the Pledge Master's concerns about the investigation\n○ Hear Carter out,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c8deal_03,c8deal,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8Negotiate,,
+c8deal_04,c8deal,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8Pact,,
+c8deal_05,c8deal,5,go,Leave the room with the agreement intact,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=c8P(1.6,5);st.x=p.x;st.z=p.z;if(C8.dog)C8.dog.follow=1}"
+c8deal_06,c8deal,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c8Ending,,
+c9d1_00,c9d1,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9d1_01,c9d1,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9D1Assign,,
+c9d1_02,c9d1,2,cond,Study the house\n○ Read the chapter charter\n○ Study the coat of arms\n○ Look over the pledge class composites\n○ Look at the house flag,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d1_03,c9d1,3,go,Take the history quiz in the throne room,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9d1_04,c9d1,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9D1Quiz,,
+c9d1_05,c9d1,5,cond,Check your candle\n○ Check your candle in the chapter room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d1_06,c9d1,6,go,Go back to your bunk when night falls,,,,(),"(X=0,Y=0,Z=0)",true,200,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9d1_07,c9d1,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Escort,,
+c9n1_00,c9n1,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9n1_01,c9n1,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Unveil,,
+c9n1_02,c9n1,2,cond,Enter the seven doors\n○ The door of Loyalty\n○ The door of Duty\n○ The door of Respect\n○ The door of Service and stewardship\n○ The door of Honor\n○ The door of Integrity\n○ The door of Personal courage,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9n1_03,c9n1,3,go,Open the final door,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n1_04,c9n1,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9NightEnd,,
+c9d2_00,c9d2,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9d2_01,c9d2,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Morning,,
+c9d2_02,c9d2,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9D2Assign,,
+c9d2_03,c9d2,3,cond,Do your chores\n○ Bag the kitchen trash\n○ Take the trash out the back door\n○ Scrub the sink\n○ Run the laundry\n○ Clean the beer pong table\n○ Straighten up the TV room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d2_04,c9d2,4,cond,The mess nobody assigned\n○ Deal with the spilled cereal in the hall,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c9Grp('cereal',g=>{const I=INT.asr;for(let i=0;i<14;i++)c9M(g,bgeo(.05,.02,.05),0xd8a050,I.x0+30+Math.sin(i*2.4)*.6,.02,I.z0+16+Math.cos(i*1.3)*.5);const m=c9M(g,new THREE.CircleGeometry(.5,16),mt(0xf2f2ee,.2),I.x0+30,.015,I.z0+16);m.rotation.x=-PI/2})"
+c9d2_05,c9d2,5,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9d2_06,c9d2,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9D2Report,,
+c9d2_07,c9d2,7,cond,Check your candle\n○ Check your candle in the chapter room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d2_08,c9d2,8,go,Go back to your bunk when night falls,,,,(),"(X=0,Y=0,Z=0)",true,200,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9d2_09,c9d2,9,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Escort,,
+c9n2_00,c9n2,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9n2_01,c9n2,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Unveil,,
+c9n2_02,c9n2,2,cond,Put everything back where it belongs\n○ The gavel is sitting on the TV\n○ A composite frame is lying on the floor\n○ Someone threw the house flag in the trash\n○ The lamp is knocked over,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9n2_03,c9n2,3,cond,Finish the neglected chores\n○ Wipe the mirror\n○ Sweep the floor\n○ Empty the trash,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9n2_04,c9n2,4,go,Leave the house,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n2_05,c9n2,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N2Loop,,
+c9n2_06,c9n2,6,cond,"Do it again, with nobody watching\n○ Put the gavel back. Again.\n○ Hang the composite. Again.\n○ Sweep the floor. Again.",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9n2_07,c9n2,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9NightEnd,,
+c9d3_00,c9d3,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9d3_01,c9d3,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Morning,,
+c9d3_02,c9d3,2,cond,Run the evaluation course,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C9.lap&&C9.lap.done) | on start: ()=>{const p=pts.map(([f,s])=>c9Front(f,s));C9.lap={i:0,t:0,p,done:0,go:0};c9Grp('c9cones',g=>{p.forEach(([x,z],i)=>{const y=terrH(x,z);c9M(g,new THREE.CylinderGeometry(.03,.03,1.4,6),0xdddddd,x,y+.7,z);const fl=c9M(g,bgeo(.02,.3,.45),mt(i===p.length-1?0x2a8a3a:0x7d1f2c,.7),x,y+1.25,z+.24);fl.name='"
+c9d3_03,c9d3,3,cond,Do 15 push-ups (0/15),,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>(C9.push||0)>=n | on start: ()=>{C9.push=0}
+c9d3_04,c9d3,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9D3Composure,,
+c9d3_05,c9d3,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9BackInside,,
+c9d3_06,c9d3,6,cond,Check your candle\n○ Check your candle in the chapter room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d3_07,c9d3,7,go,Go back to your bunk when night falls,,,,(),"(X=0,Y=0,Z=0)",true,200,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9d3_08,c9d3,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Escort,,
+c9n3_00,c9n3,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9n3_01,c9n3,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Unveil,,
+c9n3_02,c9n3,2,go,Enter the dark corridor,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n3_03,c9n3,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N3Rec,,
+c9n3_04,c9n3,4,go,Walk the Gauntlet,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n3_05,c9n3,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"runs: async done=>{await c8Cine(async()=>{c9NE(3);c4DanAt(...c9QX(x,40),PI/2);c4Shot(c9QW(x-3.4,1.7,40.6),c9QW(x+2,1.5,40),0);await c4Wt(.4);const f=await c9Lunge(k,...c9QX(x+1.4,40));\n  c4Shot(c9QW(x-1.6,1.75,41.6),c9QW(x+1.3,1.65,40),.8);await c8Lines([[f,taunt]]);await c8Choose(f,'Night 3 · The Gauntlet of Fear','The mask leans closer.',opts);\n  await c8Lines([[null,'The figure steps back into the dark.',2]]);if(f){c4To(f,...c9QX(x+1.4,k==='g2'?37.3:42.7),2);await c4Wt(.8);c9Vis(f,0)}},done)}"
+c9n3_06,c9n3,6,go,Keep walking the Gauntlet,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n3_07,c9n3,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"runs: async done=>{await c8Cine(async()=>{c9NE(3);c4DanAt(...c9QX(x,40),PI/2);c4Shot(c9QW(x-3.4,1.7,40.6),c9QW(x+2,1.5,40),0);await c4Wt(.4);const f=await c9Lunge(k,...c9QX(x+1.4,40));\n  c4Shot(c9QW(x-1.6,1.75,41.6),c9QW(x+1.3,1.65,40),.8);await c8Lines([[f,taunt]]);await c8Choose(f,'Night 3 · The Gauntlet of Fear','The mask leans closer.',opts);\n  await c8Lines([[null,'The figure steps back into the dark.',2]]);if(f){c4To(f,...c9QX(x+1.4,k==='g2'?37.3:42.7),2);await c4Wt(.8);c9Vis(f,0)}},done)}"
+c9n3_08,c9n3,8,go,Keep walking the Gauntlet,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n3_09,c9n3,9,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"runs: async done=>{await c8Cine(async()=>{c9NE(3);c4DanAt(...c9QX(x,40),PI/2);c4Shot(c9QW(x-3.4,1.7,40.6),c9QW(x+2,1.5,40),0);await c4Wt(.4);const f=await c9Lunge(k,...c9QX(x+1.4,40));\n  c4Shot(c9QW(x-1.6,1.75,41.6),c9QW(x+1.3,1.65,40),.8);await c8Lines([[f,taunt]]);await c8Choose(f,'Night 3 · The Gauntlet of Fear','The mask leans closer.',opts);\n  await c8Lines([[null,'The figure steps back into the dark.',2]]);if(f){c4To(f,...c9QX(x+1.4,k==='g2'?37.3:42.7),2);await c4Wt(.8);c9Vis(f,0)}},done)}"
+c9n3_10,c9n3,10,go,Face the end of the corridor,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n3_11,c9n3,11,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N3Grant,,
+c9n3_12,c9n3,12,go,Reach the end of the Gauntlet,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n3_13,c9n3,13,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9NightEnd,,
+c9d4_00,c9d4,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9d4_01,c9d4,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Morning,,
+c9d4_02,c9d4,2,cond,Hold the vigil,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C9.vig&&C9.vig.done) | on start: ()=>{const[x,z]=c9Front(2.6,0);C9.vig={x,z,t:0,gust:0,next:5,done:0,out:0};c9HandCandle(1);c9Grp('c9mark',g=>{const m=c9M(g,new THREE.RingGeometry(.8,.95,24),new THREE.MeshBasicMaterial({color:0xe2b64c,transparent:true,opacity:.7,side:THREE.DoubleSide}),x,terrH(x,z)+.05,z);m.rotation.x=-PI/2});toast"
+c9d4_03,c9d4,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9D4End,,
+c9d4_04,c9d4,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9BackInside,,
+c9d4_05,c9d4,5,cond,Check your candle\n○ Check your candle in the chapter room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d4_06,c9d4,6,go,Go back to your bunk when night falls,,,,(),"(X=0,Y=0,Z=0)",true,200,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9d4_07,c9d4,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Escort,,
+c9n4_00,c9n4,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9n4_01,c9n4,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Unveil,,
+c9n4_02,c9n4,2,cond,Visit the inspection stations\n○ The uniform station\n○ The posture station\n○ The recitation station,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9n4_03,c9n4,3,go,Read the orders on the board,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n4_04,c9n4,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N4Contra,,
+c9n4_05,c9n4,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N4Refuse,,
+c9d5_00,c9d5,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9d5_01,c9d5,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Morning,,
+c9d5_02,c9d5,2,cond,Find out what really happened\n○ Look at the broken trophy\n○ Read the chore log on the fridge\n○ Ask Tank what he heard\n○ Check the broom by the basement stairs,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d5_03,c9d5,3,go,Tell Grant what you found,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9d5_04,c9d5,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9D5Decide,,
+c9d5_05,c9d5,5,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9d5_06,c9d5,6,cond,Check your candle\n○ Check your candle in the chapter room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d5_07,c9d5,7,go,Go back to your bunk when night falls,,,,(),"(X=0,Y=0,Z=0)",true,200,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9d5_08,c9d5,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Escort,,
+c9n5_00,c9n5,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9n5_01,c9n5,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Unveil,,
+c9n5_02,c9n5,2,cond,Find the clues in your cell\n○ The note slipped under the door\n○ The symbol scratched into the wall\n○ The tape player in the corner,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9n5_03,c9n5,3,go,Find a way to talk to the others,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n5_04,c9n5,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N5Compare,,
+c9n5_05,c9n5,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N5Trust,,
+c9n5_06,c9n5,6,go,Solve the lock on your door,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n5_07,c9n5,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N5Lock,,
+c9d6_00,c9d6,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9d6_01,c9d6,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Morning,,
+c9d6_02,c9d6,2,cond,Check your candle\n○ Check your candle in the chapter room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d6_03,c9d6,3,go,Go back to your bunk when night falls,,,,(),"(X=0,Y=0,Z=0)",true,200,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9d6_04,c9d6,4,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Escort,,
+c9n6_00,c9n6,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9n6_01,c9n6,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Unveil,,
+c9n6_02,c9n6,2,go,Take the stand,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n6_03,c9n6,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N6Case,,
+c9n6_04,c9n6,4,cond,Examine the evidence\n○ Exhibit A\n○ Exhibit B\n○ Exhibit C\n○ Exhibit D,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9n6_05,c9n6,5,go,Return to the stand,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n6_06,c9n6,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N6Verdict,,
+c9d7_00,c9d7,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9d7_01,c9d7,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Morning,,
+c9d7_02,c9d7,2,cond,The five stations\n○ History: the charter\n○ The house: straighten the flag\n○ Your body: sprint to the back door and back\n○ Your nerve: hold your candle while Carter talks\n○ Your brothers: Carter's last station,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d7_03,c9d7,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9D7End,,
+c9d7_04,c9d7,4,cond,Check your candle\n○ Check your candle in the chapter room,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9d7_05,c9d7,5,go,Go back to your bunk when night falls,,,,(),"(X=0,Y=0,Z=0)",true,200,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9d7_06,c9d7,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Escort,,
+c9n7_00,c9n7,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c9n7_01,c9n7,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Unveil,,
+c9n7_02,c9n7,2,cond,Walk the seven rooms again\n○ The Door\n○ The House\n○ The Corridor\n○ The Inspection\n○ The Lock\n○ The Court\n○ The Chair,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c9n7_03,c9n7,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N7Provoke,,
+c9n7_04,c9n7,4,go,Stand together in the circle,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c9n7_05,c9n7,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9N7Circle,,
+c9n7_06,c9n7,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c9Ending,,
+dojo_00,dojo,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+dojo_01,dojo,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),dojoDemo,,
+dojo_02,dojo,2,cond,Ride up the mountain first: the trail sign on the plaza by the Rec Center\nThe Open Hand: land 6 palm strikes or knife-hand chops on the training dummy (0/6)\nStand next to the dummy and attack,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>DOJO.hits>=DOJO.need | on start: ()=>dojoLesson(0)
+dojo_03,dojo,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),dojoDemo,,
+dojo_04,dojo,4,cond,Ride up the mountain first: the trail sign on the plaza by the Rec Center\nThe Wheel: land 5 roundhouse or spinning back kicks on the training dummy (0/5)\nStand next to the dummy and attack,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>DOJO.hits>=DOJO.need | on start: ()=>dojoLesson(1)
+dojo_05,dojo,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),dojoDemo,,
+dojo_06,dojo,6,cond,Ride up the mountain first: the trail sign on the plaza by the Rec Center\nThe Bicycle: land 4 bicycle kicks or flying knees on the training dummy (0/4)\nStand next to the dummy and attack,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>DOJO.hits>=DOJO.need | on start: ()=>dojoLesson(2)
+dojo_07,dojo,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+dojo_08,dojo,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+dojo_09,dojo,9,fight,Ten students. Put every one of them down,,,,(),"(X=56060,Y=219820,Z=0)",true,0,(),,"[[""townies"",3,""Student""],[""townies"",3,""Student""],[""townies"",3,""Student""],[""townies"",3,""Student""],[""townies"",3,""Student""],[""townies"",3,""Student""],[""townies"",3,""Student""],[""townies"",3,""Student""],[""townies"",3,""Student""],[""townies"",3,""Student""]]","on start: ()=>{DOJO.hide=0;{const m=dojoSensei();if(m){const[hx,hz]=dojoHome();m.x=m.hx=hx;m.z=m.hz=hz;m.a=PI*.8;if(m.g)m.g.position.set(hx,terrH(hx,hz),hz)}}dojoDummy(0);DOJO.teach=DOJOALL;DOJO.bias=.55;if(P.inside||!mtnNear()){mtnGroup(1);dojoYard(1);goOut(x+.6,z+.2)}}"
+dojo_10,dojo,10,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+dojo_11,dojo,11,fight,The test: put Sensei Pong on the mat,,,,(),"(X=56060,Y=219820,Z=0)",true,0,(),,"[[""staff"",6,""Bei Ye Pong""]]","on start: ()=>{DOJO.hide=1;if(DOJO.n&&NP.includes(DOJO.n))despawn(DOJO.n);DOJO.n=null;dojoDummy(0);DOJO.teach=DOJOALL;DOJO.bias=.55;if(P.inside||!mtnNear()){mtnGroup(1);dojoYard(1);goOut(x+2,z+2)}}"
+dojo_12,dojo,12,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+dojo2_00,dojo2,0,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+dojo2_01,dojo2,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),el2Demo,,
+dojo2_02,dojo2,2,cond,"FIRE: F for elemental mode, then left click (or tap FIRE) · break the three training dummies (burn them)",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>{const d=EL.lesson===k&&!EL.tg.some(t=>t.k===k);if(d)el2Controls(null);return d} | on start: ()=>{elTargets(k);el2Controls(k)}
+dojo2_03,dojo2,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),el2Demo,,
+dojo2_04,dojo2,4,cond,"WATER: F for elemental mode, then right click (or tap WATER) · break the three braziers (put them out)",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>{const d=EL.lesson===k&&!EL.tg.some(t=>t.k===k);if(d)el2Controls(null);return d} | on start: ()=>{elTargets(k);el2Controls(k)}
+dojo2_05,dojo2,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),el2Demo,,
+dojo2_06,dojo2,6,cond,"AIR: F for elemental mode, then mouse button 4 (or tap AIR) · break the three paper lanterns (blow them away)",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>{const d=EL.lesson===k&&!EL.tg.some(t=>t.k===k);if(d)el2Controls(null);return d} | on start: ()=>{elTargets(k);el2Controls(k)}
+dojo2_07,dojo2,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),el2Demo,,
+dojo2_08,dojo2,8,cond,"EARTH: F for elemental mode, then mouse button 5 (or tap EARTH) · break the three stone blocks",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>{const d=EL.lesson===k&&!EL.tg.some(t=>t.k===k);if(d)el2Controls(null);return d} | on start: ()=>{elTargets(k);el2Controls(k)}
+dojo2_09,dojo2,9,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+dojo2_10,dojo2,10,cond,Defeat Ren with the elements · 1 fire · 2 water · 3 air · 4 earth,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(EL.cen&&EL.cen.hp<=0) | on start: ()=>{S.elem={fire:1,water:1,air:1,earth:1};/* never an unwinnable fight */const c=EL.cen||cenMake(x,z+5.5);c.a=Math.atan2(P.x-c.x,P.z-c.z);c.fight=1;c.cd=2}"
+dojo2_11,dojo2,11,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c6Cine,,
+c10boy_00,c10boy,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c10boy_01,c10boy,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Q1Open,,
+c10boy_02,c10boy,2,cond,Find the three things from home\n○ Find the tiny ΑΣΡ sweatshirt\n○ Find the dented football helmet\n○ Find the scholarship letter,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10boy_03,c10boy,3,cond,Touch each memory\n○ Remember the tiny ΑΣΡ sweatshirt\n○ Remember the dented football helmet\n○ Remember the scholarship letter,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10boy_04,c10boy,4,cond,Follow the voice\n○ The voice by the Lodge\n○ The voice by the trees\n○ The voice on the path\n○ The voice near the middle,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10boy_05,c10boy,5,go,Arrange the memories on the table,,,,(),"(X=0,Y=0,Z=0)",true,220,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c10boy_06,c10boy,6,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Q1Order,,
+c10boy_07,c10boy,7,go,Step into the memory,,,,(),"(X=0,Y=0,Z=0)",true,220,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c10boy_08,c10boy,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Q1Project,,
+c10choice_00,c10choice,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c10choice_01,c10choice,1,cond,Look at the things from college\n○ The duffel bag\n○ The prison sign\n○ The five-dollar bill,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10choice_02,c10choice,2,cond,"Find the memory of Big Ed\n○ Big Ed, by the Lodge porch",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{c4Off('c10g');c10Ghost('ed',...c10X(-3.4,-8),0,'Big Ed Kowalski','a memory',{abs:1,key:'edwait'})}"
+c10choice_03,c10choice,3,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c10choice_04,c10choice,4,cond,Follow the memory cues\n○ The first lantern\n○ The second lantern\n○ The third lantern,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>{if(C10.cues)C10.cues[0].visible=true}
+c10choice_05,c10choice,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Throne,,
+c10choice_06,c10choice,6,cond,"Belonging, or pressure to fit in?\n○ Your propeller hat\n○ A rush-party photo\n○ A crumpled twenty\n○ Big Ed's 1994 composite\n○ A beer pong ball with a signature\n○ Marcus's coffee mug",,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c10FrShow(1)
+c10choice_07,c10choice,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Q2End,,
+c10chairs_00,c10chairs,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c10chairs_01,c10chairs,1,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Q3Open,,
+c10chairs_02,c10chairs,2,cond,Look at each empty chair\n○ The chair with a clock hanging over it\n○ The chair that's soaking wet\n○ The chair tagged SPRING '87\n○ The chair with a blank tag,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10chairs_03,c10chairs,3,cond,Find Andre's chair by following the whistle,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C10.wh&&C10.wh.done) | on start: ()=>{C10.wh={t:0,done:0,lab:'listen'}}"
+c10chairs_04,c10chairs,4,cond,What was left around his chair\n○ Andre's roll-call clipboard\n○ His pledge captain pin\n○ A sheep mask in the grass,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k]) | on start: ()=>c10AndreObj(1)
+c10chairs_05,c10chairs,5,cond,Stay by Andre's chair through the whole memory,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C10.stay&&C10.stay.done) | on start: ()=>{C10.stay={t:0,i:-1,done:0}}"
+c10chairs_06,c10chairs,6,cond,Leave something for Andre\n○ Set his roll-call whistle on the chair,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10chairs_07,c10chairs,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Q3End,,
+c10room_00,c10room,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c10room_01,c10room,1,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c10room_02,c10room,2,cond,Find the three places the room remembers\n○ The distortion by the Lodge porch\n○ The distortion at the tree line\n○ The distortion on the path,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10room_03,c10room,3,cond,Watch each memory\n○ View the memory by the Lodge porch\n○ View the memory at the tree line\n○ View the memory on the path,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10room_04,c10room,4,cond,Find the source of each sound\n○ Find what's making the laughter\n○ Find what's making the shouting\n○ Find what's making the slamming,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10room_05,c10room,5,cond,Compare what each memory left behind\n○ A photo from 1971\n○ A wooden paddle\n○ A single brass key,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10room_06,c10room,6,go,Go to the chalkboard,,,,(),"(X=0,Y=0,Z=0)",true,220,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c10room_07,c10room,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10RmOrder,,
+c10values_00,c10values,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c10values_01,c10values,1,go,Go to the first inscription: Loyalty,,,,(),"(X=0,Y=0,Z=0)",true,240,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c10values_02,c10values,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Value,,
+c10values_03,c10values,3,cond,Identify the choice behind each value\n○ Duty\n○ Respect\n○ Service and stewardship\n○ Honor\n○ Integrity\n○ Personal courage,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,done when: ()=>items.every(it=>s()[it.k])
+c10values_04,c10values,4,go,Return to the center and review the seven values,,,,(),"(X=0,Y=0,Z=0)",true,220,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c10values_05,c10values,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10ValReview,,
+c10values_06,c10values,6,go,Stand before the masked brothers,,,,(),"(X=0,Y=0,Z=0)",true,220,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c10values_07,c10values,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10ValOath,,
+c10confess_00,c10confess,0,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,
+c10confess_01,c10confess,1,go,Approach the final memory,,,,(),"(X=0,Y=0,Z=0)",true,220,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c10confess_02,c10confess,2,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10ConfMem,,
+c10confess_03,c10confess,3,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"runs: async function c10ConfAsk(done){await c10Cine(async()=>{c10Setup(6);c4Shot(c10W(1,1.7,4.6),c10W(0,1.6,1),0);\n  await c8Choose(null,'The Confession','The memory is gone. The question isn\'t. Will you keep hiding it?',[['""Keep it hidden. Carter\'s right, both sides have too much to lose.""',0,[[DANNY,'(I\'ve been saying that for weeks. I\'m done saying it.)']]],['""No. Not anymore.""',1]])},done)}"
+c10confess_04,c10confess,4,go,Step forward,,,,(),"(X=0,Y=0,Z=0)",true,220,(),,,"on start: ()=>{const st=curStep(),p=pf();st.x=p.x;st.z=p.z;if(o.st)o.st()}"
+c10confess_05,c10confess,5,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Confess,,
+c10confess_06,c10confess,6,cond,Stay where you are. Let them answer.,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,"done when: ()=>!!(C10.stay&&C10.stay.done) | on start: ()=>{C10.stay={t:0,i:-1,done:0}}"
+c10confess_07,c10confess,7,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10ConfResp,,
+c10confess_08,c10confess,8,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Initiate,,
+c10confess_09,c10confess,9,cine,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),c10Final,,
+c10confess_10,c10confess,10,fx,,,,,(),"(X=0,Y=0,Z=0)",false,0,(),,,

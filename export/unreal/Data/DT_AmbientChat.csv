@@ -1,0 +1,1183 @@
+Name,Category,Lines,Alternating
+conv.study_0,conv.study,"(""Did you do the {class} reading?"",""Nope. Not even a little."",""Same. Quiz is {day}."",""We're so cooked."")",true
+conv.study_1,conv.study,"(""How was the {class} midterm?"",""I wrote my name right, at least."",""That's half a point."",""I'll take it."")",true
+conv.study_2,conv.study,"(""Who do you have for {class}?"",""{prof}."",""Oh no."",""Yeah. Pray for me."")",true
+conv.study_3,conv.study,"(""Is {prof} a hard grader?"",""Brutal. Like, red pen everywhere."",""I heard the curve is generous."",""The curve is a myth."")",true
+conv.study_4,conv.study,"(""Want to study at {place} later?"",""Only if there are snacks."",""I'll bring snacks."",""Then I'm in."")",true
+conv.study_5,conv.study,"(""I pulled an all-nighter for {class}."",""How'd it go?"",""I fell asleep during the exam."",""Iconic."")",true
+conv.study_6,conv.study,"(""Did you see the {class} grades?"",""Don't. I'm not ready."",""You did fine, trust me."",""Wait, you looked?"")",true
+conv.study_7,conv.study,"(""Group project meeting at {time}?"",""Can we do later?"",""Everyone said {time} works."",""Everyone lied, then."")",true
+conv.study_8,conv.study,"(""{name} did zero work on our project."",""Put it in the peer review."",""Oh, I'm writing a novel."",""Chapter one: betrayal."")",true
+conv.study_9,conv.study,"(""I think I'm switching majors."",""To what?"",""No idea. Something with less math."",""So, not {class}."")",true
+conv.study_10,conv.study,"(""Office hours with {prof} were weird."",""Weird how?"",""They talked about birds for an hour."",""Did you learn anything?"",""About birds, yes."")",true
+conv.study_11,conv.study,"(""Can I borrow your {class} notes?"",""Which lecture?"",""All of them."",""That's a no."")",true
+conv.study_12,conv.study,"(""The {class} final is cumulative."",""Since when?"",""Since the first day. It's in the syllabus."",""Who reads the syllabus?"")",true
+conv.study_13,conv.study,"(""How many pages is the {class} paper?"",""Ten."",""Ten?! I have two."",""You have three days."")",true
+conv.study_14,conv.study,"(""I finally get {class}."",""Explain it to me."",""…Okay, I sort of get it."",""Classic."")",true
+conv.study_15,conv.study,"(""{prof} cancelled class!"",""Wait, for real?"",""Email just came in."",""Best day of my life."")",true
+conv.study_16,conv.study,"(""Do you have a pencil?"",""For the exam? Now?"",""It's in five minutes."",""Take two. Good luck."")",true
+conv.study_17,conv.study,"(""I studied at {place} until close."",""Did it help?"",""I learned the vending machine code."",""Valuable skill."")",true
+conv.study_18,conv.study,"(""Is attendance graded in {class}?"",""Ten percent."",""Ugh, I have to wake up?"",""Every single time."")",true
+conv.study_19,conv.study,"(""The library is packed today."",""Midterm season."",""Every outlet is taken."",""My laptop's at four percent."")",true
+conv.study_20,conv.study,"(""Did you register for next semester?"",""The site crashed."",""Again?"",""Third time this week."")",true
+conv.study_21,conv.study,"(""My {class} lab partner ghosted me."",""Rude."",""They took the data with them."",""That's a crime."")",true
+conv.study_22,conv.study,"(""What did you get on the {class} quiz?"",""Don't ask."",""That bad?"",""It was a quiz about my feelings."")",true
+conv.study_23,conv.study,"(""Flashcards or practice tests?"",""Panic, mostly."",""Valid strategy."",""Results vary."")",true
+conv.study_24,conv.study,"(""Should I drop {class}?"",""What's your grade?"",""Let's say vibes."",""Drop it."")",true
+conv.study_25,conv.study,"(""I emailed {prof} at three a.m."",""Did they answer?"",""At three-oh-five."",""They're built different."")",true
+conv.study_26,conv.study,"(""We have an exam {day}?"",""Since the start of the semester."",""I thought it was next week."",""It's been next week for a week."")",true
+conv.study_27,conv.study,"(""Is the textbook required for {class}?"",""The prof wrote it."",""So yes."",""So yes."")",true
+conv.study_28,conv.study,"(""I did the wrong homework."",""The whole thing?"",""Chapter six instead of five."",""At least you're ahead."")",true
+conv.study_29,conv.study,"(""Study group at {place} at {time}?"",""Who's going?"",""{name} and maybe {name}."",""Count me in."")",true
+conv.party_0,conv.party,"(""You going out tonight?"",""Greek Row, obviously."",""Which house?"",""Wherever the music's loudest."")",true
+conv.party_1,conv.party,"(""I heard {house} is throwing something."",""Theme?"",""Something with togas, maybe."",""I don't own a sheet."")",true
+conv.party_2,conv.party,"(""How was last night?"",""I don't remember."",""That good?"",""That's what my phone says."")",true
+conv.party_3,conv.party,"(""Are you pregaming at {name}'s?"",""If there's pizza."",""There's always pizza."",""Then yes."")",true
+conv.party_4,conv.party,"(""My feet still hurt from dancing."",""You danced?"",""For like four hours."",""Legend."")",true
+conv.party_5,conv.party,"(""Who was the DJ at {house}?"",""Some kid with a laptop."",""He played the same song twice."",""Best song though."")",true
+conv.party_6,conv.party,"(""Did you see {name} at the party?"",""On the table?"",""On the table."",""Iconic behavior."")",true
+conv.party_7,conv.party,"(""I lost {thing} at {house}."",""Did you go back?"",""They found it in the fridge."",""Somehow not surprised."")",true
+conv.party_8,conv.party,"(""What are you wearing tonight?"",""Whatever's clean."",""So, nothing."",""Laundry day was Tuesday."")",true
+conv.party_9,conv.party,"(""The cops broke up the party at {house}."",""Already?"",""Before eleven."",""Rookie numbers."")",true
+conv.party_10,conv.party,"(""Are you coming to the mixer?"",""What's the theme?"",""Anything but business casual."",""I only own business casual."")",true
+conv.party_11,conv.party,"(""Beer pong tournament this weekend."",""Who's your partner?"",""You, if you want."",""We're going to lose."",""Absolutely."")",true
+conv.party_12,conv.party,"(""Remember the foam party?"",""My shoes never recovered."",""Mine are still in a tree."",""Long story?"",""Very long story."")",true
+conv.party_13,conv.party,"(""I'm not going out tonight."",""You say that every week."",""This time I mean it."",""See you at nine, then."")",true
+conv.party_14,conv.party,"(""The line at {house} was insane."",""Did you get in?"",""Eventually. Then I left."",""Why?"",""There was a line for the line."")",true
+conv.party_15,conv.party,"(""Who has the speaker?"",""{name} took it home."",""Of course they did."",""I'll text them."")",true
+conv.party_16,conv.party,"(""The neighbors called about the noise."",""Again?"",""Third time."",""We should invite them."")",true
+conv.party_17,conv.party,"(""Do you know anyone at {house}?"",""My lab partner pledged there."",""Can they get us in?"",""Worth a shot."")",true
+conv.party_18,conv.party,"(""That party was so mid."",""The music?"",""The music, the snacks, the vibe."",""We left at ten."")",true
+conv.party_19,conv.party,"(""I have to be up at {time} tomorrow."",""Then go home early."",""I will."",""You won't."")",true
+conv.party_20,conv.party,"(""Is it a costume party?"",""It's always a costume party."",""I'm going as a tired student."",""Very convincing."")",true
+conv.party_21,conv.party,"(""Last night's afterparty was at Ruby's."",""At three a.m.?"",""Pancakes at three a.m. hit different."",""Agreed."")",true
+conv.party_22,conv.party,"(""Did you dance with {name}?"",""For one song."",""And?"",""And they stepped on me."")",true
+conv.party_23,conv.party,"(""Are formal tickets sold out?"",""Since Tuesday."",""Ugh. I waited too long."",""Classic you."")",true
+conv.party_24,conv.party,"(""Who's driving tonight?"",""Nobody. We're walking."",""It's cold."",""Then walk faster."")",true
+conv.greek_0,conv.greek,"(""Are you rushing this year?"",""Thinking about it."",""Which houses?"",""{house}, maybe ΑΣΡ."")",true
+conv.greek_1,conv.greek,"(""Pledging is a full-time job."",""What do they make you do?"",""I can't say."",""That bad?"",""Worse."")",true
+conv.greek_2,conv.greek,"(""ΑΣΡ is on its last warning."",""With the Dean?"",""One more thing and they're out."",""Wild."")",true
+conv.greek_3,conv.greek,"(""The {house} guys are wearing letters again."",""It's Tuesday."",""Every day is a letter day."",""Commitment."")",true
+conv.greek_4,conv.greek,"(""Did you get a bid?"",""From {house}!"",""No way! Congrats!"",""I'm so nervous."")",true
+conv.greek_5,conv.greek,"(""Rush week is exhausting."",""How many houses today?"",""Five. I'm out of small talk."",""Talk about the weather."",""I did. Five times."")",true
+conv.greek_6,conv.greek,"(""ΚΘΩ thinks they own Greek Row."",""Their dads basically do."",""Still."",""Still."")",true
+conv.greek_7,conv.greek,"(""My pledge class has to learn every name."",""Of every brother?"",""And their hometowns."",""Brutal."")",true
+conv.greek_8,conv.greek,"(""Why do pledges wear those hats?"",""Tradition."",""The propellers, though?"",""Very important tradition."")",true
+conv.greek_9,conv.greek,"(""Philanthropy week is coming up."",""What's the event?"",""A charity dodgeball tournament."",""I'm in."")",true
+conv.greek_10,conv.greek,"(""The {house} house smells like old pizza."",""All of them do."",""Not like this."",""Fair."")",true
+conv.greek_11,conv.greek,"(""Are you going Greek?"",""Not sure it's for me."",""Come to one event."",""Fine. One."")",true
+conv.greek_12,conv.greek,"(""Grant runs ΑΣΡ like the army."",""Roll call at six, I heard."",""Every night."",""No thanks."")",true
+conv.greek_13,conv.greek,"(""Did you see the turf fight?"",""Which houses?"",""{house} and ΚΘΩ."",""Over a lawn?"",""Over a lawn."")",true
+conv.greek_14,conv.greek,"(""Our chapter GPA is under 2.5."",""Is that bad?"",""We're on probation."",""Oh."")",true
+conv.greek_15,conv.greek,"(""Big Little reveal is tonight!"",""Do you know who your big is?"",""No clue."",""So exciting."")",true
+conv.greek_16,conv.greek,"(""Greek Week standings are up."",""Where's your house?"",""Second to last."",""There's always next year."")",true
+conv.greek_17,conv.greek,"(""The {house} formal was on a boat."",""A real boat?"",""A real boat."",""Show-offs."")",true
+conv.greek_18,conv.greek,"(""Initiation is next month."",""Are you ready?"",""I memorized the creed."",""Say it."",""Absolutely not."")",true
+conv.greek_19,conv.greek,"(""Why is there a couch on the lawn?"",""It's been there since August."",""Is someone living on it?"",""Sometimes."")",true
+conv.sports_0,conv.sports,"(""The Bearcats look good this year."",""The defense worries me."",""We'll win by ten."",""Bold."")",true
+conv.sports_1,conv.sports,"(""Are you going to {sport}?"",""What time?"",""{time}."",""I'll be there."")",true
+conv.sports_2,conv.sports,"(""Did you watch the game?"",""We lost in overtime."",""Painful."",""I yelled at my TV."")",true
+conv.sports_3,conv.sports,"(""Homecoming is going to be insane."",""Against who?"",""{rival}."",""We're going to destroy them."")",true
+conv.sports_4,conv.sports,"(""Nippert was so loud last week."",""My ears are still ringing."",""Best game of the year."",""So far."")",true
+conv.sports_5,conv.sports,"(""Going to {sport} later?"",""Who's going?"",""Whoever shows up."",""Count me in."")",true
+conv.sports_6,conv.sports,"(""Our quarterback is a beast."",""He's in my {class} class."",""What's he like?"",""He sleeps the whole time."")",true
+conv.sports_7,conv.sports,"(""I ran the 5K this morning."",""Before class?"",""At six a.m."",""Who are you?"")",true
+conv.sports_8,conv.sports,"(""Intramural finals are {day}."",""We're in it?"",""By some miracle."",""Let's go!"")",true
+conv.sports_9,conv.sports,"(""I pulled a muscle at the Rec."",""Doing what?"",""Walking to the water fountain."",""Athlete."")",true
+conv.sports_10,conv.sports,"(""Student section was packed."",""Did you get in?"",""Barely. Front row."",""Lucky."")",true
+conv.sports_11,conv.sports,"(""Basketball season starts soon."",""Arena tickets?"",""Free with ID."",""Best perk ever."")",true
+conv.sports_12,conv.sports,"(""Is {rival} any good this year?"",""They lost to a high school."",""No way."",""Basically."")",true
+conv.sports_13,conv.sports,"(""The tailgate starts at {time}."",""In the morning?"",""Tradition."",""I'll bring donuts."")",true
+conv.sports_14,conv.sports,"(""Did you see that catch?"",""The one-hand grab?"",""Unreal."",""I watched it ten times."")",true
+conv.sports_15,conv.sports,"(""I'm training for a half marathon."",""Why?"",""Honestly, I don't know anymore."",""Respect."")",true
+conv.sports_16,conv.sports,"(""The Rec is packed at five."",""Go at six a.m."",""I'd rather not."",""Then wait in line."")",true
+conv.sports_17,conv.sports,"(""Who won the scrimmage?"",""Nobody kept score."",""So we won."",""We definitely won."")",true
+conv.sports_18,conv.sports,"(""Coach made them run stairs at Nippert."",""All of them?"",""For an hour."",""Oof."")",true
+conv.sports_19,conv.sports,"(""Flag football is so competitive."",""{name} tackled someone."",""It's flag football!"",""Tell that to {name}."")",true
+conv.food_0,conv.food,"(""I'm starving."",""Ruby's?"",""Hank's has cheap stuff."",""Let's go after this."")",true
+conv.food_1,conv.food,"(""What did you eat today?"",""An energy drink and hope."",""That's not food."",""It's a lifestyle."")",true
+conv.food_2,conv.food,"(""Want to get {food}?"",""Where?"",""That place on Calhoun."",""Say less."")",true
+conv.food_3,conv.food,"(""The dining hall had {food} today."",""Was it good?"",""It was hot. That's all I'll say."",""High praise."")",true
+conv.food_4,conv.food,"(""Ruby's pancakes are elite."",""At two a.m.?"",""Especially at two a.m."",""Facts."")",true
+conv.food_5,conv.food,"(""I tried cooking in the dorm."",""How'd it go?"",""The fire alarm went off."",""Again?"")",true
+conv.food_6,conv.food,"(""Do you want half my {food}?"",""Seriously?"",""I ordered too much."",""Best friend ever."")",true
+conv.food_7,conv.food,"(""Is the food truck here today?"",""By the quad."",""What are they selling?"",""{food}, I think."")",true
+conv.food_8,conv.food,"(""I'm on a budget this week."",""Ramen again?"",""Ramen forever."",""Add an egg, at least."")",true
+conv.food_9,conv.food,"(""Hank's was out of chips."",""All of them?"",""Every bag."",""Dark times."")",true
+conv.food_10,conv.food,"(""I could eat {food} every day."",""You basically do."",""And I'm thriving."",""Debatable."")",true
+conv.food_11,conv.food,"(""Coffee run?"",""You read my mind."",""{drink}?"",""Large. Very large."")",true
+conv.food_12,conv.food,"(""The line at TUC is huge."",""Lunch rush."",""I have class in ten."",""Grab a snack, then."")",true
+conv.food_13,conv.food,"(""I meal-prepped this week."",""Look at you."",""It's five bowls of rice."",""Still counts."")",true
+conv.food_14,conv.food,"(""Who ate my leftovers?"",""Wasn't me."",""They had my name on them."",""Sounds like a mystery."")",true
+conv.food_15,conv.food,"(""Late night {food} run?"",""It's midnight."",""Exactly."",""I'll get my shoes."")",true
+conv.food_16,conv.food,"(""Is goetta good?"",""It's a Cincinnati thing."",""That's not an answer."",""Try it and see."")",true
+conv.food_17,conv.food,"(""I ate {food} for breakfast."",""Cold?"",""Cold."",""Champion."")",true
+conv.food_18,conv.food,"(""The vending machine ate my dollar."",""Shake it."",""I'm not shaking a machine."",""Then it wins."")",true
+conv.food_19,conv.food,"(""Dinner at {place} later?"",""What time?"",""Like {time}?"",""Perfect."")",true
+conv.gossip_0,conv.gossip,"(""Did you see what {name} posted?"",""No way. Show me."",""That is so messy."",""I did NOT need to see that."")",true
+conv.gossip_1,conv.gossip,"(""Okay, I have tea."",""Spill it."",""{name} and {name} broke up."",""Again?!"")",true
+conv.gossip_2,conv.gossip,"(""You didn't hear it from me…"",""I never hear anything from you."",""Exactly. So listen."",""I'm listening."")",true
+conv.gossip_3,conv.gossip,"(""Why is {name} avoiding me?"",""You forgot their birthday."",""That was last year!"",""They remember."")",true
+conv.gossip_4,conv.gossip,"(""Someone keyed a car at {house}."",""Whose car?"",""The president's."",""Oh, that's war."")",true
+conv.gossip_5,conv.gossip,"(""{name} is dating someone from {house}."",""Since when?"",""Since Saturday, apparently."",""Bold move."")",true
+conv.gossip_6,conv.gossip,"(""Did you hear about the fire alarm?"",""At three a.m.?"",""Someone made toast."",""Toast!"")",true
+conv.gossip_7,conv.gossip,"(""Guess who got kicked out of Langsam."",""Who?"",""{name}. For snoring."",""In the library?!"")",true
+conv.gossip_8,conv.gossip,"(""Is it true about the Dean?"",""What about the Dean?"",""Never mind, then."",""You can't do that!"")",true
+conv.gossip_9,conv.gossip,"(""The group chat is on fire right now."",""What happened?"",""Someone replied-all."",""Classic."")",true
+conv.gossip_10,conv.gossip,"(""Who started that rumor?"",""Which one?"",""The one about ΑΣΡ."",""Probably ΚΘΩ."")",true
+conv.gossip_11,conv.gossip,"(""I saw {name} crying outside {place}."",""Is everything okay?"",""I think it was allergies."",""I hope so."")",true
+conv.gossip_12,conv.gossip,"(""Someone stole the {house} composite."",""The whole photo wall?"",""Just one frame."",""Whose?"",""Nobody knows."")",true
+conv.gossip_13,conv.gossip,"(""Do you think {name} likes me?"",""They looked at you twice today."",""Is that good?"",""That's huge."")",true
+conv.gossip_14,conv.gossip,"(""{name} said what about me?!"",""Nothing bad, I swear."",""Then why are you smiling?"",""No reason."")",true
+conv.gossip_15,conv.gossip,"(""There's drama in my lab group."",""Over what?"",""Who gets to hold the beaker."",""High stakes."")",true
+conv.gossip_16,conv.gossip,"(""The RA wrote up our whole floor."",""For what?"",""Someone microwaved fish."",""Unforgivable."")",true
+conv.gossip_17,conv.gossip,"(""I heard the Dean drives a golf cart."",""Everywhere?"",""To the bathroom, even."",""Legend."")",true
+conv.gossip_18,conv.gossip,"(""Who's the new guy?"",""Transfer from {rival}."",""Ew."",""Give him a chance."")",true
+conv.gossip_19,conv.gossip,"(""Did you see the fight on the quad?"",""Over a parking spot."",""There's no parking on the quad."",""Exactly."")",true
+conv.dating_0,conv.dating,"(""How's the dating app going?"",""I matched with my cousin."",""No."",""We had a laugh about it."")",true
+conv.dating_1,conv.dating,"(""Are you going to ask {name} out?"",""Maybe {day}."",""You said that last week."",""I'm building courage."")",true
+conv.dating_2,conv.dating,"(""First date at {place}?"",""Too casual?"",""It's perfect."",""Okay, okay."")",true
+conv.dating_3,conv.dating,"(""They texted me """"k."""""",""Just """"k""""?"",""Lowercase."",""It's over."")",true
+conv.dating_4,conv.dating,"(""I think I have a crush."",""On who?"",""Not telling."",""It's {name}, isn't it?"",""…Maybe."")",true
+conv.dating_5,conv.dating,"(""My date showed up an hour late."",""What'd you do?"",""Ate their fries."",""Justice."")",true
+conv.dating_6,conv.dating,"(""Should I text first?"",""It's been two days."",""So yes?"",""So yes."")",true
+conv.dating_7,conv.dating,"(""Valentine's plans?"",""Pizza and a movie. Alone."",""Honestly, ideal."",""I know."")",true
+conv.dating_8,conv.dating,"(""{name} asked me to formal!"",""What did you say?"",""I said """"huh?"""" and then yes."",""Smooth."")",true
+conv.dating_9,conv.dating,"(""We've been talking for a month."",""Talking talking?"",""Just talking."",""That's a situationship."")",true
+conv.dating_10,conv.dating,"(""I got left on read."",""For how long?"",""Six hours."",""They could be busy."",""For six hours?"")",true
+conv.dating_11,conv.dating,"(""Who do you like?"",""Nobody. I like sleep."",""Same, honestly."",""Sleep never ghosts you."")",true
+conv.dating_12,conv.dating,"(""My ex is in my {class} class."",""Awkward."",""They sit right in front of me."",""Change seats."")",true
+conv.dating_13,conv.dating,"(""Double date this weekend?"",""With who?"",""{name} and their new person."",""Sure, why not."")",true
+conv.dating_14,conv.dating,"(""Is it weird to bring flowers?"",""To a coffee date?"",""Too much?"",""Bring a nice smile instead."")",true
+conv.dating_15,conv.dating,"(""They said I have nice handwriting."",""That's a compliment."",""Is it flirting?"",""In college? Absolutely."")",true
+conv.dating_16,conv.dating,"(""How did you two meet?"",""Laundry room."",""Romantic."",""They stole my dryer."")",true
+conv.dating_17,conv.dating,"(""I'm done with dating."",""Since when?"",""Since this morning."",""So, until tonight."")",true
+conv.dating_18,conv.dating,"(""Should I go to the party for {name}?"",""Just to see them?"",""Is that weird?"",""It's college. Go."")",true
+conv.dating_19,conv.dating,"(""We matched outfits by accident."",""Cute!"",""Everyone thinks we planned it."",""Did you?"",""…No comment."")",true
+conv.money_0,conv.money,"(""I have four dollars until Friday."",""What's your plan?"",""Free samples at Hank's."",""Genius."")",true
+conv.money_1,conv.money,"(""Textbooks cost how much?!"",""Three hundred for one book."",""For a book!"",""With an access code."")",true
+conv.money_2,conv.money,"(""Did your financial aid come in?"",""Not yet."",""Rent is due."",""I know."")",true
+conv.money_3,conv.money,"(""I sold my old {thing} at the Lucky Pawn."",""For how much?"",""Enough for {food}."",""Worth it."")",true
+conv.money_4,conv.money,"(""Can you spot me for coffee?"",""Again?"",""I'll pay you back."",""You said that in September."")",true
+conv.money_5,conv.money,"(""I got a job at the bookstore."",""Discounts?"",""Ten percent."",""Get me a hoodie."")",true
+conv.money_6,conv.money,"(""Tuition went up again."",""By how much?"",""Enough to cry about."",""Same."")",true
+conv.money_7,conv.money,"(""I found five dollars in my jeans!"",""Best day ever."",""I'm rich."",""Buy me fries."")",true
+conv.money_8,conv.money,"(""Spring break fund is at zero."",""Staycation?"",""Couch-cation."",""Same thing."")",true
+conv.money_9,conv.money,"(""My parents cut my allowance."",""Why?"",""They saw my Ruby's receipts."",""All of them?"")",true
+conv.money_10,conv.money,"(""Is the laundry machine still two quarters?"",""It's a dollar now."",""Inflation hits hard."",""My socks agree."")",true
+conv.money_11,conv.money,"(""I need a side hustle."",""Tutoring?"",""In what?"",""Um. Sleeping?"")",true
+conv.money_12,conv.money,"(""Free pizza at TUC!"",""Where?"",""Some club meeting."",""Do we have to join?"",""Just look interested."")",true
+conv.money_13,conv.money,"(""I owe {name} twenty bucks."",""Pay them."",""I will."",""Today."")",true
+conv.money_14,conv.money,"(""Parking ticket number three."",""Where?"",""Calhoun."",""Just walk!"")",true
+conv.dorm_0,conv.dorm,"(""My roommate is driving me crazy."",""What now?"",""They practice trumpet at six a.m."",""Oh no."")",true
+conv.dorm_1,conv.dorm,"(""Is your dorm hot too?"",""It's like a sauna."",""The heat's stuck on."",""In October."")",true
+conv.dorm_2,conv.dorm,"(""Who keeps stealing from the fridge?"",""What did they take?"",""My name-labeled yogurt."",""Savage."")",true
+conv.dorm_3,conv.dorm,"(""Our floor has a cat."",""Is that allowed?"",""Absolutely not."",""What's its name?"",""Professor."")",true
+conv.dorm_4,conv.dorm,"(""The elevator in Daniels is broken."",""Again?"",""Twelve floors of stairs."",""Leg day."")",true
+conv.dorm_5,conv.dorm,"(""My roommate sleeps all day."",""Lucky."",""Then they vacuum at night."",""Oh."")",true
+conv.dorm_6,conv.dorm,"(""Did the fire alarm wake you?"",""At four a.m.?"",""Someone made popcorn."",""Every time."")",true
+conv.dorm_7,conv.dorm,"(""Laundry room is a battlefield."",""Someone moved your stuff?"",""Into a puddle."",""Rude."")",true
+conv.dorm_8,conv.dorm,"(""The Wi-Fi in my room is dead."",""Same."",""I'm doing homework in the hallway."",""Living the dream."")",true
+conv.dorm_9,conv.dorm,"(""Our RA is actually cool."",""Mine writes me up for breathing."",""Unlucky."",""Very."")",true
+conv.dorm_10,conv.dorm,"(""I got a mini fridge!"",""What's in it?"",""Water and one sad lemon."",""Starter pack."")",true
+conv.dorm_11,conv.dorm,"(""Do you share a bathroom?"",""With eight people."",""Eight?!"",""Shower shoes forever."")",true
+conv.dorm_12,conv.dorm,"(""I put up string lights."",""Cozy."",""The RA said they're a fire hazard."",""Cozy hazard."")",true
+conv.dorm_13,conv.dorm,"(""My roommate's boyfriend never leaves."",""Charge him rent."",""I should."",""He eats my cereal."")",true
+conv.dorm_14,conv.dorm,"(""Moving out next year?"",""Clifton Heights apartment."",""With who?"",""{name} and {name}."")",true
+conv.dorm_15,conv.dorm,"(""The walls here are so thin."",""I can hear my neighbor sneeze."",""Bless them?"",""Every time."")",true
+conv.dorm_16,conv.dorm,"(""Someone left a pizza box in the hall."",""For three days."",""It's becoming a pet."",""Name it."")",true
+conv.dorm_17,conv.dorm,"(""Quiet hours start at ten."",""It's 9:58."",""So we have two minutes."",""Scream now."")",true
+conv.weather_0,conv.weather,"(""Is it supposed to rain?"",""All week."",""I left {thing} at home."",""Rookie."")",true
+conv.weather_1,conv.weather,"(""It's freezing out here."",""It's fifty degrees."",""That's freezing!"",""You'd never survive up north."")",true
+conv.weather_2,conv.weather,"(""Nice day today."",""Finally."",""Everyone's on the lawn."",""Want to join them?"")",true
+conv.weather_3,conv.weather,"(""I got caught in the rain."",""Soaked?"",""To the socks."",""The worst kind."")",true
+conv.weather_4,conv.weather,"(""Snow day tomorrow?"",""They never cancel."",""Not even for a blizzard?"",""Not even then."")",true
+conv.weather_5,conv.weather,"(""It was hot in October."",""Weird weather."",""Then cold the next day."",""Ohio, man."")",true
+conv.weather_6,conv.weather,"(""My umbrella flipped inside out."",""In front of everyone?"",""In front of everyone."",""Iconic."")",true
+conv.weather_7,conv.weather,"(""Want to sit outside?"",""Is it warm enough?"",""In the sun, yeah."",""Let's do it."")",true
+conv.weather_8,conv.weather,"(""The wind on this hill is insane."",""My hat's gone."",""Where?"",""Probably Kentucky now."")",true
+conv.weather_9,conv.weather,"(""The leaves are finally changing."",""Fall is the best."",""Pumpkin everything."",""Don't start."")",true
+conv.town_0,conv.town,"(""Have you been to the Starlite?"",""The arcade? Not yet."",""They have air hockey."",""We're going."")",true
+conv.town_1,conv.town,"(""The Rusty Anchor has karaoke {day}."",""Are you singing?"",""Only if you do."",""Deal."")",true
+conv.town_2,conv.town,"(""Calhoun Street is so loud at night."",""Every night."",""I like it, honestly."",""You would."")",true
+conv.town_3,conv.town,"(""Townies hate us."",""Can you blame them?"",""We're loud."",""Very loud."")",true
+conv.town_4,conv.town,"(""Spin City Laundry has free Wi-Fi."",""Study and wash?"",""Multitasking."",""Smart."")",true
+conv.town_5,conv.town,"(""Is the Lucky Pawn legit?"",""I got a guitar there."",""Does it play?"",""Kind of."")",true
+conv.town_6,conv.town,"(""Have you walked downtown at night?"",""With friends, sure."",""Stay on the main streets."",""Always."")",true
+conv.town_7,conv.town,"(""The new place on Calhoun is good."",""What do they have?"",""{food}."",""Sold."")",true
+conv.town_8,conv.town,"(""Hughes is right down the hill."",""The high school?"",""It's a correctional institute now."",""Wild."")",true
+conv.town_9,conv.town,"(""Parking in Clifton is impossible."",""Just bike."",""Up this hill?"",""Fair point."")",true
+conv.town_10,conv.town,"(""The Herald wrote about campus again."",""Good or bad?"",""Bad."",""It's always bad."")",true
+conv.town_11,conv.town,"(""There's a farmers market {day}."",""Free samples?"",""Lots of them."",""I'm there."")",true
+conv.town_12,conv.town,"(""I got lost downtown."",""How?"",""Every street looks the same."",""Use your phone."",""Dead battery."")",true
+conv.town_13,conv.town,"(""The diner closes at two now."",""What?!"",""Since this week."",""Where will we go?"")",true
+conv.tech_0,conv.tech,"(""My laptop died mid-essay."",""Did you save it?"",""Autosave saved one sentence."",""Brutal."")",true
+conv.tech_1,conv.tech,"(""Did you see {show}?"",""Not yet."",""Watch it tonight."",""No spoilers!"")",true
+conv.tech_2,conv.tech,"(""My phone screen is cracked."",""Since when?"",""Since I dropped it on the quad."",""Rough."")",true
+conv.tech_3,conv.tech,"(""The campus Wi-Fi is so slow."",""It's fine at the library."",""Everything's fine at the library."",""Fair."")",true
+conv.tech_4,conv.tech,"(""I'm addicted to that new game."",""Which one?"",""The farming one."",""Oh no. Goodbye."")",true
+conv.tech_5,conv.tech,"(""Delete the app. You'll be free."",""I did."",""And?"",""I reinstalled it an hour later."")",true
+conv.tech_6,conv.tech,"(""Can I charge my phone off you?"",""I'm at ten percent."",""We're both doomed."",""Find an outlet."")",true
+conv.tech_7,conv.tech,"(""My printer only prints in pink."",""Why pink?"",""Out of every other color."",""Fashion."")",true
+conv.tech_8,conv.tech,"(""Did you finish {show}?"",""Last night. Three a.m."",""Worth it?"",""The ending, no."")",true
+conv.tech_9,conv.tech,"(""Group chat has two hundred messages."",""What about?"",""A meme."",""Of course."")",true
+conv.tech_10,conv.tech,"(""I lost {thing} again."",""Did you check your bag?"",""It's in my hand."",""Wow."")",true
+conv.tech_11,conv.tech,"(""Is the portal down?"",""Since this morning."",""My homework's due at noon!"",""Email the prof."")",true
+conv.tech_12,conv.tech,"(""I made a playlist for studying."",""What's on it?"",""Rain sounds and panic."",""Relatable."")",true
+conv.tech_13,conv.tech,"(""Everyone's doing that dance trend."",""You too?"",""Badly."",""Show me."",""Never."")",true
+conv.family_0,conv.family,"(""My mom calls every day."",""Every day?"",""Twice on Sundays."",""That's love."")",true
+conv.family_1,conv.family,"(""Are you going home this weekend?"",""For laundry."",""Real reason."",""And food."")",true
+conv.family_2,conv.family,"(""My little brother is visiting."",""How old?"",""Fifteen."",""Keep him away from Greek Row."")",true
+conv.family_3,conv.family,"(""Parents' weekend is coming."",""Clean your room."",""It's been dirty since August."",""Start now, then."")",true
+conv.family_4,conv.family,"(""My dad went here too."",""Was he in a frat?"",""He won't say."",""That means yes."")",true
+conv.family_5,conv.family,"(""Grandma sent cookies."",""Share?"",""Maybe one."",""I'll take one."")",true
+conv.family_6,conv.family,"(""My parents want me to be a lawyer."",""Do you?"",""I want to be a DJ."",""Have you told them?"",""Not yet."")",true
+conv.family_7,conv.family,"(""I miss my dog."",""Show me pictures."",""I have two thousand."",""Show me all of them."")",true
+conv.family_8,conv.family,"(""My sister is applying here."",""You excited?"",""Kind of."",""You'll be the cool older sibling."")",true
+conv.family_9,conv.family,"(""My mom liked my post."",""With a comment?"",""""""So proud of you, honey."""""",""Delete it."",""Never."")",true
+conv.jobs_0,conv.jobs,"(""How's the internship search?"",""Twelve applications."",""Any calls?"",""One. It was spam."")",true
+conv.jobs_1,conv.jobs,"(""Career fair is {day}."",""Do I need a suit?"",""At least a nice shirt."",""I own one hoodie."")",true
+conv.jobs_2,conv.jobs,"(""I got the job at the café!"",""Free coffee?"",""One a shift."",""Living the dream."")",true
+conv.jobs_3,conv.jobs,"(""My boss scheduled me for six a.m."",""After closing at midnight?"",""Yes."",""Quit."")",true
+conv.jobs_4,conv.jobs,"(""What do you want to do after college?"",""Nap for a year."",""Solid plan."",""Then panic."")",true
+conv.jobs_5,conv.jobs,"(""I updated my résumé."",""What's on it?"",""Barista and vibes."",""Strong combo."")",true
+conv.jobs_6,conv.jobs,"(""Did you hear back from the lab?"",""I start {day}!"",""Congrats!"",""I have to wear goggles."")",true
+conv.jobs_7,conv.jobs,"(""Mock interview went badly."",""How badly?"",""I called them """"Mom."""""",""Oh no."")",true
+conv.jobs_8,conv.jobs,"(""Want to work at the Rec with me?"",""What's the job?"",""Wiping down machines."",""Glamorous."")",true
+conv.jobs_9,conv.jobs,"(""My manager is younger than me."",""How?"",""She started at fifteen."",""Respect."")",true
+conv.campus_0,conv.campus,"(""Why is there construction everywhere?"",""New building."",""Another one?"",""We'll never see it finished."")",true
+conv.campus_1,conv.campus,"(""The bookstore line is out the door."",""First week again?"",""Somehow, yes."",""Buy online."")",true
+conv.campus_2,conv.campus,"(""Lost {thing} at TUC."",""Lost and found?"",""They have six of them."",""Lucky."")",true
+conv.campus_3,conv.campus,"(""The campus shuttle never comes."",""I just walk now."",""Up the hill?"",""Calves of steel."")",true
+conv.campus_4,conv.campus,"(""Free T-shirts at the quad."",""What for?"",""Who cares? Free shirt."",""Say less."")",true
+conv.campus_5,conv.campus,"(""There's a petting zoo by Langsam."",""For finals?"",""Stress relief."",""I need a goat."")",true
+conv.campus_6,conv.campus,"(""The clock on the tower is wrong."",""By how much?"",""Like ten minutes."",""So I'm on time!"")",true
+conv.campus_7,conv.campus,"(""Someone painted the rock again."",""What color?"",""Bright green."",""Bold choice."")",true
+conv.campus_8,conv.campus,"(""The squirrels here are fearless."",""One took my sandwich."",""Right out of your hand?"",""Looked me in the eye."")",true
+conv.campus_9,conv.campus,"(""Is the Rec open late?"",""Till eleven."",""Want to go?"",""Tomorrow. Definitely tomorrow."")",true
+conv.campus_10,conv.campus,"(""I finally found the bell tower stairs."",""Can you go up?"",""No. Locked."",""Classic."")",true
+conv.campus_11,conv.campus,"(""They moved my class to a new building."",""Which one?"",""I can't find it."",""Use the map."")",true
+conv.campus_12,conv.campus,"(""Daniels Hall is so tall."",""Twelve floors."",""I live on twelve."",""You must have legs of steel."")",true
+conv.campus_13,conv.campus,"(""Commencement is in May."",""Not for us."",""Someday."",""Someday."")",true
+conv.campus_14,conv.campus,"(""The fountain is green again."",""Food coloring?"",""Somebody's prank."",""Every year."")",true
+conv.night_0,conv.night,"(""Why are you still up?"",""Paper due at nine."",""In the morning?"",""Pray for me."")",true
+conv.night_1,conv.night,"(""Want to get late-night {food}?"",""It's one a.m."",""So yes?"",""So yes."")",true
+conv.night_2,conv.night,"(""The library's open twenty-four hours?"",""During finals."",""That's dangerous."",""I live there now."")",true
+conv.night_3,conv.night,"(""Is it safe to walk back?"",""Stick with the group."",""I'll walk you."",""Thanks."")",true
+conv.night_4,conv.night,"(""Stars are out tonight."",""You can actually see them."",""For once."",""Make a wish."")",true
+conv.night_5,conv.night,"(""Campus is so quiet at night."",""Except Greek Row."",""Except Greek Row."",""Always."")",true
+conv.night_6,conv.night,"(""I can't sleep."",""Want to walk around?"",""Sure."",""Let's get {drink}."")",true
+conv.night_7,conv.night,"(""Curfew is at two in Daniels."",""Who checks?"",""The RA, sometimes."",""Sometimes is enough."")",true
+conv.night_8,conv.night,"(""You hear that music?"",""It's coming from {house}."",""At this hour?"",""Every hour."")",true
+conv.night_9,conv.night,"(""Is the diner still open?"",""Ruby's closes at two."",""We have ten minutes."",""Run!"")",true
+conv.morning_0,conv.morning,"(""Why do I have class at eight?"",""Bad life choices."",""And bad registration."",""Same thing."")",true
+conv.morning_1,conv.morning,"(""Coffee first, words later."",""Okay."",""…"",""…"")",true
+conv.morning_2,conv.morning,"(""Did you sleep?"",""Three hours."",""Same."",""Who needs sleep?"")",true
+conv.morning_3,conv.morning,"(""You look awake."",""I'm on my third {drink}."",""That explains the shaking."",""I'm fine!"")",true
+conv.morning_4,conv.morning,"(""Morning run?"",""It's seven."",""So?"",""So I'm going back to bed."")",true
+conv.morning_5,conv.morning,"(""Breakfast at TUC?"",""Is it open?"",""At seven, yes."",""Waffles!"")",true
+conv.morning_6,conv.morning,"(""I hit snooze five times."",""And you're still on time?"",""I skipped breakfast."",""Smart."")",true
+conv.morning_7,conv.morning,"(""Is it Monday already?"",""Unfortunately."",""The weekend lasted ten minutes."",""Felt like five."")",true
+conv.plans_0,conv.plans,"(""What are you doing {day}?"",""Nothing yet."",""Want to do something?"",""Like what?"",""Anything."")",true
+conv.plans_1,conv.plans,"(""Road trip this weekend?"",""In whose car?"",""{name}'s."",""Does it run?"",""Mostly."")",true
+conv.plans_2,conv.plans,"(""Movie night at my place?"",""What movie?"",""{show}."",""I'll bring snacks."")",true
+conv.plans_3,conv.plans,"(""Spring break plans?"",""Florida, maybe."",""With what money?"",""Good question."")",true
+conv.plans_4,conv.plans,"(""Want to go to the lake?"",""Is it warm?"",""Warm enough."",""I'm in."")",true
+conv.plans_5,conv.plans,"(""Let's go to the Starlite tonight."",""Air hockey rematch?"",""You're going down."",""We'll see."")",true
+conv.plans_6,conv.plans,"(""Thanksgiving at home?"",""Six-hour drive."",""Fun."",""With my brother's music."",""Less fun."")",true
+conv.plans_7,conv.plans,"(""Game night {day}?"",""Board games?"",""And {food}."",""Count me in."")",true
+conv.plans_8,conv.plans,"(""Should we go to the career fair?"",""Free pens."",""Okay, I'm sold."",""Easy."")",true
+conv.plans_9,conv.plans,"(""Concert downtown {day}!"",""Tickets?"",""Twenty bucks."",""I have four."")",true
+conv.music_0,conv.music,"(""What are you listening to?"",""Same playlist since August."",""Still good?"",""Still good."")",true
+conv.music_1,conv.music,"(""Did you hear the new album?"",""Twice already."",""Favorite song?"",""Track three."")",true
+conv.music_2,conv.music,"(""The marching band was loud today."",""They practice at {time}."",""Every day?"",""Every day."")",true
+conv.music_3,conv.music,"(""I'm learning guitar."",""How's it going?"",""My fingers hurt."",""That means it's working."")",true
+conv.music_4,conv.music,"(""Who's playing at the {house} party?"",""A cover band."",""Covering what?"",""Everything."")",true
+conv.music_5,conv.music,"(""Karaoke at the Rusty Anchor?"",""Only if we duet."",""Deal."",""You're singing the high parts."")",true
+conv.music_6,conv.music,"(""My roommate sings in the shower."",""Good?"",""Loud."",""Not the same."")",true
+conv.music_7,conv.music,"(""Can you send me that song?"",""Which one?"",""The one from the party."",""There were fifty."")",true
+conv.sleep_0,conv.sleep,"(""I'm so tired."",""Did you sleep?"",""I took a nap at {place}."",""Comfy?"",""Not at all."")",true
+conv.sleep_1,conv.sleep,"(""I fell asleep in {class}."",""Did anyone notice?"",""I snored."",""Everyone noticed."")",true
+conv.sleep_2,conv.sleep,"(""Nap before the party?"",""Twenty minutes."",""You mean three hours."",""Probably."")",true
+conv.sleep_3,conv.sleep,"(""My sleep schedule is broken."",""Since when?"",""Since freshman year."",""Same."")",true
+conv.sleep_4,conv.sleep,"(""I slept twelve hours."",""Feel better?"",""I feel worse."",""Classic."")",true
+conv.sleep_5,conv.sleep,"(""Want to nap on the lawn?"",""In public?"",""Everyone does it."",""Fair point."")",true
+conv.pets_0,conv.pets,"(""There's a dog on the quad!"",""Can we pet it?"",""Ask the owner."",""Too shy. You ask."")",true
+conv.pets_1,conv.pets,"(""I want a cat."",""In the dorm?"",""A secret cat."",""The RA would find out."")",true
+conv.pets_2,conv.pets,"(""Did you see that squirrel?"",""The fat one?"",""It stole a bagel."",""Respect."")",true
+conv.pets_3,conv.pets,"(""My neighbor has a fish."",""Name?"",""Gerald."",""Perfect name."")",true
+conv.pets_4,conv.pets,"(""Therapy dogs at Langsam {day}!"",""I'm going."",""For the dogs?"",""For my mental health."",""Same thing."")",true
+conv.pets_5,conv.pets,"(""A goose chased me today."",""Where?"",""By the lake."",""They're evil."",""Pure evil."")",true
+conv.breaks_0,conv.breaks,"(""Fall break can't come soon enough."",""Two weeks."",""Too long."",""Way too long."")",true
+conv.breaks_1,conv.breaks,"(""Where did you go over break?"",""My couch."",""Relaxing?"",""Very."")",true
+conv.breaks_2,conv.breaks,"(""I'm going home for Thanksgiving."",""Bring back leftovers."",""If there are any."",""There never are."")",true
+conv.breaks_3,conv.breaks,"(""Winter break is a month long."",""What will you do?"",""Sleep. Then sleep more."",""Ambitious."")",true
+conv.breaks_4,conv.breaks,"(""Study abroad next year?"",""Spain, maybe."",""Do you speak Spanish?"",""Un poquito."")",true
+conv.odd_0,conv.odd,"(""Do you ever think about pigeons?"",""Not really."",""They're everywhere."",""Now I will."")",true
+conv.odd_1,conv.odd,"(""If you could have one superpower?"",""Never needing sleep."",""Boring."",""Practical."")",true
+conv.odd_2,conv.odd,"(""Is cereal soup?"",""No."",""Why not?"",""Because I said so."")",true
+conv.odd_3,conv.odd,"(""I saw a guy riding a unicycle."",""On campus?"",""Juggling too."",""Nobody blinked."")",true
+conv.odd_4,conv.odd,"(""Hot dog: sandwich or not?"",""Absolutely not."",""It's bread with meat in it."",""Get away from me."")",true
+conv.odd_5,conv.odd,"(""What's the best day of the week?"",""Friday."",""Wrong. Thursday."",""Why?"",""Friday is coming."")",true
+conv.odd_6,conv.odd,"(""Did you hear the bell ring thirteen times?"",""At noon?"",""Yeah."",""Creepy."")",true
+conv.odd_7,conv.odd,"(""Rate my outfit."",""Seven."",""Only seven?"",""The shoes cost you."")",true
+conv.odd_8,conv.odd,"(""I think the library is haunted."",""Why?"",""The books move."",""People move them."",""That's what a ghost would say."")",true
+conv.odd_9,conv.odd,"(""What would you do with a million dollars?"",""Pay tuition."",""Then?"",""Pay tuition again."")",true
+conv.odd_10,conv.odd,"(""I'm starting a podcast."",""About what?"",""Pigeons."",""You got me hooked on pigeons!"")",true
+conv.odd_11,conv.odd,"(""Can squirrels feel joy?"",""That one can."",""It's eating a whole pizza slice."",""Living its best life."")",true
+conv.people_0,conv.people,"(""Have you seen {name} today?"",""At {place}, an hour ago."",""Doing what?"",""Sleeping on a couch."")",true
+conv.people_1,conv.people,"(""Is {name} still dating that {house} guy?"",""They broke up {day}."",""Wait, really?"",""Over a parking spot."")",true
+conv.people_2,conv.people,"(""{name} is so funny in {class}."",""They roast {prof} every class."",""To their face?"",""Every single time."")",true
+conv.people_3,conv.people,"(""I ran into {name} at {place}."",""How are they?"",""Stressed about {class}."",""Who isn't?"")",true
+conv.people_4,conv.people,"(""Do you know {name}?"",""From {class}?"",""Yeah."",""They borrowed {thing} and vanished."")",true
+conv.people_5,conv.people,"(""{name} got a tattoo."",""Of what?"",""The {house} letters."",""Bold."",""On their ankle."")",true
+conv.people_6,conv.people,"(""I think {name} is avoiding me."",""Did you do something?"",""I ate their {food}."",""That'd do it."")",true
+conv.people_7,conv.people,"(""{name} is running for student senate."",""Their slogan?"",""""""Free {food} for all."""""",""They have my vote."")",true
+conv.people_8,conv.people,"(""Is {name} coming tonight?"",""They said maybe."",""Maybe means no."",""Maybe means maybe!"")",true
+conv.people_9,conv.people,"(""{name} and {name} are fighting again."",""About what?"",""Who's the better DJ."",""Neither."")",true
+conv.people_10,conv.people,"(""Did {name} pass {class}?"",""Barely."",""Good for them."",""They're celebrating at {place}."")",true
+conv.people_11,conv.people,"(""I keep seeing {name} at {place}."",""Do they live there?"",""It's starting to look like it."",""Ask them."")",true
+conv.people_12,conv.people,"(""{name} said {prof} is retiring."",""No way."",""After this semester."",""End of an era."")",true
+conv.people_13,conv.people,"(""Who invited {name}?"",""I did."",""Why?"",""They have a car."",""Fair."")",true
+conv.people_14,conv.people,"(""{name} won the {house} beer pong thing."",""Again?"",""Undefeated."",""Somebody stop them."")",true
+conv.people_15,conv.people,"(""Have you met {name}'s roommate?"",""The quiet one?"",""They're secretly hilarious."",""I'll believe it when I see it."")",true
+conv.people_16,conv.people,"(""{name} is transferring to {rival}."",""Why would anyone?"",""Closer to home."",""Still."")",true
+conv.people_17,conv.people,"(""I owe {name} {food}."",""Why?"",""Lost a bet about {class}."",""Pay up."")",true
+conv.people_18,conv.people,"(""{name} started a band."",""Are they any good?"",""They practice in the laundry room."",""So no."")",true
+conv.people_19,conv.people,"(""{name} is pledging {house}."",""Them?"",""I know."",""They'll need a hat."")",true
+conv.meetup_0,conv.meetup,"(""Meet me at {place} at {time}?"",""I'll be late."",""How late?"",""Like, me-late."")",true
+conv.meetup_1,conv.meetup,"(""Where are you?"",""By {place}."",""I don't see you."",""I'm waving!"")",true
+conv.meetup_2,conv.meetup,"(""{food} at {place}?"",""Is it open?"",""Till {time}."",""Let's go."")",true
+conv.meetup_3,conv.meetup,"(""Are we still on for {day}?"",""Of course."",""Bring {thing}."",""Got it."")",true
+conv.meetup_4,conv.meetup,"(""I'm outside {place}."",""Which door?"",""The one with the bench."",""There are five benches."")",true
+conv.meetup_5,conv.meetup,"(""Can you save me a seat at {place}?"",""Already did."",""You're the best."",""You owe me {food}."")",true
+conv.meetup_6,conv.meetup,"(""Study session at {time}?"",""At {place}?"",""Yeah, second floor."",""See you there."")",true
+conv.meetup_7,conv.meetup,"(""Lunch {day}?"",""Can't, I have {class}."",""After?"",""Deal."")",true
+conv.meetup_8,conv.meetup,"(""Let's meet at the fountain."",""Which side?"",""The side with the ducks."",""Every side has ducks."")",true
+conv.meetup_9,conv.meetup,"(""Are you walking to {place}?"",""Yeah."",""Wait for me."",""Hurry up!"")",true
+conv.meetup_10,conv.meetup,"(""I'm running ten minutes late."",""It's fine."",""Make it twenty."",""It's less fine."")",true
+conv.meetup_11,conv.meetup,"(""Coffee before {class}?"",""Only if it's quick."",""{drink}, in and out."",""Perfect."")",true
+conv.meetup_12,conv.meetup,"(""Can you grab {thing} for me?"",""From where?"",""My room."",""I'm not your mom."")",true
+conv.meetup_13,conv.meetup,"(""Meet at the bus stop at {time}?"",""To go where?"",""Downtown. {place}."",""I'm in."")",true
+conv.meetup_14,conv.meetup,"(""Are you coming to {sport}?"",""What time?"",""Right after {class}."",""I'll run over."")",true
+conv.meetup_15,conv.meetup,"(""We should hang out more."",""We hang out every day."",""More, then."",""You're clingy."",""Yes."")",true
+conv.classes2_0,conv.classes2,"(""Pop quiz in {class} today."",""From {prof}?"",""On a {day}, too."",""Pure evil."")",true
+conv.classes2_1,conv.classes2,"(""The {class} final is at {time}."",""In the morning?!"",""Bring {drink}."",""Bring two."")",true
+conv.classes2_2,conv.classes2,"(""I sit behind {name} in {class}."",""Lucky. They take good notes."",""They draw cartoons."",""Even better."")",true
+conv.classes2_3,conv.classes2,"(""Is {class} hard?"",""With {prof}? Very."",""With anyone else?"",""Still kind of hard."")",true
+conv.classes2_4,conv.classes2,"(""I'm tutoring {name} in {class}."",""You?"",""I got an A."",""By accident?"",""Mostly."")",true
+conv.classes2_5,conv.classes2,"(""Does {prof} take attendance?"",""With a seating chart."",""Ugh."",""And a camera, probably."")",true
+conv.classes2_6,conv.classes2,"(""{class} was cancelled {day}!"",""Says who?"",""{prof} emailed."",""Best email ever."")",true
+conv.classes2_7,conv.classes2,"(""Why is {class} at {time}?"",""Someone hates us."",""Specifically us."",""Clearly."")",true
+conv.classes2_8,conv.classes2,"(""Can you explain {class} to me?"",""In five minutes?"",""Three."",""Good luck."")",true
+conv.classes2_9,conv.classes2,"(""I fell asleep in {class} again."",""Did {prof} notice?"",""They threw chalk."",""Old school."")",true
+conv.classes2_10,conv.classes2,"(""{prof} looks like a wizard."",""The beard?"",""The robe."",""That's a coat."")",true
+conv.classes2_11,conv.classes2,"(""Is the {class} lab due {day}?"",""Yesterday."",""What?!"",""Kidding. {day}."")",true
+conv.classes2_12,conv.classes2,"(""I love {class}."",""Seriously?"",""It's the only one I get."",""That counts."")",true
+conv.classes2_13,conv.classes2,"(""I took {class} for the easy A."",""How's that going?"",""It is not easy."",""Never is."")",true
+conv.classes2_14,conv.classes2,"(""Who's in your {class} group?"",""{name}, me and a ghost."",""A ghost?"",""They never show up."")",true
+conv.weekend_0,conv.weekend,"(""What did you do this weekend?"",""Slept, mostly."",""Productive."",""I also ate {food}."")",true
+conv.weekend_1,conv.weekend,"(""Weekend plans?"",""{house} Friday, {place} Saturday."",""And Sunday?"",""Recovery."")",true
+conv.weekend_2,conv.weekend,"(""Was the weekend fun?"",""I went to {place} with {name}."",""And?"",""And we got lost."")",true
+conv.weekend_3,conv.weekend,"(""I did nothing all weekend."",""Nothing?"",""I watched {show}."",""That's something."")",true
+conv.weekend_4,conv.weekend,"(""Brunch at Ruby's Sunday?"",""Who's coming?"",""{name} and {name}."",""I'm there."")",true
+conv.weekend_5,conv.weekend,"(""I spent all Saturday at {place}."",""Studying?"",""Napping."",""Same thing."")",true
+conv.weekend_6,conv.weekend,"(""Lake trip this weekend?"",""Only if it's warm."",""It's supposed to be sunny."",""Then yes."")",true
+conv.weekend_7,conv.weekend,"(""I went home for the weekend."",""How was it?"",""My mom made {food}."",""Jealous."")",true
+conv.weekend_8,conv.weekend,"(""Did you go to {sport}?"",""We won!"",""No way!"",""{name} scored twice."")",true
+conv.weekend_9,conv.weekend,"(""Saturday at the Starlite?"",""Arcade night!"",""Loser buys {food}."",""Deal."")",true
+conv.rivalry_0,conv.rivalry,"(""ΑΣΡ and ΚΘΩ almost fought again."",""Over what?"",""A turf on {place}."",""Of course."")",true
+conv.rivalry_1,conv.rivalry,"(""{house} took the turf by {place}."",""Since when?"",""Last night."",""Bold move."")",true
+conv.rivalry_2,conv.rivalry,"(""The Greek Row turf war is getting real."",""Who's winning?"",""{house}, I think."",""For now."")",true
+conv.rivalry_3,conv.rivalry,"(""Why do frats care about turf?"",""Pride."",""It's grass."",""Very important grass."")",true
+conv.rivalry_4,conv.rivalry,"(""Did you hear ΚΘΩ's chant?"",""Every night."",""It doesn't even rhyme."",""That's the worst part."")",true
+conv.rivalry_5,conv.rivalry,"(""Is it safe to walk past {house}?"",""In daylight, sure."",""And at night?"",""Walk fast."")",true
+conv.rivalry_6,conv.rivalry,"(""ΑΣΡ has a new pledge."",""Big Ed's kid, right?"",""That's the rumor."",""The Big Ed?"")",true
+conv.rivalry_7,conv.rivalry,"(""{house} painted their porch again."",""What color?"",""Their colors, obviously."",""Subtle."")",true
+conv.rivalry_8,conv.rivalry,"(""Somebody stole the {house} flag."",""ΚΘΩ?"",""Who else?"",""This is going to escalate."")",true
+conv.rivalry_9,conv.rivalry,"(""Turf groups stand around all day."",""Guarding grass."",""It's their job, apparently."",""Weird job."")",true
+conv.food2_0,conv.food2,"(""What are you craving?"",""{food}."",""At {time}?"",""Every time is {food} time."")",true
+conv.food2_1,conv.food2,"(""Is {place} any good for food?"",""Get the {food}."",""That good?"",""Life-changing."")",true
+conv.food2_2,conv.food2,"(""I spilled {drink} on my notes."",""All of them?"",""The {class} ones."",""Maybe that's a sign."")",true
+conv.food2_3,conv.food2,"(""{name} makes the best {food}."",""Homemade?"",""In a dorm microwave."",""Impressive."")",true
+conv.food2_4,conv.food2,"(""Splitting {food}?"",""Only if I get the bigger half."",""There are no halves in friendship."",""Fine, deal."")",true
+conv.food2_5,conv.food2,"(""I'm buying {drink}. Want one?"",""Yes, please."",""You owe me."",""Add it to the list."")",true
+conv.food2_6,conv.food2,"(""Free {food} at {place}!"",""Since when?"",""Some club event."",""Free is free."")",true
+conv.food2_7,conv.food2,"(""I tried {food} for the first time."",""And?"",""I'm a changed person."",""Dramatic."")",true
+conv.campus2_0,conv.campus2,"(""Did you see the line at {place}?"",""For what?"",""Free T-shirts."",""I need a free T-shirt."")",true
+conv.campus2_1,conv.campus2,"(""They closed {place} for repairs."",""Again?"",""Until {day}."",""Where do I nap now?"")",true
+conv.campus2_2,conv.campus2,"(""Is there an event at {place} today?"",""Some club fair."",""Free stuff?"",""Always."")",true
+conv.campus2_3,conv.campus2,"(""Lost {thing} near {place}."",""Check the lost and found."",""Where is it?"",""Nobody knows."")",true
+conv.campus2_4,conv.campus2,"(""The shuttle to {place} is late again."",""Walk with me."",""Up the hill?"",""Character building."")",true
+conv.campus2_5,conv.campus2,"(""Have you been inside {place}?"",""Once, freshman year."",""What's it like?"",""Echoey."")",true
+conv.campus2_6,conv.campus2,"(""Someone left a couch outside {place}."",""Free couch!"",""It's wet."",""Free wet couch."")",true
+conv.campus2_7,conv.campus2,"(""Fire drill at {place} at {time}."",""During class?"",""Mid-lecture."",""Best fire drill ever."")",true
+react_0,react,"(""Haha, no way."")",false
+react_1,react,"(""For real?"")",false
+react_2,react,"(""Same."")",false
+react_3,react,"(""Wait, what?"")",false
+react_4,react,"(""Facts."")",false
+react_5,react,"(""LOL."")",false
+react_6,react,"(""Bro."")",false
+react_7,react,"(""Stop it."")",false
+react_8,react,"(""Mm-hm."")",false
+react_9,react,"(""No shot."")",false
+react_10,react,"(""Literally me."")",false
+react_11,react,"(""I knew it."")",false
+react_12,react,"(""Wild."")",false
+react_13,react,"(""Hold on."")",false
+react_14,react,"(""You're lying."")",false
+react_15,react,"(""That's crazy."")",false
+react_16,react,"(""Okay, true."")",false
+react_17,react,"(""Ugh, same."")",false
+react_18,react,"(""Called it."")",false
+react_19,react,"(""Seriously?"")",false
+react_20,react,"(""No…"")",false
+react_21,react,"(""Big if true."")",false
+react_22,react,"(""Love that."")",false
+react_23,react,"(""Not again."")",false
+react_24,react,"(""Oh my gosh."")",false
+react_25,react,"(""You're kidding."")",false
+react_26,react,"(""That tracks."")",false
+react_27,react,"(""Iconic."")",false
+react_28,react,"(""Mood."")",false
+react_29,react,"(""Valid."")",false
+react_30,react,"(""Hard agree."")",false
+react_31,react,"(""Absolutely not."")",false
+react_32,react,"(""I'm dead."")",false
+react_33,react,"(""How?!"")",false
+react_34,react,"(""Since when?"")",false
+react_35,react,"(""Tell me more."")",false
+react_36,react,"(""And then?"")",false
+react_37,react,"(""Ooh."")",false
+react_38,react,"(""Yikes."")",false
+react_39,react,"(""Rough."")",false
+react_40,react,"(""Respect."")",false
+react_41,react,"(""Big mood."")",false
+react_42,react,"(""Good for you!"")",false
+react_43,react,"(""Huge."")",false
+react_44,react,"(""Uh-huh."")",false
+react_45,react,"(""Right?!"")",false
+react_46,react,"(""Classic."")",false
+react_47,react,"(""Love it."")",false
+react_48,react,"(""No way, dude."")",false
+react_49,react,"(""Gross."")",false
+react_50,react,"(""Same thing happened to me."")",false
+react_51,react,"(""You did not."")",false
+react_52,react,"(""I'd have screamed."")",false
+react_53,react,"(""Living the dream."")",false
+react_54,react,"(""That's so you."")",false
+react_55,react,"(""Honestly? Fair."")",false
+react_56,react,"(""Correct."")",false
+react_57,react,"(""I'm stealing that."")",false
+react_58,react,"(""You're so right."")",false
+react_59,react,"(""Weird flex."")",false
+react_60,react,"(""Okay, slay."")",false
+react_61,react,"(""Bless."")",false
+react_62,react,"(""Rest in peace."")",false
+react_63,react,"(""Saved."")",false
+react_64,react,"(""Noted."")",false
+react_65,react,"(""Spill."")",false
+react_66,react,"(""I'm on your side."")",false
+react_67,react,"(""That's cursed."")",false
+react_68,react,"(""Unreal."")",false
+react_69,react,"(""Couldn't be me."")",false
+react_70,react,"(""Every time."")",false
+react_71,react,"(""Story of my life."")",false
+react_72,react,"(""That's a lot."")",false
+react_73,react,"(""You win."")",false
+react_74,react,"(""Never again."")",false
+react_75,react,"(""Hmm."")",false
+react_76,react,"(""Let's go!"")",false
+react_77,react,"(""Cute."")",false
+react_78,react,"(""Oof."")",false
+react_79,react,"(""So true."")",false
+react_80,react,"(""Oh, totally."")",false
+react_81,react,"(""Wait, really?"")",false
+react_82,react,"(""Ha!"")",false
+react_83,react,"(""Get out."")",false
+react_84,react,"(""No, you didn't."")",false
+react_85,react,"(""I need details."")",false
+react_86,react,"(""Calm down."")",false
+react_87,react,"(""Ew, why?"")",false
+react_88,react,"(""I can't."")",false
+react_89,react,"(""Unhinged."")",false
+react_90,react,"(""{name} would love that."")",false
+react_91,react,"(""Sounds like {name}."")",false
+react_92,react,"(""That's {class} all over."")",false
+react_93,react,"(""Typical {house}."")",false
+react_94,react,"(""Worse than {class}."")",false
+react_95,react,"(""Better than {food}, at least."")",false
+react_96,react,"(""That's so {name}."")",false
+react_97,react,"(""{prof} would never."")",false
+react_98,react,"(""Like {class} all over again."")",false
+react_99,react,"(""Worse than {place} at {time}."")",false
+react_100,react,"(""Same thing happened at {place}."")",false
+react_101,react,"(""Ask {name}, they'd know."")",false
+laugh_0,laugh,"(""Hahaha!"")",false
+laugh_1,laugh,"(""HA!"")",false
+laugh_2,laugh,"(""Stop, I'm dying!"")",false
+laugh_3,laugh,"(""I can't breathe!"")",false
+laugh_4,laugh,"(""LMAO."")",false
+laugh_5,laugh,"(""Hahaha, no!"")",false
+laugh_6,laugh,"(""Okay, that's funny."")",false
+laugh_7,laugh,"(""Ha! Classic."")",false
+laugh_8,laugh,"(""I'm crying."")",false
+laugh_9,laugh,"(""Hah! Good one."")",false
+laugh_10,laugh,"(""Pfft!"")",false
+laugh_11,laugh,"(""Haha, stop!"")",false
+laugh_12,laugh,"(""You're the worst. Haha!"")",false
+laugh_13,laugh,"(""Ahahaha!"")",false
+laugh_14,laugh,"(""Wheeze."")",false
+laugh_15,laugh,"(""That got me."")",false
+laugh_16,laugh,"(""I'm screaming."")",false
+laugh_17,laugh,"(""Dead. I'm dead."")",false
+laugh_18,laugh,"(""Hahaha, why?!"")",false
+laugh_19,laugh,"(""Okay, okay, haha."")",false
+laugh_20,laugh,"(""Snort. Sorry."")",false
+laugh_21,laugh,"(""Hehe."")",false
+laugh_22,laugh,"(""Bwahaha!"")",false
+laugh_23,laugh,"(""My stomach hurts."")",false
+laugh_24,laugh,"(""Too funny."")",false
+laugh_25,laugh,"(""Not the {food}! Haha!"")",false
+laugh_26,laugh,"(""{name} would lose it."")",false
+laugh_27,laugh,"(""Ha! Tell {name}."")",false
+laugh_28,laugh,"(""I'm telling everyone."")",false
+laugh_29,laugh,"(""That's going in the group chat."")",false
+hi_0,hi,"(""Hey!"")",false
+hi_1,hi,"(""Yo!"")",false
+hi_2,hi,"(""There you are!"")",false
+hi_3,hi,"(""Hey, what's up?"")",false
+hi_4,hi,"(""Oh hey!"")",false
+hi_5,hi,"(""Hi!"")",false
+hi_6,hi,"(""Sup?"")",false
+hi_7,hi,"(""Long time!"")",false
+hi_8,hi,"(""Look who it is!"")",false
+hi_9,hi,"(""Heyyy!"")",false
+hi_10,hi,"(""Morning!"")",false
+hi_11,hi,"(""Hey, stranger!"")",false
+hi_12,hi,"(""What's good?"")",false
+hi_13,hi,"(""Yo, what's up?"")",false
+hi_14,hi,"(""Hey, you!"")",false
+hi_15,hi,"(""Finally!"")",false
+hi_16,hi,"(""How are you?"")",false
+hi_17,hi,"(""Hey, hey!"")",false
+hi_18,hi,"(""Hiii!"")",false
+hi_19,hi,"(""Howdy!"")",false
+hi_20,hi,"(""Oh, nice, it's you!"")",false
+hi_21,hi,"(""I was looking for you!"")",false
+hi_22,hi,"(""Hey, got a sec?"")",false
+hi_23,hi,"(""Wait up!"")",false
+hi_24,hi,"(""Hey! Over here!"")",false
+hi_25,hi,"(""Hey, how was {class}?"")",false
+hi_26,hi,"(""Yo, you see {name}?"")",false
+hi_27,hi,"(""Hey, coming from {place}?"")",false
+hi_28,hi,"(""Hey! You going to {sport}?"")",false
+hi_29,hi,"(""What's up, {name}?"")",false
+hi_30,hi,"(""Ayyy!"")",false
+hi_31,hi,"(""Hello, hello!"")",false
+hi_32,hi,"(""Fancy seeing you here."")",false
+hi_33,hi,"(""Good to see you!"")",false
+hi_34,hi,"(""Hey there!"")",false
+hi_35,hi,"(""You made it!"")",false
+hi_36,hi,"(""Perfect timing!"")",false
+hi_37,hi,"(""Hey, quick question."")",false
+hi_38,hi,"(""Yo, guess what."")",false
+hi_39,hi,"(""Hey! I have news."")",false
+hi_40,hi,"(""Hey, did you eat?"")",false
+hi_41,hi,"(""Hey! Nice shirt."")",false
+hi_42,hi,"(""You look tired."")",false
+hi_43,hi,"(""Hey, sleepyhead."")",false
+hi_44,hi,"(""How's it going?"")",false
+hi_45,hi,"(""How's your day?"")",false
+hi_46,hi,"(""What are you up to?"")",false
+hi_47,hi,"(""Hey, I owe you {food}."")",false
+hi_48,hi,"(""Hey! Coffee?"")",false
+hi_49,hi,"(""Yo! {house} tonight?"")",false
+hi_50,hi,"(""Yo, {name}! Over here!"")",false
+hi_51,hi,"(""Hey! Did you see {name}?"")",false
+hi_52,hi,"(""Hey, heading to {place}?"")",false
+hi_53,hi,"(""Oh hey! Got {food}?"")",false
+hi_54,hi,"(""Hey, {class} buddy!"")",false
+hi_55,hi,"(""Yo! {day}, right?"")",false
+hi_56,hi,"(""Hey, {name} says hi."")",false
+hi_57,hi,"(""Sup! Coming from {class}?"")",false
+bye_0,bye,"(""Later!"")",false
+bye_1,bye,"(""See ya."")",false
+bye_2,bye,"(""Text me."")",false
+bye_3,bye,"(""Catch you later."")",false
+bye_4,bye,"(""Bye!"")",false
+bye_5,bye,"(""Peace."")",false
+bye_6,bye,"(""See you in {class}."")",false
+bye_7,bye,"(""Gotta run!"")",false
+bye_8,bye,"(""Talk soon."")",false
+bye_9,bye,"(""Take care."")",false
+bye_10,bye,"(""Good luck {day}!"")",false
+bye_11,bye,"(""See you at {place}."")",false
+bye_12,bye,"(""Don't be a stranger."")",false
+bye_13,bye,"(""Later, nerd."")",false
+bye_14,bye,"(""Bye-bye!"")",false
+bye_15,bye,"(""I'm late. Bye!"")",false
+bye_16,bye,"(""Love you, bye!"")",false
+bye_17,bye,"(""See you tonight."")",false
+bye_18,bye,"(""Gotta go, sorry!"")",false
+bye_19,bye,"(""Ciao!"")",false
+bye_20,bye,"(""Same time tomorrow?"")",false
+bye_21,bye,"(""Text me later."")",false
+bye_22,bye,"(""Bring {food} next time."")",false
+bye_23,bye,"(""I have class. Bye!"")",false
+bye_24,bye,"(""Go study!"")",false
+bye_25,bye,"(""Don't forget the {class} reading."")",false
+bye_26,bye,"(""Later, {name}."")",false
+bye_27,bye,"(""Have fun!"")",false
+bye_28,bye,"(""Be safe."")",false
+bye_29,bye,"(""Get some sleep!"")",false
+bye_30,bye,"(""Okay, bye for real."")",false
+bye_31,bye,"(""Wait, one more thing… nah, bye."")",false
+bye_32,bye,"(""See you at {sport}."")",false
+bye_33,bye,"(""Say hi to {name}."")",false
+bye_34,bye,"(""Gotta catch the shuttle."")",false
+bye_35,bye,"(""I'll call you."")",false
+bye_36,bye,"(""Laters."")",false
+bye_37,bye,"(""Toodles!"")",false
+bye_38,bye,"(""Adios!"")",false
+bye_39,bye,"(""Off I go."")",false
+bye_40,bye,"(""Wish me luck."")",false
+bye_41,bye,"(""Byeee!"")",false
+bye_42,bye,"(""Okay, I'm out."")",false
+bye_43,bye,"(""Duty calls."")",false
+bye_44,bye,"(""Coffee calls."")",false
+bye_45,bye,"(""My nap calls."")",false
+bye_46,bye,"(""See you Monday."")",false
+bye_47,bye,"(""Save me a seat."")",false
+bye_48,bye,"(""Don't be late!"")",false
+bye_49,bye,"(""Bye, have a good one."")",false
+bye_50,bye,"(""Tell {name} I said hi."")",false
+bye_51,bye,"(""See you at {place} at {time}."")",false
+bye_52,bye,"(""Bring {thing} {day}!"")",false
+bye_53,bye,"(""Later! Save me {food}."")",false
+bye_54,bye,"(""Good luck in {class}!"")",false
+bye_55,bye,"(""Text me about {day}."")",false
+bye_56,bye,"(""Say hi to {prof} for me. Kidding."")",false
+bye_57,bye,"(""Catch you at {sport}!"")",false
+solo.phone_0,solo.phone,"(""lol what"")",false
+solo.phone_1,solo.phone,"(""Who even texts anymore?"")",false
+solo.phone_2,solo.phone,"(""Ugh, group chat."")",false
+solo.phone_3,solo.phone,"(""Why is it 2% already?"")",false
+solo.phone_4,solo.phone,"(""Seen at 2:14. Nice."")",false
+solo.phone_5,solo.phone,"(""Delete. Delete. Delete."")",false
+solo.phone_6,solo.phone,"(""This app is so slow."")",false
+solo.phone_7,solo.phone,"(""Who is this number?"")",false
+solo.phone_8,solo.phone,"(""Oh no, I liked an old post."")",false
+solo.phone_9,solo.phone,"(""Seventeen notifications."")",false
+solo.phone_10,solo.phone,"(""Wait, the quiz is TODAY?"")",false
+solo.phone_11,solo.phone,"(""I hate autocorrect."")",false
+solo.phone_12,solo.phone,"(""Low battery again."")",false
+solo.phone_13,solo.phone,"(""Okay, that meme is good."")",false
+solo.phone_14,solo.phone,"(""Why did I open this app?"")",false
+solo.phone_15,solo.phone,"(""{name} posted again."")",false
+solo.phone_16,solo.phone,"(""Ugh, {class} grades are up."")",false
+solo.phone_17,solo.phone,"(""Send. No, unsend!"")",false
+solo.phone_18,solo.phone,"(""Where's the map app…"")",false
+solo.phone_19,solo.phone,"(""My screen time is embarrassing."")",false
+solo.phone_20,solo.phone,"(""Doomscrolling."")",false
+solo.phone_21,solo.phone,"(""That's a scam text."")",false
+solo.phone_22,solo.phone,"(""""""Are you up?"""" No."")",false
+solo.phone_23,solo.phone,"(""Mom sent a minion meme."")",false
+solo.phone_24,solo.phone,"(""Who keeps calling me?"")",false
+solo.phone_25,solo.phone,"(""One more video."")",false
+solo.phone_26,solo.phone,"(""Okay, one more."")",false
+solo.phone_27,solo.phone,"(""The Wi-Fi hates me."")",false
+solo.phone_28,solo.phone,"(""Typing… stopped typing…"")",false
+solo.phone_29,solo.phone,"(""{house} tonight? Hmm."")",false
+solo.phone_30,solo.phone,"(""Ugh, an email from {prof}."")",false
+solo.phone_31,solo.phone,"(""Who reacts with a thumbs up?"")",false
+solo.phone_32,solo.phone,"(""Why do I follow this guy?"")",false
+solo.phone_33,solo.phone,"(""Of course it's raining."")",false
+solo.phone_34,solo.phone,"(""Forty unread emails."")",false
+solo.phone_35,solo.phone,"(""Unsubscribe. Unsubscribe."")",false
+solo.phone_36,solo.phone,"(""I need a bigger phone."")",false
+solo.phone_37,solo.phone,"(""Who's {name} dating now?!"")",false
+solo.phone_38,solo.phone,"(""Is that our quad?"")",false
+solo.phone_39,solo.phone,"(""Downloading… forever."")",false
+solo.call_0,solo.call,"(""Yeah, Mom, I'm eating."")",false
+solo.call_1,solo.call,"(""No, I'm on campus."")",false
+solo.call_2,solo.call,"(""Can I call you back?"")",false
+solo.call_3,solo.call,"(""Hello? Hello?"")",false
+solo.call_4,solo.call,"(""You're breaking up."")",false
+solo.call_5,solo.call,"(""I said I'd be there by {time}."")",false
+solo.call_6,solo.call,"(""No, I didn't forget."")",false
+solo.call_7,solo.call,"(""Okay, love you, bye."")",false
+solo.call_8,solo.call,"(""Wait, which building?"")",false
+solo.call_9,solo.call,"(""I can't hear you!"")",false
+solo.call_10,solo.call,"(""Yes, I'm wearing a coat."")",false
+solo.call_11,solo.call,"(""Grandma says hi?"")",false
+solo.call_12,solo.call,"(""Tell Dad I said hi."")",false
+solo.call_13,solo.call,"(""I'm at {place}. Where are you?"")",false
+solo.call_14,solo.call,"(""Is it about {class}?"")",false
+solo.call_15,solo.call,"(""Yeah, I got the package."")",false
+solo.call_16,solo.call,"(""I'll be home {day}."")",false
+solo.call_17,solo.call,"(""No, I'm not cold."")",false
+solo.call_18,solo.call,"(""Can you send money? Kidding. Mostly."")",false
+solo.call_19,solo.call,"(""I passed! I think."")",false
+solo.call_20,solo.call,"(""Wait, slow down."")",false
+solo.call_21,solo.call,"(""Who told you that?"")",false
+solo.call_22,solo.call,"(""Okay, okay, I'm listening."")",false
+solo.call_23,solo.call,"(""The dog did WHAT?"")",false
+solo.call_24,solo.call,"(""Put the dog on."")",false
+solo.call_25,solo.call,"(""I'm walking, it's loud."")",false
+solo.call_26,solo.call,"(""Call {name}, not me."")",false
+solo.call_27,solo.call,"(""Sorry, wrong number."")",false
+solo.call_28,solo.call,"(""Mm-hm. Mm-hm. Yep."")",false
+solo.call_29,solo.call,"(""I have to go to class."")",false
+solo.coffee_0,solo.coffee,"(""Third coffee today."")",false
+solo.coffee_1,solo.coffee,"(""Midterms, man."")",false
+solo.coffee_2,solo.coffee,"(""Too hot. Ow."")",false
+solo.coffee_3,solo.coffee,"(""This is mostly sugar."")",false
+solo.coffee_4,solo.coffee,"(""Liquid motivation."")",false
+solo.coffee_5,solo.coffee,"(""Why is this six dollars?"")",false
+solo.coffee_6,solo.coffee,"(""Coffee is a personality."")",false
+solo.coffee_7,solo.coffee,"(""Ahh, that's better."")",false
+solo.coffee_8,solo.coffee,"(""Cold already?"")",false
+solo.coffee_9,solo.coffee,"(""I need a refill."")",false
+solo.coffee_10,solo.coffee,"(""One more and I'm flying."")",false
+solo.coffee_11,solo.coffee,"(""Who wrote """"Brain"""" on my cup?"")",false
+solo.coffee_12,solo.coffee,"(""Decaf? Who did this?"")",false
+solo.coffee_13,solo.coffee,"(""Okay, now I'm awake."")",false
+solo.coffee_14,solo.coffee,"(""{drink} hits different."")",false
+solo.coffee_15,solo.coffee,"(""My hands are shaking."")",false
+solo.coffee_16,solo.coffee,"(""Coffee before {class}. Always."")",false
+solo.coffee_17,solo.coffee,"(""Spilled some. Classic."")",false
+solo.coffee_18,solo.coffee,"(""This is my fourth. Shh."")",false
+solo.coffee_19,solo.coffee,"(""Oat milk forever."")",false
+solo.stretch_0,solo.stretch,"(""Long day."")",false
+solo.stretch_1,solo.stretch,"(""Oof, my back."")",false
+solo.stretch_2,solo.stretch,"(""Ahh, that's the spot."")",false
+solo.stretch_3,solo.stretch,"(""Too much sitting."")",false
+solo.stretch_4,solo.stretch,"(""My legs fell asleep."")",false
+solo.stretch_5,solo.stretch,"(""Need to hit the Rec."")",false
+solo.stretch_6,solo.stretch,"(""Crack."")",false
+solo.stretch_7,solo.stretch,"(""Stretching counts as exercise."")",false
+solo.stretch_8,solo.stretch,"(""Ow, my shoulder."")",false
+solo.stretch_9,solo.stretch,"(""Okay, I'm loose."")",false
+solo.stretch_10,solo.stretch,"(""Desk posture is ruining me."")",false
+solo.stretch_11,solo.stretch,"(""Yoga at {time}? Maybe."")",false
+solo.stretch_12,solo.stretch,"(""My neck hurts from reading."")",false
+solo.stretch_13,solo.stretch,"(""Gotta stay limber."")",false
+solo.stretch_14,solo.stretch,"(""I'm stiff as a board."")",false
+solo.dance_0,solo.dance,"(""This song slaps."")",false
+solo.dance_1,solo.dance,"(""♪ ♪"")",false
+solo.dance_2,solo.dance,"(""♪ La la la ♪"")",false
+solo.dance_3,solo.dance,"(""Okay, okay!"")",false
+solo.dance_4,solo.dance,"(""Don't look at me."")",false
+solo.dance_5,solo.dance,"(""I can't help it!"")",false
+solo.dance_6,solo.dance,"(""Turn it up!"")",false
+solo.dance_7,solo.dance,"(""My song!"")",false
+solo.dance_8,solo.dance,"(""Watch this move."")",false
+solo.dance_9,solo.dance,"(""♪ Hey! ♪"")",false
+solo.dance_10,solo.dance,"(""Dance break!"")",false
+solo.dance_11,solo.dance,"(""No one's watching. Right?"")",false
+solo.dance_12,solo.dance,"(""Living my best life."")",false
+solo.dance_13,solo.dance,"(""♪ Doo doo doo ♪"")",false
+solo.dance_14,solo.dance,"(""I've been practicing."")",false
+solo.dance_15,solo.dance,"(""Spin!"")",false
+solo.dance_16,solo.dance,"(""This beat, though."")",false
+solo.dance_17,solo.dance,"(""Shoulder shimmy!"")",false
+solo.dance_18,solo.dance,"(""Groove time."")",false
+solo.dance_19,solo.dance,"(""Can't stop, won't stop."")",false
+solo.look_0,solo.look,"(""Where'd they go?"")",false
+solo.look_1,solo.look,"(""Which way is {place}?"")",false
+solo.look_2,solo.look,"(""Huh."")",false
+solo.look_3,solo.look,"(""Did I lock my door?"")",false
+solo.look_4,solo.look,"(""Is that {name}?"")",false
+solo.look_5,solo.look,"(""Where am I parked?"")",false
+solo.look_6,solo.look,"(""Was it this building?"")",false
+solo.look_7,solo.look,"(""Weird."")",false
+solo.look_8,solo.look,"(""Something smells good."")",false
+solo.look_9,solo.look,"(""I'm lost again."")",false
+solo.look_10,solo.look,"(""Was the meeting today?"")",false
+solo.look_11,solo.look,"(""Where's my group?"")",false
+solo.look_12,solo.look,"(""Hmm…"")",false
+solo.look_13,solo.look,"(""Oh, is that a dog?"")",false
+solo.look_14,solo.look,"(""Who's shouting?"")",false
+solo.look_15,solo.look,"(""I swear it was here."")",false
+solo.look_16,solo.look,"(""Wrong building, again."")",false
+solo.look_17,solo.look,"(""Which floor was it?"")",false
+solo.look_18,solo.look,"(""Did the bus leave?"")",false
+solo.look_19,solo.look,"(""Where is everyone?"")",false
+solo.wave_0,solo.wave,"(""Hey!"")",false
+solo.wave_1,solo.wave,"(""Over here!"")",false
+solo.wave_2,solo.wave,"(""Yoo-hoo!"")",false
+solo.wave_3,solo.wave,"(""Hi, {name}!"")",false
+solo.wave_4,solo.wave,"(""HEY!"")",false
+solo.wave_5,solo.wave,"(""Wait up!"")",false
+solo.wave_6,solo.wave,"(""Hi hi!"")",false
+solo.wave_7,solo.wave,"(""Over here, dummy!"")",false
+solo.wave_8,solo.wave,"(""You see me?"")",false
+solo.wave_9,solo.wave,"(""Woo!"")",false
+solo.tie_0,solo.tie,"(""Hold on."")",false
+solo.tie_1,solo.tie,"(""These laces hate me."")",false
+solo.tie_2,solo.tie,"(""Double knot."")",false
+solo.tie_3,solo.tie,"(""One sec."")",false
+solo.tie_4,solo.tie,"(""Stupid shoelace."")",false
+solo.tie_5,solo.tie,"(""There."")",false
+solo.pray_0,solo.pray,"(""Please let the exam be easy."")",false
+solo.pray_1,solo.pray,"(""…amen."")",false
+solo.pray_2,solo.pray,"(""Please, please, please."")",false
+solo.pray_3,solo.pray,"(""Just a B. That's all."")",false
+solo.pray_4,solo.pray,"(""Let {prof} be in a good mood."")",false
+solo.pray_5,solo.pray,"(""Please curve it."")",false
+solo.pray_6,solo.pray,"(""Help me pass {class}."")",false
+solo.pray_7,solo.pray,"(""Give me strength."")",false
+solo.pray_8,solo.pray,"(""One good grade. Please."")",false
+solo.pray_9,solo.pray,"(""Thank you. Amen."")",false
+solo.pic_0,solo.pic,"(""Smile!"")",false
+solo.pic_1,solo.pic,"(""Hold still!"")",false
+solo.pic_2,solo.pic,"(""One more!"")",false
+solo.pic_3,solo.pic,"(""Got it!"")",false
+solo.pic_4,solo.pic,"(""Wait, you blinked."")",false
+solo.pic_5,solo.pic,"(""Say cheese!"")",false
+solo.pic_6,solo.pic,"(""Perfect."")",false
+solo.pic_7,solo.pic,"(""Ooh, good light."")",false
+solo.pic_8,solo.pic,"(""Move left. Little more."")",false
+solo.pic_9,solo.pic,"(""Okay, one with the building."")",false
+solo.pic_10,solo.pic,"(""That one's blurry."")",false
+solo.pic_11,solo.pic,"(""Do a silly one!"")",false
+solo.pic_12,solo.pic,"(""Posting this."")",false
+solo.pic_13,solo.pic,"(""Look at the camera!"")",false
+solo.pic_14,solo.pic,"(""Everybody squeeze in!"")",false
+solo.selfie_0,solo.selfie,"(""Angles. It's all about angles."")",false
+solo.selfie_1,solo.selfie,"(""Ooh, good light."")",false
+solo.selfie_2,solo.selfie,"(""One more."")",false
+solo.selfie_3,solo.selfie,"(""Hair check."")",false
+solo.selfie_4,solo.selfie,"(""Hmm. Filter?"")",false
+solo.selfie_5,solo.selfie,"(""Okay, cute."")",false
+solo.selfie_6,solo.selfie,"(""Wait, I blinked."")",false
+solo.selfie_7,solo.selfie,"(""Golden hour!"")",false
+solo.selfie_8,solo.selfie,"(""Tongue out? No."")",false
+solo.selfie_9,solo.selfie,"(""Posting it."")",false
+solo.selfie_10,solo.selfie,"(""Background's perfect."")",false
+solo.selfie_11,solo.selfie,"(""Campus in the back. Nice."")",false
+solo.selfie_12,solo.selfie,"(""Need a better angle."")",false
+solo.selfie_13,solo.selfie,"(""Selfie number forty."")",false
+solo.selfie_14,solo.selfie,"(""This is the one."")",false
+solo.pose_0,solo.pose,"(""Mood."")",false
+solo.pose_1,solo.pose,"(""Main character energy."")",false
+solo.pose_2,solo.pose,"(""Am I doing this right?"")",false
+solo.pose_3,solo.pose,"(""Hold it…"")",false
+solo.pose_4,solo.pose,"(""Model walk."")",false
+solo.pose_5,solo.pose,"(""Strike a pose."")",false
+solo.pose_6,solo.pose,"(""Serving."")",false
+solo.pose_7,solo.pose,"(""Okay, how's this?"")",false
+solo.pose_8,solo.pose,"(""Fierce."")",false
+solo.pose_9,solo.pose,"(""Candid. Totally candid."")",false
+solo.sit_0,solo.sit,"(""Finally, a bench."")",false
+solo.sit_1,solo.sit,"(""My feet hurt."")",false
+solo.sit_2,solo.sit,"(""Ahh, sitting is nice."")",false
+solo.sit_3,solo.sit,"(""Five-minute break."")",false
+solo.sit_4,solo.sit,"(""People-watching time."")",false
+solo.sit_5,solo.sit,"(""This bench is wet."")",false
+solo.sit_6,solo.sit,"(""I could sit here all day."")",false
+solo.sit_7,solo.sit,"(""Nice view."")",false
+solo.sit_8,solo.sit,"(""Just resting my eyes."")",false
+solo.sit_9,solo.sit,"(""Don't make me get up."")",false
+solo.walk_0,solo.walk,"(""Late, late, late!"")",false
+solo.walk_1,solo.walk,"(""Which way was it?"")",false
+solo.walk_2,solo.walk,"(""Okay, almost there."")",false
+solo.walk_3,solo.walk,"(""Gotta hurry."")",false
+solo.walk_4,solo.walk,"(""So many stairs."")",false
+solo.walk_5,solo.walk,"(""This hill, man."")",false
+solo.walk_6,solo.walk,"(""Left or right?"")",false
+solo.walk_7,solo.walk,"(""Short cut!"")",false
+solo.walk_8,solo.walk,"(""Why is it so far?"")",false
+solo.walk_9,solo.walk,"(""Keep walking, keep walking."")",false
+watch_0,watch,"(""FIGHT!"")",false
+watch_1,watch,"(""Oh no…"")",false
+watch_2,watch,"(""Somebody stop them!"")",false
+watch_3,watch,"(""Yo, is that Danny?"")",false
+watch_4,watch,"(""WORLDSTAR!"")",false
+watch_5,watch,"(""Get him!"")",false
+watch_6,watch,"(""Whoa, whoa, whoa!"")",false
+watch_7,watch,"(""Break it up!"")",false
+watch_8,watch,"(""Is somebody calling the cops?"")",false
+watch_9,watch,"(""I'm filming this."")",false
+watch_10,watch,"(""Not on the quad!"")",false
+watch_11,watch,"(""Oh, he's done."")",false
+watch_12,watch,"(""Duck!"")",false
+watch_13,watch,"(""That had to hurt."")",false
+watch_14,watch,"(""Is he okay?"")",false
+watch_15,watch,"(""Somebody call an RA!"")",false
+watch_16,watch,"(""Ohhh!"")",false
+watch_17,watch,"(""Did you see that?!"")",false
+watch_18,watch,"(""This is going in the group chat."")",false
+watch_19,watch,"(""Again?!"")",false
+watch_20,watch,"(""Typical Greek Row."")",false
+watch_21,watch,"(""Somebody grab his arm!"")",false
+watch_22,watch,"(""He swung first!"")",false
+watch_23,watch,"(""Stay out of it."")",false
+watch_24,watch,"(""Let's get out of here."")",false
+watch_25,watch,"(""I'm not getting involved."")",false
+watch_26,watch,"(""Campus police are coming!"")",false
+watch_27,watch,"(""Over a parking spot?"")",false
+watch_28,watch,"(""Leave him alone!"")",false
+watch_29,watch,"(""That's a {house} thing."")",false
+watch_30,watch,"(""Ooh, right in the face."")",false
+watch_31,watch,"(""Back up, back up!"")",false
+watch_32,watch,"(""Don't look, keep walking."")",false
+watch_33,watch,"(""Is that blood?!"")",false
+watch_34,watch,"(""Ref! REF!"")",false
+watch_35,watch,"(""Fight! Fight! Fight!"")",false
+watch_36,watch,"(""Somebody call his mom."")",false
+watch_37,watch,"(""He's got this."")",false
+watch_38,watch,"(""He's getting wrecked."")",false
+watch_39,watch,"(""I can't watch."")",false
+watch_40,watch,"(""Popcorn, anyone?"")",false
+watch_41,watch,"(""This is better than {show}."")",false
+watch_42,watch,"(""Not again, guys."")",false
+watch_43,watch,"(""Stop! Just stop!"")",false
+watch_44,watch,"(""He tripped. I saw it."")",false
+watch_45,watch,"(""Rematch?"")",false
+watch_46,watch,"(""Yikes."")",false
+watch_47,watch,"(""Okay, that's enough."")",false
+watch_48,watch,"(""Somebody separate them!"")",false
+watch_49,watch,"(""Phones out!"")",false
+bump_0,bump,"(""Watch it!"")",false
+bump_1,bump,"(""Whoa!"")",false
+bump_2,bump,"(""Excuse you."")",false
+bump_3,bump,"(""Hey!"")",false
+bump_4,bump,"(""Easy!"")",false
+bump_5,bump,"(""Ow!"")",false
+bump_6,bump,"(""Rude."")",false
+bump_7,bump,"(""Slow down!"")",false
+bump_8,bump,"(""Look where you're going!"")",false
+bump_9,bump,"(""Seriously?"")",false
+bump_10,bump,"(""Hey, careful!"")",false
+bump_11,bump,"(""Dude!"")",false
+bump_12,bump,"(""Watch out!"")",false
+bump_13,bump,"(""Yikes."")",false
+bump_14,bump,"(""My coffee!"")",false
+bump_15,bump,"(""Personal space!"")",false
+bump_16,bump,"(""You almost hit me!"")",false
+bump_17,bump,"(""Sorry! Wait, you're sorry."")",false
+bump_18,bump,"(""In a hurry?"")",false
+bump_19,bump,"(""Track team tryouts are over."")",false
+bump_20,bump,"(""Who taught you to walk?"")",false
+bump_21,bump,"(""Hey, slow down, Flash."")",false
+bump_22,bump,"(""Okay, rude."")",false
+bump_23,bump,"(""Excuse me?!"")",false
+bump_24,bump,"(""Mind the elbows!"")",false
+bump_25,bump,"(""I was walking here!"")",false
+bump_26,bump,"(""Easy, tiger."")",false
+bump_27,bump,"(""No running on the quad!"")",false
+bump_28,bump,"(""You dropped… never mind."")",false
+bump_29,bump,"(""Late for class?"")",false
+clique.legacies_0,clique.legacies,"(""My father knows the Dean. Personally."")",false
+clique.legacies_1,clique.legacies,"(""This campus used to be a polo field."")",false
+clique.legacies_2,clique.legacies,"(""Our house has its own crest."")",false
+clique.legacies_3,clique.legacies,"(""I summer, I don't """"go on vacation."""""")",false
+clique.legacies_4,clique.legacies,"(""The library wing? We paid for it."")",false
+clique.legacies_5,clique.legacies,"(""Ivy wasn't an option. Tragic."")",false
+clique.legacies_6,clique.legacies,"(""My watch costs more than your car."")",false
+clique.legacies_7,clique.legacies,"(""Valet parking should exist here."")",false
+clique.legacies_8,clique.legacies,"(""I don't do public transit."")",false
+clique.legacies_9,clique.legacies,"(""Grandfather built half of Calhoun."")",false
+clique.legacies_10,clique.legacies,"(""My allowance is a tax bracket."")",false
+clique.legacies_11,clique.legacies,"(""Brunch is a sport."")",false
+clique.legacies_12,clique.legacies,"(""Our family has a box at Nippert."")",false
+clique.legacies_13,clique.legacies,"(""Do you know who I am?"")",false
+clique.legacies_14,clique.legacies,"(""I have a guy for that."")",false
+clique.legacies_15,clique.legacies,"(""ΚΘΩ is a family tradition."")",false
+clique.legacies_16,clique.legacies,"(""Sailing team is basically social."")",false
+clique.legacies_17,clique.legacies,"(""Monogrammed everything."")",false
+clique.legacies_18,clique.legacies,"(""The help is off today."")",false
+clique.legacies_19,clique.legacies,"(""I'm legacy at three houses."")",false
+clique.legacies_20,clique.legacies,"(""This blazer is vintage. Literally."")",false
+clique.legacies_21,clique.legacies,"(""Is this the """"fun"""" part of campus?"")",false
+clique.legacies_22,clique.legacies,"(""I've never done laundry."")",false
+clique.legacies_23,clique.legacies,"(""My trust fund trusts me."")",false
+clique.legacies_24,clique.legacies,"(""Gala season is exhausting."")",false
+clique.legacies_25,clique.legacies,"(""We vacation where we summer."")",false
+clique.legacies_26,clique.legacies,"(""Dad says I can be anything. In the firm."")",false
+clique.legacies_27,clique.legacies,"(""Tuition is a rounding error."")",false
+clique.legacies_28,clique.legacies,"(""I don't carry cash. Or cards."")",false
+clique.legacies_29,clique.legacies,"(""Polo practice ran late."")",false
+clique.athletes_0,clique.athletes,"(""Leg day, every day."")",false
+clique.athletes_1,clique.athletes,"(""Protein shake number four."")",false
+clique.athletes_2,clique.athletes,"(""Coach says hydrate."")",false
+clique.athletes_3,clique.athletes,"(""Two-a-days are killing me."")",false
+clique.athletes_4,clique.athletes,"(""Ice bath tonight."")",false
+clique.athletes_5,clique.athletes,"(""I can deadlift a pledge class."")",false
+clique.athletes_6,clique.athletes,"(""Film session at six."")",false
+clique.athletes_7,clique.athletes,"(""Did you see my stats?"")",false
+clique.athletes_8,clique.athletes,"(""Rest day? Never heard of it."")",false
+clique.athletes_9,clique.athletes,"(""Bulking season."")",false
+clique.athletes_10,clique.athletes,"(""Game face on."")",false
+clique.athletes_11,clique.athletes,"(""I eat for three."")",false
+clique.athletes_12,clique.athletes,"(""Stretch, lift, eat, sleep."")",false
+clique.athletes_13,clique.athletes,"(""Can't party, game {day}."")",false
+clique.athletes_14,clique.athletes,"(""Bearcats, baby!"")",false
+clique.athletes_15,clique.athletes,"(""My hamstring is tight."")",false
+clique.athletes_16,clique.athletes,"(""Practice is mandatory."")",false
+clique.athletes_17,clique.athletes,"(""I'm on a meal plan. A real one."")",false
+clique.athletes_18,clique.athletes,"(""Recovery shake."")",false
+clique.athletes_19,clique.athletes,"(""We're winning the conference."")",false
+clique.athletes_20,clique.athletes,"(""The trainer taped me again."")",false
+clique.athletes_21,clique.athletes,"(""Who wants to spot me?"")",false
+clique.athletes_22,clique.athletes,"(""Speed and agility drills."")",false
+clique.athletes_23,clique.athletes,"(""I've got a scholarship to keep."")",false
+clique.athletes_24,clique.athletes,"(""Lift, class, lift."")",false
+clique.athletes_25,clique.athletes,"(""Cardio is a lie."")",false
+clique.athletes_26,clique.athletes,"(""Coach yelled my name. Good sign?"")",false
+clique.athletes_27,clique.athletes,"(""Need more chicken."")",false
+clique.athletes_28,clique.athletes,"(""Sore everywhere."")",false
+clique.athletes_29,clique.athletes,"(""Gym at the Rec. Now."")",false
+clique.studentgov_0,clique.studentgov,"(""Point of order."")",false
+clique.studentgov_1,clique.studentgov,"(""The motion carries."")",false
+clique.studentgov_2,clique.studentgov,"(""Vote in the campus election!"")",false
+clique.studentgov_3,clique.studentgov,"(""Our budget is a mess."")",false
+clique.studentgov_4,clique.studentgov,"(""I'm drafting a resolution."")",false
+clique.studentgov_5,clique.studentgov,"(""Quorum, please."")",false
+clique.studentgov_6,clique.studentgov,"(""The senate meets {day}."")",false
+clique.studentgov_7,clique.studentgov,"(""We need more parking."")",false
+clique.studentgov_8,clique.studentgov,"(""Accountability. Transparency."")",false
+clique.studentgov_9,clique.studentgov,"(""Sign my petition for better Wi-Fi."")",false
+clique.studentgov_10,clique.studentgov,"(""I'm running for president."")",false
+clique.studentgov_11,clique.studentgov,"(""Meeting minutes are posted."")",false
+clique.studentgov_12,clique.studentgov,"(""Constituents first."")",false
+clique.studentgov_13,clique.studentgov,"(""Fund the clubs!"")",false
+clique.studentgov_14,clique.studentgov,"(""Let's table that."")",false
+clique.studentgov_15,clique.studentgov,"(""I have a clipboard. I'm official."")",false
+clique.studentgov_16,clique.studentgov,"(""Committee meeting at {time}."")",false
+clique.studentgov_17,clique.studentgov,"(""Dining hall reform now."")",false
+clique.studentgov_18,clique.studentgov,"(""Read the bylaws."")",false
+clique.studentgov_19,clique.studentgov,"(""Every vote counts."")",false
+clique.studentgov_20,clique.studentgov,"(""We passed the bench resolution."")",false
+clique.studentgov_21,clique.studentgov,"(""Respect the gavel."")",false
+clique.studentgov_22,clique.studentgov,"(""Points of information only."")",false
+clique.studentgov_23,clique.studentgov,"(""Roberts Rules, people!"")",false
+clique.studentgov_24,clique.studentgov,"(""Elections are rigged. By me."")",false
+clique.studentgov_25,clique.studentgov,"(""I'm on four committees."")",false
+clique.studentgov_26,clique.studentgov,"(""Vending machine task force."")",false
+clique.studentgov_27,clique.studentgov,"(""Bring snacks to the senate."")",false
+clique.studentgov_28,clique.studentgov,"(""Amendment to the amendment."")",false
+clique.studentgov_29,clique.studentgov,"(""Ask me about the budget."")",false
+clique.activists_0,clique.activists,"(""Ask me about the workers' contract."")",false
+clique.activists_1,clique.activists,"(""Sign our petition!"")",false
+clique.activists_2,clique.activists,"(""Fossil fuels out of campus!"")",false
+clique.activists_3,clique.activists,"(""The fountain wastes so much water."")",false
+clique.activists_4,clique.activists,"(""Where does tuition go?"")",false
+clique.activists_5,clique.activists,"(""Rally at {time}!"")",false
+clique.activists_6,clique.activists,"(""Fair wages for TAs!"")",false
+clique.activists_7,clique.activists,"(""Greek life needs reform."")",false
+clique.activists_8,clique.activists,"(""Read the zine!"")",false
+clique.activists_9,clique.activists,"(""March with us {day}."")",false
+clique.activists_10,clique.activists,"(""Meatless Mondays!"")",false
+clique.activists_11,clique.activists,"(""Recycle that, please."")",false
+clique.activists_12,clique.activists,"(""The Dean dodged our email."")",false
+clique.activists_13,clique.activists,"(""We're occupying the lawn."")",false
+clique.activists_14,clique.activists,"(""Power to the students!"")",false
+clique.activists_15,clique.activists,"(""Bring a sign."")",false
+clique.activists_16,clique.activists,"(""Teach-in at the quad."")",false
+clique.activists_17,clique.activists,"(""Bike lanes now!"")",false
+clique.activists_18,clique.activists,"(""Divest!"")",false
+clique.activists_19,clique.activists,"(""Who owns this campus?"")",false
+clique.activists_20,clique.activists,"(""Did you register to vote?"")",false
+clique.activists_21,clique.activists,"(""Support local farms."")",false
+clique.activists_22,clique.activists,"(""Free textbooks for all!"")",false
+clique.activists_23,clique.activists,"(""Housing is a right."")",false
+clique.activists_24,clique.activists,"(""No more tuition hikes!"")",false
+clique.activists_25,clique.activists,"(""We need a student union. A real one."")",false
+clique.activists_26,clique.activists,"(""Chalk the walks!"")",false
+clique.activists_27,clique.activists,"(""Protest at noon."")",false
+clique.activists_28,clique.activists,"(""Ask questions. Always."")",false
+clique.activists_29,clique.activists,"(""Solidarity!"")",false
+clique.townies_0,clique.townies,"(""College kids think they own this town."")",false
+clique.townies_1,clique.townies,"(""The diner used to be cheaper."")",false
+clique.townies_2,clique.townies,"(""My uncle paved this road."")",false
+clique.townies_3,clique.townies,"(""Parking's a nightmare."")",false
+clique.townies_4,clique.townies,"(""I liked Clifton before the coffee shops."")",false
+clique.townies_5,clique.townies,"(""Students drive like maniacs."")",false
+clique.townies_6,clique.townies,"(""Rent went up again."")",false
+clique.townies_7,clique.townies,"(""Back in my day…"")",false
+clique.townies_8,clique.townies,"(""The Herald gets it right sometimes."")",false
+clique.townies_9,clique.townies,"(""Keep it down at night!"")",false
+clique.townies_10,clique.townies,"(""I've lived here forty years."")",false
+clique.townies_11,clique.townies,"(""Who are you rooting for?"")",false
+clique.townies_12,clique.townies,"(""The Anchor's the only real bar."")",false
+clique.townies_13,clique.townies,"(""Townies built this town."")",false
+clique.townies_14,clique.townies,"(""Watch out for the hill when it snows."")",false
+clique.townies_15,clique.townies,"(""Bus is late again."")",false
+clique.townies_16,clique.townies,"(""Gas prices, man."")",false
+clique.townies_17,clique.townies,"(""My kid goes here. Scholarship."")",false
+clique.townies_18,clique.townies,"(""Get off my lawn."")",false
+clique.townies_19,clique.townies,"(""The lake was nicer before."")",false
+clique.townies_20,clique.townies,"(""Ruby's pancakes, best in town."")",false
+clique.townies_21,clique.townies,"(""Calhoun used to be quiet."")",false
+clique.townies_22,clique.townies,"(""I work two jobs, kid."")",false
+clique.townies_23,clique.townies,"(""Students and their scooters."")",false
+clique.townies_24,clique.townies,"(""The arcade's been here forever."")",false
+clique.townies_25,clique.townies,"(""Hughes used to be a school."")",false
+clique.townies_26,clique.townies,"(""Football traffic is the worst."")",false
+clique.townies_27,clique.townies,"(""Saturday? Don't even drive."")",false
+clique.townies_28,clique.townies,"(""I miss the old bowling alley."")",false
+clique.townies_29,clique.townies,"(""You lost? Campus is that way."")",false
+clique.sororities_0,clique.sororities,"(""Philanthropy gala in two weeks!"")",false
+clique.sororities_1,clique.sororities,"(""Recruitment is so intense."")",false
+clique.sororities_2,clique.sororities,"(""Our house mom bakes the best cookies."")",false
+clique.sororities_3,clique.sororities,"(""Formal's at the lake house."")",false
+clique.sororities_4,clique.sororities,"(""Matching outfits, obviously."")",false
+clique.sororities_5,clique.sororities,"(""Chapter meeting at {time}."")",false
+clique.sororities_6,clique.sororities,"(""Sisterhood retreat {day}!"")",false
+clique.sororities_7,clique.sororities,"(""I need a date for formal."")",false
+clique.sororities_8,clique.sororities,"(""Bid day was magical."")",false
+clique.sororities_9,clique.sororities,"(""Craft night!"")",false
+clique.sororities_10,clique.sororities,"(""We won Greek Week!"")",false
+clique.sororities_11,clique.sororities,"(""Our GPA is the highest on the Row."")",false
+clique.sororities_12,clique.sororities,"(""Mixer with {house}?"")",false
+clique.sororities_13,clique.sororities,"(""Dress code is brutal."")",false
+clique.sororities_14,clique.sororities,"(""Paddle crafting is an art."")",false
+clique.sororities_15,clique.sororities,"(""Big Little week!"")",false
+clique.sororities_16,clique.sororities,"(""Pink is a lifestyle."")",false
+clique.sororities_17,clique.sororities,"(""Brunch after chapter?"")",false
+clique.sororities_18,clique.sororities,"(""Service hours due {day}."")",false
+clique.sororities_19,clique.sororities,"(""Our letters are vintage."")",false
+clique.sororities_20,clique.sororities,"(""Philanthropy 5K, sign up!"")",false
+clique.sororities_21,clique.sororities,"(""Group photo, everyone!"")",false
+clique.sororities_22,clique.sororities,"(""Who has the glitter?"")",false
+clique.sororities_23,clique.sororities,"(""Sisters before misters."")",false
+clique.sororities_24,clique.sororities,"(""We're hosting a bake sale."")",false
+clique.sororities_25,clique.sororities,"(""Chapter dues, ugh."")",false
+clique.sororities_26,clique.sororities,"(""House tour at four!"")",false
+clique.sororities_27,clique.sororities,"(""Our composite is iconic."")",false
+clique.sororities_28,clique.sororities,"(""Formal shoes are a nightmare."")",false
+clique.sororities_29,clique.sororities,"(""Love you, sisters!"")",false
+clique.brothers_0,clique.brothers,"(""Who's got the keg key?"")",false
+clique.brothers_1,clique.brothers,"(""Intramurals at four."")",false
+clique.brothers_2,clique.brothers,"(""Don't sit on that couch."")",false
+clique.brothers_3,clique.brothers,"(""Chapter at seven, be there."")",false
+clique.brothers_4,clique.brothers,"(""Grant's on the warpath."")",false
+clique.brothers_5,clique.brothers,"(""Pledges, clean the porch."")",false
+clique.brothers_6,clique.brothers,"(""Brotherhood forever."")",false
+clique.brothers_7,clique.brothers,"(""Our composite's from 1952."")",false
+clique.brothers_8,clique.brothers,"(""ΑΣΡ runs this Row."")",false
+clique.brothers_9,clique.brothers,"(""The basement's off limits."")",false
+clique.brothers_10,clique.brothers,"(""Big Ed's kid is a pledge, huh?"")",false
+clique.brothers_11,clique.brothers,"(""Who ate my wings?"")",false
+clique.brothers_12,clique.brothers,"(""Roll call at six!"")",false
+clique.brothers_13,clique.brothers,"(""Party Saturday, spread the word."")",false
+clique.brothers_14,clique.brothers,"(""The Dean's watching us."")",false
+clique.brothers_15,clique.brothers,"(""Lantern Walk is coming."")",false
+clique.brothers_16,clique.brothers,"(""We need more chairs."")",false
+clique.brothers_17,clique.brothers,"(""Who broke the TV?"")",false
+clique.brothers_18,clique.brothers,"(""Pledge, fetch the cooler."")",false
+clique.brothers_19,clique.brothers,"(""Throne room is sacred."")",false
+clique.brothers_20,clique.brothers,"(""ΚΘΩ is going down."")",false
+clique.brothers_21,clique.brothers,"(""Rent's due to the house."")",false
+clique.brothers_22,clique.brothers,"(""Formal date ideas?"")",false
+clique.brothers_23,clique.brothers,"(""Somebody fix the stairs."")",false
+clique.brothers_24,clique.brothers,"(""Grill out tonight."")",false
+clique.brothers_25,clique.brothers,"(""Who's DJing?"")",false
+clique.brothers_26,clique.brothers,"(""Turf war with {house}?"")",false
+clique.brothers_27,clique.brothers,"(""Brothers stick together."")",false
+clique.brothers_28,clique.brothers,"(""Initiation is no joke."")",false
+clique.brothers_29,clique.brothers,"(""Respect the letters."")",false

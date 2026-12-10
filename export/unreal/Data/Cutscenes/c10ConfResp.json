@@ -1,0 +1,113 @@
+{
+ "id": "c10ConfResp",
+ "function": "c10ConfResp",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:229",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 229,
+   "args": [
+    {
+     "expr": "...c10X(0,-4.4)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 229,
+   "args": [
+    {
+     "expr": "c10W(-3,1.8,-1)"
+    },
+    {
+     "expr": "c10W(0,1.5,-5)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(-3,1.8,-1)",
+    "lookAt": "c10W(0,1.5,-5)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 230,
+   "args": [
+    {
+     "expr": "[[b1,'We put his face on every telephone pole in town.'],[b2,'His mom called the house. I answered.'],[ez,'He was choking me. Danny pulled him off me. That\\'s what happened. I was there.'],[lo,'…'],[ca,'This is a vision talking. Nobody list"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 231,
+   "args": [
+    {
+     "expr": "c10W(1,1.7,-3.4)"
+    },
+    {
+     "expr": "c10W(0,1.7,-7)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c10W(1,1.7,-3.4)",
+    "lookAt": "c10W(0,1.7,-7)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 231,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 231,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "expr": "[[gr,'Honesty doesn\\'t erase what happened, Danny. Nothing does. Andre is still gone.'],[gr,'But you can accept it and carry the responsibility for it, and still stand in this circle. Both of those can be true at the same time. They have to"
+    }
+   ]
+  }
+ ]
+}

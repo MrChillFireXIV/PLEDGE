@@ -1,0 +1,132 @@
+[
+ {
+  "Name": "legacies",
+  "DisplayName": "Legacies",
+  "Color": "#4a6ac0",
+  "ShirtColor": "#1f2c52",
+  "PantsColor": "#cbb98f",
+  "FemaleShare": 0.3,
+  "LevelMin": 3,
+  "LevelMax": 6
+ },
+ {
+  "Name": "athletes",
+  "DisplayName": "Athletes",
+  "Color": "#d0453a",
+  "ShirtColor": "#a3232a",
+  "PantsColor": "#2b2d34",
+  "FemaleShare": 0.2,
+  "LevelMin": 4,
+  "LevelMax": 7
+ },
+ {
+  "Name": "studentgov",
+  "DisplayName": "Student Gov",
+  "Color": "#5aa86a",
+  "ShirtColor": "#3f6e47",
+  "PantsColor": "#5b524a",
+  "FemaleShare": 0.5,
+  "LevelMin": 1,
+  "LevelMax": 3
+ },
+ {
+  "Name": "activists",
+  "DisplayName": "Activists",
+  "Color": "#e09a3e",
+  "ShirtColor": "#6b6a3a",
+  "PantsColor": "#3a3a44",
+  "FemaleShare": 0.5,
+  "LevelMin": 2,
+  "LevelMax": 5
+ },
+ {
+  "Name": "townies",
+  "DisplayName": "Townies",
+  "Color": "#b07a44",
+  "ShirtColor": "#6d4a2e",
+  "PantsColor": "#2e3d5c",
+  "FemaleShare": 0.25,
+  "LevelMin": 3,
+  "LevelMax": 7
+ },
+ {
+  "Name": "sororities",
+  "DisplayName": "Sororities",
+  "Color": "#e07aa8",
+  "ShirtColor": "#dc8aa6",
+  "PantsColor": "#efe7da",
+  "FemaleShare": 0.92,
+  "LevelMin": 2,
+  "LevelMax": 4
+ },
+ {
+  "Name": "brothers",
+  "DisplayName": "Alpha Sigma Rho",
+  "Color": "#c03a4c",
+  "ShirtColor": "#7d1f2c",
+  "PantsColor": "#2a2c33",
+  "FemaleShare": 0,
+  "LevelMin": 4,
+  "LevelMax": 7
+ },
+ {
+  "Name": "oldguard",
+  "DisplayName": "Old Guard",
+  "Color": "#8a8f9b",
+  "ShirtColor": "#262a33",
+  "PantsColor": "#262a33",
+  "FemaleShare": 0,
+  "LevelMin": 6,
+  "LevelMax": 8
+ },
+ {
+  "Name": "staff",
+  "DisplayName": "Staff",
+  "Color": "#c9c1ad",
+  "ShirtColor": "#5a5e66",
+  "PantsColor": "#2a2c33",
+  "FemaleShare": 0.4,
+  "LevelMin": 3,
+  "LevelMax": 5
+ },
+ {
+  "Name": "police",
+  "DisplayName": "Campus Police",
+  "Color": "#5aa7e0",
+  "ShirtColor": "#7d9cc6",
+  "PantsColor": "#1a2236",
+  "FemaleShare": 0.2,
+  "LevelMin": 6,
+  "LevelMax": 8
+ },
+ {
+  "Name": "ra",
+  "DisplayName": "Resident Advisor",
+  "Color": "#e2b64c",
+  "ShirtColor": "#e3b83a",
+  "PantsColor": "#3a3d48",
+  "FemaleShare": 0.4,
+  "LevelMin": 3,
+  "LevelMax": 5
+ },
+ {
+  "Name": "hughes",
+  "DisplayName": "Hughes Correctional Institute",
+  "Color": "#c8202e",
+  "ShirtColor": "#b3212c",
+  "PantsColor": "#2a2f3a",
+  "FemaleShare": 0.4,
+  "LevelMin": 3,
+  "LevelMax": 6
+ },
+ {
+  "Name": "cops",
+  "DisplayName": "Harrowgate PD",
+  "Color": "#8ab4e8",
+  "ShirtColor": "#23272f",
+  "PantsColor": "#23272f",
+  "FemaleShare": 0.15,
+  "LevelMin": 7,
+  "LevelMax": 9
+ }
+]

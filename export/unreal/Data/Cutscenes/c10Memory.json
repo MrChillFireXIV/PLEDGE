@@ -1,0 +1,82 @@
+{
+ "id": "c10Memory",
+ "function": "c10Memory",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:64",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 64,
+   "args": [
+    {
+     "text": "c10g"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 65,
+   "args": [
+    {
+     "expr": "p.x"
+    },
+    {
+     "text": "{p.z}2.6"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 66,
+   "args": [
+    {
+     "expr": "[p.x+.4,terrH(p.x,p.z)+1.5,p.z+4.2]"
+    },
+    {
+     "expr": "[p.x+.2,terrH(p.x,p.z)+1,p.z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[p.x+.4,terrH(p.x,p.z)+1.5,p.z+4.2]",
+    "lookAt": "[p.x+.2,terrH(p.x,p.z)+1,p.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 66,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 67,
+   "args": [
+    {
+     "expr": "C10MEM[k].map(l=>Array.isArray(l)&&typeof l[0]==='number'?[who[l[0]],l[1]]:l).filter(l=>typeof l!=='string')"
+    }
+   ]
+  }
+ ]
+}

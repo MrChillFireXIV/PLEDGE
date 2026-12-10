@@ -1,0 +1,106 @@
+{
+ "id": "c9D3Open",
+ "function": "c9D3Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:161",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 161,
+   "args": [
+    {
+     "expr": "async()=>{await c9Morning(3,'Physical Evaluation');await c4Fade(async()=>{c4Off('c9c');goOut(...c9Front(4,0));const[x,z]=c9Front(4,0),f=c9FrontFace();c4DanAt(x,z,f+PI);\n    const[lx,lz]=c9Front(3,-3),[cx,cz]=c9Front(3.4,3);c9Cast('logan',lx"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 161,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c9c');goOut(...c9Front(4,0));const[x,z]=c9Front(4,0),f=c9FrontFace();c4DanAt(x,z,f+PI);\n    const[lx,lz]=c9Front(3,-3),[cx,cz]=c9Front(3.4,3);c9Cast('logan',lx,lz,f+PI,{abs:1,int:null});c9Cast('carter',cx,cz,f+PI,{abs:1,int"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 161,
+   "args": [
+    {
+     "text": "c9c"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "goOut",
+   "depth": 2,
+   "line": 161,
+   "args": [
+    {
+     "expr": "...c9Front(4,0)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 161,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "{f}{PI}"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 163,
+   "args": [
+    {
+     "expr": "[sx,2.6,sz]"
+    },
+    {
+     "expr": "[x,1.4,z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[sx,2.6,sz]",
+    "lookAt": "[x,1.4,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 164,
+   "args": [
+    {
+     "expr": "[[lo,'Individual evaluation. A run, then push-ups. I\\'ve got the stopwatch.'],[ca,'Nobody runs it for you, Kowalski. Nobody carries you.'],[c9K('ezra'),'(quietly) You got this.']]"
+    }
+   ]
+  }
+ ]
+}

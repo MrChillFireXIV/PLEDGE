@@ -1,0 +1,56 @@
+{
+ "id": "c9N7Open",
+ "function": "c9N7Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:279",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 279,
+   "args": [
+    {
+     "expr": "async()=>{await c9Unveil(7,20,32,PI,[20,4,36],[20,1,16]);const j=c9F('r5');c4Shot(c9QW(28,3.4,30),c9QW(20,1.2,16),1.8);\n  await c8Lines([[null,'Seven rooms in a ring, built out of every Nightmare of the week. In the middle, a circle of cand"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 279,
+   "args": [
+    {
+     "expr": "c9QW(28,3.4,30)"
+    },
+    {
+     "expr": "c9QW(20,1.2,16)"
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(28,3.4,30)",
+    "lookAt": "c9QW(20,1.2,16)",
+    "blend": 1.8
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 280,
+   "args": [
+    {
+     "expr": "[[null,'Seven rooms in a ring, built out of every Nightmare of the week. In the middle, a circle of candles. Ezra and Marcus are already there.',3.6],[j,'Seven rooms. One last time. Then we\\'ll see what you are.']]"
+    }
+   ]
+  }
+ ]
+}

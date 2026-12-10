@@ -1,0 +1,1043 @@
+[
+ {
+  "Name": "c1arrive",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Main",
+  "Title": "Arrive on Campus",
+  "Giver": "marcus",
+  "Prereqs": [],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "c1meet",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Main",
+  "Title": "Meet the Brothers",
+  "Giver": "marcus",
+  "Prereqs": [
+   "c1arrive"
+  ],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "cater",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Main",
+  "Title": "First Task",
+  "Giver": "grant",
+  "Prereqs": [
+   "c1meet"
+  ],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "c1rival",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Main",
+  "Title": "Survive the Rivalry",
+  "Giver": "",
+  "Prereqs": [
+   "cater"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c1party",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Main",
+  "Title": "Attend the Rush Party",
+  "Giver": "grant",
+  "Prereqs": [
+   "c1rival"
+  ],
+  "StepCount": 2,
+  "Description": ""
+ },
+ {
+  "Name": "c1blackout",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Main",
+  "Title": "Investigate the Blackout",
+  "Giver": "grant",
+  "Prereqs": [
+   "c1party"
+  ],
+  "StepCount": 9,
+  "Description": ""
+ },
+ {
+  "Name": "c1dean",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Main",
+  "Title": "Meet the Dean",
+  "Giver": "dean",
+  "Prereqs": [
+   "c1blackout"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c1decide",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Main",
+  "Title": "Make Your Decision",
+  "Giver": "grant",
+  "Prereqs": [
+   "c1dean"
+  ],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "c1gather",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Main",
+  "Title": "Pledge Class Meeting",
+  "Giver": "grant",
+  "Prereqs": [
+   "c1decide"
+  ],
+  "StepCount": 3,
+  "Description": ""
+ },
+ {
+  "Name": "bb1",
+  "Chapter": 2,
+  "ChapterName": "The Alumni Gala",
+  "Type": "Side",
+  "Title": "Big Brother",
+  "Giver": "",
+  "Prereqs": [
+   "c2koth"
+  ],
+  "StepCount": 1,
+  "Description": ""
+ },
+ {
+  "Name": "bb2",
+  "Chapter": 2,
+  "ChapterName": "The Alumni Gala",
+  "Type": "Side",
+  "Title": "Big Brother",
+  "Giver": "",
+  "Prereqs": [
+   "bb1"
+  ],
+  "StepCount": 1,
+  "Description": ""
+ },
+ {
+  "Name": "c2prep",
+  "Chapter": 2,
+  "ChapterName": "The Alumni Gala",
+  "Type": "Main",
+  "Title": "Pledge Labor",
+  "Giver": "grant",
+  "Prereqs": [],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "c2room",
+  "Chapter": 2,
+  "ChapterName": "The Alumni Gala",
+  "Type": "Main",
+  "Title": "Working the Room",
+  "Giver": "grant",
+  "Prereqs": [
+   "c2prep"
+  ],
+  "StepCount": 2,
+  "Description": ""
+ },
+ {
+  "Name": "c2pitch",
+  "Chapter": 2,
+  "ChapterName": "The Alumni Gala",
+  "Type": "Main",
+  "Title": "The Donation Pitch",
+  "Giver": "grant",
+  "Prereqs": [
+   "c2room"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c2after",
+  "Chapter": 2,
+  "ChapterName": "The Alumni Gala",
+  "Type": "Main",
+  "Title": "The After Party",
+  "Giver": "grant",
+  "Prereqs": [
+   "c2pitch"
+  ],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "c2koth",
+  "Chapter": 2,
+  "ChapterName": "The Alumni Gala",
+  "Type": "Main",
+  "Title": "King of the Hill",
+  "Giver": "",
+  "Prereqs": [
+   "c2after"
+  ],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "yearbook",
+  "Chapter": 2,
+  "ChapterName": "The Alumni Gala",
+  "Type": "Side",
+  "Title": "Side: Say Cheese",
+  "Giver": "tess",
+  "Prereqs": [
+   "c1meet"
+  ],
+  "StepCount": 5,
+  "Description": ""
+ },
+ {
+  "Name": "keys",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Side",
+  "Title": "Side: Lost Keys",
+  "Giver": "gus",
+  "Prereqs": [],
+  "StepCount": 5,
+  "Description": ""
+ },
+ {
+  "Name": "tipjar",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Side",
+  "Title": "Side: The Tip Jar",
+  "Giver": "marisol",
+  "Prereqs": [],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "flyers",
+  "Chapter": 1,
+  "ChapterName": "Rush Week",
+  "Type": "Side",
+  "Title": "Side: Get Out the Vote",
+  "Giver": "priya",
+  "Prereqs": [],
+  "StepCount": 6,
+  "Description": ""
+ },
+ {
+  "Name": "c3house",
+  "Chapter": 3,
+  "ChapterName": "The Cocaine Ring",
+  "Type": "Main",
+  "Title": "New Lavish House",
+  "Giver": "grant",
+  "Prereqs": [],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "c3secret",
+  "Chapter": 3,
+  "ChapterName": "The Cocaine Ring",
+  "Type": "Main",
+  "Title": "The Executive Secret",
+  "Giver": "grant",
+  "Prereqs": [
+   "c3house"
+  ],
+  "StepCount": 14,
+  "Description": ""
+ },
+ {
+  "Name": "c3missing",
+  "Chapter": 3,
+  "ChapterName": "The Cocaine Ring",
+  "Type": "Main",
+  "Title": "Disappearance",
+  "Giver": "grant",
+  "Prereqs": [
+   "c3secret"
+  ],
+  "StepCount": 16,
+  "Description": ""
+ },
+ {
+  "Name": "c3accuse",
+  "Chapter": 3,
+  "ChapterName": "The Cocaine Ring",
+  "Type": "Main",
+  "Title": "Accusations",
+  "Giver": "grant",
+  "Prereqs": [
+   "c3missing"
+  ],
+  "StepCount": 16,
+  "Description": ""
+ },
+ {
+  "Name": "c3empire",
+  "Chapter": 3,
+  "ChapterName": "The Cocaine Ring",
+  "Type": "Main",
+  "Title": "Cocaine Empire",
+  "Giver": "",
+  "Prereqs": [
+   "c3accuse"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c3frame",
+  "Chapter": 3,
+  "ChapterName": "The Cocaine Ring",
+  "Type": "Main",
+  "Title": "Framing",
+  "Giver": "grant",
+  "Prereqs": [
+   "c3empire"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c4welcome",
+  "Chapter": 4,
+  "ChapterName": "Homecoming",
+  "Type": "Main",
+  "Title": "Welcome to Homecoming",
+  "Giver": "grant",
+  "Prereqs": [],
+  "StepCount": 10,
+  "Description": ""
+ },
+ {
+  "Name": "c4games",
+  "Chapter": 4,
+  "ChapterName": "Homecoming",
+  "Type": "Main",
+  "Title": "Greek Games",
+  "Giver": "grant",
+  "Prereqs": [
+   "c4welcome"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c4stars",
+  "Chapter": 4,
+  "ChapterName": "Homecoming",
+  "Type": "Main",
+  "Title": "The All-Stars",
+  "Giver": "",
+  "Prereqs": [
+   "c4games"
+  ],
+  "StepCount": 9,
+  "Description": ""
+ },
+ {
+  "Name": "c4party",
+  "Chapter": 4,
+  "ChapterName": "Homecoming",
+  "Type": "Main",
+  "Title": "Homecoming Party",
+  "Giver": "grant",
+  "Prereqs": [
+   "c4stars"
+  ],
+  "StepCount": 11,
+  "Description": ""
+ },
+ {
+  "Name": "c4qb",
+  "Chapter": 4,
+  "ChapterName": "Homecoming",
+  "Type": "Main",
+  "Title": "Quarterback Crack",
+  "Giver": "",
+  "Prereqs": [
+   "c4party"
+  ],
+  "StepCount": 4,
+  "Description": ""
+ },
+ {
+  "Name": "c4game",
+  "Chapter": 4,
+  "ChapterName": "Homecoming",
+  "Type": "Main",
+  "Title": "The Unexpected Starter",
+  "Giver": "",
+  "Prereqs": [
+   "c4qb"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c5incident",
+  "Chapter": 5,
+  "ChapterName": "The Hughes War",
+  "Type": "Main",
+  "Title": "The Hughes Incident",
+  "Giver": "",
+  "Prereqs": [],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c5lost",
+  "Chapter": 5,
+  "ChapterName": "The Hughes War",
+  "Type": "Main",
+  "Title": "Brothers Lost",
+  "Giver": "grant",
+  "Prereqs": [
+   "c5incident"
+  ],
+  "StepCount": 16,
+  "Description": ""
+ },
+ {
+  "Name": "c5streets",
+  "Chapter": 5,
+  "ChapterName": "The Hughes War",
+  "Type": "Main",
+  "Title": "Streets of Chaos",
+  "Giver": "grant",
+  "Prereqs": [
+   "c5lost"
+  ],
+  "StepCount": 18,
+  "Description": ""
+ },
+ {
+  "Name": "c5fall",
+  "Chapter": 5,
+  "ChapterName": "The Hughes War",
+  "Type": "Main",
+  "Title": "The Fall of Hughes",
+  "Giver": "",
+  "Prereqs": [
+   "c5streets"
+  ],
+  "StepCount": 10,
+  "Description": ""
+ },
+ {
+  "Name": "c6three",
+  "Chapter": 6,
+  "ChapterName": "The Coalition",
+  "Type": "Main",
+  "Title": "Three Houses",
+  "Giver": "",
+  "Prereqs": [],
+  "StepCount": 10,
+  "Description": ""
+ },
+ {
+  "Name": "c6perfect",
+  "Chapter": 6,
+  "ChapterName": "The Coalition",
+  "Type": "Main",
+  "Title": "The Perfect Brother",
+  "Giver": "",
+  "Prereqs": [
+   "c6three"
+  ],
+  "StepCount": 10,
+  "Description": ""
+ },
+ {
+  "Name": "c6establish",
+  "Chapter": 6,
+  "ChapterName": "The Coalition",
+  "Type": "Main",
+  "Title": "Establishing the Brotherhood",
+  "Giver": "grant",
+  "Prereqs": [
+   "c6perfect"
+  ],
+  "StepCount": 12,
+  "Description": ""
+ },
+ {
+  "Name": "c6favorite",
+  "Chapter": 6,
+  "ChapterName": "The Coalition",
+  "Type": "Main",
+  "Title": "The Brotherhood's Favorite",
+  "Giver": "",
+  "Prereqs": [
+   "c6establish"
+  ],
+  "StepCount": 12,
+  "Description": ""
+ },
+ {
+  "Name": "c6uprising",
+  "Chapter": 6,
+  "ChapterName": "The Coalition",
+  "Type": "Main",
+  "Title": "The Brotherhood Uprising",
+  "Giver": "",
+  "Prereqs": [
+   "c6favorite"
+  ],
+  "StepCount": 11,
+  "Description": ""
+ },
+ {
+  "Name": "c6down",
+  "Chapter": 6,
+  "ChapterName": "The Coalition",
+  "Type": "Main",
+  "Title": "The Presidents Go Down",
+  "Giver": "",
+  "Prereqs": [
+   "c6uprising"
+  ],
+  "StepCount": 13,
+  "Description": ""
+ },
+ {
+  "Name": "c6ingredient",
+  "Chapter": 6,
+  "ChapterName": "The Coalition",
+  "Type": "Main",
+  "Title": "The Final Ingredient",
+  "Giver": "",
+  "Prereqs": [
+   "c6down"
+  ],
+  "StepCount": 9,
+  "Description": ""
+ },
+ {
+  "Name": "c7price",
+  "Chapter": 7,
+  "ChapterName": "Wizards and Sluts",
+  "Type": "Main",
+  "Title": "The Price of the Pact",
+  "Giver": "",
+  "Prereqs": [],
+  "StepCount": 13,
+  "Description": ""
+ },
+ {
+  "Name": "c7party",
+  "Chapter": 7,
+  "ChapterName": "Wizards and Sluts",
+  "Type": "Main",
+  "Title": "Wizards and Sluts",
+  "Giver": "",
+  "Prereqs": [
+   "c7price"
+  ],
+  "StepCount": 10,
+  "Description": ""
+ },
+ {
+  "Name": "c7guest",
+  "Chapter": 7,
+  "ChapterName": "Wizards and Sluts",
+  "Type": "Main",
+  "Title": "The Guest of Honor",
+  "Giver": "",
+  "Prereqs": [
+   "c7party"
+  ],
+  "StepCount": 10,
+  "Description": ""
+ },
+ {
+  "Name": "c7frog",
+  "Chapter": 7,
+  "ChapterName": "Wizards and Sluts",
+  "Type": "Main",
+  "Title": "A Frog Among Men",
+  "Giver": "",
+  "Prereqs": [
+   "c7guest"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c7leash",
+  "Chapter": 7,
+  "ChapterName": "Wizards and Sluts",
+  "Type": "Main",
+  "Title": "The Leashed President",
+  "Giver": "",
+  "Prereqs": [
+   "c7frog"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c7night",
+  "Chapter": 7,
+  "ChapterName": "Wizards and Sluts",
+  "Type": "Main",
+  "Title": "The Wizard's Night Out",
+  "Giver": "",
+  "Prereqs": [
+   "c7leash"
+  ],
+  "StepCount": 6,
+  "Description": ""
+ },
+ {
+  "Name": "c7duel",
+  "Chapter": 7,
+  "ChapterName": "Wizards and Sluts",
+  "Type": "Main",
+  "Title": "The Wizard's Last Stand",
+  "Giver": "",
+  "Prereqs": [
+   "c7night"
+  ],
+  "StepCount": 3,
+  "Description": ""
+ },
+ {
+  "Name": "c7vincent",
+  "Chapter": 7,
+  "ChapterName": "Wizards and Sluts",
+  "Type": "Main",
+  "Title": "The Fall of Vincent",
+  "Giver": "",
+  "Prereqs": [
+   "c7duel"
+  ],
+  "StepCount": 11,
+  "Description": ""
+ },
+ {
+  "Name": "c8invite",
+  "Chapter": 8,
+  "ChapterName": "Into the Haze Room",
+  "Type": "Main",
+  "Title": "The Invitation Nobody Accepted",
+  "Giver": "",
+  "Prereqs": [],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c8rules",
+  "Chapter": 8,
+  "ChapterName": "Into the Haze Room",
+  "Type": "Main",
+  "Title": "The House Rules",
+  "Giver": "",
+  "Prereqs": [
+   "c8invite"
+  ],
+  "StepCount": 5,
+  "Description": ""
+ },
+ {
+  "Name": "c8drink",
+  "Chapter": 8,
+  "ChapterName": "Into the Haze Room",
+  "Type": "Main",
+  "Title": "Drink Until the Clock Stops",
+  "Giver": "",
+  "Prereqs": [
+   "c8rules"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c8wash",
+  "Chapter": 8,
+  "ChapterName": "Into the Haze Room",
+  "Type": "Main",
+  "Title": "The Washout",
+  "Giver": "",
+  "Prereqs": [
+   "c8drink"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c8dark",
+  "Chapter": 8,
+  "ChapterName": "Into the Haze Room",
+  "Type": "Main",
+  "Title": "Alone in the Dark",
+  "Giver": "",
+  "Prereqs": [
+   "c8wash"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c8dog",
+  "Chapter": 8,
+  "ChapterName": "Into the Haze Room",
+  "Type": "Main",
+  "Title": "The Dog's Last Test",
+  "Giver": "",
+  "Prereqs": [
+   "c8dark"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c8masks",
+  "Chapter": 8,
+  "ChapterName": "Into the Haze Room",
+  "Type": "Main",
+  "Title": "The Masks Come Off",
+  "Giver": "",
+  "Prereqs": [
+   "c8dog"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c8nomore",
+  "Chapter": 8,
+  "ChapterName": "Into the Haze Room",
+  "Type": "Main",
+  "Title": "No More Games",
+  "Giver": "",
+  "Prereqs": [
+   "c8masks"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c8deal",
+  "Chapter": 8,
+  "ChapterName": "Into the Haze Room",
+  "Type": "Main",
+  "Title": "The Unspoken Agreement",
+  "Giver": "",
+  "Prereqs": [
+   "c8nomore"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c9d1",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Day 1 · Fraternity History",
+  "Giver": "",
+  "Prereqs": [],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c9n1",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Night 1 · The Unworthy",
+  "Giver": "",
+  "Prereqs": [
+   "c9d1"
+  ],
+  "StepCount": 5,
+  "Description": ""
+ },
+ {
+  "Name": "c9d2",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Day 2 · House Responsibilities",
+  "Giver": "",
+  "Prereqs": [
+   "c9n1"
+  ],
+  "StepCount": 10,
+  "Description": ""
+ },
+ {
+  "Name": "c9n2",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Night 2 · The Endless House",
+  "Giver": "",
+  "Prereqs": [
+   "c9d2"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c9d3",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Day 3 · Physical Evaluation",
+  "Giver": "",
+  "Prereqs": [
+   "c9n2"
+  ],
+  "StepCount": 9,
+  "Description": ""
+ },
+ {
+  "Name": "c9n3",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Night 3 · The Gauntlet of Fear",
+  "Giver": "",
+  "Prereqs": [
+   "c9d3"
+  ],
+  "StepCount": 14,
+  "Description": ""
+ },
+ {
+  "Name": "c9d4",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Day 4 · Tradition and Endurance",
+  "Giver": "",
+  "Prereqs": [
+   "c9n3"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c9n4",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Night 4 · The Impossible Inspection",
+  "Giver": "",
+  "Prereqs": [
+   "c9d4"
+  ],
+  "StepCount": 6,
+  "Description": ""
+ },
+ {
+  "Name": "c9d5",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Day 5 · Loyalty and Problem-Solving",
+  "Giver": "",
+  "Prereqs": [
+   "c9n4"
+  ],
+  "StepCount": 9,
+  "Description": ""
+ },
+ {
+  "Name": "c9n5",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Night 5 · The Betrayal Game",
+  "Giver": "",
+  "Prereqs": [
+   "c9d5"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c9d6",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Day 6 · Fraternity Secrets",
+  "Giver": "",
+  "Prereqs": [
+   "c9n5"
+  ],
+  "StepCount": 5,
+  "Description": ""
+ },
+ {
+  "Name": "c9n6",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Night 6 · The Court of Secrets",
+  "Giver": "",
+  "Prereqs": [
+   "c9d6"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c9d7",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Day 7 · Final Evaluation",
+  "Giver": "",
+  "Prereqs": [
+   "c9n6"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "c9n7",
+  "Chapter": 9,
+  "ChapterName": "Hell Week",
+  "Type": "Main",
+  "Title": "Night 7 · The Final Judgment",
+  "Giver": "",
+  "Prereqs": [
+   "c9d7"
+  ],
+  "StepCount": 7,
+  "Description": ""
+ },
+ {
+  "Name": "dojo",
+  "Chapter": 5,
+  "ChapterName": "The Hughes War",
+  "Type": "Side",
+  "Title": "Side: The Open Hand",
+  "Giver": "",
+  "Prereqs": [
+   "c5fall"
+  ],
+  "StepCount": 13,
+  "Description": ""
+ },
+ {
+  "Name": "dojo2",
+  "Chapter": 7,
+  "ChapterName": "Wizards and Sluts",
+  "Type": "Side",
+  "Title": "Side: The Open Hand, Part 2",
+  "Giver": "",
+  "Prereqs": [
+   "c7vincent",
+   "dojo"
+  ],
+  "StepCount": 12,
+  "Description": ""
+ },
+ {
+  "Name": "c10boy",
+  "Chapter": 10,
+  "ChapterName": "Ritual",
+  "Type": "Main",
+  "Title": "The Boy Before",
+  "Giver": "",
+  "Prereqs": [],
+  "StepCount": 9,
+  "Description": ""
+ },
+ {
+  "Name": "c10choice",
+  "Chapter": 10,
+  "ChapterName": "Ritual",
+  "Type": "Main",
+  "Title": "The Choice to Belong",
+  "Giver": "",
+  "Prereqs": [
+   "c10boy"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c10chairs",
+  "Chapter": 10,
+  "ChapterName": "Ritual",
+  "Type": "Main",
+  "Title": "The Empty Chairs",
+  "Giver": "",
+  "Prereqs": [
+   "c10choice"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c10room",
+  "Chapter": 10,
+  "ChapterName": "Ritual",
+  "Type": "Main",
+  "Title": "The Room Remembers",
+  "Giver": "",
+  "Prereqs": [
+   "c10chairs"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c10values",
+  "Chapter": 10,
+  "ChapterName": "Ritual",
+  "Type": "Main",
+  "Title": "The Seven Values",
+  "Giver": "",
+  "Prereqs": [
+   "c10room"
+  ],
+  "StepCount": 8,
+  "Description": ""
+ },
+ {
+  "Name": "c10confess",
+  "Chapter": 10,
+  "ChapterName": "Ritual",
+  "Type": "Main",
+  "Title": "The Confession",
+  "Giver": "",
+  "Prereqs": [
+   "c10values"
+  ],
+  "StepCount": 11,
+  "Description": ""
+ }
+]

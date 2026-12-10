@@ -1,0 +1,340 @@
+{
+ "id": "c4StarsArrive",
+ "function": "c4StarsArrive",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:230",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4StandsOn",
+   "depth": 0,
+   "line": 230,
+   "args": [
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 230,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 230,
+   "args": [
+    {
+     "expr": "...c4F(-2.5,-7.6)"
+    },
+    {
+     "expr": "c4A(1,0)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 231,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 231,
+   "args": [
+    {
+     "expr": "-24"
+    },
+    {
+     "expr": "-8"
+    },
+    {
+     "text": "2.6"
+    },
+    {
+     "expr": "-34"
+    },
+    {
+     "expr": "-1"
+    },
+    {
+     "text": "1.4"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 232,
+   "args": [
+    {
+     "text": "0.3"
+    }
+   ],
+   "wait": 0.3
+  },
+  {
+   "i": 6,
+   "beat": "c4ToF",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "{-4}{i*1.5}"
+    },
+    {
+     "expr": "-6.2"
+    },
+    {
+     "text": "3.1"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 232,
+   "args": [
+    {
+     "expr": "C4.gm.mem[3]"
+    },
+    {
+     "text": "Oh my god. Is that Trey Lawson?"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "C4.gm.mem[3]",
+   "text": "Oh my god. Is that Trey Lawson?",
+   "reply": "2.2"
+  },
+  {
+   "i": 8,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 232,
+   "args": [
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "2.2"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 232,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 10,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 232,
+   "args": [
+    {
+     "expr": "C4.st[0]"
+    },
+    {
+     "text": "Relax, relax. Autographs after."
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "C4.st[0]",
+   "text": "Relax, relax. Autographs after.",
+   "reply": "2.2"
+  },
+  {
+   "i": 11,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 232,
+   "args": [
+    {
+     "expr": "(tp,tl)=>{const n=C4.st[1],[u,v]=c4UV(n.x,n.z),y=c4FY(),[x,z]=c4F(u+5,v-4.5),[lx,lz]=c4F(u,v);tp.set(x,y+2.2,z);tl.set(lx,y+1.4,lz)}"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 233,
+   "args": [
+    {
+     "text": "4.4"
+    }
+   ],
+   "wait": 4.4
+  },
+  {
+   "i": 13,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 233,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 233,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 233,
+   "args": [
+    {
+     "expr": "-2.5"
+    },
+    {
+     "expr": "-11"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "expr": "-1"
+    },
+    {
+     "expr": "-6.6"
+    },
+    {
+     "text": "1.5"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 233,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 233,
+   "args": [
+    {
+     "text": "0.3"
+    }
+   ],
+   "wait": 0.3
+  },
+  {
+   "i": 18,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 233,
+   "args": [
+    {
+     "expr": "C4.gm.grant"
+    },
+    {
+     "text": "The football team came to watch. Danny, those are their three best players. Go say hi. Do NOT be weird."
+    }
+   ],
+   "speaker": "C4.gm.grant",
+   "text": "The football team came to watch. Danny, those are their three best players. Go say hi. Do NOT be weird."
+  },
+  {
+   "i": 19,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 233,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Face",
+   "depth": 1,
+   "line": 233,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "c4A(0,-1)"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 233,
+   "args": []
+  }
+ ]
+}

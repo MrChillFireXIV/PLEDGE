@@ -1,0 +1,214 @@
+{
+ "id": "c4EggCine",
+ "function": "c4EggCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:220",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 220,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 220,
+   "args": [
+    {
+     "text": "1"
+    },
+    {
+     "expr": "-5.5"
+    },
+    {
+     "text": "2.3"
+    },
+    {
+     "expr": "-1"
+    },
+    {
+     "expr": "-12.4"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 220,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 3,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 221,
+   "args": [
+    {
+     "expr": "gm.em"
+    },
+    {
+     "text": "Event three: the partner challenge! The egg toss! One brother, one sister, one egg! Every catch, take a step back!"
+    }
+   ],
+   "speaker": "gm.em",
+   "text": "Event three: the partner challenge! The egg toss! One brother, one sister, one egg! Every catch, take a step back!"
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 222,
+   "args": [
+    {
+     "expr": "m"
+    },
+    {
+     "text": "Soft hands. Let it land and give with it. Watch the egg, not my face."
+    }
+   ],
+   "speaker": "m",
+   "text": "Soft hands. Let it land and give with it. Watch the egg, not my face."
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 223,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 6,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 224,
+   "args": [
+    {
+     "text": "1"
+    },
+    {
+     "expr": "-5.5"
+    },
+    {
+     "text": "2.3"
+    },
+    {
+     "expr": "-1"
+    },
+    {
+     "expr": "-12.4"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 224,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 8,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 224,
+   "args": [
+    {
+     "expr": "gm.em"
+    },
+    {
+     "text": "Three events, three wins! Alpha Sigma Rho and {so.name} lead the Greek Games! The Cup goes out at the end of the day!"
+    }
+   ],
+   "speaker": "gm.em",
+   "text": "Three events, three wins! Alpha Sigma Rho and {so.name} lead the Greek Games! The Cup goes out at the end of the day!"
+  },
+  {
+   "i": 9,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 224,
+   "args": [
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Confetti",
+   "depth": 0,
+   "line": 225,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "c4FY()"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "260"
+    },
+    {
+     "text": "6"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 225,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 12,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 225,
+   "args": []
+  }
+ ]
+}

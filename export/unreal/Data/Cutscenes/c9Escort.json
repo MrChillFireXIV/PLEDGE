@@ -1,0 +1,465 @@
+{
+ "id": "c9Escort",
+ "function": "c9Escort",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:33",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 33,
+   "args": [
+    {
+     "expr": "async()=>{if(S.gt<23&&S.gt>5)c4At(23.2);if(P.inside!=='asr')goIn('asr',3.4,6);c4Off('c9c');\n  c4DanAt(...c9AX(2.5,4.6),0);C4.dan.lean=PI/2;C4.dan.y=.6;c4Shot(c9AW(7.6,2.2,9.2),c9AW(2.6,.8,4.8),0);await c8Lines([[null,'Lights out. Danny lies"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "goIn",
+   "depth": 1,
+   "line": 33,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "3.4"
+    },
+    {
+     "text": "6"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 33,
+   "args": [
+    {
+     "text": "c9c"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 34,
+   "args": [
+    {
+     "expr": "...c9AX(2.5,4.6)"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 34,
+   "args": [
+    {
+     "expr": "c9AW(7.6,2.2,9.2)"
+    },
+    {
+     "expr": "c9AW(2.6,.8,4.8)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(7.6,2.2,9.2)",
+    "lookAt": "c9AW(2.6,.8,4.8)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 34,
+   "args": [
+    {
+     "expr": "[[null,'Lights out. Danny lies awake, waiting for it.',2.6]]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 35,
+   "args": [
+    {
+     "expr": "a"
+    },
+    {
+     "expr": "...c9AX(3.6,5.4)"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 35,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "expr": "...c9AX(4.2,7)"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "noise",
+   "depth": 1,
+   "line": 35,
+   "args": [
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "700"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 35,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 10,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 36,
+   "args": [
+    {
+     "expr": "[[a,n===1?'Up. Hell Week doesn\\'t stop at sundown.':['','','Up. Again.','Up, Kowalski.','Up. You know the drill.','Up. Bandana.','Up. Last one.'][n-1]]]"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "noise",
+   "depth": 1,
+   "line": 37,
+   "args": [
+    {
+     "text": "0.25"
+    },
+    {
+     "text": "0.06"
+    },
+    {
+     "text": "1800"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 37,
+   "args": [
+    {
+     "expr": "c9AW(4.4,1.75,6.4)"
+    },
+    {
+     "expr": "c9AW(2.8,1.55,4.8)"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(4.4,1.75,6.4)",
+    "lookAt": "c9AW(2.8,1.55,4.8)",
+    "blend": 1
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 37,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 14,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 38,
+   "args": [
+    {
+     "expr": "...c9AX(6,16)"
+    },
+    {
+     "text": "1.3"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 38,
+   "args": [
+    {
+     "expr": "a"
+    },
+    {
+     "expr": "...c9AX(5.2,15)"
+    },
+    {
+     "text": "1.3"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 38,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "expr": "...c9AX(7,17)"
+    },
+    {
+     "text": "1.3"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 38,
+   "args": [
+    {
+     "expr": "c9AW(10,2.4,18)"
+    },
+    {
+     "expr": "c9AW(5,1.2,15)"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(10,2.4,18)",
+    "lookAt": "c9AW(5,1.2,15)",
+    "blend": 1
+   }
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 38,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 19,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 38,
+   "args": [
+    {
+     "expr": "...c9AX(1.8,16)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 38,
+   "args": [
+    {
+     "expr": "a"
+    },
+    {
+     "expr": "...c9AX(2.4,15.2)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 38,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 22,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 39,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 23,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 39,
+   "args": [
+    {
+     "expr": "[[null,'Down the basement stairs. Danny counts the steps. Twenty-two. Then a door. Then cold air.',3.4]]"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "noise",
+   "depth": 1,
+   "line": 39,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "260"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 39,
+   "args": [
+    {
+     "text": "0.45"
+    }
+   ],
+   "wait": 0.45
+  },
+  {
+   "i": 26,
+   "beat": "big",
+   "depth": 1,
+   "line": 40,
+   "args": [
+    {
+     "text": "NIGHT {n} · {title.toUpperCase()}"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 40,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 28,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 40,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c9x');goIn('c9pit',20,30);c9Dark(1,1)}"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 40,
+   "args": [
+    {
+     "text": "c9x"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "beat": "goIn",
+   "depth": 2,
+   "line": 40,
+   "args": [
+    {
+     "text": "c9pit"
+    },
+    {
+     "text": "20"
+    },
+    {
+     "text": "30"
+    }
+   ]
+  }
+ ]
+}

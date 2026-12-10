@@ -1,0 +1,146 @@
+{
+ "id": "c10Q1Project",
+ "function": "c10Q1Project",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:76",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 76,
+   "args": [
+    {
+     "text": "c10g"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 77,
+   "args": [
+    {
+     "expr": "...c10X(0,1.4)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 77,
+   "args": [
+    {
+     "expr": "c10W(2.6,1.6,3.6)"
+    },
+    {
+     "expr": "c10W(0,1.1,-.2)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(2.6,1.6,3.6)",
+    "lookAt": "c10W(0,1.1,-.2)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 78,
+   "args": [
+    {
+     "expr": "[[null,'The kitchen table, every night. Big Ed tells the same stories about Alpha Sigma Rho.',3],[ed,'…and the whole house is chanting my name, and I\\'m standing on the roof with the Dean\\'s fountain mower, and THAT\\'S when I knew. I belong"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 80,
+   "args": [
+    {
+     "expr": "[[kd,'What if they don\\'t want me?'],[ed,'Then you MAKE \\'em want you.'],[null,'He nodded. He spent the next ten years making people want him.',3.2]]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 84,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 84,
+   "args": [
+    {
+     "expr": "c10W(3,2.4,8)"
+    },
+    {
+     "expr": "c10W(-4,2,-8)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c10W(3,2.4,8)",
+    "lookAt": "c10W(-4,2,-8)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 7,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 84,
+   "args": [
+    {
+     "expr": "[[null,'For a few seconds, the clearing is just a clearing. Crickets. The Lodge. Ezra breathing.',3],[DANNY,'(I wanted to belong long before Alpha Sigma Rho. Long before Grant. Long before any of them.)']]"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 85,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 9,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 85,
+   "args": [
+    {
+     "expr": "[[null,'Then the grass starts moving again. New things lie in it: a duffel bag, a prison sign, a five-dollar bill.',3.2]]"
+    }
+   ]
+  }
+ ]
+}

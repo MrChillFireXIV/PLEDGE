@@ -1,0 +1,56 @@
+{
+ "id": "c9N4Open",
+ "function": "c9N4Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:195",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 195,
+   "args": [
+    {
+     "expr": "async()=>{await c9Unveil(4,20,30,PI,[20,2.8,33],[20,2,4]);c9S().ord=[];c9S().ordX=[];c9N4Draw();const j=c9F('judge');c4Shot(c9QW(20,2.4,12),c9QW(20,2.6,2.2),1.4);\n  await c8Lines([[j,'Associate Kowalski. You will be inspected.'],[j,'You wil"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 195,
+   "args": [
+    {
+     "expr": "c9QW(20,2.4,12)"
+    },
+    {
+     "expr": "c9QW(20,2.6,2.2)"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(20,2.4,12)",
+    "lookAt": "c9QW(20,2.6,2.2)",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "expr": "[[j,'Associate Kowalski. You will be inspected.'],[j,'You will satisfy every order. If you fail, the failure is yours. Report to the stations.']]"
+    }
+   ]
+  }
+ ]
+}

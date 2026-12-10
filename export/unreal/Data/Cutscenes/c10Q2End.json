@@ -1,0 +1,128 @@
+{
+ "id": "c10Q2End",
+ "function": "c10Q2End",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:114",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 114,
+   "args": [
+    {
+     "expr": "...c10X(0,2)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 114,
+   "args": [
+    {
+     "expr": "c10W(2.4,1.8,4.6)"
+    },
+    {
+     "expr": "c10W(0,1.3,-1)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(2.4,1.8,4.6)",
+    "lookAt": "c10W(0,1.3,-1)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "expr": "c10W(0,2.2,7.6)"
+    },
+    {
+     "expr": "c10W(0,.8,-2)"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "c10W(0,2.2,7.6)",
+    "lookAt": "c10W(0,.8,-2)",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "expr": "[[null,'The memories sink back into the grass. Where they were, a row of empty chairs is waiting.',3.2]]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "big",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "text": "PHASE II · THE BROTHERHOOD"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  }
+ ]
+}

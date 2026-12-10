@@ -1,0 +1,169 @@
+{
+ "id": "c9Morning",
+ "function": "c9Morning",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:24",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 25,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c9c');c4Off('c9m');c4Off('c9v');for(const k in C9.g)c9Del(k);c9Dark(0);c9Blind(0);c9Bandana(PM,0);goIn('asr',3.4,6);c4At(8.4);\n    c4DanAt(...c9AX(2.5,4.6),0);C4.dan.lean=PI/2;C4.dan.y=.6;c4Shot(c9AW(7.4,2.4,9.4),c9AW(2.6,."
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 25,
+   "args": [
+    {
+     "text": "c9c"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 25,
+   "args": [
+    {
+     "text": "c9m"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 25,
+   "args": [
+    {
+     "text": "c9v"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "goIn",
+   "depth": 1,
+   "line": 25,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "3.4"
+    },
+    {
+     "text": "6"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 26,
+   "args": [
+    {
+     "expr": "...c9AX(2.5,4.6)"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 26,
+   "args": [
+    {
+     "expr": "c9AW(7.4,2.4,9.4)"
+    },
+    {
+     "expr": "c9AW(2.6,.7,4.6)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(7.4,2.4,9.4)",
+    "lookAt": "c9AW(2.6,.7,4.6)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 7,
+   "beat": "big",
+   "depth": 0,
+   "line": 27,
+   "args": [
+    {
+     "text": "DAY {n} · {title.toUpperCase()}"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 27,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 9,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 28,
+   "args": [
+    {
+     "expr": "[[null,n>1?'Morning. Danny\\'s candle is shorter than he left it.':'Day one.',2.6]]"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 28,
+   "args": [
+    {
+     "expr": "...c9AX(5,7.6)"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 28,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  }
+ ]
+}

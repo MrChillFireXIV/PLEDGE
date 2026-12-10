@@ -1,0 +1,82 @@
+{
+ "id": "c9N7Room",
+ "function": "c9N7Room",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:288",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 1,
+   "line": 288,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(7);const a=i/7*TAU-PI/2,x=20+Math.cos(a)*9.6,z=18+Math.sin(a)*9.6,f=c9F('r'+i);c4DanAt(...c9QX(x,z),Math.atan2(Math.cos(a),Math.sin(a)));\n  c4Shot(c9QW(20+Math.cos(a)*6.4,2,18+Math.sin(a)*6.4),c9QW(20+Math.cos(a)*11.6,1.5,18+"
+    },
+    {
+     "expr": "fin"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 288,
+   "args": [
+    {
+     "expr": "...c9QX(x,z)"
+    },
+    {
+     "expr": "Math.atan2(Math.cos(a),Math.sin(a))"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 289,
+   "args": [
+    {
+     "expr": "c9QW(20+Math.cos(a)*6.4,2,18+Math.sin(a)*6.4)"
+    },
+    {
+     "expr": "c9QW(20+Math.cos(a)*11.6,1.5,18+Math.sin(a)*11.6)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(20+Math.cos(a)*6.4,2,18+Math.sin(a)*6.4)",
+    "lookAt": "c9QW(20+Math.cos(a)*11.6,1.5,18+Math.sin(a)*11.6)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 289,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 289,
+   "args": [
+    {
+     "expr": "[[null,C9R7[i][0]+'. '+C9R7[i][1],2.4],...C9R7[i][2](f)]"
+    }
+   ]
+  }
+ ]
+}

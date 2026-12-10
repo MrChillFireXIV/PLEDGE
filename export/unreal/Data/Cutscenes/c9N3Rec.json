@@ -1,0 +1,118 @@
+{
+ "id": "c9N3Rec",
+ "function": "c9N3Rec",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:174",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 174,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(3);c4Off('c9v');const v=c9Voice('Danny Kowalski','a recording',8,40);c4Shot(c9QW(4,1.6,38),c9QW(10,1.6,41),0);const dist=()=>{try{tone(110,.7,'sawtooth',.03);noise(.7,.04,600)}catch(e){}};\n  await c8Lines([dist,[v,'…I\\'ll do "
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>c4Off('c9v')}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 174,
+   "args": [
+    {
+     "text": "c9v"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 174,
+   "args": [
+    {
+     "expr": "c9QW(4,1.6,38)"
+    },
+    {
+     "expr": "c9QW(10,1.6,41)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(4,1.6,38)",
+    "lookAt": "c9QW(10,1.6,41)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "tone",
+   "depth": 2,
+   "line": 174,
+   "args": [
+    {
+     "text": "110"
+    },
+    {
+     "text": "0.7"
+    },
+    {
+     "text": "sawtooth"
+    },
+    {
+     "text": "0.03"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "noise",
+   "depth": 2,
+   "line": 174,
+   "args": [
+    {
+     "text": "0.7"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "text": "600"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "expr": "[dist,[v,'…I\\'ll do whatever Grant needs…'],dist,[v,'…I didn\\'t mean to…'],dist,[v,'…nobody has to know…'],[DANNY,'That\\'s my voice. They recorded me.']]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "text": "c9v"
+    }
+   ]
+  }
+ ]
+}

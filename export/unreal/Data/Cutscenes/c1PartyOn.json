@@ -1,0 +1,31 @@
+{
+ "id": "c1PartyOn",
+ "function": "c1PartyOn",
+ "quest": "",
+ "step": null,
+ "source": "js/21d-chapter1.js:214",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "card",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "expr": "{title:'Passed Out',sp:'',alert:1,text:'He\\'s breathing, but he won\\'t wake up when you shake him. His lips are pale and his hand is cold.\\n\\nThis is way above a rushee\\'s pay grade. Find Grant. Now.',ch:[['Find Grant',null]]}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1Hud",
+   "depth": 0,
+   "line": 221,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  }
+ ]
+}

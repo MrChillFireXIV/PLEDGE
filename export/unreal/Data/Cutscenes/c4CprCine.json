@@ -1,0 +1,285 @@
+{
+ "id": "c4CprCine",
+ "function": "c4CprCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:385",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 385,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 385,
+   "args": [
+    {
+     "expr": "trey[0]-1.05"
+    },
+    {
+     "text": "{trey[1]}0.62"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 386,
+   "args": [
+    {
+     "expr": "[trey[0]+1.2,1.75,trey[1]-1.2]"
+    },
+    {
+     "expr": "[trey[0]-.8,.35,trey[1]+.2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[trey[0]+1.2,1.75,trey[1]-1.2]",
+    "lookAt": "[trey[0]-.8,.35,trey[1]+.2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 386,
+   "args": [
+    {
+     "text": "Danny"
+    },
+    {
+     "text": "He's not breathing right. Okay. Okay. Like the video in health class."
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 386,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 387,
+   "args": [
+    {
+     "text": "Danny"
+    },
+    {
+     "text": "Come on. Come on, Trey. / Don't you dare. Don't you DARE."
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 387,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "noise",
+   "depth": 0,
+   "line": 388,
+   "args": [
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "700"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 388,
+   "args": [
+    {
+     "expr": "[trey[0]+1.2,1.2,trey[1]+1.6]"
+    },
+    {
+     "expr": "[trey[0],.35,trey[1]]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[trey[0]+1.2,1.2,trey[1]+1.6]",
+    "lookAt": "[trey[0],.35,trey[1]]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 388,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Trey coughs. A long, ugly breath. Then another one."
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "bubble",
+   "depth": 0,
+   "line": 388,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "text": "*gasp*"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "t",
+   "text": "*gasp*",
+   "reply": "2.2"
+  },
+  {
+   "i": 11,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 388,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Person",
+   "depth": 0,
+   "line": 389,
+   "args": [
+    {
+     "text": "sororities"
+    },
+    {
+     "expr": "gx"
+    },
+    {
+     "expr": "gz"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "{tag:'party',int:'asr_up',name:'Tessa Moore',title:'Party guest',fem:true,lvl:3}"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 389,
+   "args": [
+    {
+     "expr": "[U.x0+8,2,U.z0+11]"
+    },
+    {
+     "expr": "[gx,1.4,gz]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[U.x0+8,2,U.z0+11]",
+    "lookAt": "[gx,1.4,gz]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 389,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 15,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 390,
+   "args": [
+    {
+     "expr": "gl"
+    },
+    {
+     "text": "Is he… is he okay? He was fine. He came up here with somebody and then he was on the floor and he was SHAKING."
+    }
+   ],
+   "speaker": "gl",
+   "text": "Is he… is he okay? He was fine. He came up here with somebody and then he was on the floor and he was SHAKING."
+  },
+  {
+   "i": 16,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 390,
+   "args": [
+    {
+     "expr": "gl"
+    },
+    {
+     "text": "Marcus and Deion are downstairs on the dance floor. He came with them. Get him to them!"
+    }
+   ],
+   "speaker": "gl",
+   "text": "Marcus and Deion are downstairs on the dance floor. He came with them. Get him to them!"
+  },
+  {
+   "i": 17,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 390,
+   "args": []
+  }
+ ]
+}

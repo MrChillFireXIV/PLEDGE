@@ -1,0 +1,144 @@
+{
+ "id": "c9N3Fig",
+ "function": "c9N3Fig",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:176",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 1,
+   "line": 176,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(3);c4DanAt(...c9QX(x,40),PI/2);c4Shot(c9QW(x-3.4,1.7,40.6),c9QW(x+2,1.5,40),0);await c4Wt(.4);const f=await c9Lunge(k,...c9QX(x+1.4,40));\n  c4Shot(c9QW(x-1.6,1.75,41.6),c9QW(x+1.3,1.65,40),.8);await c8Lines([[f,taunt]]);await"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 176,
+   "args": [
+    {
+     "expr": "...c9QX(x,40)"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 176,
+   "args": [
+    {
+     "expr": "c9QW(x-3.4,1.7,40.6)"
+    },
+    {
+     "expr": "c9QW(x+2,1.5,40)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(x-3.4,1.7,40.6)",
+    "lookAt": "c9QW(x+2,1.5,40)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 176,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 177,
+   "args": [
+    {
+     "expr": "c9QW(x-1.6,1.75,41.6)"
+    },
+    {
+     "expr": "c9QW(x+1.3,1.65,40)"
+    },
+    {
+     "text": "0.8"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(x-1.6,1.75,41.6)",
+    "lookAt": "c9QW(x+1.3,1.65,40)",
+    "blend": 0.8
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 177,
+   "args": [
+    {
+     "expr": "[[f,taunt]]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 178,
+   "args": [
+    {
+     "expr": "[[null,'The figure steps back into the dark.',2]]"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 178,
+   "args": [
+    {
+     "expr": "f"
+    },
+    {
+     "expr": "...c9QX(x+1.4,k==='g2'?37.3:42.7)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 178,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  }
+ ]
+}

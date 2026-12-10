@@ -1,0 +1,736 @@
+{
+ "id": "c5Collapse",
+ "function": "c5Collapse",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:182",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 182,
+   "args": [
+    {
+     "expr": "async()=>{c4Off();c5Gun(0);c4At(6.1);c4CamOn();C5.grow=1;const[lx,lz]=C5WM.lawn;c4DanAt(78,612,-PI/2);\n    // the police line on the road, the Alliance behind it\n    for(let i=0;i<4;i++)c5Cop(72+(i%2)*2,600+i*7,PI/2+(rnd()-.5)*.4);C5.sw=[];"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 182,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4CamOn",
+   "depth": 1,
+   "line": 182,
+   "args": []
+  },
+  {
+   "i": 3,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "text": "78"
+    },
+    {
+     "text": "612"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 184,
+   "args": [
+    {
+     "text": "cops"
+    },
+    {
+     "text": "66.5"
+    },
+    {
+     "text": "604{i*3.4}"
+    },
+    {
+     "expr": "-PI/2"
+    },
+    {
+     "expr": "{tag:'c5end',name:'SWAT',title:'Harrowgate PD',shirt:0x1d2028,sleeve:0x1d2028,pants:0x1d2028,lvl:9,v:2.2}"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 186,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "text": "80"
+    },
+    {
+     "text": "616"
+    },
+    {
+     "expr": "-PI/2"
+    },
+    {
+     "expr": "{tag:'c5end',pup:1}"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 186,
+   "args": [
+    {
+     "expr": "[96,14,640]"
+    },
+    {
+     "expr": "[50,8,630]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[96,14,640]",
+    "lookAt": "[50,8,630]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 7,
+   "beat": "big",
+   "depth": 0,
+   "line": 187,
+   "args": [
+    {
+     "text": "DAWN"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 187,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 9,
+   "beat": "noise",
+   "depth": 0,
+   "line": 189,
+   "args": [
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "800"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 189,
+   "args": [
+    {
+     "expr": "[84,3,598]"
+    },
+    {
+     "expr": "[60,2,622]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[84,3,598]",
+    "lookAt": "[60,2,622]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 11,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 189,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "n.x-9"
+    },
+    {
+     "expr": "n.z"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 189,
+   "args": [
+    {
+     "text": "4.4"
+    }
+   ],
+   "wait": 4.4
+  },
+  {
+   "i": 13,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 191,
+   "args": [
+    {
+     "text": "hughes"
+    },
+    {
+     "expr": "C5WM.steps[0]"
+    },
+    {
+     "expr": "C5WM.steps[1]"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'c5end',name:'Preston Vanderhall',title:'Former ΚΘΩ President',shirt:0xe0702a,sleeve:0xe0702a,pants:0xe0702a,lvl:10,hair:0x8a6a4a,skin:SKIN[1],v:1.4}"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 192,
+   "args": [
+    {
+     "text": "cops"
+    },
+    {
+     "text": "{C5WM.steps[0]}0.1"
+    },
+    {
+     "expr": "C5WM.steps[1]-.9"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'c5end',name:'Officer',shirt:0x1d2028,sleeve:0x1d2028,pants:0x1d2028,v:1.4}"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 192,
+   "args": [
+    {
+     "text": "cops"
+    },
+    {
+     "text": "{C5WM.steps[0]}0.1"
+    },
+    {
+     "text": "{C5WM.steps[1]}0.9"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'c5end',name:'Officer',shirt:0x1d2028,sleeve:0x1d2028,pants:0x1d2028,v:1.4}"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 193,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "{n.x}15"
+    },
+    {
+     "expr": "n.z-12"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 193,
+   "args": [
+    {
+     "expr": "[70,2.2,618]"
+    },
+    {
+     "expr": "[57,1.5,632]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[70,2.2,618]",
+    "lookAt": "[57,1.5,632]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 193,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 19,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 194,
+   "args": [
+    {
+     "expr": "pv"
+    },
+    {
+     "text": "ASHBY! TELL THEM! TELL THEM WHO PUT IT UNDER OUR TABLE!"
+    },
+    {
+     "text": "3.2"
+    }
+   ],
+   "speaker": "pv",
+   "text": "ASHBY! TELL THEM! TELL THEM WHO PUT IT UNDER OUR TABLE!",
+   "reply": "3.2"
+  },
+  {
+   "i": 20,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 194,
+   "args": [
+    {
+     "text": "2.8"
+    }
+   ],
+   "wait": 2.8
+  },
+  {
+   "i": 21,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 194,
+   "args": [
+    {
+     "expr": "[79,1.8,619]"
+    },
+    {
+     "expr": "[80,1.6,616]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[79,1.8,619]",
+    "lookAt": "[80,1.6,616]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 22,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 194,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 23,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 194,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Grant doesn't move. He doesn't look at Preston. He looks at the ground."
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 194,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 195,
+   "args": [
+    {
+     "expr": "[70,2,620]"
+    },
+    {
+     "expr": "[pv.x,1.5,pv.z]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[70,2,620]",
+    "lookAt": "[pv.x,1.5,pv.z]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 26,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 195,
+   "args": [
+    {
+     "expr": "pv"
+    },
+    {
+     "text": "Ask him, Danny! Ask your president what he did!"
+    },
+    {
+     "text": "3"
+    }
+   ],
+   "speaker": "pv",
+   "text": "Ask him, Danny! Ask your president what he did!",
+   "reply": "3"
+  },
+  {
+   "i": 27,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 195,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 28,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 195,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 196,
+   "args": [
+    {
+     "text": "79"
+    },
+    {
+     "text": "614.4"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 196,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 196,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 32,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 196,
+   "args": [
+    {
+     "expr": "[77,1.7,612]"
+    },
+    {
+     "expr": "[79.8,1.6,616]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[77,1.7,612]",
+    "lookAt": "[79.8,1.6,616]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 33,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 196,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 34,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 196,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "He's sick, Danny. That place made him sick. Don't listen to him."
+    }
+   ],
+   "speaker": "g",
+   "text": "He's sick, Danny. That place made him sick. Don't listen to him."
+  },
+  {
+   "i": 35,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 197,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "Grant. What was he talking about? What table?"
+    }
+   ],
+   "speaker": "d",
+   "text": "Grant. What was he talking about? What table?"
+  },
+  {
+   "i": 36,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 197,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Nothing. He's talking about nothing."
+    }
+   ],
+   "speaker": "g",
+   "text": "Nothing. He's talking about nothing."
+  },
+  {
+   "i": 37,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 197,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 199,
+   "args": [
+    {
+     "expr": "[110,26,600]"
+    },
+    {
+     "expr": "[42,14,637]"
+    },
+    {
+     "text": "0.35"
+    }
+   ],
+   "camera": {
+    "position": "[110,26,600]",
+    "lookAt": "[42,14,637]",
+    "blend": 0.35
+   }
+  },
+  {
+   "i": 39,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 199,
+   "args": [
+    {
+     "text": "4.4"
+    }
+   ],
+   "wait": 4.4
+  },
+  {
+   "i": 40,
+   "beat": "big",
+   "depth": 0,
+   "line": 199,
+   "args": [
+    {
+     "text": "THE HUGHES WAR IS OVER"
+    },
+    {
+     "text": "3200"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 199,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  },
+  {
+   "i": 42,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 200,
+   "args": [
+    {
+     "expr": "async()=>{c4Off();c4CamOff();c5World(0);c5Banner(1);if(PM.userData.c4helm)PM.userData.c4helm.visible=false;setHat(S.pledged);goIn('asr',24,24)}"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 200,
+   "args": []
+  },
+  {
+   "i": 44,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 200,
+   "args": []
+  },
+  {
+   "i": 45,
+   "beat": "goIn",
+   "depth": 1,
+   "line": 200,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "24"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "id": "c9N2Loop",
+ "function": "c9N2Loop",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:153",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 153,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(2);c4DanAt(...c9QX(62.4,9.25),PI/2);c4Shot(c9QW(59,2,12.4),c9QW(63.6,1.4,9.25),0);await c4Wt(.4);c9OpenDoor(C9.exitD,1);await c4Wt(1);c4DanTo(...c9QX(64.6,9.25),1.4);await c4Wt(1);\n  await c4Fade(async()=>{c4DanAt(...c9QX(42,"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "expr": "...c9QX(62.4,9.25)"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "expr": "c9QW(59,2,12.4)"
+    },
+    {
+     "expr": "c9QW(63.6,1.4,9.25)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(59,2,12.4)",
+    "lookAt": "c9QW(63.6,1.4,9.25)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 5,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "expr": "...c9QX(64.6,9.25)"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 7,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 154,
+   "args": [
+    {
+     "expr": "async()=>{c4DanAt(...c9QX(42,9.25),PI/2);const o=C9.obj,a=C9.away;for(const k of['gavel','comp']){const m=o[k];m.position.set(...a[k][0]);m.rotation.set(...a[k][1])}const d=o.dust;if(d)d.scale.set(1,1,1);c9OpenDoor(C9.exitD,0);c4Shot(c9QW(4"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 154,
+   "args": [
+    {
+     "expr": "...c9QX(42,9.25)"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 154,
+   "args": [
+    {
+     "expr": "c9QW(45,2,13)"
+    },
+    {
+     "expr": "c9QW(42,1.4,9)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(45,2,13)",
+    "lookAt": "c9QW(42,1.4,9)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 155,
+   "args": [
+    {
+     "expr": "[[null,'Through the exit… and into the first room again. The gavel is back on the TV. The frame is back on the floor. The dust is back.',3.6],[DANNY,'(It loops. They built it so it never ends.)']]"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 156,
+   "args": [
+    {
+     "expr": "[[w1,'House is never finished, Kowalski.'],[w2,'And nobody\\'s watching anymore. Why bother?']]"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 156,
+   "args": [
+    {
+     "expr": "w"
+    },
+    {
+     "expr": "...c9QX(52,24)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 156,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+Name,DisplayName,Origin,SizeCm,InteractableCount
+asr,Alpha Sigma Rho House,"(X=800,Y=136000,Z=0)","(X=6400,Y=3600)",13
+kto,Kappa Theta Omega House,"(X=9400,Y=136000,Z=0)","(X=6400,Y=3600)",9
+asr_up,"Alpha Sigma Rho House, Second Floor","(X=18000,Y=136000,Z=0)","(X=6400,Y=3600)",3
+kto_up,"Kappa Theta Omega House, Second Floor","(X=26600,Y=136000,Z=0)","(X=6400,Y=3600)",3
+opd_up,"Omega Psi Delta House, Second Floor","(X=800,Y=143600,Z=0)","(X=6400,Y=3600)",3
+kan_up,"Kappa Alpha Nu House, Second Floor","(X=9400,Y=143600,Z=0)","(X=6400,Y=3600)",3
+asr_top,"Alpha Sigma Rho House, Third Floor","(X=18000,Y=143600,Z=0)","(X=6400,Y=3600)",0
+c7nexus,The Nexus · Merlin's Realm,"(X=60000,Y=150000,Z=0)","(X=6000,Y=6000)",0
+c8haze,The Haze Room,"(X=60000,Y=158000,Z=0)","(X=4400,Y=3600)",0
+c9pit,The Basement,"(X=68000,Y=158000,Z=0)","(X=6400,Y=4400)",0
+dlp,Delta Lambda Phi House,"(X=26600,Y=143600,Z=0)","(X=6400,Y=3600)",7
+tz,Theta Zeta House,"(X=800,Y=151200,Z=0)","(X=6400,Y=3600)",7
+opd,Omega Psi Delta House,"(X=9400,Y=151200,Z=0)","(X=6400,Y=3600)",9
+lxa_up,"Lambda Chi Alpha House, Second Floor","(X=18000,Y=151200,Z=0)","(X=6400,Y=3600)",3
+lxa,Lambda Chi Alpha House,"(X=26600,Y=151200,Z=0)","(X=6400,Y=3600)",9
+kan,Kappa Alpha Nu House,"(X=800,Y=158800,Z=0)","(X=6400,Y=3600)",9
+gwz,Gamma Omega Zeta House,"(X=9400,Y=158800,Z=0)","(X=6400,Y=3600)",7
+gwz_up,"Gamma Omega Zeta House, Second Floor","(X=18000,Y=158800,Z=0)","(X=6400,Y=3600)",3
+tchi,Theta Chi House,"(X=26600,Y=158800,Z=0)","(X=6400,Y=3600)",8
+tchi_up,"Theta Chi House, Second Floor","(X=800,Y=166400,Z=0)","(X=6400,Y=3600)",3
+pkp,Pi Kappa Phi House,"(X=9400,Y=166400,Z=0)","(X=6400,Y=3600)",8
+pkp_up,"Pi Kappa Phi House, Second Floor","(X=18000,Y=166400,Z=0)","(X=6400,Y=3600)",3
+pka,Pi Kappa Alpha House,"(X=26600,Y=166400,Z=0)","(X=6400,Y=3600)",8
+pka_up,"Pi Kappa Alpha House, Second Floor","(X=800,Y=174000,Z=0)","(X=6400,Y=3600)",3
+sae,Sigma Alpha Epsilon House,"(X=9400,Y=174000,Z=0)","(X=6400,Y=3600)",8
+sae_up,"Sigma Alpha Epsilon House, Second Floor","(X=18000,Y=174000,Z=0)","(X=6400,Y=3600)",3
+ksig,Kappa Sigma House,"(X=26600,Y=174000,Z=0)","(X=6400,Y=3600)",7
+ksig_up,"Kappa Sigma House, Second Floor","(X=800,Y=181600,Z=0)","(X=6400,Y=3600)",3
+kkg,Kappa Kappa Gamma House,"(X=9400,Y=181600,Z=0)","(X=6400,Y=3600)",6
+kkg_up,"Kappa Kappa Gamma House, Second Floor","(X=18000,Y=181600,Z=0)","(X=6400,Y=3600)",3
+tri,Triangle House,"(X=26600,Y=181600,Z=0)","(X=6400,Y=3600)",7
+tri_up,"Triangle House, Second Floor","(X=800,Y=189200,Z=0)","(X=6400,Y=3600)",3
+tpa,Theta Phi Alpha House,"(X=9400,Y=189200,Z=0)","(X=6400,Y=3600)",6
+tpa_up,"Theta Phi Alpha House, Second Floor","(X=18000,Y=189200,Z=0)","(X=6400,Y=3600)",3
+sam,Sigma Alpha Mu House,"(X=26600,Y=189200,Z=0)","(X=6400,Y=3600)",7
+sam_up,"Sigma Alpha Mu House, Second Floor","(X=800,Y=196800,Z=0)","(X=6400,Y=3600)",3
+chio,Chi Omega House,"(X=9400,Y=196800,Z=0)","(X=6400,Y=3600)",6
+chio_up,"Chi Omega House, Second Floor","(X=18000,Y=196800,Z=0)","(X=6400,Y=3600)",3
+stau,Sigma Tau House,"(X=26600,Y=196800,Z=0)","(X=6400,Y=3600)",7
+stau_up,"Sigma Tau House, Second Floor","(X=800,Y=204400,Z=0)","(X=6400,Y=3600)",3
+phimu,Phi Mu House,"(X=9400,Y=204400,Z=0)","(X=6400,Y=3600)",6
+phimu_up,"Phi Mu House, Second Floor","(X=18000,Y=204400,Z=0)","(X=6400,Y=3600)",3
+kd,Kappa Delta House,"(X=26600,Y=204400,Z=0)","(X=6400,Y=3600)",6
+kd_up,"Kappa Delta House, Second Floor","(X=800,Y=212000,Z=0)","(X=6400,Y=3600)",3
+atht,Alpha Theta Tau House,"(X=9400,Y=212000,Z=0)","(X=6400,Y=3600)",6
+atht_up,"Alpha Theta Tau House, Second Floor","(X=18000,Y=212000,Z=0)","(X=6400,Y=3600)",3
+btp,Beta Theta Pi House,"(X=26600,Y=212000,Z=0)","(X=6400,Y=3600)",7
+btp_up,"Beta Theta Pi House, Second Floor","(X=800,Y=219600,Z=0)","(X=6400,Y=3600)",3
+dtd,Delta Tau Delta House,"(X=9400,Y=219600,Z=0)","(X=6400,Y=3600)",7
+dtd_up,"Delta Tau Delta House, Second Floor","(X=18000,Y=219600,Z=0)","(X=6400,Y=3600)",3
+psr,Phi Sigma Rho House,"(X=26600,Y=219600,Z=0)","(X=6400,Y=3600)",6
+psr_up,"Phi Sigma Rho House, Second Floor","(X=800,Y=227200,Z=0)","(X=6400,Y=3600)",3
+pdt,Phi Delta Theta House,"(X=9400,Y=227200,Z=0)","(X=6400,Y=3600)",7
+pdt_up,"Phi Delta Theta House, Second Floor","(X=18000,Y=227200,Z=0)","(X=6400,Y=3600)",3
+lodge,The Lodge,"(X=26600,Y=227200,Z=0)","(X=6400,Y=3600)",7
+whit,"McMicken Hall, Room 101","(X=800,Y=234800,Z=0)","(X=3400,Y=2600)",2
+hollis,"Rieveschl Hall, Lab B","(X=9400,Y=234800,Z=0)","(X=3400,Y=2600)",3
+braun,"Braunstein Hall, Room 204","(X=18000,Y=234800,Z=0)","(X=3400,Y=2600)",2
+arts,"DAAP, Gallery Room","(X=26600,Y=234800,Z=0)","(X=3400,Y=2600)",2
+banc,CCM · Corbett Auditorium,"(X=800,Y=242400,Z=0)","(X=3400,Y=2600)",3
+uc34,"DAAP Addition, Room 166","(X=9400,Y=242400,Z=0)","(X=3400,Y=2600)",2
+uc45,"Wolfson Center, Room 179","(X=18000,Y=242400,Z=0)","(X=3400,Y=2600)",2
+uc38,"Geology-Physics Building, Room 192","(X=26600,Y=242400,Z=0)","(X=3400,Y=2600)",2
+uc20,"Old Chemistry, Room 205","(X=800,Y=250000,Z=0)","(X=3400,Y=2600)",2
+uc26,"Zimmer Hall, Room 218","(X=9400,Y=250000,Z=0)","(X=3400,Y=2600)",2
+uc50,"Swift Hall, Room 231","(X=18000,Y=250000,Z=0)","(X=3400,Y=2600)",2
+uc18,"Rhodes Hall, Room 244","(X=26600,Y=250000,Z=0)","(X=3400,Y=2600)",2
+uc41,"Baldwin Hall, Room 257","(X=800,Y=257600,Z=0)","(X=3400,Y=2600)",2
+uc33,"Mantei Center, Room 270","(X=9400,Y=257600,Z=0)","(X=3400,Y=2600)",2
+uc13,"Carl H. Lindner Hall, Room 283","(X=18000,Y=257600,Z=0)","(X=3400,Y=2600)",2
+uc19,"Mary Emery Hall, Room 296","(X=26600,Y=257600,Z=0)","(X=3400,Y=2600)",2
+uc25,"College of Law, Room 309","(X=800,Y=265200,Z=0)","(X=3400,Y=2600)",2
+uc27,"Teachers College, Room 322","(X=9400,Y=265200,Z=0)","(X=3400,Y=2600)",2
+uc21,"Edwards Center, Room 335","(X=18000,Y=265200,Z=0)","(X=3400,Y=2600)",2
+uc23,"Clifton Court Hall, Room 348","(X=26600,Y=265200,Z=0)","(X=3400,Y=2600)",2
+uc54,"Dyer Hall, Room 556","(X=800,Y=272800,Z=0)","(X=3400,Y=2600)",2
+cch,Clifton Court Hall · Commons,"(X=9400,Y=272800,Z=0)","(X=4000,Y=2800)",3
+asr_bsmt,Alpha Sigma Rho House · The Dungeon,"(X=36000,Y=136000,Z=0)","(X=12000,Y=9000)",7
+lib,Langsam Library,"(X=18000,Y=272800,Z=0)","(X=4000,Y=3000)",3
+union,Tangeman University Center,"(X=26600,Y=272800,Z=0)","(X=4400,Y=3000)",3
+main,Van Wormer Hall,"(X=800,Y=280400,Z=0)","(X=3600,Y=2600)",3
+gym,Campus Recreation Center,"(X=9400,Y=280400,Z=0)","(X=4400,Y=3200)",2
+diner,Ruby's Diner,"(X=18000,Y=280400,Z=0)","(X=2800,Y=1800)",1
+pawn,Lucky Pawn,"(X=26600,Y=280400,Z=0)","(X=2200,Y=1600)",1
+hank,Hank's Market,"(X=800,Y=288000,Z=0)","(X=2600,Y=1800)",1
+police,Harrowgate Police,"(X=9400,Y=288000,Z=0)","(X=2600,Y=1800)",1
+anchor,The Rusty Anchor,"(X=18000,Y=288000,Z=0)","(X=2800,Y=2000)",2
+herald,The Harrowgate Herald,"(X=26600,Y=288000,Z=0)","(X=2800,Y=2000)",2
+boat,Boathouse,"(X=800,Y=295600,Z=0)","(X=2200,Y=1400)",1
+deanoff,Van Wormer Hall · Dean's Office,"(X=50000,Y=136000,Z=0)","(X=1400,Y=1100)",1

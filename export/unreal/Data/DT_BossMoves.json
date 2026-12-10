@@ -1,0 +1,74 @@
+[
+ {
+  "Name": "fireballs",
+  "DisplayName": "Fireballs",
+  "Element": "FIRE",
+  "CloseRange": false
+ },
+ {
+  "Name": "beam",
+  "DisplayName": "Fire Beam",
+  "Element": "FIRE",
+  "CloseRange": false
+ },
+ {
+  "Name": "bubble",
+  "DisplayName": "Bubble",
+  "Element": "WATER",
+  "CloseRange": false
+ },
+ {
+  "Name": "tsunami",
+  "DisplayName": "Tsunami",
+  "Element": "WATER",
+  "CloseRange": false
+ },
+ {
+  "Name": "tornado",
+  "DisplayName": "Tornadoes",
+  "Element": "AIR",
+  "CloseRange": false
+ },
+ {
+  "Name": "soar",
+  "DisplayName": "Soaring Strike",
+  "Element": "AIR",
+  "CloseRange": false
+ },
+ {
+  "Name": "wall",
+  "DisplayName": "Rock Wall",
+  "Element": "EARTH",
+  "CloseRange": false
+ },
+ {
+  "Name": "boulder",
+  "DisplayName": "Boulder",
+  "Element": "EARTH",
+  "CloseRange": false
+ },
+ {
+  "Name": "flamepalm",
+  "DisplayName": "Flame Palm",
+  "Element": "FIRE",
+  "CloseRange": true
+ },
+ {
+  "Name": "gust",
+  "DisplayName": "Gust",
+  "Element": "AIR",
+  "CloseRange": true
+ },
+ {
+  "Name": "whip",
+  "DisplayName": "Water Whip",
+  "Element": "WATER",
+  "CloseRange": false
+ },
+ {
+  "Name": "spikes",
+  "DisplayName": "Stone Spikes",
+  "Element": "EARTH",
+  "CloseRange": false
+ }
+]

@@ -1,0 +1,194 @@
+{
+ "id": "c6PartyCine",
+ "function": "c6PartyCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:77",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 77,
+   "args": [
+    {
+     "expr": "async()=>{const cx=126,cz=74;c4At(22.5);c6Party(1);c6Crowd(1,[...c6Ring(cx,cz,3.6,16,3)],'c6party',[0x1b2e57,0x1b2e57,0xe2b64c,0xb84a76,0xf2f2ee]);const o=Object.assign({tag:'c6pty'},DG);\n  const g=c6Pres('Grant Ashby',cx-1,cz-1.4,0,o),d=c6"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c6pty');c6Crowd(0);c6Party(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 78,
+   "args": [
+    {
+     "text": "{cx}3.2"
+    },
+    {
+     "expr": "cz"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 79,
+   "args": [
+    {
+     "expr": "[cx+9,4,cz+8]"
+    },
+    {
+     "expr": "[cx,1.2,cz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+9,4,cz+8]",
+    "lookAt": "[cx,1.2,cz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 1,
+   "line": 79,
+   "args": [
+    {
+     "text": "THE DELTA GAMMA RHO PARTY"
+    },
+    {
+     "text": "2400"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 79,
+   "args": [
+    {
+     "expr": "(tp,tl,dt)=>{a+=dt*.2;tp.set(cx+Math.cos(a)*8,3.2,cz+Math.sin(a)*8);tl.set(cx,1.3,cz)}"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Confetti",
+   "depth": 1,
+   "line": 79,
+   "args": [
+    {
+     "expr": "cx"
+    },
+    {
+     "text": "{terrH(cx,cz)}4"
+    },
+    {
+     "expr": "cz"
+    },
+    {
+     "text": "260"
+    },
+    {
+     "text": "6"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 79,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 7,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 79,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 80,
+   "args": [
+    {
+     "expr": "[cx,1.9,cz+4.6]"
+    },
+    {
+     "expr": "[cx,1.5,cz-1.4]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[cx,1.9,cz+4.6]",
+    "lookAt": "[cx,1.5,cz-1.4]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 81,
+   "args": [
+    {
+     "expr": "[cx+4.4,1.7,cz+1]"
+    },
+    {
+     "expr": "[cx+3.2,1.6,cz]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx+4.4,1.7,cz+1]",
+    "lookAt": "[cx+3.2,1.6,cz]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 81,
+   "args": [
+    {
+     "text": "c6pty"
+    }
+   ]
+  }
+ ]
+}

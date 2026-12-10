@@ -1,0 +1,79 @@
+{
+ "id": "c10ValOath",
+ "function": "c10ValOath",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:212",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "expr": "...c10X(0,-4.6)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "expr": "c10W(1.6,1.75,-3)"
+    },
+    {
+     "expr": "c10W(0,1.7,-7)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(1.6,1.75,-3)",
+    "lookAt": "c10W(0,1.7,-7)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 213,
+   "args": [
+    {
+     "expr": "[[gr,'Pledge. The oath isn\\'t words. It\\'s a weight. Every brother carries it the rest of his life.'],[gr,'Will you accept the responsibility that comes with it?']]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 215,
+   "args": [
+    {
+     "expr": "[[null,'All seven stones go dark at once. In the middle of the clearing, the smoke pulls together into one last memory.',3.4]]"
+    }
+   ]
+  }
+ ]
+}

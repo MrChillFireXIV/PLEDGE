@@ -1,0 +1,128 @@
+{
+ "id": "c7PersuadeCine",
+ "function": "c7PersuadeCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:188",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 188,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=C6RAM,v=C4.cast['Vincent Cross'],F=C7.front||[];let won=0;c4Shot([cx-2.8,2.3,cz+3.2],[cx,2.1,cz-3],0);\n  for(let r=0;r<C7PERS.length;r++){const[vl,opts0]=C7PERS[r];let opts=opts0.slice(),tries=0;while(tries<4){tries++"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 188,
+   "args": [
+    {
+     "expr": "[cx-2.8,2.3,cz+3.2]"
+    },
+    {
+     "expr": "[cx,2.1,cz-3]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx-2.8,2.3,cz+3.2]",
+    "lookAt": "[cx,2.1,cz-3]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c1Hud",
+   "depth": 1,
+   "line": 189,
+   "args": [
+    {
+     "text": "BROTHERS ON YOUR SIDE · {won} OF 3 ARGUMENTS"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Roar",
+   "depth": 1,
+   "line": 191,
+   "args": [
+    {
+     "text": "0.07"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 191,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 192,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 6,
+   "beat": "c1Hud",
+   "depth": 1,
+   "line": 193,
+   "args": [
+    {
+     "text": "BROTHERS ON YOUR SIDE · {won} OF 3 ARGUMENTS"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 193,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 8,
+   "beat": "c1Hud",
+   "depth": 1,
+   "line": 193,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "id": "dojoNinjaCine",
+ "function": "dojoNinjaCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21x-dojo.js:279",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 279,
+   "args": [
+    {
+     "expr": "async()=>{const s=dojoPup(1);\n    c4Shot([x+.6,y+2.4,z+7.5],[x+.6,y+2.2,z]);await c4Wt(.6);await c8Lines([[s,'Students!']]);\n    /* they come down out of the sky, spinning, one after another */\n    for(let i=0;i<10;i++){const[a,b]=dojoNinja"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{const s=dojoPup(1);s.x=s.pup.tx=x+4.2;s.z=s.pup.tz=z-2.6;s.pup.look=[x+.6,z+.2];c4PupPlace(s,0);c4DanAt(x+.6,z+.2,Math.atan2(s.x-(x+.6),s.z-(z+.2)))},\n   after:()=>{c4Off('dojoN');dojoPup(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 280,
+   "args": [
+    {
+     "expr": "[x+.6,y+2.4,z+7.5]"
+    },
+    {
+     "expr": "[x+.6,y+2.2,z]"
+    }
+   ],
+   "camera": {
+    "position": "[x+.6,y+2.4,z+7.5]",
+    "lookAt": "[x+.6,y+2.2,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 280,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 280,
+   "args": [
+    {
+     "expr": "[[s,'Students!']]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 282,
+   "args": [
+    {
+     "text": "townies"
+    },
+    {
+     "expr": "a"
+    },
+    {
+     "expr": "b"
+    },
+    {
+     "expr": "Math.atan2(s.x-a,s.z-b)"
+    },
+    {
+     "expr": "Object.assign({tag:'dojoN',int:null,name:'Student',title:'The Open Hand',lvl:5},NINJAO)"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 283,
+   "args": [
+    {
+     "text": "0.033"
+    }
+   ],
+   "wait": 0.033
+  },
+  {
+   "i": 6,
+   "beat": "sfx",
+   "depth": 2,
+   "line": 284,
+   "args": [
+    {
+     "text": "hit"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 284,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 286,
+   "args": [
+    {
+     "expr": "[x+6.5,y+3.2,z+6.5]"
+    },
+    {
+     "expr": "[x+.6,y+1.2,z]"
+    },
+    {
+     "text": "0.3"
+    }
+   ],
+   "camera": {
+    "position": "[x+6.5,y+3.2,z+6.5]",
+    "lookAt": "[x+.6,y+1.2,z]",
+    "blend": 0.3
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 286,
+   "args": [
+    {
+     "text": "0.28"
+    }
+   ],
+   "wait": 0.28
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 287,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 287,
+   "args": [
+    {
+     "expr": "[x+3.2,y+1.8,z+3.6]"
+    },
+    {
+     "expr": "[x+.6,y+1.4,z+.2]"
+    },
+    {
+     "text": "0.8"
+    }
+   ],
+   "camera": {
+    "position": "[x+3.2,y+1.8,z+3.6]",
+    "lookAt": "[x+.6,y+1.4,z+.2]",
+    "blend": 0.8
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 288,
+   "args": [
+    {
+     "expr": "[[DANNY,'Where did they COME from?'],[s,'These are my students. I have trained each of them for twenty years.'],[DANNY,'Each of them? Twenty years? You\\'re seventy.'],[s,'I do not sleep much. Students. Show him.']]"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 289,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 14,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 290,
+   "args": [
+    {
+     "text": "{x}0.6"
+    },
+    {
+     "text": "{z}0.2"
+    },
+    {
+     "expr": "Math.atan2(s.x-(x+.6),s.z-(z+.2))"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 291,
+   "args": [
+    {
+     "text": "dojoN"
+    }
+   ]
+  }
+ ]
+}

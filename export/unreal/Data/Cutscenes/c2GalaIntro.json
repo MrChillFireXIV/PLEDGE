@@ -1,0 +1,592 @@
+{
+ "id": "c2GalaIntro",
+ "function": "c2GalaIntro",
+ "quest": "",
+ "step": null,
+ "source": "js/21e-chapter2.js:153",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 154,
+   "args": [
+    {
+     "expr": "async()=>{await c4Fade(async()=>{c2Ensure();goIn('asr',24,31.5);c4DanAt(...X(24,31.5),PI);c4Shot(W(24,2.8,33.6),W(24,1.6,22),0)});\n    big('THE ALUMNI GALA',2400);await c4Wt(1.4);\n    // the tables, the runner, the tower\n    c1Sub('','By ei"
+    },
+    {
+     "expr": "()=>{c4Off('c2gi');P.face=PI;yaw=0;pitch=.32;camT=3;done()}"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c2gi');try{c6GrantHide(0)}catch(e){}if(ost&&oPos){[ost.x,ost.z,ost.hx,ost.hz]=oPos;if(ost.g)ost.g.position.set(ost.x,0,ost.z)}}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 154,
+   "args": [
+    {
+     "expr": "async()=>{c2Ensure();goIn('asr',24,31.5);c4DanAt(...X(24,31.5),PI);c4Shot(W(24,2.8,33.6),W(24,1.6,22),0)}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "goIn",
+   "depth": 2,
+   "line": 154,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "31.5"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 154,
+   "args": [
+    {
+     "expr": "...X(24,31.5)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 154,
+   "args": [
+    {
+     "expr": "W(24,2.8,33.6)"
+    },
+    {
+     "expr": "W(24,1.6,22)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "W(24,2.8,33.6)",
+    "lookAt": "W(24,1.6,22)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 5,
+   "beat": "big",
+   "depth": 1,
+   "line": 155,
+   "args": [
+    {
+     "text": "THE ALUMNI GALA"
+    },
+    {
+     "text": "2400"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 155,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 7,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 157,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "By eight, the house is unrecognizable."
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 157,
+   "args": [
+    {
+     "expr": "W(37.6,3.2,33.4)"
+    },
+    {
+     "expr": "W(43,1,26)"
+    },
+    {
+     "text": "0.5"
+    }
+   ],
+   "camera": {
+    "position": "W(37.6,3.2,33.4)",
+    "lookAt": "W(43,1,26)",
+    "blend": 0.5
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 157,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 158,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "White tablecloths. A gold runner the whole length of the hall."
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 158,
+   "args": [
+    {
+     "expr": "W(18.6,1.4,16.5)"
+    },
+    {
+     "expr": "W(42,.3,16.5)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "W(18.6,1.4,16.5)",
+    "lookAt": "W(42,.3,16.5)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 158,
+   "args": [
+    {
+     "text": "0.2"
+    }
+   ],
+   "wait": 0.2
+  },
+  {
+   "i": 13,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 158,
+   "args": [
+    {
+     "expr": "W(27,1.15,16.5)"
+    },
+    {
+     "expr": "W(44,.3,16.5)"
+    },
+    {
+     "text": "0.35"
+    }
+   ],
+   "camera": {
+    "position": "W(27,1.15,16.5)",
+    "lookAt": "W(44,.3,16.5)",
+    "blend": 0.35
+   }
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 158,
+   "args": [
+    {
+     "text": "3.2"
+    }
+   ],
+   "wait": 3.2
+  },
+  {
+   "i": 15,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "A champagne tower, glowing like it cost more than the house."
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "expr": "W(46.8,1.9,33.6)"
+    },
+    {
+     "expr": "W(50,1.1,31)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "W(46.8,1.9,33.6)",
+    "lookAt": "W(50,1.1,31)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 17,
+   "beat": "tone",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": "1400{i*160}"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.02"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 19,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 162,
+   "args": [
+    {
+     "expr": "[pell.x-.6,1.75,pell.z+3]"
+    },
+    {
+     "expr": "[pell.x-.65,1.55,pell.z+.2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[pell.x-.6,1.75,pell.z+3]",
+    "lookAt": "[pell.x-.65,1.55,pell.z+.2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 20,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 163,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "And forty men in tuxedos who all seem to know each other's yacht."
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 163,
+   "args": [
+    {
+     "text": "2.8"
+    }
+   ],
+   "wait": 2.8
+  },
+  {
+   "i": 22,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 163,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 164,
+   "args": [
+    {
+     "expr": "[[ost,'Augustus! I hear the new boat is parked in my slip.'],[pell,'Your slip, Gil? I bought that marina in 1988.'],[ost,'…Ha! HA! Good one. Good one.']]"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 166,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "...X(24,23.6)"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "expr": "{pup:1,tag:'c2gi',int:'asr'}"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 166,
+   "args": [
+    {
+     "expr": "gr"
+    },
+    {
+     "expr": "...X(24,30.4)"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "expr": "W(21.4,1.8,33.2)"
+    },
+    {
+     "expr": "W(24,1.5,28.4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "W(21.4,1.8,33.2)",
+    "lookAt": "W(24,1.5,28.4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 27,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 28,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "expr": "W(25.7,1.75,32.6)"
+    },
+    {
+     "expr": "W(24,1.6,30.8)"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "W(25.7,1.75,32.6)",
+    "lookAt": "W(24,1.6,30.8)",
+    "blend": 1
+   }
+  },
+  {
+   "i": 29,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 30,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.7"
+    }
+   ],
+   "wait": 0.7
+  },
+  {
+   "i": 31,
+   "beat": "noise",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "0.07"
+    },
+    {
+     "text": "1400"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.35"
+    }
+   ],
+   "wait": 0.35
+  },
+  {
+   "i": 33,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 169,
+   "args": [
+    {
+     "expr": "[[gr,'Smile. Pour. Listen.'],[gr,'And if anybody asks, the BROTHERS did all of this.'],[DANNY,'(Smile. Pour. Listen. Got it.)']]"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 170,
+   "args": [
+    {
+     "expr": "gr"
+    },
+    {
+     "expr": "...X(24,22)"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 170,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 36,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 171,
+   "args": [
+    {
+     "text": "c2gi"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "text": "c2gi"
+    }
+   ]
+  }
+ ]
+}

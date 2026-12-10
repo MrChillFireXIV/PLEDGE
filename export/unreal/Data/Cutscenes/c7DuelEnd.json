@@ -1,0 +1,297 @@
+{
+ "id": "c7DuelEnd",
+ "function": "c7DuelEnd",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:147",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 147,
+   "args": [
+    {
+     "expr": "async()=>{const I=INT.c7nexus,cx=I.x0+30,cz=I.z0+30;c7BossEnd();c4Off('c7boss');const w=c7Merlin(cx,cz-2,0,{tag:'c7wiz',int:'c7nexus',st:'sit'});w.pup.st='sit';c4DanAt(cx,cz+1.6,PI);c4Shot([cx+3,1.7,cz+3.2],[cx,1.1,cz-2],0);await c4Wt(.6);\n"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c7end');c4Off('c7wiz');c7NexusCrowd(0);goOut(C7GATE[0],C7GATE[1]-2);c4At(6.2);c7S().partyDone=1;c7Party(0);toast('Dawn on Greek Row. Confetti everywhere. Nobody remembers how they got home.',4200)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 147,
+   "args": [
+    {
+     "text": "c7boss"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 147,
+   "args": [
+    {
+     "expr": "cx"
+    },
+    {
+     "text": "{cz}1.6"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 147,
+   "args": [
+    {
+     "expr": "[cx+3,1.7,cz+3.2]"
+    },
+    {
+     "expr": "[cx,1.1,cz-2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+3,1.7,cz+3.2]",
+    "lookAt": "[cx,1.1,cz-2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 147,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 150,
+   "args": [
+    {
+     "expr": "[cx-2.6,1.4,cz+2]"
+    },
+    {
+     "expr": "[cx-1.2,.6,cz-.4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx-2.6,1.4,cz+2]",
+    "lookAt": "[cx-1.2,.6,cz-.4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 150,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 151,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 151,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 9,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 152,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "cx-1.2"
+    },
+    {
+     "expr": "cz-.4"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "expr": "Object.assign({tag:'c7end',pup:1,int:'c7nexus'},DG)"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 152,
+   "args": [
+    {
+     "expr": "[cx-2.6,1.7,cz+2]"
+    },
+    {
+     "expr": "[cx-1.2,1.5,cz-.4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx-2.6,1.7,cz+2]",
+    "lookAt": "[cx-1.2,1.5,cz-.4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 152,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 154,
+   "args": [
+    {
+     "expr": "[cx+3.4,1.7,cz+2.4]"
+    },
+    {
+     "expr": "[cx+1.6,1.5,cz-.6]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx+3.4,1.7,cz+2.4]",
+    "lookAt": "[cx+1.6,1.5,cz-.6]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 154,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 155,
+   "args": [
+    {
+     "text": "0.06"
+    }
+   ],
+   "wait": 0.06
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": "0.3"
+    }
+   ],
+   "wait": 0.3
+  },
+  {
+   "i": 16,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": "c7end"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": "c7wiz"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "expr": "C7GATE[0]"
+    },
+    {
+     "expr": "C7GATE[1]-2"
+    }
+   ]
+  }
+ ]
+}

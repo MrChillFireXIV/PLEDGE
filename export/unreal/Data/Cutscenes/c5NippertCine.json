@@ -1,0 +1,212 @@
+{
+ "id": "c5NippertCine",
+ "function": "c5NippertCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:151",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 151,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 151,
+   "args": [
+    {
+     "text": "c5rally"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 151,
+   "args": [
+    {
+     "expr": "...P3(-2,1.5)"
+    },
+    {
+     "expr": "c4A(1,0)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 152,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "...P3(1,-1)"
+    },
+    {
+     "expr": "c4A(-1,0)"
+    },
+    {
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 153,
+   "args": [
+    {
+     "expr": "u-12"
+    },
+    {
+     "expr": "-12"
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "{u}3"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "big",
+   "depth": 0,
+   "line": 153,
+   "args": [
+    {
+     "text": "NIPPERT STADIUM · FINAL RALLY POINT"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 153,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 7,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 154,
+   "args": [
+    {
+     "expr": "u-4"
+    },
+    {
+     "text": "3.4"
+    },
+    {
+     "text": "1.9"
+    },
+    {
+     "text": "{u}1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1.5"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 154,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 9,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 154,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Everybody's here?"
+    }
+   ],
+   "speaker": "g",
+   "text": "Everybody's here?"
+  },
+  {
+   "i": 10,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 155,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "Not everybody. Nolan, Jace and Silas went to Hughes an hour ago to try and talk to whoever is running this. They're not answering."
+    }
+   ],
+   "speaker": "d",
+   "text": "Not everybody. Nolan, Jace and Silas went to Hughes an hour ago to try and talk to whoever is running this. They're not answering."
+  },
+  {
+   "i": 11,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 156,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Then we go get them. Danny."
+    }
+   ],
+   "speaker": "g",
+   "text": "Then we go get them. Danny."
+  },
+  {
+   "i": 12,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 156,
+   "args": []
+  }
+ ]
+}

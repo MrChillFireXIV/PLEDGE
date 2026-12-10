@@ -1,0 +1,238 @@
+{
+ "id": "c4Interview",
+ "function": "c4Interview",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:500",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 500,
+   "args": [
+    {
+     "expr": "async()=>{c4StandsOn(1);c4Hype(.2);c4Board(null);c4Off('sec');if(C4.secSign){sc.remove(C4.secSign);C4.secSign=null}c4Off('fb');c4Ball().visible=false;for(const r of C4FB.rings)r.visible=false;\n    const[x,z]=c4F(-6,-11.5);c4DanAt(x,z,c4A(0,"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4StandsOn",
+   "depth": 1,
+   "line": 500,
+   "args": [
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 500,
+   "args": [
+    {
+     "text": "sec"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 500,
+   "args": [
+    {
+     "text": "fb"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 501,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "expr": "c4A(0,-1)"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 501,
+   "args": [
+    {
+     "text": "activists"
+    },
+    {
+     "expr": "rx"
+    },
+    {
+     "expr": "rz"
+    },
+    {
+     "expr": "c4A(-1,1)"
+    },
+    {
+     "expr": "{tag:'tv',name:'Mia Torres',title:'HCN Campus News',fem:true,lvl:4}"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 501,
+   "args": [
+    {
+     "text": "studentgov"
+    },
+    {
+     "expr": "cx"
+    },
+    {
+     "expr": "cz"
+    },
+    {
+     "expr": "c4A(-1,1)"
+    },
+    {
+     "expr": "{tag:'tv',name:'Camera operator',title:'HCN',lvl:3}"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 503,
+   "args": [
+    {
+     "expr": "c4P3(-3.9,-14.2,1.62)"
+    },
+    {
+     "expr": "c4P3(-5.9,-11.8,1.55)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c4P3(-3.9,-14.2,1.62)",
+    "lookAt": "c4P3(-5.9,-11.8,1.55)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 505,
+   "args": [
+    {
+     "expr": "rep"
+    },
+    {
+     "text": "Danny! Danny! Mia Torres, HCN Campus News!"
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "rep",
+   "text": "Danny! Danny! Mia Torres, HCN Campus News!",
+   "reply": "2.4"
+  },
+  {
+   "i": 9,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 506,
+   "args": [
+    {
+     "expr": "rep"
+    },
+    {
+     "text": "Two days ago you were a pledge in a propeller hat. You had never taken a college snap. You just beat Cedar Valley on the last play of Homecoming. How?"
+    }
+   ],
+   "speaker": "rep",
+   "text": "Two days ago you were a pledge in a propeller hat. You had never taken a college snap. You just beat Cedar Valley on the last play of Homecoming. How?"
+  },
+  {
+   "i": 10,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 507,
+   "args": [
+    {
+     "expr": "c4P3(-4.4,-13.6,1.65)"
+    },
+    {
+     "expr": "c4P3(-6,-11.5,1.6)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c4P3(-4.4,-13.6,1.65)",
+    "lookAt": "c4P3(-6,-11.5,1.6)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 508,
+   "args": [
+    {
+     "expr": "c4P3(-3.9,-14.2,1.62)"
+    },
+    {
+     "expr": "c4P3(-5.9,-11.8,1.55)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c4P3(-3.9,-14.2,1.62)",
+    "lookAt": "c4P3(-5.9,-11.8,1.55)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 508,
+   "args": [
+    {
+     "expr": "rep"
+    },
+    {
+     "text": "\"I guess I just wanted it more.\" Back to you in the studio."
+    },
+    {
+     "text": "3"
+    }
+   ],
+   "speaker": "rep",
+   "text": "\"I guess I just wanted it more.\" Back to you in the studio.",
+   "reply": "3"
+  }
+ ]
+}

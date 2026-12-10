@@ -1,0 +1,311 @@
+{
+ "id": "c5Reveal",
+ "function": "c5Reveal",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:166",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 166,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 166,
+   "args": [
+    {
+     "text": "{lx}4"
+    },
+    {
+     "expr": "lz-2"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 166,
+   "args": [
+    {
+     "text": "hughes"
+    },
+    {
+     "text": "46.1"
+    },
+    {
+     "text": "626"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'c5rev',name:'Preston Vanderhall',title:'Former ΚΘΩ President',shirt:0xe0702a,sleeve:0xe0702a,pants:0xe0702a,y:terrH(46,626)+21.1,lvl:10,hair:0x8a6a4a,skin:SKIN[1]}"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 168,
+   "args": [
+    {
+     "expr": "[70,2.5,612]"
+    },
+    {
+     "expr": "[46,20,626]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[70,2.5,612]",
+    "lookAt": "[46,20,626]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 5,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 168,
+   "args": [
+    {
+     "expr": "pv"
+    },
+    {
+     "text": "ALPHA SIGMA RHO!"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "pv",
+   "text": "ALPHA SIGMA RHO!",
+   "reply": "2"
+  },
+  {
+   "i": 6,
+   "beat": "noise",
+   "depth": 0,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "900"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 168,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 168,
+   "args": [
+    {
+     "expr": "[64,3.5,612]"
+    },
+    {
+     "expr": "[46.1,22.4,626]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[64,3.5,612]",
+    "lookAt": "[46.1,22.4,626]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 168,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 10,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 169,
+   "args": [
+    {
+     "expr": "pv"
+    },
+    {
+     "text": "GRANT ASHBY! I know you can hear me! Tell them whose cocaine was under Kappa Theta Omega's dining table!"
+    },
+    {
+     "text": "4"
+    }
+   ],
+   "speaker": "pv",
+   "text": "GRANT ASHBY! I know you can hear me! Tell them whose cocaine was under Kappa Theta Omega's dining table!",
+   "reply": "4"
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 169,
+   "args": [
+    {
+     "text": "4"
+    }
+   ],
+   "wait": 4
+  },
+  {
+   "i": 12,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 170,
+   "args": [
+    {
+     "expr": "pv"
+    },
+    {
+     "text": "You took my house. You put me in HERE. Now I'm taking the whole Row back!"
+    },
+    {
+     "text": "3.4"
+    }
+   ],
+   "speaker": "pv",
+   "text": "You took my house. You put me in HERE. Now I'm taking the whole Row back!",
+   "reply": "3.4"
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 170,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  },
+  {
+   "i": 14,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 170,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 171,
+   "args": [
+    {
+     "expr": "[lx+6.4,1.7,lz-3.2]"
+    },
+    {
+     "expr": "[lx+4,1.6,lz-2]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[lx+6.4,1.7,lz-3.2]",
+    "lookAt": "[lx+4,1.6,lz-2]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 171,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 17,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 172,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c5rev');c4CamOff()}"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "text": "c5rev"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 172,
+   "args": []
+  }
+ ]
+}

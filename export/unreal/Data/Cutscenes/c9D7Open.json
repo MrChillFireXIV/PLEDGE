@@ -1,0 +1,81 @@
+{
+ "id": "c9D7Open",
+ "function": "c9D7Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:269",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 269,
+   "args": [
+    {
+     "expr": "async()=>{await c9Morning(7,'Final Evaluation');c9DayCast(7);const gr=c9K('grant');await c4Fade(async()=>{c4DanAt(...c9AX(24,27),PI);c4Shot(c9AW(26,1.8,29.4),c9AW(24,1.6,24),0)});\n  await c8Lines([[gr,'Final evaluation. Everything from this"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 269,
+   "args": [
+    {
+     "expr": "async()=>{c4DanAt(...c9AX(24,27),PI);c4Shot(c9AW(26,1.8,29.4),c9AW(24,1.6,24),0)}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 269,
+   "args": [
+    {
+     "expr": "...c9AX(24,27)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 269,
+   "args": [
+    {
+     "expr": "c9AW(26,1.8,29.4)"
+    },
+    {
+     "expr": "c9AW(24,1.6,24)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(26,1.8,29.4)",
+    "lookAt": "c9AW(24,1.6,24)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 270,
+   "args": [
+    {
+     "expr": "[[gr,'Final evaluation. Everything from this week, one more time. Five stations.'],[gr,'History, the house, your body, your nerve, and your brothers.']]"
+    }
+   ]
+  }
+ ]
+}

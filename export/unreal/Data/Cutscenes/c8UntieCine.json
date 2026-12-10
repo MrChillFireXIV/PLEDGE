@@ -1,0 +1,105 @@
+{
+ "id": "c8UntieCine",
+ "function": "c8UntieCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:55",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 55,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const g=c8K('goat'),p=c8K('pig');c4Shot(c8W(12,2,16),c8W(12,1.2,11),0);await c4Wt(.4);\n  await c8Lines([[g,'Untie them. All of them. Stand up, associates. Stretch your legs.'],()=>{if(p)c4To(p,...c8X(11.5,13),2)},1.4,()"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 55,
+   "args": [
+    {
+     "expr": "c8W(12,2,16)"
+    },
+    {
+     "expr": "c8W(12,1.2,11)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(12,2,16)",
+    "lookAt": "c8W(12,1.2,11)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 55,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 56,
+   "args": [
+    {
+     "expr": "[[g,'Untie them. All of them. Stand up, associates. Stretch your legs.'],()=>{if(p)c4To(p,...c8X(11.5,13),2)},1.4,()=>{for(const k of['luke','ezra','marcus']){const n=c8A(k);c8Untie(n);if(n){const[x,z]=c8X(n.x-INT.c8haze.x0,n.z-INT.c8haze.z"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 56,
+   "args": [
+    {
+     "expr": "p"
+    },
+    {
+     "expr": "...c8X(11.5,13)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 56,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  }
+ ]
+}

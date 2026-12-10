@@ -1,0 +1,221 @@
+{
+ "id": "c10RmOrder",
+ "function": "c10RmOrder",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:182",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "expr": "...c10X(0,-2.2)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "expr": "c10W(1.4,1.8,0)"
+    },
+    {
+     "expr": "c10W(0,1.8,-4.4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(1.4,1.8,0)",
+    "lookAt": "c10W(0,1.8,-4.4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "noise",
+   "depth": 3,
+   "line": 184,
+   "args": [
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "300"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 184,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 185,
+   "args": [
+    {
+     "expr": "[[null,'Belonging. Then pressure. Then silence. The room wrote it in that order every single time.',3.4]]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 187,
+   "args": [
+    {
+     "expr": "[[null,'The house gave him a place to belong. Then it used that belonging to buy his silence.',3.4]]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 188,
+   "args": [
+    {
+     "expr": "c10W(0,3,7)"
+    },
+    {
+     "expr": "c10W(0,1.2,-4)"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "c10W(0,3,7)",
+    "lookAt": "c10W(0,1.2,-4)",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 188,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 8,
+   "beat": "tone",
+   "depth": 1,
+   "line": 188,
+   "args": [
+    {
+     "text": "196"
+    },
+    {
+     "text": "1.4"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.04"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "tone",
+   "depth": 1,
+   "line": 188,
+   "args": [
+    {
+     "text": "294"
+    },
+    {
+     "text": "1.4"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.03"
+    },
+    {
+     "text": "0.4"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 188,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 11,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 189,
+   "args": [
+    {
+     "expr": "[[null,'The smoke changes. The chalkboard becomes an altar. The steel door becomes two pillars. Seven stones rise out of the grass around the clearing.',4]]"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "big",
+   "depth": 1,
+   "line": 189,
+   "args": [
+    {
+     "text": "PHASE III · THE OATH"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 189,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  }
+ ]
+}

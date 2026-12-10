@@ -1,0 +1,273 @@
+{
+ "id": "c4GamesScene",
+ "function": "c4GamesScene",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:192",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 192,
+   "args": [
+    {
+     "text": "games"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 193,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "...c4F(-1.5,side)"
+    },
+    {
+     "expr": "F0"
+    },
+    {
+     "expr": "{pup:1,tag:'games'}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 193,
+   "args": [
+    {
+     "text": "tank"
+    },
+    {
+     "expr": "...c4F(-.2,side-.6)"
+    },
+    {
+     "expr": "F0"
+    },
+    {
+     "expr": "{pup:1,tag:'games'}"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 194,
+   "args": [
+    {
+     "text": "studentgov"
+    },
+    {
+     "expr": "...c4F(-1,-12.4)"
+    },
+    {
+     "expr": "c4A(0,1)"
+    },
+    {
+     "expr": "{tag:'games',name:'Kayla Brooks',title:'Homecoming Emcee',fem:true,y:c4FY()+.5}"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 195,
+   "args": [
+    {
+     "text": "sororities"
+    },
+    {
+     "expr": "...c4F(2.5,side)"
+    },
+    {
+     "expr": "F0"
+    },
+    {
+     "expr": "{tag:'games',name:so.pres,title:so.L+' President',house:so.id,fem:true,lvl:9}"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "sororities"
+    },
+    {
+     "expr": "...c4F(3.8+i*1.2,side-.3*(i%2))"
+    },
+    {
+     "expr": "F0"
+    },
+    {
+     "expr": "{tag:'games',name:nm,title:so.L,house:so.id,fem:true,lvl:5}"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 198,
+   "args": [
+    {
+     "expr": "dto[4]"
+    },
+    {
+     "expr": "...c4F(-12,side)"
+    },
+    {
+     "expr": "F0"
+    },
+    {
+     "expr": "Object.assign(fr(dto),{tag:'games',name:'Derek Vance',title:'ΔΤΩ President',lvl:8})"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 198,
+   "args": [
+    {
+     "expr": "dto[4]"
+    },
+    {
+     "expr": "...c4F(-13.2-i*1.1,side-.4*(i%2))"
+    },
+    {
+     "expr": "F0"
+    },
+    {
+     "expr": "Object.assign(fr(dto),{tag:'games',name:pick(MN)+' (ΔΤΩ)',lvl:6})"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Pup",
+   "depth": 2,
+   "line": 199,
+   "args": [
+    {
+     "expr": "r[4]"
+    },
+    {
+     "expr": "...c4F(-21+j*3.2+i*1.1,side-.3*i)"
+    },
+    {
+     "expr": "F0"
+    },
+    {
+     "expr": "Object.assign(fr(r),{tag:'games',name:(i?pick(MN):r[7])+' ('+r[2]+')',lvl:5})"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Face",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "c4A(1,0)"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "expr": "a"
+    },
+    {
+     "expr": "ax"
+    },
+    {
+     "expr": "az"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Face",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "expr": "a"
+    },
+    {
+     "expr": "c4A(-1,0)"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 203,
+   "args": [
+    {
+     "expr": "m"
+    },
+    {
+     "expr": "mx"
+    },
+    {
+     "expr": "mz"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Face",
+   "depth": 0,
+   "line": 203,
+   "args": [
+    {
+     "expr": "m"
+    },
+    {
+     "expr": "c4A(-1,0)"
+    }
+   ]
+  }
+ ]
+}

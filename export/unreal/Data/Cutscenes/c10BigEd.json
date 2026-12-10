@@ -1,0 +1,79 @@
+{
+ "id": "c10BigEd",
+ "function": "c10BigEd",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:105",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 105,
+   "args": [
+    {
+     "text": "c10g"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 105,
+   "args": [
+    {
+     "expr": "...c10X(-3.4,-5.6)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 105,
+   "args": [
+    {
+     "expr": "c10W(-1.4,1.7,-3.6)"
+    },
+    {
+     "expr": "c10W(-3.4,1.6,-8)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(-1.4,1.7,-3.6)",
+    "lookAt": "c10W(-3.4,1.6,-8)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 105,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 106,
+   "args": [
+    {
+     "expr": "[[e,'Here it is, Danny! HARROWGATE UNIVERSITY! Founded 1791! And now a KOWALSKI on a full scholarship!'],[e,'You are going to march up that walk and EARN those letters! No quitting! No crying!'],[DANNY,'Dad… what if I don\\'t want them?'],[e"
+    }
+   ]
+  }
+ ]
+}

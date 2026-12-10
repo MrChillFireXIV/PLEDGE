@@ -1,0 +1,56 @@
+{
+ "id": "c8Argue",
+ "function": "c8Argue",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:119",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 119,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const g=c8K('goat'),s=c8K('sheep'),p=c8K('pig');c4Shot(c8W(12,1.8,13),c8W(12,1.6,6.5),0);\n  await c8Lines([[p,'This is too far. We\\'re done, Goat.'],[g,'We\\'re done when I say we\\'re done.'],[s,'We do what the Goat says"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 119,
+   "args": [
+    {
+     "expr": "c8W(12,1.8,13)"
+    },
+    {
+     "expr": "c8W(12,1.6,6.5)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(12,1.8,13)",
+    "lookAt": "c8W(12,1.6,6.5)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 120,
+   "args": [
+    {
+     "expr": "[[p,'This is too far. We\\'re done, Goat.'],[g,'We\\'re done when I say we\\'re done.'],[s,'We do what the Goat says. Rule six.'],[p,'There\\'s a kid under a SHEET over there!'],[g,'Then don\\'t look at him.']]"
+    }
+   ]
+  }
+ ]
+}

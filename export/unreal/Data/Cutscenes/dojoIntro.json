@@ -1,0 +1,398 @@
+{
+ "id": "dojoIntro",
+ "function": "dojoIntro",
+ "quest": "",
+ "step": null,
+ "source": "js/21x-dojo.js:94",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 94,
+   "args": [
+    {
+     "expr": "async()=>{const s=dojoPup(1);/* V515 always on the plaza under the trail sign for this scene (a replay or a jump could leave him up on the mountain) */{s.x=s.pup.tx=cx+.3;s.z=s.pup.tz=cz+1.2;try{c4PupPlace(s,0)}catch(e){}if(s.g)s.g.position"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{const s=dojoPup(1);mtnGroup(0);c4DanAt(cx+1.25,cz+.85,Math.atan2(s.x-(cx+1.25),s.z-(cz+.85)));s.pup.look=[P.x,P.z]},\n     after:()=>{const s=dojoPup(0);if(C4.dan)C4.dan.y=null;const[hx,hz]=dojoHome();if(s){s.x=s.hx=hx;s.z=s."
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 94,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "Math.atan2(s.x-dx,s.z-dz)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 95,
+   "args": [
+    {
+     "expr": "[cx+7.5,cy+2.6,cz+6.5]"
+    },
+    {
+     "expr": "[cx,cy+1,cz-.5]"
+    }
+   ],
+   "camera": {
+    "position": "[cx+7.5,cy+2.6,cz+6.5]",
+    "lookAt": "[cx,cy+1,cz-.5]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 95,
+   "args": [
+    {
+     "expr": "[cx+6,cy+2.2,cz+5.2]"
+    },
+    {
+     "expr": "[cx,cy+1.1,cz-.5]"
+    },
+    {
+     "text": "0.3"
+    }
+   ],
+   "camera": {
+    "position": "[cx+6,cy+2.2,cz+5.2]",
+    "lookAt": "[cx,cy+1.1,cz-.5]",
+    "blend": 0.3
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 96,
+   "args": [
+    {
+     "expr": "[[null,'Six in the morning. On the brick plaza by the Rec Center, under a wooden trail sign nobody has ever read, a small old man in a white uniform and a wide straw hat is waiting like he has been waiting a while. His grey mustache hangs d"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 97,
+   "args": [
+    {
+     "expr": "[cx+4.4,cy+1.7,cz+5.4]"
+    },
+    {
+     "expr": "[cx-.4,cy+1.3,cz+1.6]"
+    }
+   ],
+   "camera": {
+    "position": "[cx+4.4,cy+1.7,cz+5.4]",
+    "lookAt": "[cx-.4,cy+1.3,cz+1.6]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 98,
+   "args": [
+    {
+     "expr": "[[s,'You are the boy from the Hughes footage. Daniel.'],[DANNY,'It\\'s Danny.'],[s,'No. I shall call you Daniel-san.'],[DANNY,'…We won that, you know.'],[s,'You survived that. I watched it four times. You throw a punch like you are trying to"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 100,
+   "args": [
+    {
+     "text": "0.2"
+    }
+   ],
+   "wait": 0.2
+  },
+  {
+   "i": 8,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 103,
+   "args": [
+    {
+     "expr": "async()=>{big('THE MOUNTAIN',4200,1);S.dojoUp=1;mtnGroup(1);dojoYard(1);dojoTrail(0);\n      const W=mtnPath(),a=W.at(.3),b=W.at(2.3);c4DanAt(a[0],a[1],0);C4.dan.y=mtnStairY(a[0],a[1]);s.x=s.pup.tx=b[0];s.z=s.pup.tz=b[1];s.pup.y=mtnStairY(b["
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "big",
+   "depth": 2,
+   "line": 103,
+   "args": [
+    {
+     "text": "THE MOUNTAIN"
+    },
+    {
+     "text": "4200"
+    },
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 104,
+   "args": [
+    {
+     "expr": "a[0]"
+    },
+    {
+     "expr": "a[1]"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 105,
+   "args": [
+    {
+     "expr": "[x+95,30,z+120]"
+    },
+    {
+     "expr": "[x,-12,z]"
+    }
+   ],
+   "camera": {
+    "position": "[x+95,30,z+120]",
+    "lookAt": "[x,-12,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 105,
+   "args": [
+    {
+     "expr": "[x+70,22,z+92]"
+    },
+    {
+     "expr": "[x,-6,z]"
+    },
+    {
+     "text": "0.12"
+    }
+   ],
+   "camera": {
+    "position": "[x+70,22,z+92]",
+    "lookAt": "[x,-6,z]",
+    "blend": 0.12
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 106,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Two hours north, past the end of the last bus line, the road gives out at the foot of a stone stair. He does not say how many steps there are. He does not have to."
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 106,
+   "args": [
+    {
+     "text": "5.2"
+    }
+   ],
+   "wait": 5.2
+  },
+  {
+   "i": 15,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 106,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 109,
+   "args": [
+    {
+     "expr": "[MTN.x+Math.cos(a+.18)*r,(C4.dan.y||0)+4.5-k,MTN.z+Math.sin(a+.18)*r]"
+    },
+    {
+     "expr": "[P.x,(C4.dan.y||0)+1.1,P.z]"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "camera": {
+    "position": "[MTN.x+Math.cos(a+.18)*r,(C4.dan.y||0)+4.5-k,MTN.z+Math.sin(a+.18)*r]",
+    "lookAt": "[P.x,(C4.dan.y||0)+1.1,P.z]",
+    "blend": 2.2
+   }
+  },
+  {
+   "i": 17,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 110,
+   "args": [
+    {
+     "expr": "[[DANNY,'How many… steps… was that?'],[s,'Two thousand one hundred and eight. You will count them yourself tomorrow.']]"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 112,
+   "args": [
+    {
+     "expr": "[x+5,3.6,z+9]"
+    },
+    {
+     "expr": "[x,1.6,z+15.5]"
+    }
+   ],
+   "camera": {
+    "position": "[x+5,3.6,z+9]",
+    "lookAt": "[x,1.6,z+15.5]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 19,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 113,
+   "args": [
+    {
+     "expr": "[x+4.2,2.6+.6*k,Math.min(z+12,P.z-6.5)]"
+    },
+    {
+     "expr": "[P.x,1.2,P.z]"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "camera": {
+    "position": "[x+4.2,2.6+.6*k,Math.min(z+12,P.z-6.5)]",
+    "lookAt": "[P.x,1.2,P.z]",
+    "blend": 2
+   }
+  },
+  {
+   "i": 20,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 114,
+   "args": [
+    {
+     "expr": "[x+3.6,1.9,z+6.2]"
+    },
+    {
+     "expr": "[x+.6,1.3,z+2.4]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[x+3.6,1.9,z+6.2]",
+    "lookAt": "[x+.6,1.3,z+2.4]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 21,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 115,
+   "args": [
+    {
+     "expr": "[[null,'A flat stone courtyard at the top of the world. A wooden deck, a rack of staffs, a pavilion, and nothing in any direction but stone and cloud.',3.6],[DANNY,'…Okay. This is better than the plaza.'],[s,'Everything is better than the p"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 116,
+   "args": [
+    {
+     "text": "{cx}1.25"
+    },
+    {
+     "text": "{cz}0.85"
+    },
+    {
+     "expr": "Math.atan2(s.x-(cx+1.25),s.z-(cz+.85))"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "text": "{x}1.6"
+    },
+    {
+     "text": "{z}1.4"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "id": "c4RelayAnchor",
+ "function": "c4RelayAnchor",
+ "quest": "",
+ "step": null,
+ "source": "js/21j-chapter4.js:269",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 269,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 269,
+   "args": [
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    },
+    {
+     "expr": "c4A(1,0)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Face",
+   "depth": 0,
+   "line": 271,
+   "args": [
+    {
+     "expr": "a.mate"
+    },
+    {
+     "expr": "c4A(-1,0)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 272,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "n.rl.tx"
+    },
+    {
+     "expr": "n.rl.tz"
+    },
+    {
+     "expr": "n.rl.v"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 273,
+   "args": [
+    {
+     "expr": "(tp,tl)=>{const[u]=c4UV(a.mate.x,a.mate.z),y=c4FY();const[x,z]=c4F(u-1,-15);tp.set(x,y+4,z);const[lx,lz]=c4F(u-3,0);tl.set(lx,y+1,lz)}"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 274,
+   "args": [
+    {
+     "expr": "a.mate"
+    },
+    {
+     "text": "GO GO GO!"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "a.mate",
+   "text": "GO GO GO!",
+   "reply": "2"
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 274,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 7,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 274,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 275,
+   "args": [
+    {
+     "expr": "a.mate"
+    },
+    {
+     "expr": "ex"
+    },
+    {
+     "expr": "ez"
+    },
+    {
+     "text": "6.1"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 276,
+   "args": [
+    {
+     "expr": "ops[i]"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "expr": "c4RelayASp(i)"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Face",
+   "depth": 1,
+   "line": 276,
+   "args": [
+    {
+     "expr": "ops[i]"
+    },
+    {
+     "expr": "c4A(-1,0)"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 277,
+   "args": [
+    {
+     "text": "0.05"
+    }
+   ],
+   "wait": 0.05
+  },
+  {
+   "i": 12,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 279,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "2.2"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "big",
+   "depth": 0,
+   "line": 279,
+   "args": [
+    {
+     "expr": "c.win||'RELAY WON'"
+    },
+    {
+     "text": "2400"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 279,
+   "args": [
+    {
+     "expr": "a.mate"
+    },
+    {
+     "text": "That's how it's DONE!"
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "a.mate",
+   "text": "That's how it's DONE!",
+   "reply": "2.4"
+  },
+  {
+   "i": 15,
+   "beat": "c4Confetti",
+   "depth": 0,
+   "line": 279,
+   "args": [
+    {
+     "expr": "cx"
+    },
+    {
+     "expr": "c4FY()"
+    },
+    {
+     "expr": "cz"
+    },
+    {
+     "text": "500"
+    },
+    {
+     "text": "10"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 279,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 17,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 280,
+   "args": [
+    {
+     "text": "bad"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "big",
+   "depth": 0,
+   "line": 280,
+   "args": [
+    {
+     "text": "{win.name.split(' (')[0].toUpperCase()} TAKES IT"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 280,
+   "args": [
+    {
+     "expr": "a.mate"
+    },
+    {
+     "text": "No no no… they had a head start!"
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "a.mate",
+   "text": "No no no… they had a head start!",
+   "reply": "2.4"
+  },
+  {
+   "i": 20,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 280,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 21,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 281,
+   "args": []
+  },
+  {
+   "i": 22,
+   "beat": "card",
+   "depth": 0,
+   "line": 281,
+   "args": [
+    {
+     "expr": "{title:c.label||'The Relay',sp:a.mate.name||'Madison',text:'\"They got the jump on us at the handoff. Run it again, faster this time.\"',ch:[['Line up again',()=>{c4RelayReset()}]]}"
+    }
+   ]
+  }
+ ]
+}

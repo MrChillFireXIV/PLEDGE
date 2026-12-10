@@ -1,0 +1,101 @@
+{
+ "id": "c10College",
+ "function": "c10College",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:101",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 101,
+   "args": [
+    {
+     "text": "c10g"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 101,
+   "args": [
+    {
+     "expr": "...c10X(dx,dz+2)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 101,
+   "args": [
+    {
+     "expr": "c10W(dx+1.6,1.6,dz+4)"
+    },
+    {
+     "expr": "c10W(dx,1,dz)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(dx+1.6,1.6,dz+4)",
+    "lookAt": "c10W(dx,1,dz)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 101,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 102,
+   "args": [
+    {
+     "expr": "[[null,'One duffel bag. Everything he owned fit inside it, with room left over for the nerves.',3.2],[t,'Okay. Okay. You can do this.']]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 103,
+   "args": [
+    {
+     "expr": "[[null,'Move-in day. Big Ed drove six hours on a busted transmission and dropped him off at the front gate of a prison.',3.4],[DANNY,'(He was so proud he didn\\'t even read the sign.)']]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 104,
+   "args": [
+    {
+     "expr": "[[e,'Here. Five bucks. Don\\'t spend it all in one place.'],[null,'He never spent it. It\\'s still in his wallet.',2.6]]"
+    }
+   ]
+  }
+ ]
+}

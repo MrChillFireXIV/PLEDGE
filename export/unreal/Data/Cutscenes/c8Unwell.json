@@ -1,0 +1,109 @@
+{
+ "id": "c8Unwell",
+ "function": "c8Unwell",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:82",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 82,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const l=c8A('luke'),e=c8A('ezra'),g=c8K('goat');if(!l){done();return}c4Shot(c8W(l.x-INT.c8haze.x0+2,1.6,l.z-INT.c8haze.z0+2.4),[l.x,.9,l.z],0);await c4Wt(.6);\n  l.pup.lean=.9;await c4Wt(.8);l.pup.lie=1;try{noise(.3,.1,3"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 82,
+   "args": [
+    {
+     "expr": "c8W(l.x-INT.c8haze.x0+2,1.6,l.z-INT.c8haze.z0+2.4)"
+    },
+    {
+     "expr": "[l.x,.9,l.z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(l.x-INT.c8haze.x0+2,1.6,l.z-INT.c8haze.z0+2.4)",
+    "lookAt": "[l.x,.9,l.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 82,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 83,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 4,
+   "beat": "noise",
+   "depth": 1,
+   "line": 83,
+   "args": [
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "300"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 83,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 83,
+   "args": [
+    {
+     "expr": "[[DANNY,'Luke? Hey. LUKE.'],[e,'He\\'s not answering. Danny, he\\'s not answering.'],[g,'He\\'s fine. Keep drinking.']]"
+    }
+   ]
+  }
+ ]
+}

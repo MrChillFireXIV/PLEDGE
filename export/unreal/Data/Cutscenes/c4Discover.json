@@ -1,0 +1,175 @@
+{
+ "id": "c4Discover",
+ "function": "c4Discover",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:379",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 379,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 379,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 380,
+   "args": [
+    {
+     "expr": "[U.x0+10.6,2.5,U.z0+13.8]"
+    },
+    {
+     "expr": "[U.x0+8.2,.6,U.z0+8.2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[U.x0+10.6,2.5,U.z0+13.8]",
+    "lookAt": "[U.x0+8.2,.6,U.z0+8.2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 380,
+   "args": [
+    {
+     "text": "bust"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 380,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 380,
+   "args": [
+    {
+     "expr": "[U.x0+8.6,1.8,U.z0+10.6]"
+    },
+    {
+     "expr": "[desk[0],.9,desk[1]]"
+    },
+    {
+     "text": "0.9"
+    }
+   ],
+   "camera": {
+    "position": "[U.x0+8.6,1.8,U.z0+10.6]",
+    "lookAt": "[desk[0],.9,desk[1]]",
+    "blend": 0.9
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 380,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 381,
+   "args": [
+    {
+     "expr": "[U.x0+10.8,1.4,U.z0+9.4]"
+    },
+    {
+     "expr": "[trey[0],.25,trey[1]]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[U.x0+10.8,1.4,U.z0+9.4]",
+    "lookAt": "[trey[0],.25,trey[1]]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 381,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 9,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 381,
+   "args": [
+    {
+     "text": "{trey[0]}0.7"
+    },
+    {
+     "text": "{trey[1]}0.9"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 381,
+   "args": [
+    {
+     "text": "1.1"
+    }
+   ],
+   "wait": 1.1
+  }
+ ]
+}

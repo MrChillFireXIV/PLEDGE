@@ -1,0 +1,560 @@
+{
+ "id": "c6Deal",
+ "function": "c6Deal",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:159",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 159,
+   "args": [
+    {
+     "expr": "async()=>{c6Hut(1);const H=C6.hut;\n  const o={tag:'c6deal'};const W=c6Wizard(...P3(0,2.2),PI,Object.assign({},o,{tag:'c6wiz'})),v=c6Vin(...P3(-1.6,.4),PI*.7,o);c4Face(W,Math.atan2(v.x-W.x,v.z-W.z));\n  const seats=[[-1.6,3.2],[0,3.5],[1.6,3."
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c6deal');c4Off('c6wiz');c4Off('c6frog');if(C6.hut&&C6.hut.pile){sc.remove(C6.hut.pile)}for(const k in C4.props)if(/^c6chair/.test(k))c4Group(k,0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Face",
+   "depth": 1,
+   "line": 160,
+   "args": [
+    {
+     "expr": "W"
+    },
+    {
+     "expr": "Math.atan2(v.x-W.x,v.z-W.z)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 162,
+   "args": [
+    {
+     "expr": "...P3(-5,-6)"
+    },
+    {
+     "expr": "PI*.25"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 162,
+   "args": [
+    {
+     "expr": "[hx-5.6,1.2,hz-6.8]"
+    },
+    {
+     "expr": "[hx,1.5,hz+2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[hx-5.6,1.2,hz-6.8]",
+    "lookAt": "[hx,1.5,hz+2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 162,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 5,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 162,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "You crouch behind the woodpile and hold your breath."
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 162,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 163,
+   "args": [
+    {
+     "expr": "[hx-2.6,1.7,hz-2.4]"
+    },
+    {
+     "expr": "[hx-.6,1.7,hz+1.4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[hx-2.6,1.7,hz-2.4]",
+    "lookAt": "[hx-.6,1.7,hz+1.4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 165,
+   "args": [
+    {
+     "expr": "[hx,1.6,hz-.8]"
+    },
+    {
+     "expr": "[hx,1,hz+3.3]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[hx,1.6,hz-.8]",
+    "lookAt": "[hx,1,hz+3.3]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 165,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 10,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 166,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "MMMPH!"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "speaker": "n",
+   "text": "MMMPH!",
+   "reply": "1.4"
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 166,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 166,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 13,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "expr": "[hx-.4,1.6,hz+.8]"
+    },
+    {
+     "expr": "[hx-1.6,1,hz+3.2]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[hx-.4,1.6,hz+.8]",
+    "lookAt": "[hx-1.6,1,hz+3.2]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.7"
+    }
+   ],
+   "wait": 0.7
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 18,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 171,
+   "args": [
+    {
+     "expr": "[hx+.4,1.5,hz+.9]"
+    },
+    {
+     "expr": "[hx,1,hz+3.5]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[hx+.4,1.5,hz+.9]",
+    "lookAt": "[hx,1,hz+3.5]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 19,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 171,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 20,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 171,
+   "args": [
+    {
+     "text": "0.7"
+    }
+   ],
+   "wait": 0.7
+  },
+  {
+   "i": 21,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 22,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "expr": "[hx+1,1.6,hz+.7]"
+    },
+    {
+     "expr": "[hx+1.6,1.1,hz+3.2]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[hx+1,1.6,hz+.7]",
+    "lookAt": "[hx+1.6,1.1,hz+3.2]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 23,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 24,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "text": "0.7"
+    }
+   ],
+   "wait": 0.7
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 26,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "expr": "dl"
+    },
+    {
+     "text": "MMMMPH?!"
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "speaker": "dl",
+   "text": "MMMMPH?!",
+   "reply": "1.8"
+  },
+  {
+   "i": 27,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 28,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 178,
+   "args": [
+    {
+     "expr": "[hx-5.4,1.3,hz-6.4]"
+    },
+    {
+     "expr": "[hx-3,.8,hz-3]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[hx-5.4,1.3,hz-6.4]",
+    "lookAt": "[hx-3,.8,hz-3]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 29,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 178,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 30,
+   "beat": "noise",
+   "depth": 1,
+   "line": 179,
+   "args": [
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "1800"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 179,
+   "args": [
+    {
+     "expr": "W"
+    },
+    {
+     "text": "Who is THERE?"
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "speaker": "W",
+   "text": "Who is THERE?",
+   "reply": "1.8"
+  },
+  {
+   "i": 32,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 179,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 33,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 179,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 34,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": "c6deal"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": "c6wiz"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": "c6frog"
+    }
+   ]
+  }
+ ]
+}

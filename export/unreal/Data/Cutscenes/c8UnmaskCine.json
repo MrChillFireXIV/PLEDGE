@@ -1,0 +1,127 @@
+{
+ "id": "c8UnmaskCine",
+ "function": "c8UnmaskCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:123",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 123,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const g=c8K('goat'),s=c8K('sheep'),p=c8K('pig');for(const[n,x]of[[g,12],[s,9.8],[p,14.6]])if(n){const[X,Z]=c8X(x,7);n.x=X;n.z=Z;n.pup.tx=X;n.pup.tz=Z;n.pup.face=0}\n  c4Shot(c8W(12,1.8,13),c8W(12,1.7,7),0);await c8Lines("
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 124,
+   "args": [
+    {
+     "expr": "c8W(12,1.8,13)"
+    },
+    {
+     "expr": "c8W(12,1.7,7)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(12,1.8,13)",
+    "lookAt": "c8W(12,1.7,7)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 124,
+   "args": [
+    {
+     "expr": "[[g,'Fine. You want to see who we are? Look.']]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 125,
+   "args": [
+    {
+     "expr": "[n.x+.2,1.75,n.z+2.6]"
+    },
+    {
+     "expr": "[n.x,1.65,n.z]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[n.x+.2,1.75,n.z+2.6]",
+    "lookAt": "[n.x,1.65,n.z]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 125,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 5,
+   "beat": "big",
+   "depth": 1,
+   "line": 125,
+   "args": [
+    {
+     "text": "{C8K[k][0].toUpperCase()} · {C8K[k][1].replace('ΑΣΡ ','').toUpperCase()}"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 125,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 7,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 126,
+   "args": [
+    {
+     "expr": "[[DANNY,'Carter. Andre. Logan.'],[p,'Don\\'t look at me like that, Kowalski.']]"
+    }
+   ]
+  }
+ ]
+}

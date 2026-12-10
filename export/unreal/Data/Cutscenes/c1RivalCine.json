@@ -1,0 +1,58 @@
+{
+ "id": "c1RivalCine",
+ "function": "c1RivalCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21d-chapter1.js:145",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c1CineOn",
+   "depth": 0,
+   "line": 145,
+   "args": [
+    {
+     "expr": "(dt)=>{ct+=dt;const a=-.55+ct*.06;cam.position.set(cx+Math.sin(a)*9.5,3.4,cz+Math.cos(a)*9.5);cam.lookAt(cx,1.5,cz)}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 150,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "t"
+    },
+    {
+     "expr": "ack"
+    }
+   ],
+   "speaker": "n",
+   "text": "t",
+   "reply": "ack"
+  },
+  {
+   "i": 2,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 150,
+   "args": [
+    {
+     "text": "whistle"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c1CineOff",
+   "depth": 0,
+   "line": 150,
+   "args": []
+  }
+ ]
+}

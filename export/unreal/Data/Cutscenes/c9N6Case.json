@@ -1,0 +1,70 @@
+{
+ "id": "c9N6Case",
+ "function": "c9N6Case",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:252",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 252,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(6);const j=c9F('judge'),ac=c9F('acc');c4DanAt(...c9QX(12,11),PI*.75);c4Shot(c9QW(10,2,13.4),c9QW(20,2.2,3),0);\n  await c8Lines([[j,'The court hears the case of Thomas Reyes. Spring of 1987. A pledge who fell down the basement"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 252,
+   "args": [
+    {
+     "expr": "...c9QX(12,11)"
+    },
+    {
+     "expr": "PI*.75"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 252,
+   "args": [
+    {
+     "expr": "c9QW(10,2,13.4)"
+    },
+    {
+     "expr": "c9QW(20,2.2,3)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(10,2,13.4)",
+    "lookAt": "c9QW(20,2.2,3)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 253,
+   "args": [
+    {
+     "expr": "[[j,'The court hears the case of Thomas Reyes. Spring of 1987. A pledge who fell down the basement stairs, they say, and was never seen again.'],[j,'The accused was there that night. He says he saw nothing. Examine the evidence.'],[ac,'…I s"
+    }
+   ]
+  }
+ ]
+}

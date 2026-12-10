@@ -1,0 +1,78 @@
+{
+ "id": "c8QuizCine",
+ "function": "c8QuizCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:67",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 67,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const g=c8K('goat'),p=c8K('pig');c8Chalk([],'POP QUIZ');c4Shot(c8W(12,1.8,13),c8W(12,1.6,6.5),0);\n  await c8Lines([[g,'Board\\'s clean. Let\\'s see what you memorized, Kowalski.']]);\n  const Q=[['Who always speaks first?'"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 67,
+   "args": [
+    {
+     "expr": "c8W(12,1.8,13)"
+    },
+    {
+     "expr": "c8W(12,1.6,6.5)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(12,1.8,13)",
+    "lookAt": "c8W(12,1.6,6.5)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 68,
+   "args": [
+    {
+     "expr": "[[g,'Board\\'s clean. Let\\'s see what you memorized, Kowalski.']]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 72,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 73,
+   "args": [
+    {
+     "expr": "[[p,'Good.'],()=>{c8Chalk(C8RULES.map(r=>r[1]))}]"
+    }
+   ]
+  }
+ ]
+}

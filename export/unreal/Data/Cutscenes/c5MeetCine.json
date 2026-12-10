@@ -1,0 +1,279 @@
+{
+ "id": "c5MeetCine",
+ "function": "c5MeetCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:47",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 47,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 47,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "...W(24,6.4)"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 48,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Look",
+   "depth": 1,
+   "line": 48,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "g.x"
+    },
+    {
+     "expr": "g.z"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 48,
+   "args": [
+    {
+     "expr": "...W(24,12.2)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 49,
+   "args": [
+    {
+     "expr": "[I.x0+24,2.4,I.z0+15]"
+    },
+    {
+     "expr": "[I.x0+24,1.4,I.z0+7]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+24,2.4,I.z0+15]",
+    "lookAt": "[I.x0+24,1.4,I.z0+7]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 49,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 7,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 50,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Listen to me. Nobody leaves this house alone tonight. Nobody goes south of the stadium. If you hear Hughes, you run the other way."
+    }
+   ],
+   "speaker": "g",
+   "text": "Listen to me. Nobody leaves this house alone tonight. Nobody goes south of the stadium. If you hear Hughes, you run the other way."
+  },
+  {
+   "i": 8,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 51,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Delta Tau Omega lost contact with two brothers an hour ago. Sigma Delta Rho is missing one. I don't know any more than that."
+    }
+   ],
+   "speaker": "g",
+   "text": "Delta Tau Omega lost contact with two brothers an hour ago. Sigma Delta Rho is missing one. I don't know any more than that."
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 53,
+   "args": [
+    {
+     "expr": "[I.x0+26,1.8,I.z0+8.6]"
+    },
+    {
+     "expr": "[I.x0+24,1.6,I.z0+6.4]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+26,1.8,I.z0+8.6]",
+    "lookAt": "[I.x0+24,1.6,I.z0+6.4]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 53,
+   "args": [
+    {
+     "text": "Grant Ashby"
+    },
+    {
+     "text": "Silas. It's Grant. Are your guys inside? …Good. Keep them there."
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "bubble",
+   "depth": 0,
+   "line": 53,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "📞"
+    },
+    {
+     "text": "3"
+    }
+   ],
+   "speaker": "g",
+   "text": "📞",
+   "reply": "3"
+  },
+  {
+   "i": 12,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 54,
+   "args": [
+    {
+     "text": "Grant Ashby"
+    },
+    {
+     "text": "Beau. Grant. I know. I know we hate each other. Call me back."
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 55,
+   "args": [
+    {
+     "text": "Grant Ashby"
+    },
+    {
+     "text": "Derek. …Derek, it's Grant Ashby. Pick up. Please pick up."
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 55,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 56,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Danny. Tomorrow you come with me. We check on every house on the Row, ours and theirs."
+    }
+   ],
+   "speaker": "g",
+   "text": "Danny. Tomorrow you come with me. We check on every house on the Row, ours and theirs."
+  },
+  {
+   "i": 16,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 56,
+   "args": []
+  },
+  {
+   "i": 17,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 56,
+   "args": [
+    {
+     "text": "c5live"
+    }
+   ]
+  }
+ ]
+}

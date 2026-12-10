@@ -1,0 +1,178 @@
+{
+ "id": "c3FrameBags",
+ "function": "c3FrameBags",
+ "quest": "",
+ "step": null,
+ "source": "js/21i-chapter3.js:385",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 385,
+   "args": [
+    {
+     "expr": "async()=>{const gp=g.g.position,a=g.a||0,hx=gp.x+Math.sin(a)*.45,hz=gp.z+Math.cos(a)*.45,hy=gp.y+1.0;\n    c4Shot([(gp.x+P.x)/2+2.4,gp.y+1.9,(gp.z+P.z)/2+.6],[(gp.x+P.x)/2,gp.y+1.05,(gp.z+P.z)/2]);await c4Wt(.4);\n    const M_=new THREE.MeshS"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{const g2=NN.grant;if(g2){const a=g2.a||0,[x,z]=c3Free(g2.x+Math.sin(a)*1.5,g2.z+Math.cos(a)*1.5,.4);c4DanAt(x,z,Math.atan2(g2.x-x,g2.z-z))}}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 386,
+   "args": [
+    {
+     "expr": "[(gp.x+P.x)/2+2.4,gp.y+1.9,(gp.z+P.z)/2+.6]"
+    },
+    {
+     "expr": "[(gp.x+P.x)/2,gp.y+1.05,(gp.z+P.z)/2]"
+    }
+   ],
+   "camera": {
+    "position": "[(gp.x+P.x)/2+2.4,gp.y+1.9,(gp.z+P.z)/2+.6]",
+    "lookAt": "[(gp.x+P.x)/2,gp.y+1.05,(gp.z+P.z)/2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 386,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 3,
+   "beat": "bubble",
+   "depth": 1,
+   "line": 389,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Three. One per house."
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "g",
+   "text": "Three. One per house.",
+   "reply": "2"
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 389,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 391,
+   "args": [
+    {
+     "text": "0.03"
+    }
+   ],
+   "wait": 0.03
+  },
+  {
+   "i": 6,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 391,
+   "args": [
+    {
+     "text": "ui"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 391,
+   "args": [
+    {
+     "text": "0.25"
+    }
+   ],
+   "wait": 0.25
+  },
+  {
+   "i": 8,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 392,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Three small bags go into your jacket."
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 392,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 392,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 393,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "expr": "Math.atan2(g2.x-x,g2.z-z)"
+    }
+   ]
+  }
+ ]
+}

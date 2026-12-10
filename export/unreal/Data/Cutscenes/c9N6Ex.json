@@ -1,0 +1,82 @@
+{
+ "id": "c9N6Ex",
+ "function": "c9N6Ex",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:258",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 1,
+   "line": 258,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(6);const j=c9F('judge'),[t,txt,real]=C9EX[i];c4DanAt(...c9QX(16.6+i*.95,15.8),PI);c4Shot(c9QW(16.6+i*.95+.8,1.7,17),c9QW(16.6+i*.95,.8,14.6),0);await c4Wt(.4);\n  await c8Lines([[null,'Exhibit '+t+'. '+txt,4]]);await c8Choose("
+    },
+    {
+     "expr": "fin"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 258,
+   "args": [
+    {
+     "expr": "...c9QX(16.6+i*.95,15.8)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 258,
+   "args": [
+    {
+     "expr": "c9QW(16.6+i*.95+.8,1.7,17)"
+    },
+    {
+     "expr": "c9QW(16.6+i*.95,.8,14.6)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(16.6+i*.95+.8,1.7,17)",
+    "lookAt": "c9QW(16.6+i*.95,.8,14.6)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 258,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 259,
+   "args": [
+    {
+     "expr": "[[null,'Exhibit '+t+'. '+txt,4]]"
+    }
+   ]
+  }
+ ]
+}

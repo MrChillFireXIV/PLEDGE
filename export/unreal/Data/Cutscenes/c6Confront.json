@@ -1,0 +1,208 @@
+{
+ "id": "c6Confront",
+ "function": "c6Confront",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:105",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 105,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=C6RAM;c4At(23.5);const v=c6Vin(cx,cz-2.2,0,{tag:'c6cf'});c4DanAt(cx,cz+.8,PI);c4Shot([cx+2.6,1.7,cz+1.6],[cx,1.5,cz-2.2],0);await c4Wt(.4);\n  await c1Line(v,'Danny. Out here at midnight. You want to talk about the pre"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>c4Off('c6cf')}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 105,
+   "args": [
+    {
+     "expr": "cx"
+    },
+    {
+     "text": "{cz}0.8"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 105,
+   "args": [
+    {
+     "expr": "[cx+2.6,1.7,cz+1.6]"
+    },
+    {
+     "expr": "[cx,1.5,cz-2.2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+2.6,1.7,cz+1.6]",
+    "lookAt": "[cx,1.5,cz-2.2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 105,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 106,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "text": "Danny. Out here at midnight. You want to talk about the presidents."
+    }
+   ],
+   "speaker": "v",
+   "text": "Danny. Out here at midnight. You want to talk about the presidents."
+  },
+  {
+   "i": 5,
+   "beat": "card",
+   "depth": 2,
+   "line": 107,
+   "args": [
+    {
+     "expr": "{title:'The Brotherhood\\'s Favorite',sp:'Vincent Cross · ΔΓΡ Brother',text:'He\\'s smiling. He\\'s been smiling the whole time.',focus:v,ch:[['\"Everybody says the same thing about them. Word for word. Why?\"',()=>res(0)],['\"Nobody remembers bi"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 109,
+   "args": [
+    {
+     "expr": "[cx+.8,1.6,cz-.4]"
+    },
+    {
+     "expr": "[cx,1.65,cz-2.2]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[cx+.8,1.6,cz-.4]",
+    "lookAt": "[cx,1.65,cz-2.2]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 109,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 8,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 109,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "For half a second, his eyes are purple."
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 109,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 109,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 109,
+   "args": [
+    {
+     "expr": "[cx+2.6,1.7,cz+1.6]"
+    },
+    {
+     "expr": "[cx,1.5,cz]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx+2.6,1.7,cz+1.6]",
+    "lookAt": "[cx,1.5,cz]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 109,
+   "args": [
+    {
+     "text": "c6cf"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "id": "c6AnnounceCine",
+ "function": "c6AnnounceCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:27",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 27,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=C6RAM;c6Stage(1);const y=terrH(cx,cz-4)+.4,o={tag:'c6ann',y};const g=c6Pres('Grant Ashby',cx-1.6,cz-4,0,o),d=c6Pres('Derek Vance',cx,cz-4,0,o),s=c6Pres('Silas Okoro',cx+1.6,cz-4,0,o);\n  c6Crowd(1,c6Rows(cx,cz+1.6,PI,1"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c6ann');c6Crowd(0);c6Stage(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 28,
+   "args": [
+    {
+     "expr": "cx-4"
+    },
+    {
+     "expr": "cz"
+    },
+    {
+     "expr": "PI*.85"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 29,
+   "args": [
+    {
+     "expr": "[cx,5,cz+11]"
+    },
+    {
+     "expr": "[cx,2,cz-4]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx,5,cz+11]",
+    "lookAt": "[cx,2,cz-4]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 1,
+   "line": 29,
+   "args": [
+    {
+     "text": "THE COALITION"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 29,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 29,
+   "args": [
+    {
+     "expr": "[cx-1,2.2,cz+4.2]"
+    },
+    {
+     "expr": "[cx,2.2,cz-4]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[cx-1,2.2,cz+4.2]",
+    "lookAt": "[cx,2.2,cz-4]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Roar",
+   "depth": 2,
+   "line": 31,
+   "args": []
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 31,
+   "args": [
+    {
+     "expr": "[cx+5,1.8,cz+3]"
+    },
+    {
+     "expr": "[cx+3.4,1.5,cz+1.2]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[cx+5,1.8,cz+3]",
+    "lookAt": "[cx+3.4,1.5,cz+1.2]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 31,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "text": "NO ONE ABOVE US!"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "v",
+   "text": "NO ONE ABOVE US!",
+   "reply": "2.2"
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 31,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 31,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "One voice in the crowd is louder than all the others."
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 31,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 32,
+   "args": [
+    {
+     "expr": "[cx-1,2.2,cz+4.2]"
+    },
+    {
+     "expr": "[cx,2.2,cz-4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx-1,2.2,cz+4.2]",
+    "lookAt": "[cx,2.2,cz-4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 32,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Who was that? I like that guy."
+    }
+   ],
+   "speaker": "g",
+   "text": "Who was that? I like that guy."
+  },
+  {
+   "i": 14,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 32,
+   "args": [
+    {
+     "text": "c6ann"
+    }
+   ]
+  }
+ ]
+}

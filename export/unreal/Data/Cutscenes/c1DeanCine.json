@@ -1,0 +1,136 @@
+{
+ "id": "c1DeanCine",
+ "function": "c1DeanCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21d-chapter1.js:343",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goOut",
+   "depth": 0,
+   "line": 343,
+   "args": [
+    {
+     "text": "84.6"
+    },
+    {
+     "text": "80.2"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1CineOn",
+   "depth": 0,
+   "line": 344,
+   "args": [
+    {
+     "expr": "()=>{cam.position.set(77.2,3,85.5);cam.lookAt(84.5,1.8,76)}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c1Card",
+   "depth": 0,
+   "line": 348,
+   "args": [
+    {
+     "expr": "dn"
+    },
+    {
+     "text": "Dean Halvorsen"
+    },
+    {
+     "expr": "sp"
+    },
+    {
+     "text": "\"Alpha Sigma Rho. Good morning, gentlemen. I hear you threw quite a party last night. So did the rest of Greek Row: four noise complaints, a 911 call that got cancelled at the last minute, and a blackout.\""
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 349,
+   "args": [
+    {
+     "expr": "bros[1]"
+    },
+    {
+     "text": "Old house. Bad wiring."
+    }
+   ],
+   "speaker": "bros[1]",
+   "text": "Old house. Bad wiring."
+  },
+  {
+   "i": 4,
+   "beat": "c1Card",
+   "depth": 0,
+   "line": 350,
+   "args": [
+    {
+     "expr": "dn"
+    },
+    {
+     "text": "Dean Halvorsen"
+    },
+    {
+     "expr": "sp"
+    },
+    {
+     "text": "\"Old house. Old wiring. Old traditions.\" She smiles without any warmth at all. \"I have read this chapter's file, gentlemen. All of it. You are on your final warning. Hazing, drinking, anything that walks like either one, and your charter goes through my shredder. I look under rocks for a living.\""
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 351,
+   "args": [
+    {
+     "expr": "bros[0]"
+    },
+    {
+     "text": "…Yes, ma'am."
+    }
+   ],
+   "speaker": "bros[0]",
+   "text": "…Yes, ma'am."
+  },
+  {
+   "i": 6,
+   "beat": "c1Card",
+   "depth": 0,
+   "line": 352,
+   "args": [
+    {
+     "expr": "dn"
+    },
+    {
+     "text": "Dean Halvorsen"
+    },
+    {
+     "expr": "sp"
+    },
+    {
+     "text": "She turns to you. \"And you are? …Kowalski. No propeller hat yet, I see. Good. My office, Van Wormer Hall. Today. Don't make me come find you.\""
+    },
+    {
+     "expr": "[['\"Yes, ma\\'am.\"',null]]"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c1CineOff",
+   "depth": 0,
+   "line": 353,
+   "args": []
+  }
+ ]
+}

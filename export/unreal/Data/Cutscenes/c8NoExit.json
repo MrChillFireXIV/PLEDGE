@@ -1,0 +1,56 @@
+{
+ "id": "c8NoExit",
+ "function": "c8NoExit",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:57",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 57,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const g=c8K('goat'),s=c8K('sheep'),p=c8K('pig');c4At(Math.max(S.gt,.4));\n  const key=c4M(bgeo(.05,.16,.02),mt(0xd8b040,.3,.8),0,0,0);c5Anim(()=>{if(!c4Live(g)){sc.remove(key);return 1}key.position.set(g.x+.25,1.5,g.z+.2"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 59,
+   "args": [
+    {
+     "expr": "c8W(12,1.8,12)"
+    },
+    {
+     "expr": "c8W(12,1.6,6.5)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(12,1.8,12)",
+    "lookAt": "c8W(12,1.6,6.5)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 59,
+   "args": [
+    {
+     "expr": "[[g,'This is the only key to that door. It stays with me.'],()=>{sc.remove(key)},[s,'Nobody leaves tonight.'],[p,'Nobody.'],[DANNY,'You can\\'t keep us down here.'],[g,'Watch me.']]"
+    }
+   ]
+  }
+ ]
+}

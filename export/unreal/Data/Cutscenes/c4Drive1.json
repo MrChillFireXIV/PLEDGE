@@ -1,0 +1,300 @@
+{
+ "id": "c4Drive1",
+ "function": "c4Drive1",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:454",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 454,
+   "args": [
+    {
+     "expr": "c4YU(25)-11"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "6.4"
+    },
+    {
+     "text": "{c4YU(25)}7"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 455,
+   "args": [
+    {
+     "text": "0.3"
+    }
+   ],
+   "wait": 0.3
+  },
+  {
+   "i": 2,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 455,
+   "args": [
+    {
+     "expr": "C4FB.o.rb"
+    },
+    {
+     "text": "Your huddle, QB. Call it."
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "C4FB.o.rb",
+   "text": "Your huddle, QB. Call it.",
+   "reply": "2.2"
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 455,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 4,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 455,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "big",
+   "depth": 0,
+   "line": 457,
+   "args": [
+    {
+     "text": "TURNOVER / "
+    },
+    {
+     "text": "1400"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 457,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 7,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 457,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "The Wolves go three-and-out. The Hawks get it back on their own 25."
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 457,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 457,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 458,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 458,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 12,
+   "beat": "big",
+   "depth": 0,
+   "line": 458,
+   "args": [
+    {
+     "text": "PAST MIDFIELD"
+    },
+    {
+     "text": "1600"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 458,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 14,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 460,
+   "args": [
+    {
+     "expr": "c4YU(st.los)-12"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "{c4GL()}6"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 460,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 16,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 460,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "big",
+   "depth": 0,
+   "line": 462,
+   "args": [
+    {
+     "text": "FIELD GOAL · HAWKS 3"
+    },
+    {
+     "text": "2000"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 462,
+   "args": [
+    {
+     "text": "0.14"
+    },
+    {
+     "text": "2.2"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 462,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  }
+ ]
+}

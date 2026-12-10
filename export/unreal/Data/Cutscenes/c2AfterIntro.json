@@ -1,0 +1,240 @@
+{
+ "id": "c2AfterIntro",
+ "function": "c2AfterIntro",
+ "quest": "",
+ "step": null,
+ "source": "js/21e-chapter2.js:433",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goIn",
+   "depth": 1,
+   "line": 433,
+   "args": [
+    {
+     "expr": "DUNG.id"
+    },
+    {
+     "expr": "DUNG.sx"
+    },
+    {
+     "expr": "DUNG.D-8.6"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1CineOn",
+   "depth": 1,
+   "line": 435,
+   "args": [
+    {
+     "expr": "dt=>{dt=Math.min(dt||.016,.05);if(sh.f)sh.f(dt);else if(sh.tp){const k=Math.min(1,dt*1.5);sh.p.lerp(sh.tp,k);sh.l.lerp(sh.tl,k)}cam.position.copy(sh.p);cam.lookAt(sh.l)}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "bubble",
+   "depth": 2,
+   "line": 436,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "t"
+    },
+    {
+     "expr": "d"
+    }
+   ],
+   "speaker": "n",
+   "text": "t",
+   "reply": "d"
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 2,
+   "line": 439,
+   "args": [
+    {
+     "text": "FIGHT NIGHT"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 440,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "The basement is packed. Cigar smoke hangs under the bare bulbs."
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 442,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "In three of the cages, pledges in propeller hats are already swinging at each other…"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 445,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "…while men in tuxedos shout numbers."
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 447,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "In the corners, the alumni have found pledges of their own."
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 449,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "And the brothers are having fun too."
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 450,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Dup",
+   "depth": 2,
+   "line": 452,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "gx"
+    },
+    {
+     "expr": "gz"
+    },
+    {
+     "expr": "Math.atan2(P.x-gx,P.z-gz)"
+    },
+    {
+     "expr": "{tag:'c2gr',pup:1,int:'asr_bsmt'}"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c1Line",
+   "depth": 2,
+   "line": 453,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Supplies to the alumni. Do your pledge job. Don't get in the way of a fight, and don't get… cornered."
+    },
+    {
+     "text": "\"Cornered?\""
+    }
+   ],
+   "speaker": "g",
+   "text": "Supplies to the alumni. Do your pledge job. Don't get in the way of a fight, and don't get… cornered.",
+   "reply": "\"Cornered?\""
+  },
+  {
+   "i": 12,
+   "beat": "c1Line",
+   "depth": 2,
+   "line": 453,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Get to work, Kowalski."
+    }
+   ],
+   "speaker": "g",
+   "text": "Get to work, Kowalski."
+  },
+  {
+   "i": 13,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 454,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 454,
+   "args": [
+    {
+     "text": "c2gr"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c1CineOff",
+   "depth": 2,
+   "line": 454,
+   "args": []
+  }
+ ]
+}

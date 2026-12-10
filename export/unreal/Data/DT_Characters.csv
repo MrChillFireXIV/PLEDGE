@@ -1,0 +1,68 @@
+Name,DisplayName,Title,Clique,Level,HomeInterior,HomeLocation,Named,Source
+grant,Grant Ashby,ΑΣΡ President,brothers,9,asr,"(X=3200,Y=136210,Z=0)",true,NN.grant
+tank,Tank Hale,Big Brother,brothers,7,,"(X=8750,Y=8100,Z=0)",true,NN.tank
+reese,Reese Whitford,Big Brother,brothers,5,,"(X=8700,Y=6950,Z=0)",true,NN.reese
+owen,Owen Park,Big Brother,brothers,4,,"(X=8800,Y=8480,Z=0)",true,NN.owen
+brett,Brett Calloway,ΑΣΡ Brother,brothers,5,,"(X=8600,Y=8750,Z=0)",true,NN.brett
+marcus,Marcus Bell,Fellow Pledge,brothers,2,,"(X=8600,Y=7900,Z=0)",true,NN.marcus
+hunter,Hunter Briggs,ΑΣΡ Pledge,brothers,1,,"(X=8740,Y=6550,Z=0)",true,NN.hunter
+felix,Felix Ortega,ΑΣΡ Pledge,brothers,1,,"(X=8730,Y=8600,Z=0)",true,NN.felix
+cody,Cody Ramsey,ΑΣΡ Pledge,brothers,1,asr,"(X=2900,Y=138500,Z=0)",true,NN.cody
+sanjay,Sanjay Mehta,ΑΣΡ Pledge,brothers,1,asr,"(X=2000,Y=137600,Z=0)",true,NN.sanjay
+vinny,Vinny Russo,ΑΣΡ Pledge,brothers,2,,"(X=26639,Y=32173,Z=0)",true,NN.vinny
+andre,Andre Wallace,ΑΣΡ Pledge,brothers,2,,"(X=8740,Y=7400,Z=0)",true,NN.andre
+miles,Miles Tanaka,ΑΣΡ Pledge,brothers,1,asr,"(X=4775,Y=136856.7,Z=0)",true,NN.miles
+kofi,Kofi Mensah,ΑΣΡ Pledge,brothers,1,asr,"(X=6150,Y=138600,Z=0)",true,NN.kofi
+theo,Theo Lindgren,ΑΣΡ Pledge,brothers,1,asr_up,"(X=18625,Y=139143.3,Z=0)",true,NN.theo
+gavin,Gavin Price,ΑΣΡ Pledge,brothers,1,,"(X=6100,Y=6900,Z=0)",true,NN.gavin
+jaylen,Jaylen Brooks,ΑΣΡ Pledge,brothers,1,,"(X=19600,Y=5800,Z=0)",true,NN.jaylen
+nate,Nate Okafor,ΑΣΡ Pledge,brothers,1,asr,"(X=3850,Y=137486.6,Z=0)",true,NN.nate
+tyler,Tyler Voss,ΑΣΡ Pledge,brothers,1,,"(X=20600,Y=6600,Z=0)",true,NN.tyler
+rico,Rico Alvarez,ΑΣΡ Pledge,brothers,1,,"(X=19000,Y=7000,Z=0)",true,NN.rico
+ben,Ben Whitaker,ΑΣΡ Pledge,brothers,1,,"(X=8740,Y=7000,Z=0)",true,NN.ben
+wes,Wes Hollis,ΑΣΡ Pledge,brothers,1,asr_up,"(X=19400,Y=139000,Z=0)",true,NN.wes
+pruitt,Owen Pruitt,ΑΣΡ Pledge,brothers,1,,"(X=19800,Y=7400,Z=0)",true,NN.pruitt
+brock,Brock Dunmore,ΑΣΡ Pledge,brothers,2,asr,"(X=5400,Y=138000,Z=0)",true,NN.brock
+dean,Dean Halvorsen,Dean of Students,studentgov,4,,"(X=22096.2,Y=39527,Z=0)",true,NN.dean
+lena,Lena Reyes,Organizer,activists,4,,"(X=17200,Y=60750,Z=0)",true,NN.lena
+charles,Charles Ashby,ΑΣΡ Alumni Trust,oldguard,8,,"(X=12100,Y=57000,Z=0)",true,NN.charles
+gus,Gus Pappas,Groundskeeper,staff,4,,"(X=57336,Y=5507,Z=0)",true,NN.gus
+marisol,Marisol Vega,Waitress at Ruby's,townies,3,,"(X=17392.2,Y=59400,Z=0)",true,NN.marisol
+priya,Priya Nair,Student Gov Treasurer,studentgov,2,,"(X=34220,Y=30045.8,Z=0)",true,NN.priya
+tess,Tess Okafor,Yearbook Editor,studentgov,2,,"(X=19750,Y=11840.2,Z=0)",true,NN.tess
+Stranger,Stranger,Armed mugger,townies,1,,"(X=0,Y=0,Z=0)",false,js/11-offcampus-trees-dressing.js:17 (robTick)
+Officer_Pruitt,Officer Pruitt,Hughes Correctional Institute Security,staff,1,,"(X=0,Y=0,Z=0)",false,js/14-npcs-cliques-bosses.js:307 (spawnHughes)
+Old_Guard,Old Guard,,,1,,"(X=0,Y=0,Z=0)",false,js/16-missions-systems.js:22 (runStep)
+Big_Ed_Kowalski,Big Ed Kowalski,Your Dad · ΑΣΡ Class of '94,staff,1,,"(X=0,Y=0,Z=0)",false,js/18-dialogue-scenes-intro.js:375 (introCine)
+Dylan_Moss,Dylan Moss,ΑΣΡ Brother,brothers,1,,"(X=0,Y=0,Z=0)",false,js/21d-chapter1.js:217 (c1PartyOn)
+Passed_out_Guest,Passed-out Guest,Rush Party,townies,1,,"(X=0,Y=0,Z=0)",false,js/21d-chapter1.js:219 (c1PartyOn)
+Marco_Ruiz,Marco Ruiz,ΑΣΡ Brother,brothers,1,,"(X=0,Y=0,Z=0)",false,js/21d-chapter1.js:226 (c1SleeperHelped)
+Pledge,Pledge,In the ring,brothers,1,,"(X=0,Y=0,Z=0)",false,js/21e-chapter2.js:298 (c2AfterOn)
+Officer_Dale_Kerrigan,Officer Dale Kerrigan,Harrowgate PD,cops,1,,"(X=0,Y=0,Z=0)",false,js/21i-chapter3.js:241 (c3Officer)
+Wes_Morrow,Wes Morrow,ASR Treasurer,brothers,1,,"(X=0,Y=0,Z=0)",false,js/21i-chapter3.js:326 (c3WesSpawn)
+SWAT,SWAT,Harrowgate PD,cops,1,,"(X=0,Y=0,Z=0)",false,js/21i5-framing.js:18 (c3Swat)
+Detective_Alana_Ruiz,Detective Alana Ruiz,Harrowgate PD,cops,1,,"(X=0,Y=0,Z=0)",false,js/21i5-framing.js:45 (c3FrameCine)
+Reporter,Reporter,Press,activists / studentgov,1,,"(X=0,Y=0,Z=0)",false,js/21i5-framing.js:48 (c3FrameCine)
+Caller,Caller,,townies,1,,"(X=0,Y=0,Z=0)",false,js/21i5-framing.js:61 (c3FrameCine)
+Kayla_Brooks,Kayla Brooks,Homecoming Emcee,studentgov,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:163 (c4KickCast)
+Wes_Talbot,Wes Talbot,ΑΣΡ Brother,brothers,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:302 (c4KegCine)
+Graham_Pike,Graham Pike,ΑΣΡ Brother · self-appointed DJ,brothers,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:346 (c4DjCine)
+Tessa_Moore,Tessa Moore,Party guest,sororities,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:373 (c4Disturb)
+Trey_Lawson,Trey Lawson,Quarterback · #12,athletes,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:378 (c4TreyDown)
+Paramedic_Ruiz,Paramedic Ruiz,Harrowgate EMS,studentgov,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:402 (c4Ambulance)
+Paramedic_Hale,Paramedic Hale,Harrowgate EMS,studentgov,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:402 (c4Ambulance)
+Marcus_Booker,Marcus Booker,Running Back · #22,athletes,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:404 (c4Ambulance)
+Deion_Carter,Deion Carter,Wide Receiver · #1,athletes,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:404 (c4Ambulance)
+Coach_Hal_Brennan,Coach Hal Brennan,Head Coach · Harrowgate Hawks,athletes,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:422 (c4CoachMeet)
+Mia_Torres,Mia Torres,HCN Campus News,activists,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:501 (c4Interview)
+Camera_operator,Camera operator,HCN,studentgov,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:501 (c4Interview)
+Hollis_Grady,Hollis Grady,ΑΣΡ Senior Brother,brothers,1,,"(X=0,Y=0,Z=0)",false,js/21k-chapter4-game.js:512 (c4AfterParty)
+Preston_Vanderhall,Preston Vanderhall,Former ΚΘΩ President,hughes,1,,"(X=0,Y=0,Z=0)",false,js/21m-chapter5-quests.js:166 (c5Reveal)
+Officer,Officer,,cops,1,,"(X=0,Y=0,Z=0)",false,js/21m-chapter5-quests.js:192 (c5Collapse)
+Freshman,Freshman,,townies,1,,"(X=0,Y=0,Z=0)",false,js/21p-chapter6-quests.js:84 (c6FairCine)
+Cup_Imp_Keg_Goblin_Chair_Fiend_Couch_Gremlin,Cup Imp | Keg Goblin | Chair Fiend | Couch Gremlin,Transformed party prop,townies,1,,"(X=0,Y=0,Z=0)",false,js/21q-chapter7.js:301 (c7Imp)
+Kayla,Kayla (ΚΚΓ),Dressed as a witch,townies,1,,"(X=0,Y=0,Z=0)",false,js/21r-chapter7-quests.js:95 (c7PartyOpen)
+Brooke,Brooke (ΚΚΓ),Dressed as a cat,townies,1,,"(X=0,Y=0,Z=0)",false,js/21r-chapter7-quests.js:95 (c7PartyOpen)
+Sierra,Sierra (ΚΚΓ),Dressed as an angel,townies,1,,"(X=0,Y=0,Z=0)",false,js/21r-chapter7-quests.js:120 (c7SummonCine)
+Training_Dummy,Training Dummy,Wood and rope,staff,1,,"(X=0,Y=0,Z=0)",false,js/21x-dojo.js:63 (dojoDummy)
+A_robed_brother,A robed brother,ΑΣΡ,brothers,1,,"(X=0,Y=0,Z=0)",false,js/21x-chapter10.js:53 (c10Ring)

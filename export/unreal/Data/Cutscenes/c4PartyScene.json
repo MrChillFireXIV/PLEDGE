@@ -1,0 +1,151 @@
+{
+ "id": "c4PartyScene",
+ "function": "c4PartyScene",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:285",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 285,
+   "args": [
+    {
+     "text": "party"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 285,
+   "args": [
+    {
+     "text": "stars"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Person",
+   "depth": 0,
+   "line": 287,
+   "args": [
+    {
+     "text": "athletes"
+    },
+    {
+     "expr": "...W(39.5,8.6)"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "fx(0,0,{name:'Trey Lawson',title:'Quarterback · #12',house:'hawks',scale:1.06,lvl:9})"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Person",
+   "depth": 0,
+   "line": 288,
+   "args": [
+    {
+     "text": "athletes"
+    },
+    {
+     "expr": "...W(34.2,32.4)"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "expr": "fx(0,0,{name:'Marcus Booker',title:'Running Back · #22',house:'hawks',scale:1.14,lvl:9})"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Person",
+   "depth": 0,
+   "line": 289,
+   "args": [
+    {
+     "text": "athletes"
+    },
+    {
+     "expr": "...W(35.4,33.2)"
+    },
+    {
+     "expr": "-PI/2"
+    },
+    {
+     "expr": "fx(0,0,{name:'Deion Carter',title:'Wide Receiver · #1',house:'hawks',lvl:9})"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Person",
+   "depth": 1,
+   "line": 290,
+   "args": [
+    {
+     "text": "sororities"
+    },
+    {
+     "expr": "...W([18.5,43,24][i],[27.5,9.5,21][i])"
+    },
+    {
+     "expr": "rnd()*TAU"
+    },
+    {
+     "expr": "fx(0,0,{name:nm,title:'Party guest',fem:true,lvl:4})"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Person",
+   "depth": 1,
+   "line": 291,
+   "args": [
+    {
+     "text": "sororities"
+    },
+    {
+     "expr": "...W(8+i*2.2,22+(i%2)*1.6)"
+    },
+    {
+     "expr": "rnd()*TAU"
+    },
+    {
+     "expr": "fx(0,0,{name:nm,title:i?so.L:so.L+' President',house:so.id,fem:true,lvl:5})"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Person",
+   "depth": 1,
+   "line": 292,
+   "args": [
+    {
+     "text": "legacies"
+    },
+    {
+     "expr": "...W(45.4+i*1.4,4.4)"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "fx(0,0,{name:pick(MN)+' (ΔΤΩ)',title:'Delta Tau Omega',house:'dto',lvl:5})"
+    }
+   ]
+  }
+ ]
+}

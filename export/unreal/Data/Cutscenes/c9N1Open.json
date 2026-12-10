@@ -1,0 +1,56 @@
+{
+ "id": "c9N1Open",
+ "function": "c9N1Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:127",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 127,
+   "args": [
+    {
+     "expr": "async()=>{await c9Unveil(1,20,30,PI,[20,3,34],[20,1.6,10]);const f3=c9F('f3');\n  c4Shot(c9QW(20,2.6,22),c9QW(20,1.8,8),1.6);await c8Lines([[null,'Seven doors. Seven robed figures behind them. Seven blank masks, turned toward him.',3.4],[f3,"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 128,
+   "args": [
+    {
+     "expr": "c9QW(20,2.6,22)"
+    },
+    {
+     "expr": "c9QW(20,1.8,8)"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(20,2.6,22)",
+    "lookAt": "c9QW(20,1.8,8)",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 128,
+   "args": [
+    {
+     "expr": "[[null,'Seven doors. Seven robed figures behind them. Seven blank masks, turned toward him.',3.4],[f3,'You don\\'t belong here.'],[c9F('f0'),'You were never chosen. You were tolerated.'],[c9F('f6'),'Open the doors, associate. Prove us wrong."
+    }
+   ]
+  }
+ ]
+}

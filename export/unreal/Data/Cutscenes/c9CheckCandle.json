@@ -1,0 +1,68 @@
+{
+ "id": "c9CheckCandle",
+ "function": "c9CheckCandle",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:30",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 30,
+   "args": [
+    {
+     "expr": "async()=>{c4Shot(c9AW(19.2,1.5,21.9),c9AW(16.75,1.05,20.45),0);const W=c9S().wax;await c4Wt(.8);\n  await c8Lines([[null,`Danny: ${Math.round(W.danny)}%. Ezra: ${Math.round(W.ezra)}%. Marcus: ${Math.round(W.marcus)}%. Three flames, three sep"
+    },
+    {
+     "expr": "fin"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 30,
+   "args": [
+    {
+     "expr": "c9AW(19.2,1.5,21.9)"
+    },
+    {
+     "expr": "c9AW(16.75,1.05,20.45)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(19.2,1.5,21.9)",
+    "lookAt": "c9AW(16.75,1.05,20.45)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 30,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 31,
+   "args": [
+    {
+     "expr": "[[null,`Danny: ${Math.round(W.danny)}%. Ezra: ${Math.round(W.ezra)}%. Marcus: ${Math.round(W.marcus)}%. Three flames, three separate fights.`,3.4]]"
+    }
+   ]
+  }
+ ]
+}

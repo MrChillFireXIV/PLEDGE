@@ -1,0 +1,86 @@
+{
+ "id": "c9Unveil",
+ "function": "c9Unveil",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:42",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 42,
+   "args": [
+    {
+     "expr": "...c9QX(x,z)"
+    },
+    {
+     "expr": "a"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 42,
+   "args": [
+    {
+     "expr": "c9QW(...cam)"
+    },
+    {
+     "expr": "c9QW(...look)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(...cam)",
+    "lookAt": "c9QW(...look)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 42,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 3,
+   "beat": "noise",
+   "depth": 0,
+   "line": 42,
+   "args": [
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "0.06"
+    },
+    {
+     "text": "1600"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 42,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  }
+ ]
+}

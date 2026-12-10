@@ -1,0 +1,249 @@
+{
+ "id": "c8Separate",
+ "function": "c8Separate",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:99",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 99,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();c8Cold(0);const g=c8K('goat'),s=c8K('sheep'),p=c8K('pig'),e=c8A('ezra'),m=c8A('marcus');\n  c4Shot(c8W(13,2.6,19),c8W(13,1.4,24),0);await c8Lines([[g,'Separate them.']]);\n  if(m&&p){c4To(m,...c8X(7,29),1.8);c4To(p,...c8X"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{const g=c8K('goat');if(g)c4To(g,...c8X(31,23.6),1.8)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 100,
+   "args": [
+    {
+     "expr": "c8W(13,2.6,19)"
+    },
+    {
+     "expr": "c8W(13,1.4,24)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(13,2.6,19)",
+    "lookAt": "c8W(13,1.4,24)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 100,
+   "args": [
+    {
+     "expr": "[[g,'Separate them.']]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 101,
+   "args": [
+    {
+     "expr": "m"
+    },
+    {
+     "expr": "...c8X(7,29)"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 101,
+   "args": [
+    {
+     "expr": "p"
+    },
+    {
+     "expr": "...c8X(7.6,27.4)"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 101,
+   "args": [
+    {
+     "expr": "e"
+    },
+    {
+     "expr": "...c8X(20,29)"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 101,
+   "args": [
+    {
+     "expr": "s"
+    },
+    {
+     "expr": "...c8X(20,27.4)"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 101,
+   "args": [
+    {
+     "expr": "...c8X(32,24.6)"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 101,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "...c8X(31,23.6)"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 101,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  },
+  {
+   "i": 10,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 102,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "...c8X(n===p?7.6:20,24)"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "noise",
+   "depth": 1,
+   "line": 102,
+   "args": [
+    {
+     "text": "0.25"
+    },
+    {
+     "text": "0.16"
+    },
+    {
+     "text": "200"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "noise",
+   "depth": 1,
+   "line": 102,
+   "args": [
+    {
+     "text": "0.25"
+    },
+    {
+     "text": "0.16"
+    },
+    {
+     "text": "220"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 102,
+   "args": [
+    {
+     "expr": "[[g,'You get the room with your name in it. You\\'re welcome.']]"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 102,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "...c8X(31,23.6)"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  }
+ ]
+}

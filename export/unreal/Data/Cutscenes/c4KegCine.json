@@ -1,0 +1,524 @@
+{
+ "id": "c4KegCine",
+ "function": "c4KegCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:300",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 300,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 301,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "Math.atan2(kx-dx,kz-dz)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 302,
+   "args": [
+    {
+     "text": "brothers"
+    },
+    {
+     "expr": "...c4JX(54.8,22.6)"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'party',int:'asr',name:'Wes Talbot',title:'ΑΣΡ Brother',house:'asr',lvl:6}"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 302,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "expr": "kx"
+    },
+    {
+     "expr": "kz"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 303,
+   "args": [
+    {
+     "expr": "[kx+3.6,1.9,kz-3.4]"
+    },
+    {
+     "expr": "[kx-.6,1.0,kz+.2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[kx+3.6,1.9,kz-3.4]",
+    "lookAt": "[kx-.6,1.0,kz+.2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 304,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "text": "It's kicked, man. KICKED. Two hundred people in this house and the keg is dead."
+    },
+    {
+     "text": "\"There's a fresh one in the back. Watch this.\""
+    }
+   ],
+   "speaker": "b",
+   "text": "It's kicked, man. KICKED. Two hundred people in this house and the keg is dead.",
+   "reply": "\"There's a fresh one in the back. Watch this.\""
+  },
+  {
+   "i": 6,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 307,
+   "args": [
+    {
+     "text": "whiff"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 309,
+   "args": [
+    {
+     "expr": "bx"
+    },
+    {
+     "expr": "bz"
+    },
+    {
+     "text": "3.2"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 309,
+   "args": [
+    {
+     "expr": "[kx+1.2,2.1,kz-4.2]"
+    },
+    {
+     "expr": "[kx+3,1,kz-1.6]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[kx+1.2,2.1,kz-4.2]",
+    "lookAt": "[kx+3,1,kz-1.6]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 309,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 10,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 310,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "text": "2.2"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 310,
+   "args": [
+    {
+     "text": "0.05"
+    }
+   ],
+   "wait": 0.05
+  },
+  {
+   "i": 12,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 311,
+   "args": [
+    {
+     "text": "hit"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 314,
+   "args": [
+    {
+     "text": "0.05"
+    }
+   ],
+   "wait": 0.05
+  },
+  {
+   "i": 14,
+   "beat": "tone",
+   "depth": 0,
+   "line": 314,
+   "args": [
+    {
+     "text": "220"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 315,
+   "args": [
+    {
+     "expr": "[kx+1.7,1.5,kz-1.7]"
+    },
+    {
+     "expr": "[kx,.85,kz]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[kx+1.7,1.5,kz-1.7]",
+    "lookAt": "[kx,.85,kz]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 16,
+   "beat": "noise",
+   "depth": 0,
+   "line": 316,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "900"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 316,
+   "args": [
+    {
+     "text": "0.28"
+    }
+   ],
+   "wait": 0.28
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 316,
+   "args": [
+    {
+     "text": "0.22"
+    }
+   ],
+   "wait": 0.22
+  },
+  {
+   "i": 19,
+   "beat": "noise",
+   "depth": 0,
+   "line": 318,
+   "args": [
+    {
+     "text": "0.6"
+    },
+    {
+     "text": "0.07"
+    },
+    {
+     "text": "3000"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "dmgNum",
+   "depth": 0,
+   "line": 319,
+   "args": [
+    {
+     "expr": "kx"
+    },
+    {
+     "text": "1.6"
+    },
+    {
+     "expr": "kz"
+    },
+    {
+     "text": "TAPPED"
+    },
+    {
+     "text": "#e2b64c"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 319,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 320,
+   "args": [
+    {
+     "text": "brothers"
+    },
+    {
+     "expr": "...c4JX(46+i*1.2,20+i*.8)"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'party',int:'asr',name:pick(MN),title:'Party guest',lvl:4}"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 321,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "4.2"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 321,
+   "args": [
+    {
+     "expr": "[kx+3.4,2.2,kz-3.8]"
+    },
+    {
+     "expr": "[kx-1.2,1,kz-.4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[kx+3.4,2.2,kz-3.8]",
+    "lookAt": "[kx-1.2,1,kz-.4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 322,
+   "args": [
+    {
+     "text": "0.05"
+    }
+   ],
+   "wait": 0.05
+  },
+  {
+   "i": 26,
+   "beat": "c4Look",
+   "depth": 1,
+   "line": 323,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "kx"
+    },
+    {
+     "expr": "kz"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 323,
+   "args": [
+    {
+     "expr": "gs[1]"
+    },
+    {
+     "text": "KEG'S BACK!"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "gs[1]",
+   "text": "KEG'S BACK!",
+   "reply": "2"
+  },
+  {
+   "i": 28,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 323,
+   "args": [
+    {
+     "text": "0.07"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 323,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 30,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 324,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "text": "Pledge. You beautiful, beautiful pledge."
+    },
+    {
+     "text": "\"All in a day's work.\""
+    }
+   ],
+   "speaker": "b",
+   "text": "Pledge. You beautiful, beautiful pledge.",
+   "reply": "\"All in a day's work.\""
+  },
+  {
+   "i": 31,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 326,
+   "args": []
+  }
+ ]
+}

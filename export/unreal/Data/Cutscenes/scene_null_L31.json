@@ -1,0 +1,640 @@
+{
+ "id": "scene_null_L31",
+ "function": "",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:31",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goIn",
+   "depth": 0,
+   "line": 31,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "8"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 31,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 33,
+   "args": [
+    {
+     "text": "{I.x0}2.5"
+    },
+    {
+     "text": "{I.z0}4.6"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 33,
+   "args": [
+    {
+     "expr": "[I.x0+5.4,2.2,I.z0+7.4]"
+    },
+    {
+     "expr": "[I.x0+2.5,.7,I.z0+4.6]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+5.4,2.2,I.z0+7.4]",
+    "lookAt": "[I.x0+2.5,.7,I.z0+4.6]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "big",
+   "depth": 0,
+   "line": 33,
+   "args": [
+    {
+     "text": "CHAPTER 8 · INTO THE HAZE ROOM"
+    },
+    {
+     "text": "2800"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 33,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 34,
+   "args": [
+    {
+     "expr": "[[null,'After a criminal uprising, a coalition, a wizard and the end of Delta Gamma Rho, Danny Kowalski wants one thing: sleep.',3.6],()=>{c1Sub('','z z z');},1.6]"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 34,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "z z z"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 34,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 36,
+   "args": [
+    {
+     "text": "brothers"
+    },
+    {
+     "text": "{I.x0}{x}"
+    },
+    {
+     "text": "{I.z0}{z}"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "Object.assign({name:{goat:'The Goat',sheep:'The Sheep',pig:'The Pig'}[k],title:'???',lvl:7,house:null,noLetters:1,shirt:0x1a1a1c,sleeve:0x1a1a1c,pants:0x141416},o)"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 37,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "{I.x0}{x}"
+    },
+    {
+     "text": "{I.z0}{z}"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 38,
+   "args": [
+    {
+     "expr": "[I.x0+7.6,1.8,I.z0+8.6]"
+    },
+    {
+     "expr": "[I.x0+5,1.4,I.z0+6.4]"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+7.6,1.8,I.z0+8.6]",
+    "lookAt": "[I.x0+5,1.4,I.z0+6.4]",
+    "blend": 1
+   }
+  },
+  {
+   "i": 12,
+   "beat": "noise",
+   "depth": 0,
+   "line": 38,
+   "args": [
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "500"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 38,
+   "args": [
+    {
+     "text": "3.2"
+    }
+   ],
+   "wait": 3.2
+  },
+  {
+   "i": 14,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 39,
+   "args": [
+    {
+     "expr": "[I.x0+4.4,1.4,I.z0+3.2]"
+    },
+    {
+     "expr": "[I.x0+3,1.3,I.z0+5.4]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+4.4,1.4,I.z0+3.2]",
+    "lookAt": "[I.x0+3,1.3,I.z0+5.4]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 39,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 16,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 39,
+   "args": [
+    {
+     "expr": "[[DANNY,'…Who\\'s there? Tank?'],[DANNY,'What the— GET OFF ME—']]"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "noise",
+   "depth": 0,
+   "line": 42,
+   "args": [
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "300"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 42,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 19,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 43,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "{I.x0}8"
+    },
+    {
+     "text": "{I.z0}12"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 43,
+   "args": [
+    {
+     "expr": "[I.x0+4,2.2,I.z0+2.4]"
+    },
+    {
+     "expr": "[I.x0+7,1.4,I.z0+10]"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+4,2.2,I.z0+2.4]",
+    "lookAt": "[I.x0+7,1.4,I.z0+10]",
+    "blend": 1
+   }
+  },
+  {
+   "i": 21,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 43,
+   "args": [
+    {
+     "text": "2.8"
+    }
+   ],
+   "wait": 2.8
+  },
+  {
+   "i": 22,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 45,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c8x');c4Group('c8sack',0);PM.visible=true;c4At(Math.max(S.gt,23.8));c8Ensure();for(const[k,i]of[['luke',0],['ezra',2],['marcus',3]]){const n=c8A(k),[x,z]=C8CHAIRS[i],[X,,Z]=c8W(x,0,z-.25);n.x=X;n.z=Z;n.pup.tx=X;n.pup.tz=Z;n"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 45,
+   "args": [
+    {
+     "text": "c8x"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 46,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 46,
+   "args": [
+    {
+     "expr": "c8W(13,1.4,16.5)"
+    },
+    {
+     "expr": "c8W(12,1.1,11)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(13,1.4,16.5)",
+    "lookAt": "c8W(12,1.1,11)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 26,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 47,
+   "args": [
+    {
+     "expr": "[[null,'Danny wakes up tied to a chair. Three other associates sit beside him, just as confused.',3.4]]"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 48,
+   "args": [
+    {
+     "expr": "c8W(3,2,9)"
+    },
+    {
+     "expr": "c8W(.5,1.4,5)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c8W(3,2,9)",
+    "lookAt": "c8W(.5,1.4,5)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 28,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 48,
+   "args": [
+    {
+     "expr": "[[null,'A steel door, chained and locked.',2.4]]"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 48,
+   "args": [
+    {
+     "expr": "c8W(13,2.6,7)"
+    },
+    {
+     "expr": "c8W(13,3.3,.4)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c8W(13,2.6,7)",
+    "lookAt": "c8W(13,3.3,.4)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 30,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 48,
+   "args": [
+    {
+     "expr": "[[null,'An old clock ticks above a chalkboard.',2.6]]"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 49,
+   "args": [
+    {
+     "expr": "c8W(11,1.6,14)"
+    },
+    {
+     "expr": "c8W(12,1.7,6.5)"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "c8W(11,1.6,14)",
+    "lookAt": "c8W(12,1.7,6.5)",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 32,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 49,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 33,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 49,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "...c8X(12,8.4)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 49,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 35,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 50,
+   "args": [
+    {
+     "expr": "[[g,'Welcome to the Haze Room.'],[DANNY,'What the fuck is this?'],[p,'An opportunity.'],[s,'A very exclusive opportunity.'],[g,'You boys thought the semester was over? Not quite.']]"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 51,
+   "args": [
+    {
+     "expr": "c8W(13,3,5)"
+    },
+    {
+     "expr": "c8W(13,3.5,.4)"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "c8W(13,3,5)",
+    "lookAt": "c8W(13,3.5,.4)",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 37,
+   "beat": "tone",
+   "depth": 0,
+   "line": 51,
+   "args": [
+    {
+     "text": "1600"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.03"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 51,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 39,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 52,
+   "args": [
+    {
+     "expr": "async()=>{c4CamOff()}"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 52,
+   "args": []
+  }
+ ]
+}

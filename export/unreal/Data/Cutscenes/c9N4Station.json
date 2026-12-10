@@ -1,0 +1,133 @@
+{
+ "id": "c9N4Station",
+ "function": "c9N4Station",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:197",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 1,
+   "line": 197,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(4);const S9=c9S(),j=c9F('judge'),s=c9F('s'+(i+1)),[x,z]=[[8,18],[20,22],[32,18]][i];c4DanAt(...c9QX(x,z),PI);c4Shot(c9QW(x+2.2,1.9,z+2.6),c9QW(x,1.5,z-1),0);await c4Wt(.4);\n  await c8Lines([[s,['Uniform.','Posture.','Recitati"
+    },
+    {
+     "expr": "fin"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 197,
+   "args": [
+    {
+     "expr": "...c9QX(x,z)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 197,
+   "args": [
+    {
+     "expr": "c9QW(x+2.2,1.9,z+2.6)"
+    },
+    {
+     "expr": "c9QW(x,1.5,z-1)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(x+2.2,1.9,z+2.6)",
+    "lookAt": "c9QW(x,1.5,z-1)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 197,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 198,
+   "args": [
+    {
+     "expr": "[[s,['Uniform.','Posture.','Recitation.'][i]],[j,'New orders.']]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 198,
+   "args": [
+    {
+     "expr": "c9QW(28,2.2,6)"
+    },
+    {
+     "expr": "c9QW(31,2.4,.4)"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(28,2.2,6)",
+    "lookAt": "c9QW(31,2.4,.4)",
+    "blend": 1
+   }
+  },
+  {
+   "i": 6,
+   "beat": "noise",
+   "depth": 2,
+   "line": 198,
+   "args": [
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 198,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  }
+ ]
+}

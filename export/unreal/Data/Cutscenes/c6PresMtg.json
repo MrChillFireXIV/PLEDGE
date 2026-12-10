@@ -1,0 +1,88 @@
+{
+ "id": "c6PresMtg",
+ "function": "c6PresMtg",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:102",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 102,
+   "args": [
+    {
+     "expr": "async()=>{const b=B.find(b=>b.id==='gwz'),[ex,ez]=fpos(b,b.face,b.da,6),o={tag:'c6pm'};c4At(23);const g=c6Pres('Grant Ashby',ex-1,ez-1,0,Object.assign({},DG,o)),d=c6Pres('Derek Vance',ex+1,ez-1,0,Object.assign({},DG,o)),s=c6Pres('Silas Okor"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>c4Off('c6pm')}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 102,
+   "args": [
+    {
+     "expr": "ex-2"
+    },
+    {
+     "text": "{ez}1.2"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 103,
+   "args": [
+    {
+     "expr": "[ex-4.4,1.8,ez+2.6]"
+    },
+    {
+     "expr": "[ex,1.4,ez]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[ex-4.4,1.8,ez+2.6]",
+    "lookAt": "[ex,1.4,ez]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 103,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 104,
+   "args": [
+    {
+     "text": "c6pm"
+    }
+   ]
+  }
+ ]
+}

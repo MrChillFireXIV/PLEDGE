@@ -1,0 +1,74 @@
+{
+ "id": "c7FrogShow",
+ "function": "c7FrogShow",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:99",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 99,
+   "args": [
+    {
+     "expr": "async()=>{const T=C7.terr,fr=C4.cast['Grant Ashby'],br=C7.gaw||[];c4DanAt(T.x+2.6,T.z+2.4,-PI*.75);c4Shot([T.x+3.4,1.8,T.z+3.6],[T.x,1.1,T.z],0);await c4Wt(.4);\n  await c7Lines([[br[0],'Look at his little SHIRT!',2],[br[1],'President Ribbit"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 99,
+   "args": [
+    {
+     "text": "{T.x}2.6"
+    },
+    {
+     "text": "{T.z}2.4"
+    },
+    {
+     "expr": "-PI*.75"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 99,
+   "args": [
+    {
+     "expr": "[T.x+3.4,1.8,T.z+3.6]"
+    },
+    {
+     "expr": "[T.x,1.1,T.z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[T.x+3.4,1.8,T.z+3.6]",
+    "lookAt": "[T.x,1.1,T.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 99,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  }
+ ]
+}

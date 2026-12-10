@@ -1,0 +1,100 @@
+{
+ "id": "c7FrogTalk",
+ "function": "c7FrogTalk",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:47",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 47,
+   "args": [
+    {
+     "expr": "async()=>{const I=INT.asr_top,T=C7.top||{x:I.x0+46,z:I.z0+27};c4At(21.6);let fr=C4.cast['Grant Ashby'];if(!c4Live(fr))fr=c7TopTerr();c4DanAt(T.x+.4,T.z+1.2,PI*1.05);c4Shot([T.x-1.6,1.4,T.z+1.8],[T.x,1.05,T.z-1.2],0);\n  c1Sub('','Hours later"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 47,
+   "args": [
+    {
+     "text": "{T.x}0.4"
+    },
+    {
+     "text": "{T.z}1.2"
+    },
+    {
+     "expr": "PI*1.05"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 47,
+   "args": [
+    {
+     "expr": "[T.x-1.6,1.4,T.z+1.8]"
+    },
+    {
+     "expr": "[T.x,1.05,T.z-1.2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[T.x-1.6,1.4,T.z+1.8]",
+    "lookAt": "[T.x,1.05,T.z-1.2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 48,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Hours later. The sun goes down. Something in the tank changes."
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 48,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 48,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "scene_null_L333",
+ "function": "",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:333",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 1,
+   "line": 334,
+   "args": [
+    {
+     "expr": "async()=>{await c9Morning(2,'House Responsibilities')}"
+    },
+    {
+     "expr": "d"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "noise",
+   "depth": 1,
+   "line": 338,
+   "args": [
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "400"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "noise",
+   "depth": 1,
+   "line": 339,
+   "args": [
+    {
+     "text": "0.8"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "2400"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "noise",
+   "depth": 1,
+   "line": 340,
+   "args": [
+    {
+     "text": "0.6"
+    },
+    {
+     "text": "0.06"
+    },
+    {
+     "text": "300"
+    }
+   ]
+  }
+ ]
+}

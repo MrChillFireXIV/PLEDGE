@@ -1,0 +1,449 @@
+{
+ "id": "c5NewsCine",
+ "function": "c5NewsCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:36",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 36,
+   "args": [
+    {
+     "text": "c5house"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 36,
+   "args": [
+    {
+     "text": "c5live"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 37,
+   "args": [
+    {
+     "text": "tank"
+    },
+    {
+     "expr": "...W(9,24.6)"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 37,
+   "args": [
+    {
+     "text": "owen"
+    },
+    {
+     "expr": "...W(12.6,24.4)"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 37,
+   "args": [
+    {
+     "text": "reese"
+    },
+    {
+     "expr": "...W(10.6,23.4)"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 37,
+   "args": [
+    {
+     "text": "brett"
+    },
+    {
+     "expr": "...W(14.2,23.8)"
+    },
+    {
+     "expr": "PI*.9"
+    },
+    {
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 38,
+   "args": []
+  },
+  {
+   "i": 7,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 38,
+   "args": [
+    {
+     "expr": "...W(11,22.6)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 38,
+   "args": [
+    {
+     "expr": "[I.x0+11,2.2,I.z0+20.5]"
+    },
+    {
+     "expr": "[I.x0+11,1.2,I.z0+27]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+11,2.2,I.z0+20.5]",
+    "lookAt": "[I.x0+11,1.2,I.z0+27]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 38,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 10,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 38,
+   "args": [
+    {
+     "expr": "ow"
+    },
+    {
+     "text": "Turn it up. TURN IT UP."
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "speaker": "ow",
+   "text": "Turn it up. TURN IT UP.",
+   "reply": "1.8"
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 38,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 12,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 40,
+   "args": [
+    {
+     "expr": "async()=>{c5News(1,'UPRISING AT HUGHES CORRECTIONAL INSTITUTE','POLICE HAVE WITHDRAWN TO A PERIMETER AT CALHOUN ST · RESIDENTS NEAR GREEK ROW TOLD TO SHELTER IN PLACE · STAY AWAY FROM THE x69 CORRIDOR · UNIVERSITY CANCELS ALL CLASSES ·');le"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 40,
+   "args": [
+    {
+     "expr": "(tp,tl,dt)=>{a+=dt*.12;tp.set(30+Math.cos(a)*70,48,637+Math.sin(a)*70);tl.set(40,8,637)}"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 41,
+   "args": [
+    {
+     "text": "Anchor · WHRG 9"
+    },
+    {
+     "text": "We are going live to Hughes Correctional Institute, where what began as a disturbance in the east wing is now a full-scale uprising."
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 42,
+   "args": [
+    {
+     "text": "Anchor · WHRG 9"
+    },
+    {
+     "text": "The building is burning. Police have pulled back. Inmates have been seen moving into the streets around Calhoun and the south end of Greek Row."
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 43,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 43,
+   "args": [
+    {
+     "expr": "[84,7,596]"
+    },
+    {
+     "expr": "[69,1,586]"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "[84,7,596]",
+    "lookAt": "[69,1,586]",
+    "blend": 1
+   }
+  },
+  {
+   "i": 18,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 43,
+   "args": [
+    {
+     "text": "Field reporter · WHRG 9"
+    },
+    {
+     "text": "Behind me you can see cars stacked across the street. That police cruiser was abandoned about twenty minutes ago. Its lights are still on."
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 44,
+   "args": [
+    {
+     "text": "Anchor · WHRG 9"
+    },
+    {
+     "text": "We are hearing reports that several students have been hurt. We cannot confirm how many."
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 44,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 45,
+   "args": [
+    {
+     "expr": "async()=>{c5News(0);c4Shot([I.x0+11,2.2,I.z0+20.5],[I.x0+11,1.2,I.z0+27],0)}"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 45,
+   "args": [
+    {
+     "expr": "[I.x0+11,2.2,I.z0+20.5]"
+    },
+    {
+     "expr": "[I.x0+11,1.2,I.z0+27]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+11,2.2,I.z0+20.5]",
+    "lookAt": "[I.x0+11,1.2,I.z0+27]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 23,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 46,
+   "args": [
+    {
+     "expr": "[I.x0+13.5,1.8,I.z0+21.2]"
+    },
+    {
+     "expr": "[I.x0+11,1.4,I.z0+24.4]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+13.5,1.8,I.z0+21.2]",
+    "lookAt": "[I.x0+11,1.4,I.z0+24.4]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 24,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 46,
+   "args": [
+    {
+     "expr": "rs"
+    },
+    {
+     "text": "Several students. That's us. That's Greek Row, man."
+    }
+   ],
+   "speaker": "rs",
+   "text": "Several students. That's us. That's Greek Row, man."
+  },
+  {
+   "i": 25,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 46,
+   "args": [
+    {
+     "expr": "bt"
+    },
+    {
+     "text": "I was asleep for this?"
+    }
+   ],
+   "speaker": "bt",
+   "text": "I was asleep for this?"
+  },
+  {
+   "i": 26,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 46,
+   "args": [
+    {
+     "expr": "tk"
+    },
+    {
+     "text": "Grant's in the throne room. He wants everybody."
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "tk",
+   "text": "Grant's in the throne room. He wants everybody.",
+   "reply": "2.4"
+  },
+  {
+   "i": 27,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 46,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 28,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 46,
+   "args": []
+  }
+ ]
+}

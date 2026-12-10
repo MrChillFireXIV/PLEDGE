@@ -1,0 +1,144 @@
+{
+ "id": "c9N3Grant",
+ "function": "c9N3Grant",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:179",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 179,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(3);c4DanAt(...c9QX(56,40),PI/2);c4Shot(c9QW(53,1.8,41.4),c9QW(60,1.6,40),0);await c4Wt(.6);const g=await c9Lunge('gg',...c9QX(58.6,40));c4Shot(c9QW(56.6,1.75,41.8),c9QW(58.6,1.7,40),1);\n  await c8Lines([[g,'Danny.'],[g,'You\\'"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 179,
+   "args": [
+    {
+     "expr": "...c9QX(56,40)"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 179,
+   "args": [
+    {
+     "expr": "c9QW(53,1.8,41.4)"
+    },
+    {
+     "expr": "c9QW(60,1.6,40)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(53,1.8,41.4)",
+    "lookAt": "c9QW(60,1.6,40)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 179,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 179,
+   "args": [
+    {
+     "expr": "c9QW(56.6,1.75,41.8)"
+    },
+    {
+     "expr": "c9QW(58.6,1.7,40)"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(56.6,1.75,41.8)",
+    "lookAt": "c9QW(58.6,1.7,40)",
+    "blend": 1
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "expr": "[[g,'Danny.'],[g,'You\\'re disloyal. You always were. You\\'d sell every one of us to save yourself.'],[DANNY,'(It\\'s not him. It\\'s his clothes and his voice, and a mask.)']]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "expr": "[[null,'The mask tilts, like it\\'s listening. Then the lights die.',2.6]]"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "noise",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "text": "0.5"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "90"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  }
+ ]
+}

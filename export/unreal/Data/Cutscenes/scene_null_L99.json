@@ -1,0 +1,387 @@
+{
+ "id": "scene_null_L99",
+ "function": "",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:99",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goIn",
+   "depth": 0,
+   "line": 100,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "25"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 100,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 100,
+   "args": [
+    {
+     "text": "c9c"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 102,
+   "args": [
+    {
+     "expr": "...c9AX(22,21.5)"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 102,
+   "args": [
+    {
+     "expr": "c9AW(25,2.6,26.6)"
+    },
+    {
+     "expr": "c9AW(18.5,1.3,21.4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(25,2.6,26.6)",
+    "lookAt": "c9AW(18.5,1.3,21.4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 5,
+   "beat": "big",
+   "depth": 0,
+   "line": 102,
+   "args": [
+    {
+     "text": "CHAPTER 9 · HELL WEEK"
+    },
+    {
+     "text": "2800"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 102,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 7,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 103,
+   "args": [
+    {
+     "expr": "[[null,'A week after the Haze Room, the house acts like nothing happened.',3],[null,'The Haze Room is still there. So are the men who ran it.',3]]"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 104,
+   "args": [
+    {
+     "expr": "c9AW(21.4,1.8,23.6)"
+    },
+    {
+     "expr": "c9AW(18.4,1.65,21.8)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(21.4,1.8,23.6)",
+    "lookAt": "c9AW(18.4,1.65,21.8)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 104,
+   "args": [
+    {
+     "expr": "[[gr,'Associates. This is Hell Week. Seven days, then initiation.'],[gr,'Loyalty. Duty. Respect. Service and Stewardship. Honor. Integrity. Personal Courage. By Sunday you\\'ll know what every one of those costs.']]"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 106,
+   "args": [
+    {
+     "expr": "gr"
+    },
+    {
+     "expr": "...c9AX(17.6,22.4)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 106,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 106,
+   "args": [
+    {
+     "expr": "c9AW(19.2,1.5,21.9)"
+    },
+    {
+     "expr": "c9AW(16.75,1.05,20.45)"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(19.2,1.5,21.9)",
+    "lookAt": "c9AW(16.75,1.05,20.45)",
+    "blend": 1
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 106,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 107,
+   "args": [
+    {
+     "text": "0.7"
+    }
+   ],
+   "wait": 0.7
+  },
+  {
+   "i": 15,
+   "beat": "tone",
+   "depth": 0,
+   "line": 107,
+   "args": [
+    {
+     "text": "660{i*120}"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.04"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 108,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 17,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 108,
+   "args": [
+    {
+     "expr": "c9AW(21.6,1.8,23)"
+    },
+    {
+     "expr": "c9AW(19,1.65,24.6)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(21.6,1.8,23)",
+    "lookAt": "c9AW(19,1.65,24.6)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 18,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 109,
+   "args": [
+    {
+     "expr": "[[ca,'One candle each. It burns all week. Earn your wax in the trials, or watch it go out.'],[lo,'Wax doesn\\'t move. You can\\'t give yours away, and nobody saves you with theirs.'],[ca,'And if your candle burns out, you start Hell Week over"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 110,
+   "args": [
+    {
+     "expr": "gr"
+    },
+    {
+     "expr": "...c9AX(20,29)"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 110,
+   "args": [
+    {
+     "expr": "c9AW(23.6,1.75,20)"
+    },
+    {
+     "expr": "c9AW(21.2,1.6,21.5)"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(23.6,1.75,20)",
+    "lookAt": "c9AW(21.2,1.6,21.5)",
+    "blend": 1
+   }
+  },
+  {
+   "i": 21,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 110,
+   "args": [
+    {
+     "expr": "ca"
+    },
+    {
+     "expr": "...c9AX(21,20.9)"
+    },
+    {
+     "text": "1.3"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 110,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  },
+  {
+   "i": 23,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 111,
+   "args": [
+    {
+     "expr": "[[ca,'Still a pledge, Kowalski. Still mine. The Haze Room didn\\'t close just because Grant walked down the stairs.'],[DANNY,'(Grant pulled us out. He never shut it down. Carter and Logan never lost a thing.)'],[ez,'Seven days, Danny. We jus"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 112,
+   "args": [
+    {
+     "expr": "async()=>{c4CamOff()}"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 112,
+   "args": []
+  }
+ ]
+}

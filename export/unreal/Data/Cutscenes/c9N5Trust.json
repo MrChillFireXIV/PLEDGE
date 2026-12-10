@@ -1,0 +1,67 @@
+{
+ "id": "c9N5Trust",
+ "function": "c9N5Trust",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:226",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 226,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(5);const e=c9F('ve');c4Shot(c9QW(58.6,1.6,6),c9QW(56.2,1.2,4),0);\n  await c8Lines([[e,'There\\'s a lock on my door with three symbols. A lamp, a star, a book. I\\'ve got the star scratched in my wall. Number two.'],[c9F('vm'),'"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 226,
+   "args": [
+    {
+     "expr": "c9QW(58.6,1.6,6)"
+    },
+    {
+     "expr": "c9QW(56.2,1.2,4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(58.6,1.6,6)",
+    "lookAt": "c9QW(56.2,1.2,4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 227,
+   "args": [
+    {
+     "expr": "[[e,'There\\'s a lock on my door with three symbols. A lamp, a star, a book. I\\'ve got the star scratched in my wall. Number two.'],[c9F('vm'),'Book, in mine. Number three.']]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 229,
+   "args": [
+    {
+     "expr": "[[e,'Lamp, star, book. Like the coat of arms.']]"
+    }
+   ]
+  }
+ ]
+}

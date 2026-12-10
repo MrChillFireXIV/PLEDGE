@@ -1,0 +1,70 @@
+{
+ "id": "c9D7End",
+ "function": "c9D7End",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:275",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 275,
+   "args": [
+    {
+     "expr": "async()=>{c9DayCast(7);const gr=c9K('grant');c4DanAt(...c9AX(24,27),PI);c4Shot(c9AW(26,1.8,29.4),c9AW(24,1.6,24),0);\n  await c8Lines([[gr,'Five for five. One more night, Danny. The last one.']]);c9Award('d7',20,'Final evaluation')}"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 275,
+   "args": [
+    {
+     "expr": "...c9AX(24,27)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 275,
+   "args": [
+    {
+     "expr": "c9AW(26,1.8,29.4)"
+    },
+    {
+     "expr": "c9AW(24,1.6,24)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(26,1.8,29.4)",
+    "lookAt": "c9AW(24,1.6,24)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 276,
+   "args": [
+    {
+     "expr": "[[gr,'Five for five. One more night, Danny. The last one.']]"
+    }
+   ]
+  }
+ ]
+}

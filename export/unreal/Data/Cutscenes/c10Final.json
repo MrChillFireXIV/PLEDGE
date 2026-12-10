@@ -1,0 +1,391 @@
+{
+ "id": "c10Final",
+ "function": "c10Final",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:237",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 239,
+   "args": [
+    {
+     "expr": "c10W(0,3.6,8)"
+    },
+    {
+     "expr": "c10W(0,1.2,-3)"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "c10W(0,3.6,8)",
+    "lookAt": "c10W(0,1.2,-3)",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 1,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 239,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 240,
+   "args": [
+    {
+     "text": "0.15"
+    }
+   ],
+   "wait": 0.15
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 240,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 241,
+   "args": [
+    {
+     "expr": "[[null,'The colours drain back out of the world. The Lodge windows are only windows. The trees are only trees.',3.4],[null,'The clearing looks exactly the way it did before the ritual. Nothing out here has changed.',3.2],[null,'Danny has.',"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 243,
+   "args": [
+    {
+     "expr": "async()=>{c4At(6.1);c4DanAt(115.4,1050,PI*.15);gr.x=116.8;gr.z=1050.2;gr.pup.tx=gr.x;gr.pup.tz=gr.z;gr.pup.face=-PI*.15;c4Shot([118.4,terrH(118,1053)+1.5,1053.6],[116.2,terrH(116,1050)+1.3,1050],0)}"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 243,
+   "args": [
+    {
+     "text": "115.4"
+    },
+    {
+     "text": "1050"
+    },
+    {
+     "expr": "PI*.15"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 243,
+   "args": [
+    {
+     "expr": "[118.4,terrH(118,1053)+1.5,1053.6]"
+    },
+    {
+     "expr": "[116.2,terrH(116,1050)+1.3,1050]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[118.4,terrH(118,1053)+1.5,1053.6]",
+    "lookAt": "[116.2,terrH(116,1050)+1.3,1050]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 243,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 9,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 244,
+   "args": [
+    {
+     "expr": "[[gr,'You know, you could\\'ve waited until after initiation to tell us that.'],[DANNY,'I know.'],[gr,'Hell of a way to start your brotherhood.'],[DANNY,'Figured it was better than starting it with another lie.']]"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 246,
+   "args": [
+    {
+     "expr": "async()=>{const[x,z]=c10X(9.6,-3.4);ca.x=x;ca.z=z;ca.pup.tx=x;ca.pup.tz=z;ca.pup.face=-PI/2;lo.x=x-1.3;lo.z=z+.3;lo.pup.tx=lo.x;lo.pup.tz=lo.z;lo.pup.face=PI/2;c4Shot([x-.6,terrH(x,z)+1.6,z+2.8],[x-.6,terrH(x,z)+1.5,z],0)}"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 246,
+   "args": [
+    {
+     "expr": "[x-.6,terrH(x,z)+1.6,z+2.8]"
+    },
+    {
+     "expr": "[x-.6,terrH(x,z)+1.5,z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[x-.6,terrH(x,z)+1.6,z+2.8]",
+    "lookAt": "[x-.6,terrH(x,z)+1.5,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 246,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 13,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 247,
+   "args": [
+    {
+     "expr": "[[lo,'So what happens now?'],[ca,'Nothing. We\\'re still brothers. We\\'re still in our positions. And tomorrow, everything goes back to normal.'],[lo,'You really think it\\'s that simple?'],[ca,'It has to be.'],[lo,'Danny isn\\'t the same pers"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 248,
+   "args": [
+    {
+     "expr": "[ca.x+.3,terrH(ca.x,ca.z)+1.75,ca.z+1.6]"
+    },
+    {
+     "expr": "[ca.x,terrH(ca.x,ca.z)+1.65,ca.z]"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "[ca.x+.3,terrH(ca.x,ca.z)+1.75,ca.z+1.6]",
+    "lookAt": "[ca.x,terrH(ca.x,ca.z)+1.65,ca.z]",
+    "blend": 1
+   }
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 248,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 16,
+   "beat": "noise",
+   "depth": 1,
+   "line": 248,
+   "args": [
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "text": "1800"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 248,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 18,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 250,
+   "args": [
+    {
+     "expr": "async()=>{const tk=c10Cast('tank',-1.4,1.6,PI*.9,{mask:false});c10Mask(tk.g,0,1);gr.x=C10C.x+1.4;gr.z=C10C.z+1.2;gr.pup.tx=gr.x;gr.pup.tz=gr.z;c4DanAt(...c10X(0,0),0);c4Shot(c10W(0,2.4,6.6),c10W(0,1.4,0),0);\n    for(let i=0;i<10;i++){const "
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 250,
+   "args": [
+    {
+     "expr": "...c10X(0,0)"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 250,
+   "args": [
+    {
+     "expr": "c10W(0,2.4,6.6)"
+    },
+    {
+     "expr": "c10W(0,1.4,0)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(0,2.4,6.6)",
+    "lookAt": "c10W(0,1.4,0)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 21,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 251,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "noise",
+   "depth": 1,
+   "line": 252,
+   "args": [
+    {
+     "text": "1.4"
+    },
+    {
+     "text": "0.14"
+    },
+    {
+     "text": "1000"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 253,
+   "args": [
+    {
+     "expr": "[[c10K('tank'),'BROTHER DANNY! BROTHER EZRA! BROTHER MARCUS!'],[null,'They lift him onto their shoulders. Danny has changed. The house around him hasn\\'t. Not yet.',3.6]]"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "big",
+   "depth": 1,
+   "line": 254,
+   "args": [
+    {
+     "text": "CHAPTER 10 · RITUAL · COMPLETE"
+    },
+    {
+     "text": "3200"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 254,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  }
+ ]
+}

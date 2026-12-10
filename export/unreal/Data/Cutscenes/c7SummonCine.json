@@ -1,0 +1,151 @@
+{
+ "id": "c7SummonCine",
+ "function": "c7SummonCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:120",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 120,
+   "args": [
+    {
+     "expr": "async()=>{const{w,d}=c7WD([72,30]);C7.dFollow=0;c7Blink2(w,72,30);const g1=c4Pup('townies',...c7Free(73.6,31.6),-PI*.7,{tag:'c7sm',name:'Sierra (ΚΚΓ)',title:'Dressed as an angel',fem:true,lvl:2,shirt:0xf2f2ee,sleeve:0xf2f2ee});c7Halo(g1.g);"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 120,
+   "args": [
+    {
+     "text": "townies"
+    },
+    {
+     "expr": "...c7Free(73.6,31.6)"
+    },
+    {
+     "expr": "-PI*.7"
+    },
+    {
+     "expr": "{tag:'c7sm',name:'Sierra (ΚΚΓ)',title:'Dressed as an angel',fem:true,lvl:2,shirt:0xf2f2ee,sleeve:0xf2f2ee}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Look",
+   "depth": 1,
+   "line": 120,
+   "args": [
+    {
+     "expr": "w"
+    },
+    {
+     "expr": "g1.x"
+    },
+    {
+     "expr": "g1.z"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 120,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "67.5"
+    },
+    {
+     "text": "33"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 120,
+   "args": [
+    {
+     "expr": "...c7Free(66,36.4)"
+    },
+    {
+     "expr": "PI*.7"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 121,
+   "args": [
+    {
+     "expr": "[66.4,1.9,37.2]"
+    },
+    {
+     "expr": "[71,1.4,31]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[66.4,1.9,37.2]",
+    "lookAt": "[71,1.4,31]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 121,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 7,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 121,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "{w.x}0.8"
+    },
+    {
+     "expr": "w.z-.7"
+    },
+    {
+     "text": "12"
+    }
+   ]
+  }
+ ]
+}

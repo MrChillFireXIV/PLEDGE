@@ -1,0 +1,70 @@
+{
+ "id": "scene_null_L428",
+ "function": "",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:428",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 1,
+   "line": 431,
+   "args": [
+    {
+     "expr": "async()=>{const gr=c9K('grant');await c9Quiz(gr,'Day 7 · History',[['Lamp, star, book. Name all three.',[['\"Knowledge, honor, the ritual.\"',1],['\"Light, luck, the library.\"',0,'No.'],['\"Honor, knowledge, the ritual.\"',0,'Out of order.']]]])"
+    },
+    {
+     "expr": "fin"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c8Cine",
+   "depth": 1,
+   "line": 434,
+   "args": [
+    {
+     "expr": "async()=>{const ca=c9K('carter');c4Shot(c9AW(19.2,1.5,21.9),c9AW(16.75,1.1,20.45),0);await c8Lines([[ca,'Shaky hands, Kowalski. Thinking about the basement?'],[null,'The flame doesn\\'t move.',2]])}"
+    },
+    {
+     "expr": "fin"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 434,
+   "args": [
+    {
+     "expr": "c9AW(19.2,1.5,21.9)"
+    },
+    {
+     "expr": "c9AW(16.75,1.1,20.45)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(19.2,1.5,21.9)",
+    "lookAt": "c9AW(16.75,1.1,20.45)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 434,
+   "args": [
+    {
+     "expr": "[[ca,'Shaky hands, Kowalski. Thinking about the basement?'],[null,'The flame doesn\\'t move.',2]]"
+    }
+   ]
+  }
+ ]
+}

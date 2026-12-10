@@ -1,0 +1,249 @@
+{
+ "id": "c8AndreScene",
+ "function": "c8AndreScene",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:137",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 137,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c8f');c4Off('c8k');c4Off('c8a');const a=c8Keeper('sheep',34.6,8.2,PI,{masked:false,tag:'c8x'}),e=c8Assoc('ezra',34.6,9.2,0,{tag:'c8x'}),m=c8Assoc('marcus',31,11,PI*.7,{tag:'c8x'});for(const n of[e,m])c8Strip(n.g,1);e.pup.li"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c8x')}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 137,
+   "args": [
+    {
+     "text": "c8f"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 137,
+   "args": [
+    {
+     "text": "c8k"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 137,
+   "args": [
+    {
+     "text": "c8a"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 138,
+   "args": [
+    {
+     "expr": "...c8X(30.4,9.6)"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 138,
+   "args": [
+    {
+     "expr": "c8W(30,1.8,13.4)"
+    },
+    {
+     "expr": "c8W(34,1,8.6)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(30,1.8,13.4)",
+    "lookAt": "c8W(34,1,8.6)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 138,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 7,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "expr": "[[a,'This is YOUR fault! All of you!'],[e,'DANNY!']]"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "expr": "...c8X(33.6,8.8)"
+    },
+    {
+     "text": "4"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "expr": "c8W(32,1.6,10.6)"
+    },
+    {
+     "expr": "c8W(34.4,1.2,8.4)"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "c8W(32,1.6,10.6)",
+    "lookAt": "c8W(34.4,1.2,8.4)",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 140,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 12,
+   "beat": "noise",
+   "depth": 1,
+   "line": 140,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "160"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "tone",
+   "depth": 1,
+   "line": 140,
+   "args": [
+    {
+     "text": "60"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.12"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 140,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 15,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 142,
+   "args": [
+    {
+     "expr": "[[null,'Danny doesn\\'t remember deciding to swing. He remembers the sound.',3.4],[e,'Danny… he\\'s not moving.'],[m,'Is he—'],[null,'Andre Wallace doesn\\'t get up.',3]]"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 142,
+   "args": [
+    {
+     "text": "c8x"
+    }
+   ]
+  }
+ ]
+}

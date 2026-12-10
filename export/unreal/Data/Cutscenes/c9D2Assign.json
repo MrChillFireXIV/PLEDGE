@@ -1,0 +1,70 @@
+{
+ "id": "c9D2Assign",
+ "function": "c9D2Assign",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:143",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 143,
+   "args": [
+    {
+     "expr": "async()=>{c9DayCast(2);const ca=c9K('carter');c4DanAt(...c9AX(24,17.6),PI);c4Shot(c9AW(26,1.8,19.6),c9AW(24,1.6,16),0);\n  await c8Lines([[ca,'Chores. Your list, nobody else\\'s. Not Ezra\\'s, not Marcus\\'s.'],[ca,'Trash, sink, laundry, the po"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 143,
+   "args": [
+    {
+     "expr": "...c9AX(24,17.6)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 143,
+   "args": [
+    {
+     "expr": "c9AW(26,1.8,19.6)"
+    },
+    {
+     "expr": "c9AW(24,1.6,16)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(26,1.8,19.6)",
+    "lookAt": "c9AW(24,1.6,16)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 144,
+   "args": [
+    {
+     "expr": "[[ca,'Chores. Your list, nobody else\\'s. Not Ezra\\'s, not Marcus\\'s.'],[ca,'Trash, sink, laundry, the pong table, the TV room. I\\'ll be checking.'],[DANNY,'(He\\'ll be looking for a reason. Don\\'t give him one.)']]"
+    }
+   ]
+  }
+ ]
+}

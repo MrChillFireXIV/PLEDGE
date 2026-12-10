@@ -1,0 +1,200 @@
+{
+ "id": "c6WhoCine",
+ "function": "c6WhoCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:131",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 131,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=C6QUAD;c6Crowd(1,c6Ring(cx,cz,4.5,14,2),'c6who');const v=c6Vin(cx,cz-7,0,{tag:'c6who'});c4DanAt(cx+5.5,cz+3,-PI*.75);\n  c4Shot([cx+6.5,1.8,cz+4],[cx,1.6,cz-7],0);await c4Wt(.6);c1Say(v,'This is YOUR brotherhood. Never"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c6who');c6Crowd(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 131,
+   "args": [
+    {
+     "text": "{cx}5.5"
+    },
+    {
+     "text": "{cz}3"
+    },
+    {
+     "expr": "-PI*.75"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "expr": "[cx+6.5,1.8,cz+4]"
+    },
+    {
+     "expr": "[cx,1.6,cz-7]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+6.5,1.8,cz+4]",
+    "lookAt": "[cx,1.6,cz-7]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "text": "This is YOUR brotherhood. Never forget that."
+    },
+    {
+     "text": "2.8"
+    }
+   ],
+   "speaker": "v",
+   "text": "This is YOUR brotherhood. Never forget that.",
+   "reply": "2.8"
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 6,
+   "beat": "c4Roar",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "text": "0.07"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "expr": "[cx+5.6,1.7,cz+3.8]"
+    },
+    {
+     "expr": "[cx,1.7,cz-7]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[cx+5.6,1.7,cz+3.8]",
+    "lookAt": "[cx,1.7,cz-7]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 9,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 133,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "text": "Danny! Good to see you, brother!"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "v",
+   "text": "Danny! Good to see you, brother!",
+   "reply": "2.2"
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 133,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 11,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 133,
+   "args": [
+    {
+     "text": "c6who"
+    }
+   ]
+  }
+ ]
+}

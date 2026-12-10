@@ -1,0 +1,740 @@
+{
+ "id": "c3FrameCine",
+ "function": "c3FrameCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21i5-framing.js:24",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 27,
+   "args": [
+    {
+     "expr": "async()=>{\n    /* 1. the payphone, late at night */\n    c1Sub('','That night. A payphone outside Hank\\'s Market.');for(let i=0;i<7;i++)tone([697,770,852,941][i%4],.09,'sine',.05,.6+i*.16);await W(2.2);\n    for(let i=0;i<3;i++){tone(440,.5,'"
+    },
+    {
+     "expr": "()=>{S.gt=Math.max(s0,9);S.day++;try{newDay()}catch(e){}if(done)done()}"
+    },
+    {
+     "expr": "{\n    fade:async()=>{if(P.inside)goOut(86.5,76);PM.visible=false;const pp=add(c3PayphoneMesh());const px=hk.ex+2.2,pz=hk.ez+1.2;pp.position.set(px,terrH(px,pz),pz);pp.rotation.y=PI;S.gt=23.4;\n      caller=c4Pup('townies',px,pz+.62,PI,{tag:'"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 29,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "That night. A payphone outside Hank's Market."
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "tone",
+   "depth": 1,
+   "line": 29,
+   "args": [
+    {
+     "expr": "[697,770,852,941][i%4]"
+    },
+    {
+     "text": "0.09"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "0.6{i*.16}"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "tone",
+   "depth": 1,
+   "line": 30,
+   "args": [
+    {
+     "text": "440"
+    },
+    {
+     "text": "0.5"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "expr": "i*1.1"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "tone",
+   "depth": 1,
+   "line": 30,
+   "args": [
+    {
+     "text": "480"
+    },
+    {
+     "text": "0.5"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "expr": "i*1.1"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 30,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 31,
+   "args": [
+    {
+     "expr": "caller"
+    },
+    {
+     "text": "Harrowgate police? There are people being held hostage. On Greek Row."
+    },
+    {
+     "text": "3"
+    }
+   ],
+   "speaker": "caller",
+   "text": "Harrowgate police? There are people being held hostage. On Greek Row.",
+   "reply": "3"
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 31,
+   "args": [
+    {
+     "expr": "[hk.ex+3.4,1.5,hk.ez+3.6]"
+    },
+    {
+     "expr": "[hk.ex+2.2,1.55,hk.ez+1.4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[hk.ex+3.4,1.5,hk.ez+3.6]",
+    "lookAt": "[hk.ex+2.2,1.55,hk.ez+1.4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 32,
+   "args": [
+    {
+     "expr": "caller"
+    },
+    {
+     "text": "Omega Psi Delta. Kappa Alpha Nu. Gamma Omega Zeta. They've got people locked up over cocaine money. Guns, everything. Please hurry."
+    },
+    {
+     "text": "4.2"
+    }
+   ],
+   "speaker": "caller",
+   "text": "Omega Psi Delta. Kappa Alpha Nu. Gamma Omega Zeta. They've got people locked up over cocaine money. Guns, everything. Please hurry.",
+   "reply": "4.2"
+  },
+  {
+   "i": 9,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 33,
+   "args": [
+    {
+     "expr": "caller"
+    },
+    {
+     "text": "The cocaine? Under the dining tables. All three houses."
+    },
+    {
+     "text": "3"
+    }
+   ],
+   "speaker": "caller",
+   "text": "The cocaine? Under the dining tables. All three houses.",
+   "reply": "3"
+  },
+  {
+   "i": 10,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 34,
+   "args": [
+    {
+     "expr": "caller"
+    },
+    {
+     "text": "No. No names."
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "speaker": "caller",
+   "text": "No. No names.",
+   "reply": "1.8"
+  },
+  {
+   "i": 11,
+   "beat": "noise",
+   "depth": 1,
+   "line": 34,
+   "args": [
+    {
+     "text": "0.06"
+    },
+    {
+     "text": "0.15"
+    },
+    {
+     "text": "800"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 36,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c3fc');S.gt=23.6;c3SirenOverlay(true);/* V464 the caller said hostages, so it is SWAT that comes: an armoured van and a four-man stack at every door */for(const b of HS){const c=add(c3SwatVan());c.position.set(b.ex-9.5,terr"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 36,
+   "args": [
+    {
+     "text": "c3fc"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 36,
+   "args": [
+    {
+     "expr": "p"
+    },
+    {
+     "expr": "b.ex-1.4-i*.75"
+    },
+    {
+     "text": "{b.ez}{i%2?-.5:.5}"
+    },
+    {
+     "text": "3.4"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 38,
+   "args": [
+    {
+     "expr": "[62,16,58]"
+    },
+    {
+     "expr": "[92,1,98]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[62,16,58]",
+    "lookAt": "[92,1,98]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 16,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 39,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "A hostage call. Harrowgate PD sends SWAT to all three houses a little after midnight."
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 39,
+   "args": [
+    {
+     "expr": "[66,10,74]"
+    },
+    {
+     "expr": "[92,1,100]"
+    },
+    {
+     "text": "0.5"
+    }
+   ],
+   "camera": {
+    "position": "[66,10,74]",
+    "lookAt": "[92,1,100]",
+    "blend": 0.5
+   }
+  },
+  {
+   "i": 18,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 40,
+   "args": [
+    {
+     "expr": "[b.ex-7,2.6,b.ez+5.5]"
+    },
+    {
+     "expr": "[b.ex,1.6,b.ez]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[b.ex-7,2.6,b.ez+5.5]",
+    "lookAt": "[b.ex,1.6,b.ez]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 19,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 40,
+   "args": [
+    {
+     "expr": "lead"
+    },
+    {
+     "text": "POLICE! SEARCH WARRANT!"
+    },
+    {
+     "text": "1.3"
+    }
+   ],
+   "speaker": "lead",
+   "text": "POLICE! SEARCH WARRANT!",
+   "reply": "1.3"
+  },
+  {
+   "i": 20,
+   "beat": "noise",
+   "depth": 1,
+   "line": 40,
+   "args": [
+    {
+     "text": "0.25"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "1800"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 40,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "{{opd:'Omega Psi Delta.',kan:'Kappa Alpha Nu.',gwz:'Gamma Omega Zeta.'}[b.id]} No hostages."
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 41,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 44,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c3fp');c3SirenOverlay(false);clearInterval(blink);blink=null;S.gt=8.4;\n      ruiz=c4Pup('cops',g.ex-1.3,g.ez,-PI/2,{tag:'c3fm',int:null,name:'Detective Alana Ruiz',title:'Harrowgate PD',fem:true,lvl:8});\n      const bag=new"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 44,
+   "args": [
+    {
+     "text": "c3fp"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Pup",
+   "depth": 2,
+   "line": 45,
+   "args": [
+    {
+     "text": "cops"
+    },
+    {
+     "expr": "g.ex-1.3"
+    },
+    {
+     "expr": "g.ez"
+    },
+    {
+     "expr": "-PI/2"
+    },
+    {
+     "expr": "{tag:'c3fm',int:null,name:'Detective Alana Ruiz',title:'Harrowgate PD',fem:true,lvl:8}"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "beat": "c4Pup",
+   "depth": 2,
+   "line": 48,
+   "args": [
+    {
+     "text": "activists / studentgov"
+    },
+    {
+     "text": "{g.ex-6.2}{(i%2)*.6}"
+    },
+    {
+     "text": "{g.ez-2.4}{i*1.6}"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'c3fm',int:null,name:'Reporter',title:'Press',lvl:3}"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "beat": "c4Look",
+   "depth": 2,
+   "line": 48,
+   "args": [
+    {
+     "expr": "r"
+    },
+    {
+     "expr": "g.ex-1.3"
+    },
+    {
+     "expr": "g.ez"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 49,
+   "args": [
+    {
+     "expr": "[g.ex-5.4,1.7,g.ez+.6]"
+    },
+    {
+     "expr": "[g.ex-1.3,2.1,g.ez]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[g.ex-5.4,1.7,g.ez+.6]",
+    "lookAt": "[g.ex-1.3,2.1,g.ez]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 29,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 50,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "The next morning."
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 50,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 52,
+   "args": [
+    {
+     "expr": "ruiz"
+    },
+    {
+     "text": "No hostages. Not in any of the three houses. Just this, under the dining table, exactly where the caller said."
+    },
+    {
+     "text": "3.8"
+    }
+   ],
+   "speaker": "ruiz",
+   "text": "No hostages. Not in any of the three houses. Just this, under the dining table, exactly where the caller said.",
+   "reply": "3.8"
+  },
+  {
+   "i": 32,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 54,
+   "args": [
+    {
+     "expr": "[g.ex-4.2,1.6,g.ez+1.4]"
+    },
+    {
+     "expr": "[g.ex-1.3,2.05,g.ez]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[g.ex-4.2,1.6,g.ez+1.4]",
+    "lookAt": "[g.ex-1.3,2.05,g.ez]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 33,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 55,
+   "args": [
+    {
+     "expr": "rp"
+    },
+    {
+     "text": "Detective! Is this connected to the Kappa Theta Omega raid?"
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "rp",
+   "text": "Detective! Is this connected to the Kappa Theta Omega raid?",
+   "reply": "2.6"
+  },
+  {
+   "i": 34,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 56,
+   "args": [
+    {
+     "expr": "ruiz"
+    },
+    {
+     "text": "No comment."
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "speaker": "ruiz",
+   "text": "No comment.",
+   "reply": "1.6"
+  },
+  {
+   "i": 35,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 58,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 60,
+   "args": [
+    {
+     "text": "86.5"
+    },
+    {
+     "text": "76"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 61,
+   "args": [
+    {
+     "text": "townies"
+    },
+    {
+     "expr": "px"
+    },
+    {
+     "text": "{pz}0.62"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "{tag:'c3fc',int:null,name:'Caller',title:'',lvl:3,shirt:0x1d1d22,sleeve:0x1d1d22,pants:0x1d1d22,look:{cl2:'hoodie'}}"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 62,
+   "args": [
+    {
+     "expr": "[px+3.2,2.1,pz+4.6]"
+    },
+    {
+     "expr": "[px,1.4,pz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[px+3.2,2.1,pz+4.6]",
+    "lookAt": "[px,1.4,pz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 39,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 63,
+   "args": [
+    {
+     "text": "c3fc"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 63,
+   "args": [
+    {
+     "text": "c3fp"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 63,
+   "args": [
+    {
+     "text": "c3fm"
+    }
+   ]
+  }
+ ]
+}

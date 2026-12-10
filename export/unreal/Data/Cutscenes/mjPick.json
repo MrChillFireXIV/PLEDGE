@@ -1,0 +1,34 @@
+{
+ "id": "mjPick",
+ "function": "mjPick",
+ "quest": "",
+ "step": null,
+ "source": "js/22e-majors.js:59",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 67,
+   "args": [
+    {
+     "text": "lvl"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "big",
+   "depth": 1,
+   "line": 67,
+   "args": [
+    {
+     "text": "MAJOR DECLARED"
+    },
+    {
+     "text": "1800"
+    }
+   ]
+  }
+ ]
+}

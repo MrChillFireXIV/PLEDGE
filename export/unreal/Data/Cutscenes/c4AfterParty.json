@@ -1,0 +1,588 @@
+{
+ "id": "c4AfterParty",
+ "function": "c4AfterParty",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:510",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 510,
+   "args": [
+    {
+     "expr": "async()=>{c4Jersey(0);c4StandsOn(0);c4Band(0);c4Off();c4GamesSet(0);c4KickSet(0);c4At(22.5);goIn('asr',24,24);c3Party(1);C4.partyOn=1;if(!C4.cam)c4CamOn();\n    const W=(x,z)=>c3Free(I.x0+x,I.z0+z);c4DanAt(...W(24,22),PI);const tk=c4Dup('tan"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4StandsOn",
+   "depth": 1,
+   "line": 510,
+   "args": [
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Band",
+   "depth": 1,
+   "line": 510,
+   "args": [
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 510,
+   "args": []
+  },
+  {
+   "i": 4,
+   "beat": "goIn",
+   "depth": 1,
+   "line": 510,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "24"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4CamOn",
+   "depth": 1,
+   "line": 510,
+   "args": []
+  },
+  {
+   "i": 6,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 511,
+   "args": [
+    {
+     "expr": "...W(24,22)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 511,
+   "args": [
+    {
+     "text": "tank"
+    },
+    {
+     "expr": "...W(22.6,20.8)"
+    },
+    {
+     "expr": "PI/3"
+    },
+    {
+     "expr": "{pup:1,tag:'after',int:'asr'}"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 511,
+   "args": [
+    {
+     "text": "owen"
+    },
+    {
+     "expr": "...W(25.6,20.6)"
+    },
+    {
+     "expr": "-PI/3"
+    },
+    {
+     "expr": "{pup:1,tag:'after',int:'asr'}"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 512,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "...W(45.6,4.4)"
+    },
+    {
+     "expr": "-PI/2"
+    },
+    {
+     "expr": "{pup:1,tag:'after',int:'asr'}"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 512,
+   "args": [
+    {
+     "text": "brothers"
+    },
+    {
+     "expr": "...W(44.2,4.6)"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'after',int:'asr',name:'Hollis Grady',title:'ΑΣΡ Senior Brother',house:'asr',lvl:9,hair:0x8a6a4a}"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 513,
+   "args": [
+    {
+     "expr": "[I.x0+24,2.6,I.z0+27]"
+    },
+    {
+     "expr": "[I.x0+24,1.6,I.z0+21]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+24,2.6,I.z0+27]",
+    "lookAt": "[I.x0+24,1.6,I.z0+21]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4Song",
+   "depth": 0,
+   "line": 514,
+   "args": [
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "big",
+   "depth": 0,
+   "line": 514,
+   "args": [
+    {
+     "text": "SATURDAY NIGHT"
+    },
+    {
+     "text": "2000"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 514,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 15,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 514,
+   "args": [
+    {
+     "expr": "C4.af.tk"
+    },
+    {
+     "text": "SEVEN! SEVEN! SEVEN!"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "C4.af.tk",
+   "text": "SEVEN! SEVEN! SEVEN!",
+   "reply": "2.2"
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 514,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 17,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 515,
+   "args": [
+    {
+     "expr": "C4.af.ow"
+    },
+    {
+     "text": "They put the Cup on the mantel, Danny. Right where the Old Guard used to be. You did that."
+    }
+   ],
+   "speaker": "C4.af.ow",
+   "text": "They put the Cup on the mantel, Danny. Right where the Old Guard used to be. You did that."
+  },
+  {
+   "i": 18,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 517,
+   "args": [
+    {
+     "text": "{I.x0}38.5"
+    },
+    {
+     "text": "{I.z0}12"
+    },
+    {
+     "text": "2.4"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 517,
+   "args": [
+    {
+     "expr": "(tp,tl)=>{tp.set(P.x+1.6,2.4,P.z+3);tl.set(P.x-.4,1.5,P.z-3)}"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 517,
+   "args": [
+    {
+     "text": "4.6"
+    }
+   ],
+   "wait": 4.6
+  },
+  {
+   "i": 21,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 517,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4Song",
+   "depth": 0,
+   "line": 517,
+   "args": [
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 518,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "h.x"
+    },
+    {
+     "expr": "h.z"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 518,
+   "args": [
+    {
+     "expr": "h"
+    },
+    {
+     "expr": "g.x"
+    },
+    {
+     "expr": "g.z"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 518,
+   "args": [
+    {
+     "expr": "[P.x+.4,1.75,P.z+.6]"
+    },
+    {
+     "expr": "[(g.x+h.x)/2,1.5,(g.z+h.z)/2]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[P.x+.4,1.75,P.z+.6]",
+    "lookAt": "[(g.x+h.x)/2,1.5,(g.z+h.z)/2]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 26,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 518,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 27,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 519,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "t"
+    },
+    {
+     "expr": "s"
+    }
+   ],
+   "speaker": "n",
+   "text": "t",
+   "reply": "s"
+  },
+  {
+   "i": 28,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 519,
+   "args": [
+    {
+     "expr": "s"
+    }
+   ],
+   "wait": null
+  },
+  {
+   "i": 29,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 525,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "beat": "c4Face",
+   "depth": 0,
+   "line": 527,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "Math.atan2(P.x-g.x,P.z-g.z)"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 527,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 527,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 33,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 527,
+   "args": [
+    {
+     "expr": "[g.x+(P.x-g.x)*.35+1,1.7,g.z+(P.z-g.z)*.35+1]"
+    },
+    {
+     "expr": "[g.x,1.6,g.z]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[g.x+(P.x-g.x)*.35+1,1.7,g.z+(P.z-g.z)*.35+1]",
+    "lookAt": "[g.x,1.6,g.z]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 34,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 527,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 35,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 528,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Danny! The man of the hour. What are you doing back here? Go. Enjoy it. You earned it."
+    }
+   ],
+   "speaker": "g",
+   "text": "Danny! The man of the hour. What are you doing back here? Go. Enjoy it. You earned it."
+  },
+  {
+   "i": 36,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 529,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "And Danny? Whatever you heard back here, you didn't."
+    }
+   ],
+   "speaker": "g",
+   "text": "And Danny? Whatever you heard back here, you didn't."
+  },
+  {
+   "i": 37,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 530,
+   "args": [
+    {
+     "expr": "async()=>{c4CamOff();c4Off('after');P.x=I.x0+30;P.z=I.z0+20;P.y=0;P.face=PI;yaw=0;camT=3}"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 530,
+   "args": []
+  },
+  {
+   "i": 39,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 530,
+   "args": [
+    {
+     "text": "after"
+    }
+   ]
+  }
+ ]
+}

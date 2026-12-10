@@ -1,0 +1,273 @@
+{
+ "id": "scene_null_L9",
+ "function": "",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:9",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goOut",
+   "depth": 0,
+   "line": 9,
+   "args": [
+    {
+     "text": "78"
+    },
+    {
+     "text": "70"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 9,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 12,
+   "args": [
+    {
+     "expr": "[80,3,104]"
+    },
+    {
+     "expr": "[73.5,1.4,96]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[80,3,104]",
+    "lookAt": "[73.5,1.4,96]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 0,
+   "line": 12,
+   "args": [
+    {
+     "text": "CHAPTER 6 · THE COALITION"
+    },
+    {
+     "text": "2800"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 12,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 5,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 14,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "The Greek Alliance lasted eleven days."
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 14,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 7,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 14,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 16,
+   "args": [
+    {
+     "expr": "[80,3.5,80]"
+    },
+    {
+     "expr": "[91,4,76]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[80,3.5,80]",
+    "lookAt": "[91,4,76]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 16,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 16,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 11,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 18,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c6open');c4At(22);c4DanAt(84,79.5,PI/2);const g=c6Pres('Grant Ashby',88.4,75,-PI/2,{tag:'c6open'}),d=c6Pres('Derek Vance',88.4,77,-PI/2,{tag:'c6open'}),s=c6Pres('Silas Okoro',88.4,73,-PI/2,{tag:'c6open'});C6.o={g,d,s};c4Sho"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 18,
+   "args": [
+    {
+     "text": "c6open"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 18,
+   "args": [
+    {
+     "text": "84"
+    },
+    {
+     "text": "79.5"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 18,
+   "args": [
+    {
+     "expr": "[82,1.9,74.5]"
+    },
+    {
+     "expr": "[88.4,1.6,75]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[82,1.9,74.5]",
+    "lookAt": "[88.4,1.6,75]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 20,
+   "args": [
+    {
+     "expr": "[84,2.4,82]"
+    },
+    {
+     "expr": "[88,1.5,75]"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "[84,2.4,82]",
+    "lookAt": "[88,1.5,75]",
+    "blend": 1
+   }
+  },
+  {
+   "i": 16,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 21,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c6open');c4CamOff()}"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 21,
+   "args": [
+    {
+     "text": "c6open"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 21,
+   "args": []
+  }
+ ]
+}

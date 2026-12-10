@@ -1,0 +1,74 @@
+{
+ "id": "c7FoundGrant",
+ "function": "c7FoundGrant",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:45",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 45,
+   "args": [
+    {
+     "expr": "async()=>{const I=INT.asr_top,T=C7.top||{x:I.x0+46,z:I.z0+27};let fr=C4.cast['Grant Ashby'];if(!c4Live(fr))fr=c7TopTerr();c4DanAt(T.x,T.z+1.1,PI);c4Shot([T.x+1.8,1.6,T.z+2],[T.x,1.05,T.z-1.2],0);await c4Wt(.8);\n  await c7Lines([[DANNY,'(A t"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 45,
+   "args": [
+    {
+     "expr": "T.x"
+    },
+    {
+     "text": "{T.z}1.1"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 45,
+   "args": [
+    {
+     "expr": "[T.x+1.8,1.6,T.z+2]"
+    },
+    {
+     "expr": "[T.x,1.05,T.z-1.2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[T.x+1.8,1.6,T.z+2]",
+    "lookAt": "[T.x,1.05,T.z-1.2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 45,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  }
+ ]
+}

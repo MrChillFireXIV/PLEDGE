@@ -1,0 +1,81 @@
+{
+ "id": "c9D1Quiz",
+ "function": "c9D1Quiz",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:117",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 117,
+   "args": [
+    {
+     "expr": "async()=>{c9DayCast(1);const gr=c9K('grant');c4DanAt(...c9AX(24,10),PI);c4Shot(c9AW(26.4,1.8,12.4),c9AW(24,1.65,7.6),0);\n  await c8Lines([[gr,'Five questions. Get them wrong and it\\'s your own candle that pays.']]);\n  await c9Quiz(gr,'Day 1"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "expr": "...c9AX(24,10)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "expr": "c9AW(26.4,1.8,12.4)"
+    },
+    {
+     "expr": "c9AW(24,1.65,7.6)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(26.4,1.8,12.4)",
+    "lookAt": "c9AW(24,1.65,7.6)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 118,
+   "args": [
+    {
+     "expr": "[[gr,'Five questions. Get them wrong and it\\'s your own candle that pays.']]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 124,
+   "args": [
+    {
+     "expr": "[[gr,'Good. Five for five is better than I did.']]"
+    }
+   ]
+  }
+ ]
+}

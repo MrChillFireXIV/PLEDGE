@@ -1,0 +1,48 @@
+{
+ "id": "c2End",
+ "function": "c2End",
+ "quest": "",
+ "step": null,
+ "source": "js/21e-chapter2.js:499",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goIn",
+   "depth": 1,
+   "line": 499,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "10.6"
+    },
+    {
+     "text": "27"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "card",
+   "depth": 1,
+   "line": 500,
+   "args": [
+    {
+     "expr": "{title:'The Morning After',sp:'',alert:1,text:'You wake up on the couch with your tux in a heap on the floor and one shoe missing. Your hands ache. Your phone has forty texts from numbers you don\\'t know, all saying some version of \"Congrat"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "sfx",
+   "depth": 2,
+   "line": 500,
+   "args": [
+    {
+     "text": "coin"
+    }
+   ]
+  }
+ ]
+}

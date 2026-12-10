@@ -1,0 +1,835 @@
+{
+ "id": "c4Kickoff",
+ "function": "c4Kickoff",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:169",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 170,
+   "args": [
+    {
+     "expr": "async()=>{if(P.inside)goOut(...c4F(-27,-3));c4At(18);c4StandsOn(1);c4KickSet(1);c4Band(1);c4KickCast(1);c4CamOn();c4ShotF(-34,-30,24,2,0,0,0);c4Hype(.4)}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 170,
+   "args": [
+    {
+     "expr": "...c4F(-27,-3)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4StandsOn",
+   "depth": 1,
+   "line": 170,
+   "args": [
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Band",
+   "depth": 1,
+   "line": 170,
+   "args": [
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4CamOn",
+   "depth": 1,
+   "line": 170,
+   "args": []
+  },
+  {
+   "i": 5,
+   "beat": "c4ShotF",
+   "depth": 1,
+   "line": 170,
+   "args": [
+    {
+     "expr": "-34"
+    },
+    {
+     "expr": "-30"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "big",
+   "depth": 0,
+   "line": 171,
+   "args": [
+    {
+     "text": "HOMECOMING KICKOFF"
+    },
+    {
+     "text": "2800"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 171,
+   "args": [
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "2.6"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 171,
+   "args": [
+    {
+     "expr": "-22"
+    },
+    {
+     "expr": "-24"
+    },
+    {
+     "text": "13"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "expr": "-2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0.3"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 171,
+   "args": [
+    {
+     "text": "3.6"
+    }
+   ],
+   "wait": 3.6
+  },
+  {
+   "i": 10,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 172,
+   "args": [
+    {
+     "text": "1"
+    },
+    {
+     "expr": "-5.5"
+    },
+    {
+     "text": "2.3"
+    },
+    {
+     "expr": "-1"
+    },
+    {
+     "expr": "-12.4"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 172,
+   "args": [
+    {
+     "text": "1.1"
+    }
+   ],
+   "wait": 1.1
+  },
+  {
+   "i": 12,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 173,
+   "args": [
+    {
+     "expr": "em"
+    },
+    {
+     "text": "HARROWGATE! Welcome to HOMECOMING WEEK!"
+    }
+   ],
+   "speaker": "em",
+   "text": "HARROWGATE! Welcome to HOMECOMING WEEK!"
+  },
+  {
+   "i": 13,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 173,
+   "args": [
+    {
+     "text": "0.15"
+    },
+    {
+     "text": "2.6"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Confetti",
+   "depth": 0,
+   "line": 173,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "c4FY()"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "600"
+    },
+    {
+     "text": "14"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 173,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 16,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 174,
+   "args": [
+    {
+     "expr": "em"
+    },
+    {
+     "text": "Four brand-new chapters on Greek Row this year! Make some noise for Delta Tau Omega, Beta Lambda Epsilon, Sigma Delta Rho and Gamma Gamma Eta!"
+    }
+   ],
+   "speaker": "em",
+   "text": "Four brand-new chapters on Greek Row this year! Make some noise for Delta Tau Omega, Beta Lambda Epsilon, Sigma Delta Rho and Gamma Gamma Eta!"
+  },
+  {
+   "i": 17,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 175,
+   "args": [
+    {
+     "text": "{G.u}1"
+    },
+    {
+     "expr": "G.v-5.5"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "expr": "G.u"
+    },
+    {
+     "expr": "G.v"
+    },
+    {
+     "text": "1.4"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 175,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 19,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 175,
+   "args": [
+    {
+     "expr": "G.lead"
+    },
+    {
+     "expr": "G.line"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "G.lead",
+   "text": "G.line",
+   "reply": "2.2"
+  },
+  {
+   "i": 20,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 175,
+   "args": [
+    {
+     "text": "1.9"
+    }
+   ],
+   "wait": 1.9
+  },
+  {
+   "i": 21,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 176,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 176,
+   "args": [
+    {
+     "text": "1"
+    },
+    {
+     "expr": "-5.5"
+    },
+    {
+     "text": "2.3"
+    },
+    {
+     "expr": "-1"
+    },
+    {
+     "expr": "-12.4"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 176,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 24,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 177,
+   "args": [
+    {
+     "expr": "em"
+    },
+    {
+     "text": "And your Greek Games pairings! Every house, every sorority… and that includes Alpha Sigma Rho with {so.name}!"
+    }
+   ],
+   "speaker": "em",
+   "text": "And your Greek Games pairings! Every house, every sorority… and that includes Alpha Sigma Rho with {so.name}!"
+  },
+  {
+   "i": 25,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 178,
+   "args": [
+    {
+     "text": "3.4"
+    },
+    {
+     "expr": "-2.5"
+    },
+    {
+     "text": "2.1"
+    },
+    {
+     "text": "3.4"
+    },
+    {
+     "expr": "-7.4"
+    },
+    {
+     "text": "1.5"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 178,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 27,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 178,
+   "args": [
+    {
+     "expr": "gr"
+    },
+    {
+     "text": "THAT'S US! THAT'S US!"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "gr",
+   "text": "THAT'S US! THAT'S US!",
+   "reply": "2"
+  },
+  {
+   "i": 28,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 178,
+   "args": [
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 178,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 30,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 178,
+   "args": [
+    {
+     "expr": "pr"
+    },
+    {
+     "text": "Try to keep up, boys."
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "pr",
+   "text": "Try to keep up, boys.",
+   "reply": "2.2"
+  },
+  {
+   "i": 31,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 178,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 32,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 178,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 179,
+   "args": [
+    {
+     "text": "1"
+    },
+    {
+     "expr": "-5.5"
+    },
+    {
+     "text": "2.3"
+    },
+    {
+     "expr": "-1"
+    },
+    {
+     "expr": "-12.4"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 179,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 35,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 180,
+   "args": [
+    {
+     "expr": "em"
+    },
+    {
+     "text": "The Games start tomorrow at two, right here! The relay! Tug-of-war! The partner challenge! And the winners take home… the HOMECOMING CUP!"
+    }
+   ],
+   "speaker": "em",
+   "text": "The Games start tomorrow at two, right here! The relay! Tug-of-war! The partner challenge! And the winners take home… the HOMECOMING CUP!"
+  },
+  {
+   "i": 36,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 181,
+   "args": [
+    {
+     "expr": "[p.x+STAD.vx*2.2,p.y+.8,p.z+STAD.vz*2.2]"
+    },
+    {
+     "expr": "[p.x,p.y+.5,p.z]"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "camera": {
+    "position": "[p.x+STAD.vx*2.2,p.y+.8,p.z+STAD.vz*2.2]",
+    "lookAt": "[p.x,p.y+.5,p.z]",
+    "blend": 2
+   }
+  },
+  {
+   "i": 37,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 181,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 38,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 182,
+   "args": [
+    {
+     "text": "0"
+    },
+    {
+     "text": "14"
+    },
+    {
+     "text": "9"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "expr": "-10"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 182,
+   "args": [
+    {
+     "text": "0.38"
+    }
+   ],
+   "wait": 0.38
+  },
+  {
+   "i": 40,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 182,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "2.2"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 182,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 42,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 185,
+   "args": [
+    {
+     "expr": "[DX+dx/L*1.9+ox,y0+2.05,DZ+dz/L*1.9+oz]"
+    },
+    {
+     "expr": "[gr.x,y0+1.55,gr.z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[DX+dx/L*1.9+ox,y0+2.05,DZ+dz/L*1.9+oz]",
+    "lookAt": "[gr.x,y0+1.55,gr.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 43,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 185,
+   "args": [
+    {
+     "text": "1.4"
+    },
+    {
+     "expr": "-10.5"
+    },
+    {
+     "text": "2.2"
+    },
+    {
+     "text": "1.4"
+    },
+    {
+     "expr": "-7.4"
+    },
+    {
+     "text": "1.6"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 185,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 45,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 186,
+   "args": [
+    {
+     "expr": "gr"
+    },
+    {
+     "text": "See that Cup? It goes on our mantel, right where the Old Guard's portrait used to hang. Tomorrow you run, you pull, and you do not drop anything."
+    }
+   ],
+   "speaker": "gr",
+   "text": "See that Cup? It goes on our mantel, right where the Old Guard's portrait used to hang. Tomorrow you run, you pull, and you do not drop anything."
+  },
+  {
+   "i": 46,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 189,
+   "args": [
+    {
+     "expr": "async()=>{c4Band(0);c4KickCast(0);c4Hype(0);c4StandsOn(0);/* V529 the stands empty out overnight and fill again when the Games start */c4CamOff();const[x,z]=c4F(-27,-3);P.x=x;P.z=z;P.vx=P.vz=0}"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "beat": "c4Band",
+   "depth": 1,
+   "line": 189,
+   "args": [
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "beat": "c4StandsOn",
+   "depth": 1,
+   "line": 189,
+   "args": [
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 189,
+   "args": []
+  },
+  {
+   "i": 50,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 189,
+   "args": []
+  }
+ ]
+}

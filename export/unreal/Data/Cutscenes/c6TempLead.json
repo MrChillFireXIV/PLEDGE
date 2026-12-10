@@ -1,0 +1,113 @@
+{
+ "id": "c6TempLead",
+ "function": "c6TempLead",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:140",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 140,
+   "args": [
+    {
+     "expr": "async()=>{const I=INT.union,cx=I.x0+22,cz=I.z0+12,o={tag:'c6tl',int:'union'};const v=c6Vin(cx,cz-3.4,0,o);const ppl=[];for(let i=0;i<10;i++){const[x,z]=c3Free(cx-4+(i%5)*2,cz+.5+Math.floor(i/5)*1.6);ppl.push(c6Bro(x,z,PI,Object.assign({int:"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>c4Off('c6tl')}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 140,
+   "args": [
+    {
+     "expr": "...c3Free(cx+5,cz+2.4)"
+    },
+    {
+     "expr": "-PI*.7"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 141,
+   "args": [
+    {
+     "expr": "[cx+4,2.4,cz+5]"
+    },
+    {
+     "expr": "[cx,1.5,cz-3]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+4,2.4,cz+5]",
+    "lookAt": "[cx,1.5,cz-3]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 1,
+   "line": 141,
+   "args": [
+    {
+     "text": "TEMPORARY LEADERSHIP"
+    },
+    {
+     "text": "2000"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 141,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  },
+  {
+   "i": 5,
+   "beat": "c4Roar",
+   "depth": 2,
+   "line": 142,
+   "args": [
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 143,
+   "args": [
+    {
+     "text": "c6tl"
+    }
+   ]
+  }
+ ]
+}

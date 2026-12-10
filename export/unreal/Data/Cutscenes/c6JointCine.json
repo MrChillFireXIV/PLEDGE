@@ -1,0 +1,121 @@
+{
+ "id": "c6JointCine",
+ "function": "c6JointCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:89",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 89,
+   "args": [
+    {
+     "expr": "async()=>{const U=c6UnionSet();c4DanAt(...c3Free(U.cx+3.4,U.cz+.4),-PI/2);c4Shot([U.cx+3.6,2.3,U.cz+3.6],[U.cx-.6,1.3,U.cz],0);await c4Wt(.5);\n  await c6Lines([[U.s,'First item: the alumni dinner. Danny, the contracts?'],[DANNY,'They were i"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c6u');c4Group('c6table',0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 89,
+   "args": [
+    {
+     "expr": "...c3Free(U.cx+3.4,U.cz+.4)"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 89,
+   "args": [
+    {
+     "expr": "[U.cx+3.6,2.3,U.cz+3.6]"
+    },
+    {
+     "expr": "[U.cx-.6,1.3,U.cz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[U.cx+3.6,2.3,U.cz+3.6]",
+    "lookAt": "[U.cx-.6,1.3,U.cz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 89,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 4,
+   "beat": "c4Roar",
+   "depth": 2,
+   "line": 91,
+   "args": [
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 92,
+   "args": [
+    {
+     "expr": "[U.cx+2.6,1.7,U.cz+2.2]"
+    },
+    {
+     "expr": "[U.cx+3.4,1.6,U.cz+.4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[U.cx+2.6,1.7,U.cz+2.2]",
+    "lookAt": "[U.cx+3.4,1.6,U.cz+.4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 92,
+   "args": [
+    {
+     "text": "c6u"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "id": "scene_null_L126",
+ "function": "",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:126",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goOut",
+   "depth": 0,
+   "line": 126,
+   "args": [
+    {
+     "text": "81"
+    },
+    {
+     "text": "76"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 126,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 127,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "...c3Free(84.6,74.6)"
+    },
+    {
+     "expr": "-PI/2"
+    },
+    {
+     "expr": "{pup:1,tag:'intro'}"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 127,
+   "args": [
+    {
+     "text": "tank"
+    },
+    {
+     "expr": "...c3Free(84.4,77.4)"
+    },
+    {
+     "expr": "-PI/2"
+    },
+    {
+     "expr": "{pup:1,tag:'intro'}"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 127,
+   "args": [
+    {
+     "expr": "...c3Free(80.8,76.2)"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 128,
+   "args": [
+    {
+     "expr": "[66,7,24]"
+    },
+    {
+     "expr": "[50,5,31]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[66,7,24]",
+    "lookAt": "[50,5,31]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "big",
+   "depth": 0,
+   "line": 128,
+   "args": [
+    {
+     "text": "CHAPTER 4"
+    },
+    {
+     "text": "2400"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 128,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 131,
+   "args": [
+    {
+     "expr": "[fx,7,fz]"
+    },
+    {
+     "expr": "[lx,4.5,lz]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[fx,7,fz]",
+    "lookAt": "[lx,4.5,lz]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 131,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 10,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 131,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "t"
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "n",
+   "text": "t",
+   "reply": "2.6"
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 131,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 12,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 132,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 132,
+   "args": [
+    {
+     "expr": "[75.5,3.2,73.5]"
+    },
+    {
+     "expr": "[84.5,1.7,76]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[75.5,3.2,73.5]",
+    "lookAt": "[84.5,1.7,76]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 132,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 15,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 133,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Four houses go dark and four new ones open in the same buildings before the tape hits the ground. Greek Row grows back like a weed."
+    }
+   ],
+   "speaker": "g",
+   "text": "Four houses go dark and four new ones open in the same buildings before the tape hits the ground. Greek Row grows back like a weed."
+  },
+  {
+   "i": 16,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 134,
+   "args": [
+    {
+     "expr": "tk"
+    },
+    {
+     "text": "Homecoming's Saturday, man. Whole campus is gonna be at Nippert."
+    }
+   ],
+   "speaker": "tk",
+   "text": "Homecoming's Saturday, man. Whole campus is gonna be at Nippert."
+  },
+  {
+   "i": 17,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 135,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Homecoming week. Every house gets paired with a sorority. The Greek Games, the biggest party of the year, and the Cup goes on somebody's mantel. Ours."
+    }
+   ],
+   "speaker": "g",
+   "text": "Homecoming week. Every house gets paired with a sorority. The Greek Games, the biggest party of the year, and the Cup goes on somebody's mantel. Ours."
+  },
+  {
+   "i": 18,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 136,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Our pairing comes in today. Come find me in the throne room when you're ready, Danny."
+    }
+   ],
+   "speaker": "g",
+   "text": "Our pairing comes in today. Come find me in the throne room when you're ready, Danny."
+  },
+  {
+   "i": 19,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 137,
+   "args": [
+    {
+     "text": "intro"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 137,
+   "args": []
+  }
+ ]
+}

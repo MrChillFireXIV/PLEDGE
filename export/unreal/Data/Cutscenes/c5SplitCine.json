@@ -1,0 +1,376 @@
+{
+ "id": "c5SplitCine",
+ "function": "c5SplitCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:128",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 128,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 128,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "text": "96"
+    },
+    {
+     "text": "577"
+    },
+    {
+     "expr": "-PI/2"
+    },
+    {
+     "expr": "{tag:'c5split',pup:1}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 128,
+   "args": [
+    {
+     "text": "99"
+    },
+    {
+     "text": "578.5"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 128,
+   "args": [
+    {
+     "expr": "[104,2.6,584]"
+    },
+    {
+     "expr": "[95,1.4,577]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[104,2.6,584]",
+    "lookAt": "[95,1.4,577]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 128,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 5,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 129,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Good. That's the last of them. Back to ΣΑΜ—"
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "speaker": "g",
+   "text": "Good. That's the last of them. Back to ΣΑΜ—",
+   "reply": "1.8"
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 129,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 7,
+   "beat": "noise",
+   "depth": 0,
+   "line": 131,
+   "args": [
+    {
+     "text": "0.9"
+    },
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "300"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "tone",
+   "depth": 0,
+   "line": 131,
+   "args": [
+    {
+     "text": "50"
+    },
+    {
+     "text": "0.6"
+    },
+    {
+     "text": "sawtooth"
+    },
+    {
+     "text": "0.12"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 131,
+   "args": [
+    {
+     "expr": "[108,2,592]"
+    },
+    {
+     "expr": "[117,2,588]"
+    },
+    {
+     "text": "3"
+    }
+   ],
+   "camera": {
+    "position": "[108,2,592]",
+    "lookAt": "[117,2,588]",
+    "blend": 3
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 131,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 11,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 132,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "97.5{(rnd()-.5)*3}"
+    },
+    {
+     "text": "577.5{(rnd()-.5)*2}"
+    },
+    {
+     "text": "5.4"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 132,
+   "args": [
+    {
+     "expr": "rush[0]"
+    },
+    {
+     "text": "FRAT BOYS! RIGHT THERE!"
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "speaker": "rush[0]",
+   "text": "FRAT BOYS! RIGHT THERE!",
+   "reply": "1.8"
+  },
+  {
+   "i": 13,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 133,
+   "args": [
+    {
+     "expr": "[101,3.6,571]"
+    },
+    {
+     "expr": "[97.5,1.4,578]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[101,3.6,571]",
+    "lookAt": "[97.5,1.4,578]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 133,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 15,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 133,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "84"
+    },
+    {
+     "text": "604"
+    },
+    {
+     "text": "5.6"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 133,
+   "args": [
+    {
+     "text": "96"
+    },
+    {
+     "text": "560"
+    },
+    {
+     "text": "5.6"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 133,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "DANNY! Go around! Meet me at ΦΔΘ! GO!"
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "g",
+   "text": "DANNY! Go around! Meet me at ΦΔΘ! GO!",
+   "reply": "2.6"
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 133,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 19,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 133,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 134,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c5split');c4CamOff();P.x=96;P.z=560;P.y=terrH(96,560)}"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 134,
+   "args": [
+    {
+     "text": "c5split"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 134,
+   "args": []
+  }
+ ]
+}

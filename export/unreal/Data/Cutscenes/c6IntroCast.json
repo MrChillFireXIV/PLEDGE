@@ -1,0 +1,43 @@
+{
+ "id": "c6IntroCast",
+ "function": "c6IntroCast",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:53",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 53,
+   "args": [
+    {
+     "text": "c6in"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 53,
+   "args": [
+    {
+     "expr": "dup"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "expr": "a"
+    },
+    {
+     "expr": "Object.assign({tag:'c6in',pup:1,int:null},DG)"
+    }
+   ]
+  }
+ ]
+}

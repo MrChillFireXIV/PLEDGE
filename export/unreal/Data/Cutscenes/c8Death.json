@@ -1,0 +1,112 @@
+{
+ "id": "c8Death",
+ "function": "c8Death",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:84",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 84,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const l=c8A('luke'),g=c8K('goat'),s=c8K('sheep'),p=c8K('pig'),e=c8A('ezra'),m=c8A('marcus');\n  if(l){l.pup.lie=1;c4Shot([l.x+2,1.4,l.z+2],[l.x,.5,l.z],0)}if(p&&l){c4To(p,l.x+.6,l.z+.3,2);await c4Wt(1.4);p.pup.st='sit'}a"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 85,
+   "args": [
+    {
+     "expr": "[l.x+2,1.4,l.z+2]"
+    },
+    {
+     "expr": "[l.x,.5,l.z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[l.x+2,1.4,l.z+2]",
+    "lookAt": "[l.x,.5,l.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 85,
+   "args": [
+    {
+     "expr": "p"
+    },
+    {
+     "text": "{l.x}0.6"
+    },
+    {
+     "text": "{l.z}0.3"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 85,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 85,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 86,
+   "args": [
+    {
+     "expr": "[[p,'…'],[p,'He\\'s not breathing.'],()=>{for(const h of C8.hands)h.run=0},[null,'The clock stops.',3.2],[DANNY,'You killed him.'],[g,'Nobody killed anybody. He drank.'],[s,'We keep going.'],[null,'Luke Harmon was nineteen.',3.4]]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 87,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  }
+ ]
+}

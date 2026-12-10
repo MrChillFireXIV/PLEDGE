@@ -1,0 +1,85 @@
+{
+ "id": "c10Q1Order",
+ "function": "c10Q1Order",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:71",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 71,
+   "args": [
+    {
+     "expr": "...c10X(0,1.6)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 71,
+   "args": [
+    {
+     "expr": "c10W(1.6,1.9,3.4)"
+    },
+    {
+     "expr": "c10W(0,.9,0)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(1.6,1.9,3.4)",
+    "lookAt": "c10W(0,.9,0)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "noise",
+   "depth": 3,
+   "line": 73,
+   "args": [
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "300"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 74,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 75,
+   "args": [
+    {
+     "expr": "[[null,'Five. Nine. Seventeen. A light comes up from the table, and the memories start to play.',3]]"
+    }
+   ]
+  }
+ ]
+}

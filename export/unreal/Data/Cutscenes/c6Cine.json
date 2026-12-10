@@ -1,0 +1,52 @@
+{
+ "id": "c6Cine",
+ "function": "c6Cine",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:3",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 3,
+   "args": [
+    {
+     "expr": "async()=>{c4CamOn();await o.fade()}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4CamOn",
+   "depth": 1,
+   "line": 3,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 3,
+   "args": []
+  },
+  {
+   "i": 3,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 3,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 3,
+   "args": []
+  }
+ ]
+}

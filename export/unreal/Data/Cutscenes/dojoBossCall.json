@@ -1,0 +1,118 @@
+{
+ "id": "dojoBossCall",
+ "function": "dojoBossCall",
+ "quest": "",
+ "step": null,
+ "source": "js/21x-dojo.js:292",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 292,
+   "args": [
+    {
+     "expr": "async()=>{const s=dojoPup(1);c4Shot([x+3,y+1.7,z+3.2],[x+1.4,y+1.4,z-.4]);\n    await c8Lines([[s,'Ten of them. Twenty years each. And you are still standing.'],[DANNY,'Barely. Is that it? Do I get the belt?'],[s,'One opponent is left betwee"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{dojoStudentsOff();const s=dojoPup(1);s.x=s.pup.tx=x+1.9;s.z=s.pup.tz=z-.4;s.pup.look=[x+.2,z+.6];c4PupPlace(s,0);c4DanAt(x+.2,z+.6,Math.atan2(s.x-(x+.2),s.z-(z+.6)))},after:()=>{dojoPup(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 292,
+   "args": [
+    {
+     "expr": "[x+3,y+1.7,z+3.2]"
+    },
+    {
+     "expr": "[x+1.4,y+1.4,z-.4]"
+    }
+   ],
+   "camera": {
+    "position": "[x+3,y+1.7,z+3.2]",
+    "lookAt": "[x+1.4,y+1.4,z-.4]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 293,
+   "args": [
+    {
+     "expr": "[[s,'Ten of them. Twenty years each. And you are still standing.'],[DANNY,'Barely. Is that it? Do I get the belt?'],[s,'One opponent is left between you and that belt.'],[DANNY,'Who?']]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 294,
+   "args": [
+    {
+     "expr": "[x+2.2,y+1.6,z+1.4]"
+    },
+    {
+     "expr": "[s.x,y+1.5,s.z]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[x+2.2,y+1.6,z+1.4]",
+    "lookAt": "[s.x,y+1.5,s.z]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 295,
+   "args": [
+    {
+     "expr": "[[s,'Me.']]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 295,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 6,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 296,
+   "args": [
+    {
+     "text": "{x}0.2"
+    },
+    {
+     "text": "{z}0.6"
+    },
+    {
+     "expr": "Math.atan2(s.x-(x+.2),s.z-(z+.6))"
+    }
+   ]
+  }
+ ]
+}

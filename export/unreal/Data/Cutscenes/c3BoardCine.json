@@ -1,0 +1,185 @@
+{
+ "id": "c3BoardCine",
+ "function": "c3BoardCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21i-chapter3.js:177",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 178,
+   "args": [
+    {
+     "expr": "async()=>{await c4Fade(async()=>{c3Summit();/* people are only built and placed by the play loop: do it by hand so they are in the shot */for(const n of (AM&&AM.temps)||[])if(C3PRES.some(q=>q[0]===n.name)&&n.g){try{bodyBuild(n.g)}catch(e){}"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 178,
+   "args": [
+    {
+     "expr": "async()=>{c3Summit();/* people are only built and placed by the play loop: do it by hand so they are in the shot */for(const n of (AM&&AM.temps)||[])if(C3PRES.some(q=>q[0]===n.name)&&n.g){try{bodyBuild(n.g)}catch(e){}n.g.visible=true;n.g.po"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 178,
+   "args": [
+    {
+     "text": "{g.x}{fx*2.95}"
+    },
+    {
+     "text": "{g.z}{fz*2.95}"
+    },
+    {
+     "expr": "Math.atan2(-fx,-fz)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 179,
+   "args": [
+    {
+     "expr": "[g.x+sx*5.6-fx*.25,y+2.9,g.z+sz*5.6-fz*.25]"
+    },
+    {
+     "expr": "[g.x-sx*.8+fx*2.45,y+1.2,g.z-sz*.8+fz*2.45]"
+    }
+   ],
+   "camera": {
+    "position": "[g.x+sx*5.6-fx*.25,y+2.9,g.z+sz*5.6-fz*.25]",
+    "lookAt": "[g.x-sx*.8+fx*2.45,y+1.2,g.z-sz*.8+fz*2.45]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 179,
+   "args": [
+    {
+     "expr": "[g.x+sx*5.2+fx*.5,y+2.7,g.z+sz*5.2+fz*.5]"
+    },
+    {
+     "expr": "[g.x-sx*.8+fx*2.45,y+1.2,g.z-sz*.8+fz*2.45]"
+    },
+    {
+     "text": "0.3"
+    }
+   ],
+   "camera": {
+    "position": "[g.x+sx*5.2+fx*.5,y+2.7,g.z+sz*5.2+fz*.5]",
+    "lookAt": "[g.x-sx*.8+fx*2.45,y+1.2,g.z-sz*.8+fz*2.45]",
+    "blend": 0.3
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Four men in good coats file in and stand in a half-circle around the throne."
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": "2.8"
+    }
+   ],
+   "wait": 2.8
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 181,
+   "args": [
+    {
+     "expr": "[g.x+fx*8.2+sx*2.6,y+3.5,g.z+fz*8.2+sz*2.6]"
+    },
+    {
+     "expr": "[g.x+fx*1.9,y+1.15,g.z+fz*1.9]"
+    }
+   ],
+   "camera": {
+    "position": "[g.x+fx*8.2+sx*2.6,y+3.5,g.z+fz*8.2+sz*2.6]",
+    "lookAt": "[g.x+fx*1.9,y+1.15,g.z+fz*1.9]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 181,
+   "args": [
+    {
+     "expr": "[g.x+fx*7.2+sx*1.6,y+3.1,g.z+fz*7.2+sz*1.6]"
+    },
+    {
+     "expr": "[g.x+fx*1.9,y+1.15,g.z+fz*1.9]"
+    },
+    {
+     "text": "0.35"
+    }
+   ],
+   "camera": {
+    "position": "[g.x+fx*7.2+sx*1.6,y+3.1,g.z+fz*7.2+sz*1.6]",
+    "lookAt": "[g.x+fx*1.9,y+1.15,g.z+fz*1.9]",
+    "blend": 0.35
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Nobody sits. Everybody is looking at the silver tray at Grant's feet."
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  }
+ ]
+}

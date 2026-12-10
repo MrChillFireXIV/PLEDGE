@@ -1,0 +1,313 @@
+{
+ "id": "c4CupCine",
+ "function": "c4CupCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:264",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 264,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 264,
+   "args": [
+    {
+     "expr": "...c4F(1.6,-9.2)"
+    },
+    {
+     "expr": "c4A(0,-1)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 264,
+   "args": [
+    {
+     "text": "1"
+    },
+    {
+     "expr": "-5.5"
+    },
+    {
+     "text": "2.3"
+    },
+    {
+     "expr": "-1"
+    },
+    {
+     "expr": "-12.4"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 264,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 265,
+   "args": [
+    {
+     "expr": "gm.em"
+    },
+    {
+     "text": "That's the Games! And your Homecoming Cup champions… Alpha Sigma Rho and {so.name}!"
+    }
+   ],
+   "speaker": "gm.em",
+   "text": "That's the Games! And your Homecoming Cup champions… Alpha Sigma Rho and {so.name}!"
+  },
+  {
+   "i": 5,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 265,
+   "args": [
+    {
+     "text": "0.15"
+    },
+    {
+     "text": "2.6"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Confetti",
+   "depth": 0,
+   "line": 265,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "c4FY()"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "700"
+    },
+    {
+     "text": "12"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 267,
+   "args": [
+    {
+     "expr": "p"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Face",
+   "depth": 0,
+   "line": 267,
+   "args": [
+    {
+     "expr": "p"
+    },
+    {
+     "expr": "c4A(0,1)"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 268,
+   "args": [
+    {
+     "text": "1.6"
+    },
+    {
+     "expr": "-5.6"
+    },
+    {
+     "text": "1.8"
+    },
+    {
+     "text": "1.4"
+    },
+    {
+     "expr": "-10.6"
+    },
+    {
+     "text": "2.3"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 268,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 11,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 269,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "expr": "t.x"
+    },
+    {
+     "expr": "t.z"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 269,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 269,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "text": "Okay, ΑΣΡ. You're having a party tonight?"
+    }
+   ],
+   "speaker": "t",
+   "text": "Okay, ΑΣΡ. You're having a party tonight?"
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 270,
+   "args": [
+    {
+     "text": "0.3"
+    }
+   ],
+   "wait": 0.3
+  },
+  {
+   "i": 15,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 270,
+   "args": [
+    {
+     "expr": "gm.grant"
+    },
+    {
+     "text": "The biggest party of the year. Every sorority on the Row is coming."
+    }
+   ],
+   "speaker": "gm.grant",
+   "text": "The biggest party of the year. Every sorority on the Row is coming."
+  },
+  {
+   "i": 16,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 270,
+   "args": [
+    {
+     "expr": "C4.st[1]"
+    },
+    {
+     "text": "Coach said no parties the night before a game."
+    }
+   ],
+   "speaker": "C4.st[1]",
+   "text": "Coach said no parties the night before a game."
+  },
+  {
+   "i": 17,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 271,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "text": "Coach says a lot of things. We'll be there. Ten o'clock."
+    }
+   ],
+   "speaker": "t",
+   "text": "Coach says a lot of things. We'll be there. Ten o'clock."
+  },
+  {
+   "i": 18,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 271,
+   "args": []
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "id": "c4CoachMeet",
+ "function": "c4CoachMeet",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:421",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 421,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "goOut",
+   "depth": 0,
+   "line": 421,
+   "args": [
+    {
+     "expr": "ax"
+    },
+    {
+     "expr": "az"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 422,
+   "args": [
+    {
+     "text": "athletes"
+    },
+    {
+     "expr": "...c3Free(ax+1.2,az+1.4)"
+    },
+    {
+     "expr": "PI*1.5"
+    },
+    {
+     "expr": "{tag:'coach',name:'Coach Hal Brennan',title:'Head Coach · Harrowgate Hawks',lvl:10,shirt:0x1d1d22,sleeve:0x1d1d22,pants:0x8a8d90,hair:0x9a9a9a,skin:0xe0ac80,scale:1.08}"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 423,
+   "args": [
+    {
+     "text": "athletes"
+    },
+    {
+     "expr": "...c3Free(ax+.2,az+3.2)"
+    },
+    {
+     "expr": "PI*1.5"
+    },
+    {
+     "expr": "{tag:'coach',name:'Marcus Booker',title:'Running Back · #22',house:'hawks',scale:1.14}"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 423,
+   "args": [
+    {
+     "text": "athletes"
+    },
+    {
+     "expr": "...c3Free(ax+.3,az-1.2)"
+    },
+    {
+     "expr": "PI*1.5"
+    },
+    {
+     "expr": "{tag:'coach',name:'Deion Carter',title:'Wide Receiver · #1',house:'hawks'}"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 424,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 424,
+   "args": [
+    {
+     "expr": "[mx-.6,y+2.1,az+6.2]"
+    },
+    {
+     "expr": "[mx,y+1.3,az+.4]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[mx-.6,y+2.1,az+6.2]",
+    "lookAt": "[mx,y+1.3,az+.4]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 424,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 8,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 425,
+   "args": [
+    {
+     "expr": "co"
+    },
+    {
+     "text": "So you're the pledge. Kowalski. You know how many snaps you've taken in a college game? I looked it up. Zero."
+    }
+   ],
+   "speaker": "co",
+   "text": "So you're the pledge. Kowalski. You know how many snaps you've taken in a college game? I looked it up. Zero."
+  },
+  {
+   "i": 9,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 426,
+   "args": [
+    {
+     "expr": "co"
+    },
+    {
+     "text": "Trey Lawson is at University Hospital and he is going to be fine. No thanks to whoever owns that bedroom. The doctors say a kid who knew CPR kept him alive till the ambulance got there."
+    }
+   ],
+   "speaker": "co",
+   "text": "Trey Lawson is at University Hospital and he is going to be fine. No thanks to whoever owns that bedroom. The doctors say a kid who knew CPR kept him alive till the ambulance got there."
+  },
+  {
+   "i": 10,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 427,
+   "args": [
+    {
+     "expr": "co"
+    },
+    {
+     "text": "My backup has mono. My third string is a kicker. And these two clowns say you throw a forty-yard spiral in sneakers."
+    }
+   ],
+   "speaker": "co",
+   "text": "My backup has mono. My third string is a kicker. And these two clowns say you throw a forty-yard spiral in sneakers."
+  },
+  {
+   "i": 11,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 428,
+   "args": [
+    {
+     "expr": "mb"
+    },
+    {
+     "text": "He does, Coach."
+    }
+   ],
+   "speaker": "mb",
+   "text": "He does, Coach."
+  },
+  {
+   "i": 12,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 428,
+   "args": [
+    {
+     "expr": "dc"
+    },
+    {
+     "text": "On a rope."
+    }
+   ],
+   "speaker": "dc",
+   "text": "On a rope."
+  },
+  {
+   "i": 13,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 429,
+   "args": [
+    {
+     "expr": "co"
+    },
+    {
+     "text": "Then you're my quarterback until somebody better walks through that door. Field. Ten minutes. You learn three plays or you go home."
+    }
+   ],
+   "speaker": "co",
+   "text": "Then you're my quarterback until somebody better walks through that door. Field. Ten minutes. You learn three plays or you go home."
+  },
+  {
+   "i": 14,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 429,
+   "args": []
+  }
+ ]
+}

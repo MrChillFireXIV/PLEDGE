@@ -1,0 +1,56 @@
+{
+ "id": "c8HoseIntro",
+ "function": "c8HoseIntro",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:90",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 90,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const g=c8K('goat'),s=c8K('sheep'),p=c8K('pig');if(p){const[x,z]=c8X(42,7);p.x=x;p.z=z;p.pup.tx=x;p.pup.tz=z;p.pup.face=-PI/2;const h=c4M(new THREE.CylinderGeometry(.03,.04,.3,8),mt(0x2a8a2a,.6),0,0,0,p.g);h.position.se"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 92,
+   "args": [
+    {
+     "expr": "c8W(30,2.2,11)"
+    },
+    {
+     "expr": "c8W(38,1.2,7)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(30,2.2,11)",
+    "lookAt": "c8W(38,1.2,7)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 92,
+   "args": [
+    {
+     "expr": "[[g,'Rinse off. All of you.'],[s,'It\\'s cold. That\\'s the point.'],[p,'Hold still. Or don\\'t. Your call.']]"
+    }
+   ]
+  }
+ ]
+}

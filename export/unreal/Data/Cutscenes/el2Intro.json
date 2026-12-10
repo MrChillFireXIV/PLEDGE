@@ -1,0 +1,174 @@
+{
+ "id": "el2Intro",
+ "function": "el2Intro",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-elements.js:351",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 351,
+   "args": [
+    {
+     "expr": "async()=>{const s=dojoPup(1);s.x=cx+.8;s.z=cz-.2;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);c4DanAt(cx+1.25,cz+.85,Math.atan2(s.x-(cx+1.25),s.z-(cz+.85)));s.pup.look=[P.x,P.z];\n    c4Shot([cx+3.6,cy+1.7,cz+2.6],[cx+.9,cy+1.3,cz+.3]);\n    awa"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{dojoPup(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 351,
+   "args": [
+    {
+     "text": "{cx}1.25"
+    },
+    {
+     "text": "{cz}0.85"
+    },
+    {
+     "expr": "Math.atan2(s.x-(cx+1.25),s.z-(cz+.85))"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 352,
+   "args": [
+    {
+     "expr": "[cx+3.6,cy+1.7,cz+2.6]"
+    },
+    {
+     "expr": "[cx+.9,cy+1.3,cz+.3]"
+    }
+   ],
+   "camera": {
+    "position": "[cx+3.6,cy+1.7,cz+2.6]",
+    "lookAt": "[cx+.9,cy+1.3,cz+.3]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 353,
+   "args": [
+    {
+     "expr": "[[DANNY,'Sensei? You came back. Did you stop Ren?'],[s,'No. Ren found the dojo before I did. Nine of my students. Nine.'],[s,'And he has found out about you. The pledge I gave the belt to.'],\n      [DANNY,'Me? What did I do to him?'],[s,'Yo"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 355,
+   "args": [
+    {
+     "expr": "async()=>{S.dojoUp=1;mtnGroup(1);dojoYard(1);const[x,z]=dojoAt();goOut(x-.4,z+1.2);c4DanAt(x-.4,z+1.2,PI);s.x=x+.6;s.z=z-.8;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);s.pup.look=[P.x,P.z];C4.dan.look=[s.x,s.z];c4Shot([x+3.4,terrH(x,z)+1.8,z+"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "goOut",
+   "depth": 2,
+   "line": 355,
+   "args": [
+    {
+     "expr": "x-.4"
+    },
+    {
+     "text": "{z}1.2"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 355,
+   "args": [
+    {
+     "expr": "x-.4"
+    },
+    {
+     "text": "{z}1.2"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 355,
+   "args": [
+    {
+     "expr": "[x+3.4,terrH(x,z)+1.8,z+3.2]"
+    },
+    {
+     "expr": "[x,terrH(x,z)+1.3,z]"
+    }
+   ],
+   "camera": {
+    "position": "[x+3.4,terrH(x,z)+1.8,z+3.2]",
+    "lookAt": "[x,terrH(x,z)+1.3,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 8,
+   "beat": "big",
+   "depth": 1,
+   "line": 356,
+   "args": [
+    {
+     "text": "THE FOUR ELEMENTS"
+    },
+    {
+     "text": "3200"
+    },
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 356,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 10,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 357,
+   "args": [
+    {
+     "expr": "[[s,'Fire. Water. Air. Earth. You do not make them. You open your hand, and they come.'],[s,'One at a time. Watch, then do.']]"
+    }
+   ]
+  }
+ ]
+}

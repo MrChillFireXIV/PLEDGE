@@ -1,0 +1,140 @@
+{
+ "id": "c5RallyCine",
+ "function": "c5RallyCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:115",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 115,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 115,
+   "args": [
+    {
+     "expr": "cx-3"
+    },
+    {
+     "text": "{cz}1"
+    },
+    {
+     "expr": "PI*.75"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 115,
+   "args": [
+    {
+     "expr": "[cx+9,4,cz+8]"
+    },
+    {
+     "expr": "[cx,1.4,cz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+9,4,cz+8]",
+    "lookAt": "[cx,1.4,cz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 115,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 116,
+   "args": [
+    {
+     "expr": "[cx-4.6,1.9,cz+2.4]"
+    },
+    {
+     "expr": "[cx,1.5,cz-1.6]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[cx-4.6,1.9,cz+2.4]",
+    "lookAt": "[cx,1.5,cz-1.6]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 116,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 6,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 117,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "Three of ours never made it out of the south end. Two ΒΘΠ guys and a girl from ΚΔ, last seen near the car pile on Greek Row."
+    }
+   ],
+   "speaker": "d",
+   "text": "Three of ours never made it out of the south end. Two ΒΘΠ guys and a girl from ΚΔ, last seen near the car pile on Greek Row."
+  },
+  {
+   "i": 7,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 118,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Danny. You're fast and you know those streets from the pizza runs. Find them, send them here. Then the people on Calhoun. Go."
+    }
+   ],
+   "speaker": "g",
+   "text": "Danny. You're fast and you know those streets from the pizza runs. Find them, send them here. Then the people on Calhoun. Go."
+  },
+  {
+   "i": 8,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 118,
+   "args": []
+  }
+ ]
+}

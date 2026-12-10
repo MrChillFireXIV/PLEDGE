@@ -1,0 +1,108 @@
+{
+ "id": "c6HutArrive",
+ "function": "c6HutArrive",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:153",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 153,
+   "args": [
+    {
+     "expr": "async()=>{const[hx,hz]=C6HUT;c6Hut(1);c4DanAt(hx-7,hz-10,PI*.25);c4Shot([hx-9,2.2,hz-13],[hx,1.6,hz+1],0);await c4Wt(1.2);c4Shot([hx-4,1.9,hz-7],[hx,1.6,hz+2],1.2);await c4Wt(1.2);\n  await c6Lines([[DANNY,'(A stone hut. In the middle of the"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "expr": "hx-7"
+    },
+    {
+     "expr": "hz-10"
+    },
+    {
+     "expr": "PI*.25"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "expr": "[hx-9,2.2,hz-13]"
+    },
+    {
+     "expr": "[hx,1.6,hz+1]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[hx-9,2.2,hz-13]",
+    "lookAt": "[hx,1.6,hz+1]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "expr": "[hx-4,1.9,hz-7]"
+    },
+    {
+     "expr": "[hx,1.6,hz+2]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[hx-4,1.9,hz-7]",
+    "lookAt": "[hx,1.6,hz+2]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  }
+ ]
+}
