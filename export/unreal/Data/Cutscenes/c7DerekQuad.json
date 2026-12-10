@@ -1,0 +1,210 @@
+{
+ "id": "c7DerekQuad",
+ "function": "c7DerekQuad",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:51",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 51,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=C6QUAD,o={tag:'c7quad'};c4Off('c7wiz');const w=c7MerlinCasual(cx,cz,PI*.25,{tag:'c7wiz'});const d=c7Derek(cx+1.4,cz-1.1,PI*.2,w);const g1=c4Pup('townies',cx+2.2,cz+1.6,-PI*.75,Object.assign({name:'Kayla (ΚΚΓ)',title:'"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c7quad');c4Off('c7wiz');if(C6.leash){sc.remove(C6.leash.line);C6.leash=null}}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 51,
+   "args": [
+    {
+     "text": "c7wiz"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 51,
+   "args": [
+    {
+     "text": "townies"
+    },
+    {
+     "text": "{cx}2.2"
+    },
+    {
+     "text": "{cz}1.6"
+    },
+    {
+     "expr": "-PI*.75"
+    },
+    {
+     "expr": "Object.assign({name:'Kayla (ΚΚΓ)',title:'Sophomore',fem:true,lvl:2},o)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 51,
+   "args": [
+    {
+     "text": "townies"
+    },
+    {
+     "text": "{cx}3.1"
+    },
+    {
+     "text": "{cz}0.6"
+    },
+    {
+     "expr": "-PI*.6"
+    },
+    {
+     "expr": "Object.assign({name:'Brooke (ΚΚΓ)',title:'Sophomore',fem:true,lvl:2},o)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 52,
+   "args": [
+    {
+     "expr": "cx-7"
+    },
+    {
+     "text": "{cz}6"
+    },
+    {
+     "expr": "PI*.75"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 52,
+   "args": [
+    {
+     "expr": "[cx-4.2,1.8,cz+4.6]"
+    },
+    {
+     "expr": "[cx+1,1.4,cz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx-4.2,1.8,cz+4.6]",
+    "lookAt": "[cx+1,1.4,cz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 52,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 7,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 53,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "{w.x}0.9"
+    },
+    {
+     "expr": "w.z-.6"
+    },
+    {
+     "text": "7"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 55,
+   "args": [
+    {
+     "expr": "[cx-6,1.7,cz+5.4]"
+    },
+    {
+     "expr": "[cx-7,1.6,cz+6]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[cx-6,1.7,cz+5.4]",
+    "lookAt": "[cx-7,1.6,cz+6]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 55,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 10,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 55,
+   "args": [
+    {
+     "text": "c7quad"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 55,
+   "args": [
+    {
+     "text": "c7wiz"
+    }
+   ]
+  }
+ ]
+}

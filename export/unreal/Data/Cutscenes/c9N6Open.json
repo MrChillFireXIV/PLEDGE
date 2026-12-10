@@ -1,0 +1,56 @@
+{
+ "id": "c9N6Open",
+ "function": "c9N6Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:250",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 250,
+   "args": [
+    {
+     "expr": "async()=>{await c9Unveil(6,20,31,PI,[20,3,34],[20,1.8,8]);const j=c9F('judge');c4Shot(c9QW(16,2.6,22),c9QW(20,2.4,3),1.6);\n  await c8Lines([[null,'A courtroom built out of bedsheets and folding tables. A full gallery. Two masks in the front"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 250,
+   "args": [
+    {
+     "expr": "c9QW(16,2.6,22)"
+    },
+    {
+     "expr": "c9QW(20,2.4,3)"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(16,2.6,22)",
+    "lookAt": "c9QW(20,2.4,3)",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 251,
+   "args": [
+    {
+     "expr": "[[null,'A courtroom built out of bedsheets and folding tables. A full gallery. Two masks in the front row he knows: a goat and a pig.',3.6],[j,'Take the stand, associate.']]"
+    }
+   ]
+  }
+ ]
+}

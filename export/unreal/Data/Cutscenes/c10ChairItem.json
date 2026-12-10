@@ -1,0 +1,54 @@
+{
+ "id": "c10ChairItem",
+ "function": "c10ChairItem",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:131",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 131,
+   "args": [
+    {
+     "expr": "[x+(C10C.x-x)*.35,terrH(x,z)+1.5,z+(C10C.z-z)*.35]"
+    },
+    {
+     "expr": "[x,terrH(x,z)+.8,z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[x+(C10C.x-x)*.35,terrH(x,z)+1.5,z+(C10C.z-z)*.35]",
+    "lookAt": "[x,terrH(x,z)+.8,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 1,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 131,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 131,
+   "args": [
+    {
+     "expr": "[[null,c.txt,4]]"
+    }
+   ]
+  }
+ ]
+}

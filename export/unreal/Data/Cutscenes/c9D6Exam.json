@@ -1,0 +1,147 @@
+{
+ "id": "c9D6Exam",
+ "function": "c9D6Exam",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:236",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 236,
+   "args": [
+    {
+     "expr": "async()=>{await c9Morning(6,'Fraternity Secrets');c9DayCast(6);const gr=c9K('grant'),ca=c9K('carter'),lo=c9K('logan');if(gr)gr.pup.y=.6;\n  await c4Fade(async()=>{c4DanAt(...c9AX(24,10),PI);c4Shot(c9AW(24,2.2,14),c9AW(24,1.8,4),0)});\n  await"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 237,
+   "args": [
+    {
+     "expr": "async()=>{c4DanAt(...c9AX(24,10),PI);c4Shot(c9AW(24,2.2,14),c9AW(24,1.8,4),0)}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 237,
+   "args": [
+    {
+     "expr": "...c9AX(24,10)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 237,
+   "args": [
+    {
+     "expr": "c9AW(24,2.2,14)"
+    },
+    {
+     "expr": "c9AW(24,1.8,4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(24,2.2,14)",
+    "lookAt": "c9AW(24,1.8,4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 238,
+   "args": [
+    {
+     "expr": "[[gr,'Oral exam. Customs, expectations, and what stays inside this house.']]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 243,
+   "args": [
+    {
+     "expr": "c9AW(22.6,1.75,9.4)"
+    },
+    {
+     "expr": "c9AW(20.4,1.65,6.4)"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(22.6,1.75,9.4)",
+    "lookAt": "c9AW(20.4,1.65,6.4)",
+    "blend": 1
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 243,
+   "args": [
+    {
+     "expr": "[[ca,'One more. Mine.'],[ca,'Is there anything you\\'re keeping from your brothers, Kowalski?']]"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 245,
+   "args": [
+    {
+     "expr": "[[DANNY,'Andre didn\\'t run away. He died in the Haze Room. I—'],[gr,'That\\'s enough. Exam\\'s over. Everybody out.'],[ca,'(Carter leans in.) Say one more word and Ezra and Marcus go down with you. Think about them.'],[DANNY,'(…He\\'s right. I"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 246,
+   "args": [
+    {
+     "expr": "[[ca,'Good answer.'],[DANNY,'(He didn\\'t want an answer. He wanted me to remember he holds the other half of the secret.)']]"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 247,
+   "args": [
+    {
+     "expr": "[[gr,'You pass. Go.']]"
+    }
+   ]
+  }
+ ]
+}

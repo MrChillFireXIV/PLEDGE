@@ -1,0 +1,74 @@
+{
+ "id": "c10Q3Place",
+ "function": "c10Q3Place",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:144",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 144,
+   "args": [
+    {
+     "expr": "[x+(C10C.x-x)*.4,terrH(x,z)+1.4,z+(C10C.z-z)*.4]"
+    },
+    {
+     "expr": "[x,terrH(x,z)+.6,z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[x+(C10C.x-x)*.4,terrH(x,z)+1.4,z+(C10C.z-z)*.4]",
+    "lookAt": "[x,terrH(x,z)+.6,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 1,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 144,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 2,
+   "beat": "tone",
+   "depth": 1,
+   "line": 145,
+   "args": [
+    {
+     "text": "2350"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 146,
+   "args": [
+    {
+     "expr": "[[null,'He sets Andre\\'s roll-call whistle on the seat. It looks very small there.',3]]"
+    }
+   ]
+  }
+ ]
+}

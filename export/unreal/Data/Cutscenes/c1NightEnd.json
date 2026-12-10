@@ -1,0 +1,37 @@
+{
+ "id": "c1NightEnd",
+ "function": "c1NightEnd",
+ "quest": "",
+ "step": null,
+ "source": "js/21d-chapter1.js:329",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goIn",
+   "depth": 0,
+   "line": 330,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "10.6"
+    },
+    {
+     "text": "27"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "card",
+   "depth": 0,
+   "line": 331,
+   "args": [
+    {
+     "expr": "{title:'The Morning After',sp:'',alert:1,text:'The party rages until three in the morning. You fall asleep on the living-room couch with a party hat stuck to your face.\\n\\nAt nine, someone starts pounding on the front door like they own the"
+    }
+   ]
+  }
+ ]
+}

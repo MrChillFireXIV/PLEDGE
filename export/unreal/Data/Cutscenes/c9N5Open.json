@@ -1,0 +1,56 @@
+{
+ "id": "c9N5Open",
+ "function": "c9N5Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:222",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 222,
+   "args": [
+    {
+     "expr": "async()=>{await c9Unveil(5,60,12,PI,[60,2.2,16],[60,1.4,6]);const v=c9F('spk');c4Shot(c9QW(58,2,15),c9QW(60,3.6,.8),1.4);\n  await c8Lines([[null,'A cell. The door is shut. The other two are gone.',2.8],[v,'Ezra talked, Kowalski. He says you"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 222,
+   "args": [
+    {
+     "expr": "c9QW(58,2,15)"
+    },
+    {
+     "expr": "c9QW(60,3.6,.8)"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(58,2,15)",
+    "lookAt": "c9QW(60,3.6,.8)",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 223,
+   "args": [
+    {
+     "expr": "[[null,'A cell. The door is shut. The other two are gone.',2.8],[v,'Ezra talked, Kowalski. He says you swung first. He says you wanted to.'],[v,'And Marcus says you\\'re going to tell Grant everything and let them take the fall.'],[v,'Sleep "
+    }
+   ]
+  }
+ ]
+}

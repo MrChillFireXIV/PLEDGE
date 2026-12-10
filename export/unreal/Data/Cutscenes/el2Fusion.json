@@ -1,0 +1,254 @@
+{
+ "id": "el2Fusion",
+ "function": "el2Fusion",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-elements.js:387",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 387,
+   "args": [
+    {
+     "expr": "async()=>{dojoBossBar(0);if(c){c.x=x;c.z=z+6}/* V498 the beast kneels at the front of the deck */const cx=c?c.x:x,czz=c?c.z:z+6;if(c){c.fight=2;c.mv=null;c.st=0;c.b.rear.rotation.x=.3;c.b.T.rotation.set(.35,0,0);c.axT={p:.4,t:-1.1};cenPose("
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{cenOff();dojoPup(0);dojoBossBar(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 388,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "Math.atan2(cx-dx,czz-dz)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 389,
+   "args": [
+    {
+     "expr": "[x+4,y+2,z-6]"
+    },
+    {
+     "expr": "[cx,y+2.5,czz]"
+    }
+   ],
+   "camera": {
+    "position": "[x+4,y+2,z-6]",
+    "lookAt": "[cx,y+2.5,czz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 389,
+   "args": [
+    {
+     "expr": "[[null,'The beast goes down on its front knees. It is still breathing.',2.6],[s,'Now, Daniel-san. Together. All four. Open the hand all the way.'],[DANNY,'Together. Got it.']]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 396,
+   "args": [
+    {
+     "expr": "[x-3.8,y+2.4,z-5]"
+    },
+    {
+     "expr": "[px,py,pz]"
+    },
+    {
+     "text": "0.6"
+    }
+   ],
+   "camera": {
+    "position": "[x-3.8,y+2.4,z-5]",
+    "lookAt": "[px,py,pz]",
+    "blend": 0.6
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 396,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 6,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 396,
+   "args": [
+    {
+     "text": "bust"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 396,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 8,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 397,
+   "args": [
+    {
+     "expr": "[[DANNY,'Is that a... door?'],[s,'Purgatory, Daniel-san. Where he chose to go. Now!']]"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 398,
+   "args": [
+    {
+     "expr": "[x+.2,y+1.6,z-4.6]"
+    },
+    {
+     "expr": "[cx,y+2.5,czz]"
+    },
+    {
+     "text": "0.5"
+    }
+   ],
+   "camera": {
+    "position": "[x+.2,y+1.6,z-4.6]",
+    "lookAt": "[cx,y+2.5,czz]",
+    "blend": 0.5
+   }
+  },
+  {
+   "i": 10,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 398,
+   "args": [
+    {
+     "text": "lvl"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 403,
+   "args": [
+    {
+     "text": "0.033"
+    }
+   ],
+   "wait": 0.033
+  },
+  {
+   "i": 12,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 404,
+   "args": [
+    {
+     "text": "bust"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 405,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 405,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 406,
+   "args": [
+    {
+     "expr": "[x+2.8,y+1.6,z-4.6]"
+    },
+    {
+     "expr": "[x,y+1.3,z-2.4]"
+    },
+    {
+     "text": "0.8"
+    }
+   ],
+   "camera": {
+    "position": "[x+2.8,y+1.6,z-4.6]",
+    "lookAt": "[x,y+1.3,z-2.4]",
+    "blend": 0.8
+   }
+  },
+  {
+   "i": 16,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 407,
+   "args": [
+    {
+     "expr": "[[DANNY,'Did we just send a guy to purgatory?'],[s,'We sent him where he was already going. We only held the door.'],[s,'That was the open hand, all the way. Fire, water, air, earth. They are yours now.'],[s,'Use them only when you have to,"
+    }
+   ]
+  }
+ ]
+}

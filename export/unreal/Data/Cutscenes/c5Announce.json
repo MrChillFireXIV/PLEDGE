@@ -1,0 +1,247 @@
+{
+ "id": "c5Announce",
+ "function": "c5Announce",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:101",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 101,
+   "args": [
+    {
+     "text": "c5live"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 101,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 101,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "...W(24,6.4)"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 102,
+   "args": [
+    {
+     "expr": "id"
+    },
+    {
+     "expr": "...W(20.5+i*2.2,11+(i%2)*.8)"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 102,
+   "args": [
+    {
+     "expr": "...W(22.2,8.6)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 103,
+   "args": [
+    {
+     "expr": "[I.x0+24,2.4,I.z0+16.5]"
+    },
+    {
+     "expr": "[I.x0+23,1.4,I.z0+7]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+24,2.4,I.z0+16.5]",
+    "lookAt": "[I.x0+23,1.4,I.z0+7]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 103,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 7,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 104,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "As of tonight, every house on Greek Row is in the Greek Alliance. Delta Tau Omega too. Especially Delta Tau Omega."
+    }
+   ],
+   "speaker": "g",
+   "text": "As of tonight, every house on Greek Row is in the Greek Alliance. Delta Tau Omega too. Especially Delta Tau Omega."
+  },
+  {
+   "i": 8,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 105,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "If a brother from any house needs help, he gets ours. Danny, tell them the rest."
+    }
+   ],
+   "speaker": "g",
+   "text": "If a brother from any house needs help, he gets ours. Danny, tell them the rest."
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 106,
+   "args": [
+    {
+     "expr": "[I.x0+21,1.8,I.z0+11.6]"
+    },
+    {
+     "expr": "[I.x0+22.2,1.5,I.z0+8.6]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+21,1.8,I.z0+11.6]",
+    "lookAt": "[I.x0+22.2,1.5,I.z0+8.6]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 107,
+   "args": [
+    {
+     "expr": "crowd[0]"
+    },
+    {
+     "text": "Even ΣΑΕ?"
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "speaker": "crowd[0]",
+   "text": "Even ΣΑΕ?",
+   "reply": "1.8"
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 107,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 12,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 107,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Even ΣΑΕ. Somebody go hang the banner."
+    }
+   ],
+   "speaker": "g",
+   "text": "Even ΣΑΕ. Somebody go hang the banner."
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 107,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 14,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 107,
+   "args": []
+  },
+  {
+   "i": 15,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 107,
+   "args": [
+    {
+     "text": "c5live"
+    }
+   ]
+  }
+ ]
+}

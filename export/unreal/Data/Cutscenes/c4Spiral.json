@@ -1,0 +1,555 @@
+{
+ "id": "c4Spiral",
+ "function": "c4Spiral",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:241",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 241,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 241,
+   "args": [
+    {
+     "expr": "...c4F(-6,-4)"
+    },
+    {
+     "expr": "c4A(1,0)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 241,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "expr": "t.x"
+    },
+    {
+     "expr": "t.z"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 241,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 242,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 242,
+   "args": [
+    {
+     "expr": "-9"
+    },
+    {
+     "expr": "-7.5"
+    },
+    {
+     "text": "2.3"
+    },
+    {
+     "expr": "-4.5"
+    },
+    {
+     "expr": "-3.6"
+    },
+    {
+     "text": "1.4"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 242,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 7,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 243,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "text": "Alright. Last thing. Deion's going deep. Throw it to him. If you can reach him, I'll stop calling you pledge. For one day."
+    }
+   ],
+   "speaker": "t",
+   "text": "Alright. Last thing. Deion's going deep. Throw it to him. If you can reach him, I'll stop calling you pledge. For one day."
+  },
+  {
+   "i": 8,
+   "beat": "c4ToF",
+   "depth": 0,
+   "line": 244,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "22"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "6.4"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 244,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "Let's see it!"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "speaker": "d",
+   "text": "Let's see it!",
+   "reply": "1.6"
+  },
+  {
+   "i": 10,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 244,
+   "args": [
+    {
+     "expr": "(tp,tl)=>{const y=c4FY(),[x,z]=c4F(-11,-6.5),[lx,lz]=c4F(4,0);tp.set(x,y+3.2,z);tl.set(lx,y+1,lz)}"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 247,
+   "args": [
+    {
+     "text": "ok / whiff"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 251,
+   "args": [
+    {
+     "text": "8 / 20"
+    },
+    {
+     "expr": "-4"
+    },
+    {
+     "text": "2.2"
+    },
+    {
+     "text": "13 / 26"
+    },
+    {
+     "text": "1.5"
+    },
+    {
+     "text": "0.6"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 251,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 14,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 251,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "That didn't even reach me, man. / Way over my head! I'm fast, not a giraffe."
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "d",
+   "text": "That didn't even reach me, man. / Way over my head! I'm fast, not a giraffe.",
+   "reply": "2.4"
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 251,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 16,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 252,
+   "args": [
+    {
+     "expr": "-8.5"
+    },
+    {
+     "expr": "-7"
+    },
+    {
+     "text": "2.2"
+    },
+    {
+     "expr": "-4.8"
+    },
+    {
+     "expr": "-4.3"
+    },
+    {
+     "text": "1.5"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 252,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 18,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 252,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "text": "Pizza boy throws like he's delivering a pizza. Again. / Into the stands? Really? Again."
+    }
+   ],
+   "speaker": "t",
+   "text": "Pizza boy throws like he's delivering a pizza. Again. / Into the stands? Really? Again."
+  },
+  {
+   "i": 19,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 253,
+   "args": [
+    {
+     "expr": "(tp,tl)=>{const y=c4FY(),[x,z]=c4F(-11,-6.5),[lx,lz]=c4F(4,0);tp.set(x,y+3.2,z);tl.set(lx,y+1,lz)}"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 253,
+   "args": [
+    {
+     "expr": "...c4F(-6,-4)"
+    },
+    {
+     "expr": "c4A(1,0)"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 254,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 254,
+   "args": [
+    {
+     "text": "17"
+    },
+    {
+     "expr": "-4"
+    },
+    {
+     "text": "2.2"
+    },
+    {
+     "text": "22"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "1.3"
+    },
+    {
+     "text": "2.5"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 254,
+   "args": [
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 254,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 25,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 254,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "YO! Forty yards! On a rope!"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "d",
+   "text": "YO! Forty yards! On a rope!",
+   "reply": "2.2"
+  },
+  {
+   "i": 26,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 254,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 27,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 255,
+   "args": [
+    {
+     "expr": "-8.5"
+    },
+    {
+     "expr": "-7"
+    },
+    {
+     "text": "2.2"
+    },
+    {
+     "expr": "-4.8"
+    },
+    {
+     "expr": "-4.3"
+    },
+    {
+     "text": "1.5"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 255,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 29,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 255,
+   "args": [
+    {
+     "expr": "m"
+    },
+    {
+     "text": "…Yo."
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "speaker": "m",
+   "text": "…Yo.",
+   "reply": "1.4"
+  },
+  {
+   "i": 30,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 255,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 31,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 255,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "text": "Lucky. Pizza boy got lucky. …Do it again and I'll be worried."
+    }
+   ],
+   "speaker": "t",
+   "text": "Lucky. Pizza boy got lucky. …Do it again and I'll be worried."
+  },
+  {
+   "i": 32,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 255,
+   "args": []
+  }
+ ]
+}

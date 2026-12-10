@@ -1,0 +1,115 @@
+{
+ "id": "c2Reveal",
+ "function": "c2Reveal",
+ "quest": "",
+ "step": null,
+ "source": "js/21e-chapter2.js:275",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c1CineOn",
+   "depth": 0,
+   "line": 276,
+   "args": [
+    {
+     "expr": "()=>{cam.position.set(P.x+3.4,2.3,P.z+2.6);cam.lookAt(P.x-.5,1.5,P.z-1.4)}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 279,
+   "args": [
+    {
+     "expr": "pell"
+    },
+    {
+     "text": "You've been asking questions, Kowalski. Good. Curious men make the best investments."
+    }
+   ],
+   "speaker": "pell",
+   "text": "You've been asking questions, Kowalski. Good. Curious men make the best investments."
+  },
+  {
+   "i": 2,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 280,
+   "args": [
+    {
+     "expr": "pell"
+    },
+    {
+     "text": "Let me be straight with you. A house is just bricks. We don't write checks for bricks."
+    },
+    {
+     "text": "\"Then what are the checks for?\""
+    }
+   ],
+   "speaker": "pell",
+   "text": "Let me be straight with you. A house is just bricks. We don't write checks for bricks.",
+   "reply": "\"Then what are the checks for?\""
+  },
+  {
+   "i": 3,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 281,
+   "args": [
+    {
+     "expr": "brandt"
+    },
+    {
+     "text": "For you, kid. The new class. Every year we come back, we have a nice dinner, and then we find out what the new boys are made of."
+    }
+   ],
+   "speaker": "brandt",
+   "text": "For you, kid. The new class. Every year we come back, we have a nice dinner, and then we find out what the new boys are made of."
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 282,
+   "args": [
+    {
+     "expr": "pell"
+    },
+    {
+     "text": "Downstairs. Where it counts. The pledge who's still standing at the end of the night? That's where the real money goes. Half to the house, half to whoever backed him."
+    },
+    {
+     "text": "\"…You're betting on us.\""
+    }
+   ],
+   "speaker": "pell",
+   "text": "Downstairs. Where it counts. The pledge who's still standing at the end of the night? That's where the real money goes. Half to the house, half to whoever backed him.",
+   "reply": "\"…You're betting on us.\""
+  },
+  {
+   "i": 5,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 283,
+   "args": [
+    {
+     "expr": "brandt"
+    },
+    {
+     "text": "Betting, investing. Tomato, tomahto."
+    }
+   ],
+   "speaker": "brandt",
+   "text": "Betting, investing. Tomato, tomahto."
+  },
+  {
+   "i": 6,
+   "beat": "c1CineOff",
+   "depth": 1,
+   "line": 284,
+   "args": []
+  }
+ ]
+}

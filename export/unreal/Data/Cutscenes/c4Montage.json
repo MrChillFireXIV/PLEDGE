@@ -1,0 +1,137 @@
+{
+ "id": "c4Montage",
+ "function": "c4Montage",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:463",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 463,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 466,
+   "args": [
+    {
+     "expr": "s[0]"
+    },
+    {
+     "expr": "s[1]"
+    },
+    {
+     "expr": "s[2]"
+    },
+    {
+     "expr": "s[3]"
+    },
+    {
+     "expr": "s[4]"
+    },
+    {
+     "expr": "s[5]"
+    },
+    {
+     "text": "0.5"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 466,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "expr": "t"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 466,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 467,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 467,
+   "args": [
+    {
+     "expr": "[g.x+STAD.vx*2.6,g.y+2,g.z+STAD.vz*2.6]"
+    },
+    {
+     "expr": "[g.x,g.y+1.6,g.z]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[g.x+STAD.vx*2.6,g.y+2,g.z+STAD.vz*2.6]",
+    "lookAt": "[g.x,g.y+1.6,g.z]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 467,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Come on, Danny. Come on, come on, come on…"
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "g",
+   "text": "Come on, Danny. Come on, come on, come on…",
+   "reply": "2.6"
+  },
+  {
+   "i": 7,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 467,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  }
+ ]
+}

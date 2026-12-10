@@ -1,0 +1,139 @@
+{
+ "id": "c7FrogMock",
+ "function": "c7FrogMock",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:113",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 113,
+   "args": [
+    {
+     "expr": "async()=>{const T=C7.terr||{x:C7TERR[0],z:C7TERR[1]};let fr=C4.cast['Grant Ashby'];if(!c4Live(fr))fr=c7TerrCast(C7TERR);const v=c7Vin(...c7Free(T.x+1.2,T.z+1.4),PI*1.2,{tag:'c7fm'});c4DanAt(...c7Free(T.x-2.8,T.z+3),PI*.8);c4Shot([T.x-.8,1.8"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c7fm');const[x,z]=[C7BAR[0]+2.6,C7BAR[1]-1.8];c7TerrCast([x,z],'c7tr3');c4Group('c7tr2',0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 113,
+   "args": [
+    {
+     "expr": "...c7Free(T.x-2.8,T.z+3)"
+    },
+    {
+     "expr": "PI*.8"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 113,
+   "args": [
+    {
+     "expr": "[T.x-.8,1.8,T.z+3.8]"
+    },
+    {
+     "expr": "[T.x,1.1,T.z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[T.x-.8,1.8,T.z+3.8]",
+    "lookAt": "[T.x,1.1,T.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 113,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 114,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "text": "{T.x}0.5"
+    },
+    {
+     "text": "{T.z}0.6"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 115,
+   "args": [
+    {
+     "expr": "[T.x-2.4,1.7,T.z+3.6]"
+    },
+    {
+     "expr": "[T.x-2.8,1.6,T.z+3]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[T.x-2.4,1.7,T.z+3.6]",
+    "lookAt": "[T.x-2.8,1.6,T.z+3]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 115,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 7,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 115,
+   "args": [
+    {
+     "text": "c7fm"
+    }
+   ]
+  }
+ ]
+}

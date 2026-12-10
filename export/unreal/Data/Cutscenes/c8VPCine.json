@@ -1,0 +1,67 @@
+{
+ "id": "c8VPCine",
+ "function": "c8VPCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:129",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 129,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const p=c8K('pig');c4Shot(c8W(14,1.75,10),c8W(14.6,1.65,7),0);\n  await c8Lines([[p,'Look, it\\'s tradition. Discipline. Every pledge class before you went through this room.']]);\n  await c8Choose(p,'The Masks Come Off','"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 129,
+   "args": [
+    {
+     "expr": "c8W(14,1.75,10)"
+    },
+    {
+     "expr": "c8W(14.6,1.65,7)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(14,1.75,10)",
+    "lookAt": "c8W(14.6,1.65,7)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 130,
+   "args": [
+    {
+     "expr": "[[p,'Look, it\\'s tradition. Discipline. Every pledge class before you went through this room.']]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "expr": "[[p,'…'],[null,'Logan Pierce doesn\\'t have an answer. He looks at the floor.',3]]"
+    }
+   ]
+  }
+ ]
+}

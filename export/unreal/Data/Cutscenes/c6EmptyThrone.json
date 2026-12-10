@@ -1,0 +1,103 @@
+{
+ "id": "c6EmptyThrone",
+ "function": "c6EmptyThrone",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:136",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 136,
+   "args": [
+    {
+     "expr": "async()=>{const I=c5AI();c6GrantHide(1);c4DanAt(I.x0+24,I.z0+9,PI);c4Shot([I.x0+26,2,I.z0+11],[I.x0+24,1.2,I.z0+3.5],0);c4Group('c6scorch',1,g=>{const m=new THREE.Mesh(new THREE.CircleGeometry(.8,20),new THREE.MeshBasicMaterial({color:0x2a1"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>c6GrantHide(0)}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 136,
+   "args": [
+    {
+     "text": "{I.x0}24"
+    },
+    {
+     "text": "{I.z0}9"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 136,
+   "args": [
+    {
+     "expr": "[I.x0+26,2,I.z0+11]"
+    },
+    {
+     "expr": "[I.x0+24,1.2,I.z0+3.5]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+26,2,I.z0+11]",
+    "lookAt": "[I.x0+24,1.2,I.z0+3.5]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 137,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 4,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Derek's and Silas's phones go straight to voicemail."
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  }
+ ]
+}

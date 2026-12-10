@@ -1,0 +1,68 @@
+{
+ "id": "c9D4End",
+ "function": "c9D4End",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:189",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 189,
+   "args": [
+    {
+     "expr": "async()=>{const gr=c9K('grant');c4Shot([P.x+2.6,1.6,P.z+1.6],[P.x,1.2,P.z],0);await c4Wt(.4);\n  await c8Lines([[gr,'Time.'],[gr,'Self-control isn\\'t something you have, Danny. It\\'s something you do. Every second.']]);c9Award('d4',15,'Day 4"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 189,
+   "args": [
+    {
+     "expr": "[P.x+2.6,1.6,P.z+1.6]"
+    },
+    {
+     "expr": "[P.x,1.2,P.z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[P.x+2.6,1.6,P.z+1.6]",
+    "lookAt": "[P.x,1.2,P.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 189,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 190,
+   "args": [
+    {
+     "expr": "[[gr,'Time.'],[gr,'Self-control isn\\'t something you have, Danny. It\\'s something you do. Every second.']]"
+    }
+   ]
+  }
+ ]
+}

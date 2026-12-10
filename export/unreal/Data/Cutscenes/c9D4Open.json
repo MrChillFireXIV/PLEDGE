@@ -1,0 +1,106 @@
+{
+ "id": "c9D4Open",
+ "function": "c9D4Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:186",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 186,
+   "args": [
+    {
+     "expr": "async()=>{await c9Morning(4,'Tradition and Endurance');await c4Fade(async()=>{c4Off('c9c');c4At(Math.max(S.gt,18.6));goOut(...c9Front(4,0));const[x,z]=c9Front(2.6,0),f=c9FrontFace();c4DanAt(x,z,f+PI);\n    const sp=[['grant',4.4,-2.6],['cart"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 186,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c9c');c4At(Math.max(S.gt,18.6));goOut(...c9Front(4,0));const[x,z]=c9Front(2.6,0),f=c9FrontFace();c4DanAt(x,z,f+PI);\n    const sp=[['grant',4.4,-2.6],['carter',4.6,2.8],['tank',6.4,-4.2],['logan',6.6,4.2]];for(const[k,ff,s]o"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 186,
+   "args": [
+    {
+     "text": "c9c"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "goOut",
+   "depth": 2,
+   "line": 186,
+   "args": [
+    {
+     "expr": "...c9Front(4,0)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 186,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "{f}{PI}"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 187,
+   "args": [
+    {
+     "expr": "[cx,2.2,cz]"
+    },
+    {
+     "expr": "[x,1.3,z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx,2.2,cz]",
+    "lookAt": "[x,1.3,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 188,
+   "args": [
+    {
+     "expr": "[[null,'Dusk. The whole house comes out on the lawn to watch.',2.8],[gr,'Every pledge class stands vigil. One candle, one hour. We\\'ll call it forty seconds.'],[ca,'Move off the mark, or let the wind take it, and you start over.'],[tk,'DANN"
+    }
+   ]
+  }
+ ]
+}

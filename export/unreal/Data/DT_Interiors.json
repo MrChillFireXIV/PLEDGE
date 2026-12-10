@@ -1,0 +1,1262 @@
+[
+ {
+  "Name": "asr",
+  "DisplayName": "Alpha Sigma Rho House",
+  "Origin": {
+   "X": 800,
+   "Y": 136000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 13
+ },
+ {
+  "Name": "kto",
+  "DisplayName": "Kappa Theta Omega House",
+  "Origin": {
+   "X": 9400,
+   "Y": 136000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 9
+ },
+ {
+  "Name": "asr_up",
+  "DisplayName": "Alpha Sigma Rho House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 136000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "kto_up",
+  "DisplayName": "Kappa Theta Omega House, Second Floor",
+  "Origin": {
+   "X": 26600,
+   "Y": 136000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "opd_up",
+  "DisplayName": "Omega Psi Delta House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 143600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "kan_up",
+  "DisplayName": "Kappa Alpha Nu House, Second Floor",
+  "Origin": {
+   "X": 9400,
+   "Y": 143600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "asr_top",
+  "DisplayName": "Alpha Sigma Rho House, Third Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 143600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 0
+ },
+ {
+  "Name": "c7nexus",
+  "DisplayName": "The Nexus · Merlin's Realm",
+  "Origin": {
+   "X": 60000,
+   "Y": 150000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6000,
+   "Y": 6000
+  },
+  "InteractableCount": 0
+ },
+ {
+  "Name": "c8haze",
+  "DisplayName": "The Haze Room",
+  "Origin": {
+   "X": 60000,
+   "Y": 158000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 4400,
+   "Y": 3600
+  },
+  "InteractableCount": 0
+ },
+ {
+  "Name": "c9pit",
+  "DisplayName": "The Basement",
+  "Origin": {
+   "X": 68000,
+   "Y": 158000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 4400
+  },
+  "InteractableCount": 0
+ },
+ {
+  "Name": "dlp",
+  "DisplayName": "Delta Lambda Phi House",
+  "Origin": {
+   "X": 26600,
+   "Y": 143600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "tz",
+  "DisplayName": "Theta Zeta House",
+  "Origin": {
+   "X": 800,
+   "Y": 151200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "opd",
+  "DisplayName": "Omega Psi Delta House",
+  "Origin": {
+   "X": 9400,
+   "Y": 151200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 9
+ },
+ {
+  "Name": "lxa_up",
+  "DisplayName": "Lambda Chi Alpha House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 151200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "lxa",
+  "DisplayName": "Lambda Chi Alpha House",
+  "Origin": {
+   "X": 26600,
+   "Y": 151200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 9
+ },
+ {
+  "Name": "kan",
+  "DisplayName": "Kappa Alpha Nu House",
+  "Origin": {
+   "X": 800,
+   "Y": 158800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 9
+ },
+ {
+  "Name": "gwz",
+  "DisplayName": "Gamma Omega Zeta House",
+  "Origin": {
+   "X": 9400,
+   "Y": 158800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "gwz_up",
+  "DisplayName": "Gamma Omega Zeta House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 158800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "tchi",
+  "DisplayName": "Theta Chi House",
+  "Origin": {
+   "X": 26600,
+   "Y": 158800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 8
+ },
+ {
+  "Name": "tchi_up",
+  "DisplayName": "Theta Chi House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 166400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "pkp",
+  "DisplayName": "Pi Kappa Phi House",
+  "Origin": {
+   "X": 9400,
+   "Y": 166400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 8
+ },
+ {
+  "Name": "pkp_up",
+  "DisplayName": "Pi Kappa Phi House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 166400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "pka",
+  "DisplayName": "Pi Kappa Alpha House",
+  "Origin": {
+   "X": 26600,
+   "Y": 166400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 8
+ },
+ {
+  "Name": "pka_up",
+  "DisplayName": "Pi Kappa Alpha House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 174000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "sae",
+  "DisplayName": "Sigma Alpha Epsilon House",
+  "Origin": {
+   "X": 9400,
+   "Y": 174000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 8
+ },
+ {
+  "Name": "sae_up",
+  "DisplayName": "Sigma Alpha Epsilon House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 174000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "ksig",
+  "DisplayName": "Kappa Sigma House",
+  "Origin": {
+   "X": 26600,
+   "Y": 174000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "ksig_up",
+  "DisplayName": "Kappa Sigma House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 181600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "kkg",
+  "DisplayName": "Kappa Kappa Gamma House",
+  "Origin": {
+   "X": 9400,
+   "Y": 181600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 6
+ },
+ {
+  "Name": "kkg_up",
+  "DisplayName": "Kappa Kappa Gamma House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 181600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "tri",
+  "DisplayName": "Triangle House",
+  "Origin": {
+   "X": 26600,
+   "Y": 181600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "tri_up",
+  "DisplayName": "Triangle House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 189200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "tpa",
+  "DisplayName": "Theta Phi Alpha House",
+  "Origin": {
+   "X": 9400,
+   "Y": 189200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 6
+ },
+ {
+  "Name": "tpa_up",
+  "DisplayName": "Theta Phi Alpha House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 189200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "sam",
+  "DisplayName": "Sigma Alpha Mu House",
+  "Origin": {
+   "X": 26600,
+   "Y": 189200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "sam_up",
+  "DisplayName": "Sigma Alpha Mu House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 196800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "chio",
+  "DisplayName": "Chi Omega House",
+  "Origin": {
+   "X": 9400,
+   "Y": 196800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 6
+ },
+ {
+  "Name": "chio_up",
+  "DisplayName": "Chi Omega House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 196800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "stau",
+  "DisplayName": "Sigma Tau House",
+  "Origin": {
+   "X": 26600,
+   "Y": 196800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "stau_up",
+  "DisplayName": "Sigma Tau House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 204400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "phimu",
+  "DisplayName": "Phi Mu House",
+  "Origin": {
+   "X": 9400,
+   "Y": 204400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 6
+ },
+ {
+  "Name": "phimu_up",
+  "DisplayName": "Phi Mu House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 204400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "kd",
+  "DisplayName": "Kappa Delta House",
+  "Origin": {
+   "X": 26600,
+   "Y": 204400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 6
+ },
+ {
+  "Name": "kd_up",
+  "DisplayName": "Kappa Delta House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 212000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "atht",
+  "DisplayName": "Alpha Theta Tau House",
+  "Origin": {
+   "X": 9400,
+   "Y": 212000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 6
+ },
+ {
+  "Name": "atht_up",
+  "DisplayName": "Alpha Theta Tau House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 212000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "btp",
+  "DisplayName": "Beta Theta Pi House",
+  "Origin": {
+   "X": 26600,
+   "Y": 212000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "btp_up",
+  "DisplayName": "Beta Theta Pi House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 219600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "dtd",
+  "DisplayName": "Delta Tau Delta House",
+  "Origin": {
+   "X": 9400,
+   "Y": 219600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "dtd_up",
+  "DisplayName": "Delta Tau Delta House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 219600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "psr",
+  "DisplayName": "Phi Sigma Rho House",
+  "Origin": {
+   "X": 26600,
+   "Y": 219600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 6
+ },
+ {
+  "Name": "psr_up",
+  "DisplayName": "Phi Sigma Rho House, Second Floor",
+  "Origin": {
+   "X": 800,
+   "Y": 227200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "pdt",
+  "DisplayName": "Phi Delta Theta House",
+  "Origin": {
+   "X": 9400,
+   "Y": 227200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "pdt_up",
+  "DisplayName": "Phi Delta Theta House, Second Floor",
+  "Origin": {
+   "X": 18000,
+   "Y": 227200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "lodge",
+  "DisplayName": "The Lodge",
+  "Origin": {
+   "X": 26600,
+   "Y": 227200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 6400,
+   "Y": 3600
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "whit",
+  "DisplayName": "McMicken Hall, Room 101",
+  "Origin": {
+   "X": 800,
+   "Y": 234800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "hollis",
+  "DisplayName": "Rieveschl Hall, Lab B",
+  "Origin": {
+   "X": 9400,
+   "Y": 234800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "braun",
+  "DisplayName": "Braunstein Hall, Room 204",
+  "Origin": {
+   "X": 18000,
+   "Y": 234800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "arts",
+  "DisplayName": "DAAP, Gallery Room",
+  "Origin": {
+   "X": 26600,
+   "Y": 234800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "banc",
+  "DisplayName": "CCM · Corbett Auditorium",
+  "Origin": {
+   "X": 800,
+   "Y": 242400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "uc34",
+  "DisplayName": "DAAP Addition, Room 166",
+  "Origin": {
+   "X": 9400,
+   "Y": 242400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc45",
+  "DisplayName": "Wolfson Center, Room 179",
+  "Origin": {
+   "X": 18000,
+   "Y": 242400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc38",
+  "DisplayName": "Geology-Physics Building, Room 192",
+  "Origin": {
+   "X": 26600,
+   "Y": 242400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc20",
+  "DisplayName": "Old Chemistry, Room 205",
+  "Origin": {
+   "X": 800,
+   "Y": 250000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc26",
+  "DisplayName": "Zimmer Hall, Room 218",
+  "Origin": {
+   "X": 9400,
+   "Y": 250000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc50",
+  "DisplayName": "Swift Hall, Room 231",
+  "Origin": {
+   "X": 18000,
+   "Y": 250000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc18",
+  "DisplayName": "Rhodes Hall, Room 244",
+  "Origin": {
+   "X": 26600,
+   "Y": 250000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc41",
+  "DisplayName": "Baldwin Hall, Room 257",
+  "Origin": {
+   "X": 800,
+   "Y": 257600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc33",
+  "DisplayName": "Mantei Center, Room 270",
+  "Origin": {
+   "X": 9400,
+   "Y": 257600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc13",
+  "DisplayName": "Carl H. Lindner Hall, Room 283",
+  "Origin": {
+   "X": 18000,
+   "Y": 257600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc19",
+  "DisplayName": "Mary Emery Hall, Room 296",
+  "Origin": {
+   "X": 26600,
+   "Y": 257600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc25",
+  "DisplayName": "College of Law, Room 309",
+  "Origin": {
+   "X": 800,
+   "Y": 265200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc27",
+  "DisplayName": "Teachers College, Room 322",
+  "Origin": {
+   "X": 9400,
+   "Y": 265200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc21",
+  "DisplayName": "Edwards Center, Room 335",
+  "Origin": {
+   "X": 18000,
+   "Y": 265200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc23",
+  "DisplayName": "Clifton Court Hall, Room 348",
+  "Origin": {
+   "X": 26600,
+   "Y": 265200,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "uc54",
+  "DisplayName": "Dyer Hall, Room 556",
+  "Origin": {
+   "X": 800,
+   "Y": 272800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3400,
+   "Y": 2600
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "cch",
+  "DisplayName": "Clifton Court Hall · Commons",
+  "Origin": {
+   "X": 9400,
+   "Y": 272800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 4000,
+   "Y": 2800
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "asr_bsmt",
+  "DisplayName": "Alpha Sigma Rho House · The Dungeon",
+  "Origin": {
+   "X": 36000,
+   "Y": 136000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 12000,
+   "Y": 9000
+  },
+  "InteractableCount": 7
+ },
+ {
+  "Name": "lib",
+  "DisplayName": "Langsam Library",
+  "Origin": {
+   "X": 18000,
+   "Y": 272800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 4000,
+   "Y": 3000
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "union",
+  "DisplayName": "Tangeman University Center",
+  "Origin": {
+   "X": 26600,
+   "Y": 272800,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 4400,
+   "Y": 3000
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "main",
+  "DisplayName": "Van Wormer Hall",
+  "Origin": {
+   "X": 800,
+   "Y": 280400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 3600,
+   "Y": 2600
+  },
+  "InteractableCount": 3
+ },
+ {
+  "Name": "gym",
+  "DisplayName": "Campus Recreation Center",
+  "Origin": {
+   "X": 9400,
+   "Y": 280400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 4400,
+   "Y": 3200
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "diner",
+  "DisplayName": "Ruby's Diner",
+  "Origin": {
+   "X": 18000,
+   "Y": 280400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 2800,
+   "Y": 1800
+  },
+  "InteractableCount": 1
+ },
+ {
+  "Name": "pawn",
+  "DisplayName": "Lucky Pawn",
+  "Origin": {
+   "X": 26600,
+   "Y": 280400,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 2200,
+   "Y": 1600
+  },
+  "InteractableCount": 1
+ },
+ {
+  "Name": "hank",
+  "DisplayName": "Hank's Market",
+  "Origin": {
+   "X": 800,
+   "Y": 288000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 2600,
+   "Y": 1800
+  },
+  "InteractableCount": 1
+ },
+ {
+  "Name": "police",
+  "DisplayName": "Harrowgate Police",
+  "Origin": {
+   "X": 9400,
+   "Y": 288000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 2600,
+   "Y": 1800
+  },
+  "InteractableCount": 1
+ },
+ {
+  "Name": "anchor",
+  "DisplayName": "The Rusty Anchor",
+  "Origin": {
+   "X": 18000,
+   "Y": 288000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 2800,
+   "Y": 2000
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "herald",
+  "DisplayName": "The Harrowgate Herald",
+  "Origin": {
+   "X": 26600,
+   "Y": 288000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 2800,
+   "Y": 2000
+  },
+  "InteractableCount": 2
+ },
+ {
+  "Name": "boat",
+  "DisplayName": "Boathouse",
+  "Origin": {
+   "X": 800,
+   "Y": 295600,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 2200,
+   "Y": 1400
+  },
+  "InteractableCount": 1
+ },
+ {
+  "Name": "deanoff",
+  "DisplayName": "Van Wormer Hall · Dean's Office",
+  "Origin": {
+   "X": 50000,
+   "Y": 136000,
+   "Z": 0
+  },
+  "SizeCm": {
+   "X": 1400,
+   "Y": 1100
+  },
+  "InteractableCount": 1
+ }
+]

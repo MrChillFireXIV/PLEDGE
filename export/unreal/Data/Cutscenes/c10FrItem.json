@@ -1,0 +1,42 @@
+{
+ "id": "c10FrItem",
+ "function": "c10FrItem",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:112",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 112,
+   "args": [
+    {
+     "expr": "c10W(dx+1.2,1.4,dz+1.8)"
+    },
+    {
+     "expr": "c10W(dx,.3,dz)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(dx+1.2,1.4,dz+1.8)",
+    "lookAt": "c10W(dx,.3,dz)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 1,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 112,
+   "args": [
+    {
+     "expr": "[[null,desc,3.6]]"
+    }
+   ]
+  }
+ ]
+}

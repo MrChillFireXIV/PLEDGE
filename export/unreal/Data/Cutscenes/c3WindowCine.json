@@ -1,0 +1,394 @@
+{
+ "id": "c3WindowCine",
+ "function": "c3WindowCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21i2-kto-party.js:98",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 106,
+   "args": [
+    {
+     "expr": "async()=>{\n    await c4Wt(1.6);\n    c1Say(pups[0],pick(['Is that... a DJ?','Oh my god. Look at the DJ.']),2.6);await c4Wt(1.5);\n    pups.forEach((p,i)=>{if(i<3){p.pup.arms=-1.1;p.pup.lean=-.18}});\n    if(pups[2])c1Say(pups[2],'Is that powde"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{\n      for(const k of keys){const n=NN[k];if(!n.hidden){n.hidden=1;sv.hid.push(n)}}\n      keys.slice(0,5).forEach((k,i)=>{const[x,z]=at(1.5+(i%2)*.4,(i-2)*.95),p=c4Dup(k,x,z,face,{tag:'c3win',pup:1});if(p)pups.push(p)});\n   "
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 107,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 2,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 108,
+   "args": [
+    {
+     "expr": "pups[0]"
+    },
+    {
+     "text": "Is that... a DJ? | Oh my god. Look at the DJ."
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "pups[0]",
+   "text": "Is that... a DJ? | Oh my god. Look at the DJ.",
+   "reply": "2.6"
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 108,
+   "args": [
+    {
+     "text": "1.5"
+    }
+   ],
+   "wait": 1.5
+  },
+  {
+   "i": 4,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 110,
+   "args": [
+    {
+     "expr": "pups[2]"
+    },
+    {
+     "text": "Is that powder on the piano?"
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "pups[2]",
+   "text": "Is that powder on the piano?",
+   "reply": "2.6"
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 110,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 6,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 111,
+   "args": [
+    {
+     "expr": "pups[1]"
+    },
+    {
+     "text": "It is on every surface in there."
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "pups[1]",
+   "text": "It is on every surface in there.",
+   "reply": "2.6"
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 111,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 8,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 113,
+   "args": [
+    {
+     "expr": "async()=>{try{c1Sub(null)}catch(e){}c3WinOverlay(true);PM.visible=false;goIn('kto',24,15);\n      c4Shot([I.x0+24,1.9,I.z0+18.5],[I.x0+24,3.2,I.z0+27],0)}"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 113,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "goIn",
+   "depth": 2,
+   "line": 113,
+   "args": [
+    {
+     "text": "kto"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "15"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 114,
+   "args": [
+    {
+     "expr": "[I.x0+24,1.9,I.z0+18.5]"
+    },
+    {
+     "expr": "[I.x0+24,3.2,I.z0+27]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+24,1.9,I.z0+18.5]",
+    "lookAt": "[I.x0+24,3.2,I.z0+27]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 115,
+   "args": [
+    {
+     "expr": "[I.x0+16,1.9,I.z0+19]"
+    },
+    {
+     "expr": "[I.x0+30,2.4,I.z0+28]"
+    },
+    {
+     "text": "0.3"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+16,1.9,I.z0+19]",
+    "lookAt": "[I.x0+30,2.4,I.z0+28]",
+    "blend": 0.3
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 115,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  },
+  {
+   "i": 14,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 116,
+   "args": [
+    {
+     "expr": "[I.x0+30,1.9,I.z0+19]"
+    },
+    {
+     "expr": "[I.x0+20,2.2,I.z0+28]"
+    },
+    {
+     "text": "0.3"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+30,1.9,I.z0+19]",
+    "lookAt": "[I.x0+20,2.2,I.z0+28]",
+    "blend": 0.3
+   }
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 116,
+   "args": [
+    {
+     "text": "2.8"
+    }
+   ],
+   "wait": 2.8
+  },
+  {
+   "i": 16,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 117,
+   "args": [
+    {
+     "expr": "async()=>{c3WinOverlay(false);goOut(sv.x,sv.z)}"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "goOut",
+   "depth": 2,
+   "line": 117,
+   "args": [
+    {
+     "expr": "sv.x"
+    },
+    {
+     "expr": "sv.z"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Dup",
+   "depth": 2,
+   "line": 120,
+   "args": [
+    {
+     "expr": "k"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "expr": "face"
+    },
+    {
+     "expr": "{tag:'c3win',pup:1}"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 121,
+   "args": [
+    {
+     "expr": "...at(5,5)"
+    },
+    {
+     "expr": "face"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 122,
+   "args": [
+    {
+     "expr": "[...at(8,2.4)].reduce((a,v,i)=>(a[i?2:0]=v,a),[0,gy+2.6,0])"
+    },
+    {
+     "expr": "[cx,gy+1.7,cz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[...at(8,2.4)].reduce((a,v,i)=>(a[i?2:0]=v,a),[0,gy+2.6,0])",
+    "lookAt": "[cx,gy+1.7,cz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 21,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 123,
+   "args": [
+    {
+     "expr": "[...at(5.2,1.6)].reduce((a,v,i)=>(a[i?2:0]=v,a),[0,gy+1.9,0])"
+    },
+    {
+     "expr": "[cx,gy+1.7,cz]"
+    },
+    {
+     "text": "0.25"
+    }
+   ],
+   "camera": {
+    "position": "[...at(5.2,1.6)].reduce((a,v,i)=>(a[i?2:0]=v,a),[0,gy+1.9,0])",
+    "lookAt": "[cx,gy+1.7,cz]",
+    "blend": 0.25
+   }
+  },
+  {
+   "i": 22,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 124,
+   "args": [
+    {
+     "expr": "sv.x"
+    },
+    {
+     "expr": "sv.z"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 124,
+   "args": [
+    {
+     "text": "c3win"
+    }
+   ]
+  }
+ ]
+}

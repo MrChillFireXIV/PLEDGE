@@ -1,0 +1,2292 @@
+[
+ {
+  "Name": "c1IntroCine",
+  "Function": "c1IntroCine",
+  "QuestId": "c1arrive",
+  "StepIndex": 0,
+  "BeatCount": 8,
+  "DialogueLines": 1,
+  "CameraShots": 0,
+  "Source": "js/21d-chapter1.js:69"
+ },
+ {
+  "Name": "c1RivalCine",
+  "Function": "c1RivalCine",
+  "QuestId": "c1rival",
+  "StepIndex": 0,
+  "BeatCount": 4,
+  "DialogueLines": 1,
+  "CameraShots": 0,
+  "Source": "js/21d-chapter1.js:145"
+ },
+ {
+  "Name": "c1RivalEndCine",
+  "Function": "c1RivalEndCine",
+  "QuestId": "c1rival",
+  "StepIndex": 2,
+  "BeatCount": 7,
+  "DialogueLines": 4,
+  "CameraShots": 0,
+  "Source": "js/21d-chapter1.js:164"
+ },
+ {
+  "Name": "c1PartyOn",
+  "Function": "c1PartyOn",
+  "QuestId": "c1party",
+  "StepIndex": 0,
+  "BeatCount": 2,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21d-chapter1.js:214"
+ },
+ {
+  "Name": "c1PartyIntro",
+  "Function": "c1PartyIntro",
+  "QuestId": "c1blackout",
+  "StepIndex": 0,
+  "BeatCount": 8,
+  "DialogueLines": 1,
+  "CameraShots": 0,
+  "Source": "js/21d-chapter1.js:254"
+ },
+ {
+  "Name": "c1BlackoutCine",
+  "Function": "c1BlackoutCine",
+  "QuestId": "c1blackout",
+  "StepIndex": 1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21d-chapter1.js:280"
+ },
+ {
+  "Name": "c1NightEnd",
+  "Function": "c1NightEnd",
+  "QuestId": "c1blackout",
+  "StepIndex": 8,
+  "BeatCount": 2,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21d-chapter1.js:329"
+ },
+ {
+  "Name": "c1DeanCine",
+  "Function": "c1DeanCine",
+  "QuestId": "c1dean",
+  "StepIndex": 0,
+  "BeatCount": 8,
+  "DialogueLines": 2,
+  "CameraShots": 0,
+  "Source": "js/21d-chapter1.js:343"
+ },
+ {
+  "Name": "c2GalaIntro",
+  "Function": "c2GalaIntro",
+  "QuestId": "c2room",
+  "StepIndex": 0,
+  "BeatCount": 38,
+  "DialogueLines": 0,
+  "CameraShots": 8,
+  "Source": "js/21e-chapter2.js:153"
+ },
+ {
+  "Name": "c2PitchRun",
+  "Function": "c2PitchRun",
+  "QuestId": "c2pitch",
+  "StepIndex": 3,
+  "BeatCount": 2,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21e-chapter2.js:241"
+ },
+ {
+  "Name": "c2Eaves",
+  "Function": "c2Eaves",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 13,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21e-chapter2.js:255"
+ },
+ {
+  "Name": "c2Reveal",
+  "Function": "c2Reveal",
+  "QuestId": "c2pitch",
+  "StepIndex": 7,
+  "BeatCount": 7,
+  "DialogueLines": 5,
+  "CameraShots": 0,
+  "Source": "js/21e-chapter2.js:275"
+ },
+ {
+  "Name": "c2AfterIntro",
+  "Function": "c2AfterIntro",
+  "QuestId": "c2after",
+  "StepIndex": 2,
+  "BeatCount": 16,
+  "DialogueLines": 3,
+  "CameraShots": 0,
+  "Source": "js/21e-chapter2.js:433"
+ },
+ {
+  "Name": "c2KothIntro",
+  "Function": "c2KothIntro",
+  "QuestId": "c2koth",
+  "StepIndex": 0,
+  "BeatCount": 7,
+  "DialogueLines": 3,
+  "CameraShots": 0,
+  "Source": "js/21e-chapter2.js:474"
+ },
+ {
+  "Name": "c2KothWin",
+  "Function": "c2KothWin",
+  "QuestId": "c2koth",
+  "StepIndex": 2,
+  "BeatCount": 7,
+  "DialogueLines": 2,
+  "CameraShots": 0,
+  "Source": "js/21e-chapter2.js:494"
+ },
+ {
+  "Name": "c2End",
+  "Function": "c2End",
+  "QuestId": "c2koth",
+  "StepIndex": 3,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21e-chapter2.js:499"
+ },
+ {
+  "Name": "scene_null_L565",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 6,
+  "DialogueLines": 1,
+  "CameraShots": 0,
+  "Source": "js/21e-chapter2.js:565"
+ },
+ {
+  "Name": "c3BoardCine",
+  "Function": "c3BoardCine",
+  "QuestId": "c3secret",
+  "StepIndex": 3,
+  "BeatCount": 11,
+  "DialogueLines": 0,
+  "CameraShots": 4,
+  "Source": "js/21i-chapter3.js:177"
+ },
+ {
+  "Name": "c3UcPass",
+  "Function": "c3UcPass",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 37,
+  "DialogueLines": 2,
+  "CameraShots": 9,
+  "Source": "js/21i-chapter3.js:264"
+ },
+ {
+  "Name": "c3WesBackCine",
+  "Function": "c3WesBackCine",
+  "QuestId": "c3missing",
+  "StepIndex": 8,
+  "BeatCount": 27,
+  "DialogueLines": 4,
+  "CameraShots": 4,
+  "Source": "js/21i-chapter3.js:353"
+ },
+ {
+  "Name": "c3WesTalk",
+  "Function": "c3WesTalk",
+  "QuestId": "c3missing",
+  "StepIndex": 11,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21i-chapter3.js:367"
+ },
+ {
+  "Name": "c3FrameBags",
+  "Function": "c3FrameBags",
+  "QuestId": "c3frame",
+  "StepIndex": 2,
+  "BeatCount": 12,
+  "DialogueLines": 1,
+  "CameraShots": 1,
+  "Source": "js/21i-chapter3.js:385"
+ },
+ {
+  "Name": "c3CctvCine",
+  "Function": "c3CctvCine",
+  "QuestId": "c3accuse",
+  "StepIndex": 10,
+  "BeatCount": 38,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21i-chapter3.js:472"
+ },
+ {
+  "Name": "c3WindowCine",
+  "Function": "c3WindowCine",
+  "QuestId": "c3empire",
+  "StepIndex": 1,
+  "BeatCount": 24,
+  "DialogueLines": 3,
+  "CameraShots": 5,
+  "Source": "js/21i2-kto-party.js:98"
+ },
+ {
+  "Name": "c3CopsCine",
+  "Function": "c3CopsCine",
+  "QuestId": "c3empire",
+  "StepIndex": 4,
+  "BeatCount": 29,
+  "DialogueLines": 7,
+  "CameraShots": 2,
+  "Source": "js/21i2-kto-party.js:135"
+ },
+ {
+  "Name": "c3FrameCine",
+  "Function": "c3FrameCine",
+  "QuestId": "c3frame",
+  "StepIndex": 4,
+  "BeatCount": 42,
+  "DialogueLines": 8,
+  "CameraShots": 7,
+  "Source": "js/21i5-framing.js:24"
+ },
+ {
+  "Name": "c3CokeParty",
+  "Function": "c3CokeParty",
+  "QuestId": "c3frame",
+  "StepIndex": 6,
+  "BeatCount": 27,
+  "DialogueLines": 4,
+  "CameraShots": 7,
+  "Source": "js/21i5-framing.js:78"
+ },
+ {
+  "Name": "c4RelayAnchor",
+  "Function": "c4RelayAnchor",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 23,
+  "DialogueLines": 3,
+  "CameraShots": 0,
+  "Source": "js/21j-chapter4.js:269"
+ },
+ {
+  "Name": "c4Tug",
+  "Function": "c4Tug",
+  "QuestId": "c4games",
+  "StepIndex": 5,
+  "BeatCount": 17,
+  "DialogueLines": 1,
+  "CameraShots": 0,
+  "Source": "js/21j-chapter4.js:284"
+ },
+ {
+  "Name": "c4Egg",
+  "Function": "c4Egg",
+  "QuestId": "c4games",
+  "StepIndex": 6,
+  "BeatCount": 14,
+  "DialogueLines": 2,
+  "CameraShots": 0,
+  "Source": "js/21j-chapter4.js:308"
+ },
+ {
+  "Name": "c4Snap",
+  "Function": "c4Snap",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:49"
+ },
+ {
+  "Name": "scene_null_L126",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 21,
+  "DialogueLines": 5,
+  "CameraShots": 3,
+  "Source": "js/21k-chapter4-game.js:126"
+ },
+ {
+  "Name": "c4Kickoff",
+  "Function": "c4Kickoff",
+  "QuestId": "c4games",
+  "StepIndex": 1,
+  "BeatCount": 51,
+  "DialogueLines": 8,
+  "CameraShots": 2,
+  "Source": "js/21k-chapter4-game.js:169"
+ },
+ {
+  "Name": "c4GamesScene",
+  "Function": "c4GamesScene",
+  "QuestId": "c4games",
+  "StepIndex": 3,
+  "BeatCount": 15,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:192"
+ },
+ {
+  "Name": "c4GamesDay",
+  "Function": "c4GamesDay",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 15,
+  "DialogueLines": 2,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:204"
+ },
+ {
+  "Name": "c4TugCine",
+  "Function": "c4TugCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 15,
+  "DialogueLines": 4,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:213"
+ },
+ {
+  "Name": "c4EggCine",
+  "Function": "c4EggCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 13,
+  "DialogueLines": 3,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:220"
+ },
+ {
+  "Name": "c4StarsScene",
+  "Function": "c4StarsScene",
+  "QuestId": "c4stars",
+  "StepIndex": 5,
+  "BeatCount": 2,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:229"
+ },
+ {
+  "Name": "c4StarsArrive",
+  "Function": "c4StarsArrive",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 22,
+  "DialogueLines": 3,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:230"
+ },
+ {
+  "Name": "c4Spiral",
+  "Function": "c4Spiral",
+  "QuestId": "c4stars",
+  "StepIndex": 7,
+  "BeatCount": 33,
+  "DialogueLines": 7,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:241"
+ },
+ {
+  "Name": "c4CupCine",
+  "Function": "c4CupCine",
+  "QuestId": "c4stars",
+  "StepIndex": 8,
+  "BeatCount": 19,
+  "DialogueLines": 5,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:264"
+ },
+ {
+  "Name": "c4PartyScene",
+  "Function": "c4PartyScene",
+  "QuestId": "c4party",
+  "StepIndex": 3,
+  "BeatCount": 8,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:285"
+ },
+ {
+  "Name": "c4KegCine",
+  "Function": "c4KegCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 32,
+  "DialogueLines": 3,
+  "CameraShots": 4,
+  "Source": "js/21k-chapter4-game.js:300"
+ },
+ {
+  "Name": "c4CrashCine",
+  "Function": "c4CrashCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 7,
+  "DialogueLines": 2,
+  "CameraShots": 1,
+  "Source": "js/21k-chapter4-game.js:327"
+ },
+ {
+  "Name": "c4CrashOut",
+  "Function": "c4CrashOut",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 18,
+  "DialogueLines": 2,
+  "CameraShots": 1,
+  "Source": "js/21k-chapter4-game.js:334"
+ },
+ {
+  "Name": "c4DjCine",
+  "Function": "c4DjCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 28,
+  "DialogueLines": 3,
+  "CameraShots": 4,
+  "Source": "js/21k-chapter4-game.js:345"
+ },
+ {
+  "Name": "c4Discover",
+  "Function": "c4Discover",
+  "QuestId": "c4party",
+  "StepIndex": 10,
+  "BeatCount": 11,
+  "DialogueLines": 0,
+  "CameraShots": 3,
+  "Source": "js/21k-chapter4-game.js:379"
+ },
+ {
+  "Name": "c4CprCine",
+  "Function": "c4CprCine",
+  "QuestId": "c4qb",
+  "StepIndex": 1,
+  "BeatCount": 18,
+  "DialogueLines": 3,
+  "CameraShots": 3,
+  "Source": "js/21k-chapter4-game.js:385"
+ },
+ {
+  "Name": "c4Ambulance",
+  "Function": "c4Ambulance",
+  "QuestId": "c4qb",
+  "StepIndex": 3,
+  "BeatCount": 47,
+  "DialogueLines": 10,
+  "CameraShots": 5,
+  "Source": "js/21k-chapter4-game.js:394"
+ },
+ {
+  "Name": "c4CoachMeet",
+  "Function": "c4CoachMeet",
+  "QuestId": "c4game",
+  "StepIndex": 1,
+  "BeatCount": 15,
+  "DialogueLines": 6,
+  "CameraShots": 1,
+  "Source": "js/21k-chapter4-game.js:421"
+ },
+ {
+  "Name": "c4PracticeCine",
+  "Function": "c4PracticeCine",
+  "QuestId": "c4game",
+  "StepIndex": 2,
+  "BeatCount": 18,
+  "DialogueLines": 4,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:430"
+ },
+ {
+  "Name": "c4Pregame",
+  "Function": "c4Pregame",
+  "QuestId": "c4game",
+  "StepIndex": 3,
+  "BeatCount": 22,
+  "DialogueLines": 1,
+  "CameraShots": 1,
+  "Source": "js/21k-chapter4-game.js:447"
+ },
+ {
+  "Name": "c4Drive1",
+  "Function": "c4Drive1",
+  "QuestId": "c4game",
+  "StepIndex": 4,
+  "BeatCount": 20,
+  "DialogueLines": 1,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:454"
+ },
+ {
+  "Name": "c4Montage",
+  "Function": "c4Montage",
+  "QuestId": "c4game",
+  "StepIndex": 5,
+  "BeatCount": 8,
+  "DialogueLines": 1,
+  "CameraShots": 1,
+  "Source": "js/21k-chapter4-game.js:463"
+ },
+ {
+  "Name": "c4FinalCine",
+  "Function": "c4FinalCine",
+  "QuestId": "c4game",
+  "StepIndex": 6,
+  "BeatCount": 11,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21k-chapter4-game.js:471"
+ },
+ {
+  "Name": "c4Celebrate",
+  "Function": "c4Celebrate",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 16,
+  "DialogueLines": 3,
+  "CameraShots": 4,
+  "Source": "js/21k-chapter4-game.js:489"
+ },
+ {
+  "Name": "c4Interview",
+  "Function": "c4Interview",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 13,
+  "DialogueLines": 3,
+  "CameraShots": 3,
+  "Source": "js/21k-chapter4-game.js:500"
+ },
+ {
+  "Name": "c4AfterParty",
+  "Function": "c4AfterParty",
+  "QuestId": "c4game",
+  "StepIndex": 7,
+  "BeatCount": 40,
+  "DialogueLines": 5,
+  "CameraShots": 3,
+  "Source": "js/21k-chapter4-game.js:510"
+ },
+ {
+  "Name": "scene_null_L12",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 30,
+  "DialogueLines": 3,
+  "CameraShots": 6,
+  "Source": "js/21m-chapter5-quests.js:12"
+ },
+ {
+  "Name": "c5NewsCine",
+  "Function": "c5NewsCine",
+  "QuestId": "c5incident",
+  "StepIndex": 5,
+  "BeatCount": 29,
+  "DialogueLines": 4,
+  "CameraShots": 4,
+  "Source": "js/21m-chapter5-quests.js:36"
+ },
+ {
+  "Name": "c5MeetCine",
+  "Function": "c5MeetCine",
+  "QuestId": "c5incident",
+  "StepIndex": 7,
+  "BeatCount": 18,
+  "DialogueLines": 4,
+  "CameraShots": 2,
+  "Source": "js/21m-chapter5-quests.js:47"
+ },
+ {
+  "Name": "c5Vigil",
+  "Function": "c5Vigil",
+  "QuestId": "c5lost",
+  "StepIndex": 7,
+  "BeatCount": 25,
+  "DialogueLines": 5,
+  "CameraShots": 4,
+  "Source": "js/21m-chapter5-quests.js:66"
+ },
+ {
+  "Name": "c5Argue",
+  "Function": "c5Argue",
+  "QuestId": "c5lost",
+  "StepIndex": 12,
+  "BeatCount": 21,
+  "DialogueLines": 7,
+  "CameraShots": 2,
+  "Source": "js/21m-chapter5-quests.js:89"
+ },
+ {
+  "Name": "c5Announce",
+  "Function": "c5Announce",
+  "QuestId": "c5lost",
+  "StepIndex": 15,
+  "BeatCount": 16,
+  "DialogueLines": 4,
+  "CameraShots": 2,
+  "Source": "js/21m-chapter5-quests.js:101"
+ },
+ {
+  "Name": "c5RallyCine",
+  "Function": "c5RallyCine",
+  "QuestId": "c5streets",
+  "StepIndex": 3,
+  "BeatCount": 9,
+  "DialogueLines": 2,
+  "CameraShots": 2,
+  "Source": "js/21m-chapter5-quests.js:115"
+ },
+ {
+  "Name": "c5SplitCine",
+  "Function": "c5SplitCine",
+  "QuestId": "c5streets",
+  "StepIndex": 6,
+  "BeatCount": 23,
+  "DialogueLines": 3,
+  "CameraShots": 3,
+  "Source": "js/21m-chapter5-quests.js:128"
+ },
+ {
+  "Name": "c5ArmorCine",
+  "Function": "c5ArmorCine",
+  "QuestId": "c5streets",
+  "StepIndex": 11,
+  "BeatCount": 15,
+  "DialogueLines": 2,
+  "CameraShots": 2,
+  "Source": "js/21m-chapter5-quests.js:135"
+ },
+ {
+  "Name": "c5RifleCine",
+  "Function": "c5RifleCine",
+  "QuestId": "c5streets",
+  "StepIndex": 14,
+  "BeatCount": 16,
+  "DialogueLines": 1,
+  "CameraShots": 4,
+  "Source": "js/21m-chapter5-quests.js:145"
+ },
+ {
+  "Name": "c5NippertCine",
+  "Function": "c5NippertCine",
+  "QuestId": "c5streets",
+  "StepIndex": 17,
+  "BeatCount": 13,
+  "DialogueLines": 3,
+  "CameraShots": 0,
+  "Source": "js/21m-chapter5-quests.js:151"
+ },
+ {
+  "Name": "c5Reveal",
+  "Function": "c5Reveal",
+  "QuestId": "c5fall",
+  "StepIndex": 4,
+  "BeatCount": 20,
+  "DialogueLines": 3,
+  "CameraShots": 3,
+  "Source": "js/21m-chapter5-quests.js:166"
+ },
+ {
+  "Name": "c5Collapse",
+  "Function": "c5Collapse",
+  "QuestId": "c5fall",
+  "StepIndex": 9,
+  "BeatCount": 46,
+  "DialogueLines": 5,
+  "CameraShots": 7,
+  "Source": "js/21m-chapter5-quests.js:182"
+ },
+ {
+  "Name": "c6Cine",
+  "Function": "c6Cine",
+  "QuestId": "c6three",
+  "StepIndex": 3,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21p-chapter6-quests.js:3"
+ },
+ {
+  "Name": "scene_null_L9",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 19,
+  "DialogueLines": 0,
+  "CameraShots": 4,
+  "Source": "js/21p-chapter6-quests.js:9"
+ },
+ {
+  "Name": "c6MeetCine",
+  "Function": "c6MeetCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21p-chapter6-quests.js:24"
+ },
+ {
+  "Name": "c6AnnounceCine",
+  "Function": "c6AnnounceCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 15,
+  "DialogueLines": 2,
+  "CameraShots": 4,
+  "Source": "js/21p-chapter6-quests.js:27"
+ },
+ {
+  "Name": "c6GatherCine",
+  "Function": "c6GatherCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 12,
+  "DialogueLines": 0,
+  "CameraShots": 4,
+  "Source": "js/21p-chapter6-quests.js:39"
+ },
+ {
+  "Name": "c6IntroCast",
+  "Function": "c6IntroCast",
+  "QuestId": "c6perfect",
+  "StepIndex": 4,
+  "BeatCount": 2,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21p-chapter6-quests.js:53"
+ },
+ {
+  "Name": "c6DisputeCine",
+  "Function": "c6DisputeCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 21,
+  "DialogueLines": 1,
+  "CameraShots": 3,
+  "Source": "js/21p-chapter6-quests.js:60"
+ },
+ {
+  "Name": "c6PartyCine",
+  "Function": "c6PartyCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 11,
+  "DialogueLines": 0,
+  "CameraShots": 3,
+  "Source": "js/21p-chapter6-quests.js:77"
+ },
+ {
+  "Name": "c6FairCine",
+  "Function": "c6FairCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21p-chapter6-quests.js:84"
+ },
+ {
+  "Name": "c6JointCine",
+  "Function": "c6JointCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21p-chapter6-quests.js:89"
+ },
+ {
+  "Name": "c6LeaderMtg",
+  "Function": "c6LeaderMtg",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21p-chapter6-quests.js:95"
+ },
+ {
+  "Name": "c6PresMtg",
+  "Function": "c6PresMtg",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21p-chapter6-quests.js:102"
+ },
+ {
+  "Name": "c6Confront",
+  "Function": "c6Confront",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 13,
+  "DialogueLines": 1,
+  "CameraShots": 3,
+  "Source": "js/21p-chapter6-quests.js:105"
+ },
+ {
+  "Name": "c6UprisingCine",
+  "Function": "c6UprisingCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 22,
+  "DialogueLines": 1,
+  "CameraShots": 4,
+  "Source": "js/21p-chapter6-quests.js:112"
+ },
+ {
+  "Name": "c6WhoCine",
+  "Function": "c6WhoCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 12,
+  "DialogueLines": 2,
+  "CameraShots": 2,
+  "Source": "js/21p-chapter6-quests.js:131"
+ },
+ {
+  "Name": "c6EmptyThrone",
+  "Function": "c6EmptyThrone",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21p-chapter6-quests.js:136"
+ },
+ {
+  "Name": "c6TempLead",
+  "Function": "c6TempLead",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21p-chapter6-quests.js:140"
+ },
+ {
+  "Name": "c6HutArrive",
+  "Function": "c6HutArrive",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21p-chapter6-quests.js:153"
+ },
+ {
+  "Name": "c6Deal",
+  "Function": "c6Deal",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 37,
+  "DialogueLines": 3,
+  "CameraShots": 7,
+  "Source": "js/21p-chapter6-quests.js:159"
+ },
+ {
+  "Name": "c6Finale",
+  "Function": "c6Finale",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 33,
+  "DialogueLines": 0,
+  "CameraShots": 6,
+  "Source": "js/21p-chapter6-quests.js:182"
+ },
+ {
+  "Name": "c7Party",
+  "Function": "c7Party",
+  "QuestId": "c7guest",
+  "StepIndex": 0,
+  "BeatCount": 2,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21q-chapter7.js:178"
+ },
+ {
+  "Name": "c7BossEnd",
+  "Function": "c7BossEnd",
+  "QuestId": "c7duel",
+  "StepIndex": 2,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21q-chapter7.js:312"
+ },
+ {
+  "Name": "scene_null_L16",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 37,
+  "DialogueLines": 0,
+  "CameraShots": 5,
+  "Source": "js/21r-chapter7-quests.js:16"
+ },
+ {
+  "Name": "c7FoundGrant",
+  "Function": "c7FoundGrant",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21r-chapter7-quests.js:45"
+ },
+ {
+  "Name": "c7FrogTalk",
+  "Function": "c7FrogTalk",
+  "QuestId": "c7price",
+  "StepIndex": 5,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21r-chapter7-quests.js:47"
+ },
+ {
+  "Name": "c7DerekQuad",
+  "Function": "c7DerekQuad",
+  "QuestId": "c7price",
+  "StepIndex": 8,
+  "BeatCount": 12,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21r-chapter7-quests.js:51"
+ },
+ {
+  "Name": "c7AnnounceCine",
+  "Function": "c7AnnounceCine",
+  "QuestId": "c7party",
+  "StepIndex": 3,
+  "BeatCount": 16,
+  "DialogueLines": 0,
+  "CameraShots": 4,
+  "Source": "js/21r-chapter7-quests.js:68"
+ },
+ {
+  "Name": "c7PartyOpen",
+  "Function": "c7PartyOpen",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 24,
+  "DialogueLines": 0,
+  "CameraShots": 4,
+  "Source": "js/21r-chapter7-quests.js:87"
+ },
+ {
+  "Name": "c7FrogShow",
+  "Function": "c7FrogShow",
+  "QuestId": "c7guest",
+  "StepIndex": 5,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21r-chapter7-quests.js:99"
+ },
+ {
+  "Name": "c7FrogMock",
+  "Function": "c7FrogMock",
+  "QuestId": "c7frog",
+  "StepIndex": 1,
+  "BeatCount": 8,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21r-chapter7-quests.js:113"
+ },
+ {
+  "Name": "c7SummonCine",
+  "Function": "c7SummonCine",
+  "QuestId": "c7leash",
+  "StepIndex": 2,
+  "BeatCount": 8,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21r-chapter7-quests.js:120"
+ },
+ {
+  "Name": "c7DerekTalk",
+  "Function": "c7DerekTalk",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 10,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21r-chapter7-quests.js:123"
+ },
+ {
+  "Name": "c7VortexCine",
+  "Function": "c7VortexCine",
+  "QuestId": "c7night",
+  "StepIndex": 5,
+  "BeatCount": 23,
+  "DialogueLines": 0,
+  "CameraShots": 4,
+  "Source": "js/21r-chapter7-quests.js:134"
+ },
+ {
+  "Name": "c7DuelEnd",
+  "Function": "c7DuelEnd",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 19,
+  "DialogueLines": 0,
+  "CameraShots": 4,
+  "Source": "js/21r-chapter7-quests.js:147"
+ },
+ {
+  "Name": "c7CaseScene",
+  "Function": "c7CaseScene",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21r-chapter7-quests.js:176"
+ },
+ {
+  "Name": "c7Interrupt",
+  "Function": "c7Interrupt",
+  "QuestId": "c7vincent",
+  "StepIndex": 5,
+  "BeatCount": 13,
+  "DialogueLines": 0,
+  "CameraShots": 4,
+  "Source": "js/21r-chapter7-quests.js:179"
+ },
+ {
+  "Name": "c7Confront",
+  "Function": "c7Confront",
+  "QuestId": "c7vincent",
+  "StepIndex": 7,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21r-chapter7-quests.js:183"
+ },
+ {
+  "Name": "c7PersuadeCine",
+  "Function": "c7PersuadeCine",
+  "QuestId": "c7vincent",
+  "StepIndex": 8,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21r-chapter7-quests.js:188"
+ },
+ {
+  "Name": "c7VincentFalls",
+  "Function": "c7VincentFalls",
+  "QuestId": "c7vincent",
+  "StepIndex": 9,
+  "BeatCount": 11,
+  "DialogueLines": 0,
+  "CameraShots": 3,
+  "Source": "js/21r-chapter7-quests.js:194"
+ },
+ {
+  "Name": "c7Ending",
+  "Function": "c7Ending",
+  "QuestId": "c7vincent",
+  "StepIndex": 10,
+  "BeatCount": 67,
+  "DialogueLines": 0,
+  "CameraShots": 9,
+  "Source": "js/21r-chapter7-quests.js:199"
+ },
+ {
+  "Name": "scene_null_L31",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 41,
+  "DialogueLines": 0,
+  "CameraShots": 9,
+  "Source": "js/21u-chapter8-quests.js:31"
+ },
+ {
+  "Name": "c8UntieCine",
+  "Function": "c8UntieCine",
+  "QuestId": "c8invite",
+  "StepIndex": 1,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:55"
+ },
+ {
+  "Name": "c8NoExit",
+  "Function": "c8NoExit",
+  "QuestId": "c8invite",
+  "StepIndex": 6,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:57"
+ },
+ {
+  "Name": "c8RulesCine",
+  "Function": "c8RulesCine",
+  "QuestId": "c8rules",
+  "StepIndex": 1,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21u-chapter8-quests.js:63"
+ },
+ {
+  "Name": "c8QuizCine",
+  "Function": "c8QuizCine",
+  "QuestId": "c8rules",
+  "StepIndex": 2,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:67"
+ },
+ {
+  "Name": "c8RuleChange",
+  "Function": "c8RuleChange",
+  "QuestId": "c8rules",
+  "StepIndex": 4,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:74"
+ },
+ {
+  "Name": "c8DrinkIntro",
+  "Function": "c8DrinkIntro",
+  "QuestId": "c8drink",
+  "StepIndex": 1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:80"
+ },
+ {
+  "Name": "c8Unwell",
+  "Function": "c8Unwell",
+  "QuestId": "c8drink",
+  "StepIndex": 4,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:82"
+ },
+ {
+  "Name": "c8Death",
+  "Function": "c8Death",
+  "QuestId": "c8drink",
+  "StepIndex": 6,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:84"
+ },
+ {
+  "Name": "c8HoseIntro",
+  "Function": "c8HoseIntro",
+  "QuestId": "c8wash",
+  "StepIndex": 3,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:90"
+ },
+ {
+  "Name": "c8RefuseHose",
+  "Function": "c8RefuseHose",
+  "QuestId": "c8wash",
+  "StepIndex": 5,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:93"
+ },
+ {
+  "Name": "c8Separate",
+  "Function": "c8Separate",
+  "QuestId": "c8dark",
+  "StepIndex": 1,
+  "BeatCount": 15,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:99"
+ },
+ {
+  "Name": "c8SpeakerCine",
+  "Function": "c8SpeakerCine",
+  "QuestId": "c8dark",
+  "StepIndex": 4,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:103"
+ },
+ {
+  "Name": "c8Crawl",
+  "Function": "c8Crawl",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 10,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21u-chapter8-quests.js:105"
+ },
+ {
+  "Name": "c8DogDemand",
+  "Function": "c8DogDemand",
+  "QuestId": "c8dog",
+  "StepIndex": 2,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21u-chapter8-quests.js:112"
+ },
+ {
+  "Name": "c8RefuseDog",
+  "Function": "c8RefuseDog",
+  "QuestId": "c8dog",
+  "StepIndex": 3,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:116"
+ },
+ {
+  "Name": "c8Argue",
+  "Function": "c8Argue",
+  "QuestId": "c8dog",
+  "StepIndex": 5,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:119"
+ },
+ {
+  "Name": "c8UnmaskCine",
+  "Function": "c8UnmaskCine",
+  "QuestId": "c8masks",
+  "StepIndex": 2,
+  "BeatCount": 8,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21u-chapter8-quests.js:123"
+ },
+ {
+  "Name": "c8Why",
+  "Function": "c8Why",
+  "QuestId": "c8masks",
+  "StepIndex": 3,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:127"
+ },
+ {
+  "Name": "c8VPCine",
+  "Function": "c8VPCine",
+  "QuestId": "c8masks",
+  "StepIndex": 5,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:129"
+ },
+ {
+  "Name": "c8Snap",
+  "Function": "c8Snap",
+  "QuestId": "c8nomore",
+  "StepIndex": 1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:135"
+ },
+ {
+  "Name": "c8AndreScene",
+  "Function": "c8AndreScene",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 17,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21u-chapter8-quests.js:137"
+ },
+ {
+  "Name": "c8ConfrontPM",
+  "Function": "c8ConfrontPM",
+  "QuestId": "c8nomore",
+  "StepIndex": 7,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:143"
+ },
+ {
+  "Name": "c8GrantSearch",
+  "Function": "c8GrantSearch",
+  "QuestId": "c8deal",
+  "StepIndex": 0,
+  "BeatCount": 32,
+  "DialogueLines": 0,
+  "CameraShots": 5,
+  "Source": "js/21u-chapter8-quests.js:150"
+ },
+ {
+  "Name": "c8Negotiate",
+  "Function": "c8Negotiate",
+  "QuestId": "c8deal",
+  "StepIndex": 3,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21u-chapter8-quests.js:161"
+ },
+ {
+  "Name": "c8Pact",
+  "Function": "c8Pact",
+  "QuestId": "c8deal",
+  "StepIndex": 4,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21u-chapter8-quests.js:165"
+ },
+ {
+  "Name": "c8Ending",
+  "Function": "c8Ending",
+  "QuestId": "c8deal",
+  "StepIndex": 6,
+  "BeatCount": 26,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21u-chapter8-quests.js:168"
+ },
+ {
+  "Name": "c9Morning",
+  "Function": "c9Morning",
+  "QuestId": "c9d2",
+  "StepIndex": 1,
+  "BeatCount": 12,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:24"
+ },
+ {
+  "Name": "c9CheckCandle",
+  "Function": "c9CheckCandle",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:30"
+ },
+ {
+  "Name": "c9Escort",
+  "Function": "c9Escort",
+  "QuestId": "c9d1",
+  "StepIndex": 7,
+  "BeatCount": 31,
+  "DialogueLines": 0,
+  "CameraShots": 3,
+  "Source": "js/21w-chapter9-quests.js:33"
+ },
+ {
+  "Name": "c9Unveil",
+  "Function": "c9Unveil",
+  "QuestId": "c9n1",
+  "StepIndex": 1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:42"
+ },
+ {
+  "Name": "c9NightEnd",
+  "Function": "c9NightEnd",
+  "QuestId": "c9n1",
+  "StepIndex": 4,
+  "BeatCount": 2,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21w-chapter9-quests.js:44"
+ },
+ {
+  "Name": "scene_null_L99",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 26,
+  "DialogueLines": 0,
+  "CameraShots": 5,
+  "Source": "js/21w-chapter9-quests.js:99"
+ },
+ {
+  "Name": "c9D1Assign",
+  "Function": "c9D1Assign",
+  "QuestId": "c9d1",
+  "StepIndex": 1,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:115"
+ },
+ {
+  "Name": "c9D1Quiz",
+  "Function": "c9D1Quiz",
+  "QuestId": "c9d1",
+  "StepIndex": 4,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:117"
+ },
+ {
+  "Name": "c9N1Open",
+  "Function": "c9N1Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:127"
+ },
+ {
+  "Name": "c9N1Door",
+  "Function": "c9N1Door",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:136"
+ },
+ {
+  "Name": "c9N1Final",
+  "Function": "c9N1Final",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 10,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21w-chapter9-quests.js:138"
+ },
+ {
+  "Name": "c9D2Assign",
+  "Function": "c9D2Assign",
+  "QuestId": "c9d2",
+  "StepIndex": 2,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:143"
+ },
+ {
+  "Name": "c9D2Report",
+  "Function": "c9D2Report",
+  "QuestId": "c9d2",
+  "StepIndex": 6,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:145"
+ },
+ {
+  "Name": "c9N2Open",
+  "Function": "c9N2Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:149"
+ },
+ {
+  "Name": "c9N2Loop",
+  "Function": "c9N2Loop",
+  "QuestId": "c9n2",
+  "StepIndex": 5,
+  "BeatCount": 14,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21w-chapter9-quests.js:153"
+ },
+ {
+  "Name": "c9N2End",
+  "Function": "c9N2End",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:157"
+ },
+ {
+  "Name": "c9D3Open",
+  "Function": "c9D3Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:161"
+ },
+ {
+  "Name": "c9D3Composure",
+  "Function": "c9D3Composure",
+  "QuestId": "c9d3",
+  "StepIndex": 4,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:165"
+ },
+ {
+  "Name": "c9BackInside",
+  "Function": "c9BackInside",
+  "QuestId": "c9d3",
+  "StepIndex": 5,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:169"
+ },
+ {
+  "Name": "c9N3Open",
+  "Function": "c9N3Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:172"
+ },
+ {
+  "Name": "c9N3Rec",
+  "Function": "c9N3Rec",
+  "QuestId": "c9n3",
+  "StepIndex": 3,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:174"
+ },
+ {
+  "Name": "c9N3Fig",
+  "Function": "c9N3Fig",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21w-chapter9-quests.js:176"
+ },
+ {
+  "Name": "c9N3Grant",
+  "Function": "c9N3Grant",
+  "QuestId": "c9n3",
+  "StepIndex": 11,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21w-chapter9-quests.js:179"
+ },
+ {
+  "Name": "c9N3End",
+  "Function": "c9N3End",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:183"
+ },
+ {
+  "Name": "c9D4Open",
+  "Function": "c9D4Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:186"
+ },
+ {
+  "Name": "c9D4End",
+  "Function": "c9D4End",
+  "QuestId": "c9d4",
+  "StepIndex": 3,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:189"
+ },
+ {
+  "Name": "c9N4Open",
+  "Function": "c9N4Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:195"
+ },
+ {
+  "Name": "c9N4Station",
+  "Function": "c9N4Station",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 8,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21w-chapter9-quests.js:197"
+ },
+ {
+  "Name": "c9N4Contra",
+  "Function": "c9N4Contra",
+  "QuestId": "c9n4",
+  "StepIndex": 4,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:199"
+ },
+ {
+  "Name": "c9N4Refuse",
+  "Function": "c9N4Refuse",
+  "QuestId": "c9n4",
+  "StepIndex": 5,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:203"
+ },
+ {
+  "Name": "c9D5Open",
+  "Function": "c9D5Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:211"
+ },
+ {
+  "Name": "c9D5Decide",
+  "Function": "c9D5Decide",
+  "QuestId": "c9d5",
+  "StepIndex": 4,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:214"
+ },
+ {
+  "Name": "c9N5Open",
+  "Function": "c9N5Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:222"
+ },
+ {
+  "Name": "c9N5Compare",
+  "Function": "c9N5Compare",
+  "QuestId": "c9n5",
+  "StepIndex": 4,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:224"
+ },
+ {
+  "Name": "c9N5Trust",
+  "Function": "c9N5Trust",
+  "QuestId": "c9n5",
+  "StepIndex": 5,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:226"
+ },
+ {
+  "Name": "c9N5Lock",
+  "Function": "c9N5Lock",
+  "QuestId": "c9n5",
+  "StepIndex": 7,
+  "BeatCount": 15,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21w-chapter9-quests.js:230"
+ },
+ {
+  "Name": "c9D6Exam",
+  "Function": "c9D6Exam",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 10,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21w-chapter9-quests.js:236"
+ },
+ {
+  "Name": "c9N6Open",
+  "Function": "c9N6Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:250"
+ },
+ {
+  "Name": "c9N6Case",
+  "Function": "c9N6Case",
+  "QuestId": "c9n6",
+  "StepIndex": 3,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:252"
+ },
+ {
+  "Name": "c9N6Ex",
+  "Function": "c9N6Ex",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:258"
+ },
+ {
+  "Name": "c9N6Verdict",
+  "Function": "c9N6Verdict",
+  "QuestId": "c9n6",
+  "StepIndex": 6,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 3,
+  "Source": "js/21w-chapter9-quests.js:260"
+ },
+ {
+  "Name": "c9D7Open",
+  "Function": "c9D7Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:269"
+ },
+ {
+  "Name": "c9D7Sprint",
+  "Function": "c9D7Sprint",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:271"
+ },
+ {
+  "Name": "c9D7Loyal",
+  "Function": "c9D7Loyal",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:272"
+ },
+ {
+  "Name": "c9D7End",
+  "Function": "c9D7End",
+  "QuestId": "c9d7",
+  "StepIndex": 3,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:275"
+ },
+ {
+  "Name": "c9N7Open",
+  "Function": "c9N7Open",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:279"
+ },
+ {
+  "Name": "c9N7Room",
+  "Function": "c9N7Room",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:288"
+ },
+ {
+  "Name": "c9N7Provoke",
+  "Function": "c9N7Provoke",
+  "QuestId": "c9n7",
+  "StepIndex": 3,
+  "BeatCount": 10,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:290"
+ },
+ {
+  "Name": "c9N7Circle",
+  "Function": "c9N7Circle",
+  "QuestId": "c9n7",
+  "StepIndex": 5,
+  "BeatCount": 8,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:294"
+ },
+ {
+  "Name": "c9Ending",
+  "Function": "c9Ending",
+  "QuestId": "c9n7",
+  "StepIndex": 6,
+  "BeatCount": 23,
+  "DialogueLines": 0,
+  "CameraShots": 3,
+  "Source": "js/21w-chapter9-quests.js:300"
+ },
+ {
+  "Name": "scene_null_L333",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/21w-chapter9-quests.js:333"
+ },
+ {
+  "Name": "scene_null_L428",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21w-chapter9-quests.js:428"
+ },
+ {
+  "Name": "dojoIntro",
+  "Function": "dojoIntro",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 24,
+  "DialogueLines": 0,
+  "CameraShots": 9,
+  "Source": "js/21x-dojo.js:94"
+ },
+ {
+  "Name": "dojoDemo",
+  "Function": "dojoDemo",
+  "QuestId": "dojo",
+  "StepIndex": 1,
+  "BeatCount": 15,
+  "DialogueLines": 0,
+  "CameraShots": 3,
+  "Source": "js/21x-dojo.js:124"
+ },
+ {
+  "Name": "dojoMontage",
+  "Function": "dojoMontage",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 53,
+  "DialogueLines": 0,
+  "CameraShots": 13,
+  "Source": "js/21x-dojo.js:160"
+ },
+ {
+  "Name": "dojoBeltCine",
+  "Function": "dojoBeltCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 41,
+  "DialogueLines": 0,
+  "CameraShots": 10,
+  "Source": "js/21x-dojo.js:218"
+ },
+ {
+  "Name": "dojoNinjaCine",
+  "Function": "dojoNinjaCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 16,
+  "DialogueLines": 0,
+  "CameraShots": 3,
+  "Source": "js/21x-dojo.js:279"
+ },
+ {
+  "Name": "dojoBossCall",
+  "Function": "dojoBossCall",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21x-dojo.js:292"
+ },
+ {
+  "Name": "el2Intro",
+  "Function": "el2Intro",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 11,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21y-elements.js:351"
+ },
+ {
+  "Name": "el2Demo",
+  "Function": "el2Demo",
+  "QuestId": "dojo2",
+  "StepIndex": 1,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-elements.js:361"
+ },
+ {
+  "Name": "el2RenCine",
+  "Function": "el2RenCine",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 24,
+  "DialogueLines": 0,
+  "CameraShots": 5,
+  "Source": "js/21y-elements.js:371"
+ },
+ {
+  "Name": "el2Fusion",
+  "Function": "el2Fusion",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 17,
+  "DialogueLines": 0,
+  "CameraShots": 4,
+  "Source": "js/21y-elements.js:387"
+ },
+ {
+  "Name": "scene_null_L17",
+  "Function": "",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 44,
+  "DialogueLines": 0,
+  "CameraShots": 6,
+  "Source": "js/21y-chapter10-quests.js:17"
+ },
+ {
+  "Name": "c10Q1Open",
+  "Function": "c10Q1Open",
+  "QuestId": "c10boy",
+  "StepIndex": 1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:59"
+ },
+ {
+  "Name": "c10Memory",
+  "Function": "c10Memory",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:64"
+ },
+ {
+  "Name": "c10Echo",
+  "Function": "c10Echo",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:69"
+ },
+ {
+  "Name": "c10Q1Order",
+  "Function": "c10Q1Order",
+  "QuestId": "c10boy",
+  "StepIndex": 6,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:71"
+ },
+ {
+  "Name": "c10Q1Project",
+  "Function": "c10Q1Project",
+  "QuestId": "c10boy",
+  "StepIndex": 8,
+  "BeatCount": 10,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21y-chapter10-quests.js:76"
+ },
+ {
+  "Name": "c10College",
+  "Function": "c10College",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:101"
+ },
+ {
+  "Name": "c10BigEd",
+  "Function": "c10BigEd",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:105"
+ },
+ {
+  "Name": "c10Cue",
+  "Function": "c10Cue",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:108"
+ },
+ {
+  "Name": "c10Throne",
+  "Function": "c10Throne",
+  "QuestId": "c10choice",
+  "StepIndex": 5,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:110"
+ },
+ {
+  "Name": "c10FrItem",
+  "Function": "c10FrItem",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 2,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:112"
+ },
+ {
+  "Name": "c10Q2End",
+  "Function": "c10Q2End",
+  "QuestId": "c10choice",
+  "StepIndex": 7,
+  "BeatCount": 8,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21y-chapter10-quests.js:114"
+ },
+ {
+  "Name": "c10ChairItem",
+  "Function": "c10ChairItem",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 3,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:131"
+ },
+ {
+  "Name": "c10Q3Open",
+  "Function": "c10Q3Open",
+  "QuestId": "c10chairs",
+  "StepIndex": 1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:132"
+ },
+ {
+  "Name": "c10AndreItem",
+  "Function": "c10AndreItem",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:141"
+ },
+ {
+  "Name": "c10Q3Place",
+  "Function": "c10Q3Place",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 4,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:144"
+ },
+ {
+  "Name": "c10Q3End",
+  "Function": "c10Q3End",
+  "QuestId": "c10chairs",
+  "StepIndex": 7,
+  "BeatCount": 8,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21y-chapter10-quests.js:147"
+ },
+ {
+  "Name": "c10RmView",
+  "Function": "c10RmView",
+  "QuestId": "",
+  "StepIndex": -1,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:174"
+ },
+ {
+  "Name": "c10RmOrder",
+  "Function": "c10RmOrder",
+  "QuestId": "c10room",
+  "StepIndex": 7,
+  "BeatCount": 14,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21y-chapter10-quests.js:182"
+ },
+ {
+  "Name": "c10Value",
+  "Function": "c10Value",
+  "QuestId": "c10values",
+  "StepIndex": 2,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:205"
+ },
+ {
+  "Name": "c10ValReview",
+  "Function": "c10ValReview",
+  "QuestId": "c10values",
+  "StepIndex": 5,
+  "BeatCount": 9,
+  "DialogueLines": 0,
+  "CameraShots": 3,
+  "Source": "js/21y-chapter10-quests.js:209"
+ },
+ {
+  "Name": "c10ValOath",
+  "Function": "c10ValOath",
+  "QuestId": "c10values",
+  "StepIndex": 7,
+  "BeatCount": 5,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:212"
+ },
+ {
+  "Name": "c10ConfMem",
+  "Function": "c10ConfMem",
+  "QuestId": "c10confess",
+  "StepIndex": 2,
+  "BeatCount": 13,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:218"
+ },
+ {
+  "Name": "c10Confess",
+  "Function": "c10Confess",
+  "QuestId": "c10confess",
+  "StepIndex": 5,
+  "BeatCount": 6,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21y-chapter10-quests.js:226"
+ },
+ {
+  "Name": "c10ConfResp",
+  "Function": "c10ConfResp",
+  "QuestId": "c10confess",
+  "StepIndex": 7,
+  "BeatCount": 7,
+  "DialogueLines": 0,
+  "CameraShots": 2,
+  "Source": "js/21y-chapter10-quests.js:229"
+ },
+ {
+  "Name": "c10Initiate",
+  "Function": "c10Initiate",
+  "QuestId": "c10confess",
+  "StepIndex": 8,
+  "BeatCount": 11,
+  "DialogueLines": 0,
+  "CameraShots": 1,
+  "Source": "js/21y-chapter10-quests.js:233"
+ },
+ {
+  "Name": "c10Final",
+  "Function": "c10Final",
+  "QuestId": "c10confess",
+  "StepIndex": 9,
+  "BeatCount": 26,
+  "DialogueLines": 0,
+  "CameraShots": 5,
+  "Source": "js/21y-chapter10-quests.js:237"
+ },
+ {
+  "Name": "pqIntro",
+  "Function": "pqIntro",
+  "QuestId": "c1gather",
+  "StepIndex": 2,
+  "BeatCount": 6,
+  "DialogueLines": 5,
+  "CameraShots": 0,
+  "Source": "js/22d-pledge-quota.js:157"
+ },
+ {
+  "Name": "mjPick",
+  "Function": "mjPick",
+  "QuestId": "c1dean",
+  "StepIndex": 4,
+  "BeatCount": 2,
+  "DialogueLines": 0,
+  "CameraShots": 0,
+  "Source": "js/22e-majors.js:59"
+ }
+]

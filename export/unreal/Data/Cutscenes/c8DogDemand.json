@@ -1,0 +1,102 @@
+{
+ "id": "c8DogDemand",
+ "function": "c8DogDemand",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:112",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 112,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();if(!C8.dog)c8Dog(1,12,9.5);c8S().dog=1;const g=c8K('goat'),s=c8K('sheep'),p=c8K('pig');\n  c4Shot(c8W(15,1.4,13),c8W(12,.5,9.5),0);await c4Wt(.4);c8Bark();await c4Wt(.8);\n  const pad=c4Group('c8pad',1,G=>{const[x,,z]=c8W"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 113,
+   "args": [
+    {
+     "expr": "c8W(15,1.4,13)"
+    },
+    {
+     "expr": "c8W(12,.5,9.5)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(15,1.4,13)",
+    "lookAt": "c8W(12,.5,9.5)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 113,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 113,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 115,
+   "args": [
+    {
+     "expr": "c8W(13,1.9,12)"
+    },
+    {
+     "expr": "c8W(12,1.5,7)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c8W(13,1.9,12)",
+    "lookAt": "c8W(12,1.5,7)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 115,
+   "args": [
+    {
+     "expr": "[[g,'One last test.'],[g,'Nobody leaves this room until the dog is dead.'],[s,'It\\'s a dog. Don\\'t overthink it.'],[p,'…Goat. Come on, man.']]"
+    }
+   ]
+  }
+ ]
+}

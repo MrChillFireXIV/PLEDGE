@@ -1,0 +1,79 @@
+{
+ "id": "c10Q1Open",
+ "function": "c10Q1Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:59",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 59,
+   "args": [
+    {
+     "expr": "...c10X(0,3.6)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 59,
+   "args": [
+    {
+     "expr": "c10W(2.4,1.8,6.4)"
+    },
+    {
+     "expr": "c10W(-4,1,-4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(2.4,1.8,6.4)",
+    "lookAt": "c10W(-4,1,-4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 59,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 60,
+   "args": [
+    {
+     "expr": "[[null,'Things from home lie in the grass where they can\\'t possibly be. A sweatshirt. A helmet. A letter.',3.4],[v,'Danny! DANNY! Come here, I want everybody to see you!'],[DANNY,'(…Dad?)']]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 60,
+   "args": [
+    {
+     "text": "c10v"
+    }
+   ]
+  }
+ ]
+}

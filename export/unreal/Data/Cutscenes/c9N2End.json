@@ -1,0 +1,68 @@
+{
+ "id": "c9N2End",
+ "function": "c9N2End",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:157",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 157,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(2);c4Shot(c9QW(46,2,14),c9QW(46,1.5,4),0);await c4Wt(.6);\n  await c8Lines([[null,'Nobody saw him put it back. Nobody saw him sweep. He did it anyway.',3.2]]);await c9NightEnd(2,'Membership is responsibility, not privilege. Se"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 157,
+   "args": [
+    {
+     "expr": "c9QW(46,2,14)"
+    },
+    {
+     "expr": "c9QW(46,1.5,4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(46,2,14)",
+    "lookAt": "c9QW(46,1.5,4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 157,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 158,
+   "args": [
+    {
+     "expr": "[[null,'Nobody saw him put it back. Nobody saw him sweep. He did it anyway.',3.2]]"
+    }
+   ]
+  }
+ ]
+}

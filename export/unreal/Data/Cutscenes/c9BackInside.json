@@ -1,0 +1,98 @@
+{
+ "id": "c9BackInside",
+ "function": "c9BackInside",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:169",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 169,
+   "args": [
+    {
+     "expr": "async()=>{await c4Fade(async()=>{c4Off('c9c');goIn('asr',24,25);c4DanAt(...c9AX(24,25),PI);c4Shot(c9AW(26,1.8,28),c9AW(24,1.4,22),0)})}"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 169,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c9c');goIn('asr',24,25);c4DanAt(...c9AX(24,25),PI);c4Shot(c9AW(26,1.8,28),c9AW(24,1.4,22),0)}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 169,
+   "args": [
+    {
+     "text": "c9c"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "goIn",
+   "depth": 2,
+   "line": 169,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "25"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 169,
+   "args": [
+    {
+     "expr": "...c9AX(24,25)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 169,
+   "args": [
+    {
+     "expr": "c9AW(26,1.8,28)"
+    },
+    {
+     "expr": "c9AW(24,1.4,22)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(26,1.8,28)",
+    "lookAt": "c9AW(24,1.4,22)",
+    "blend": 0
+   }
+  }
+ ]
+}

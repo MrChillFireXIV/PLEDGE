@@ -1,0 +1,116 @@
+{
+ "id": "c4CrashCine",
+ "function": "c4CrashCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:327",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 327,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 328,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 329,
+   "args": [
+    {
+     "expr": "[cx-3.6,1.8,cz+3.4]"
+    },
+    {
+     "expr": "[cx+.3,1.2,(cz+dz)/2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx-3.6,1.8,cz+3.4]",
+    "lookAt": "[cx+.3,1.2,(cz+dz)/2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 330,
+   "args": [
+    {
+     "expr": "cr[0]"
+    },
+    {
+     "text": "Look who it is. The pledge with the helicopter hat. Relax, we're just borrowing some beer."
+    },
+    {
+     "text": "\"You're not on the list. Back door. Now.\""
+    }
+   ],
+   "speaker": "cr[0]",
+   "text": "Look who it is. The pledge with the helicopter hat. Relax, we're just borrowing some beer.",
+   "reply": "\"You're not on the list. Back door. Now.\""
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 331,
+   "args": [
+    {
+     "expr": "cr[1]"
+    },
+    {
+     "text": "Make us, pledge."
+    },
+    {
+     "text": "\"Gladly.\""
+    }
+   ],
+   "speaker": "cr[1]",
+   "text": "Make us, pledge.",
+   "reply": "\"Gladly.\""
+  },
+  {
+   "i": 5,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 332,
+   "args": []
+  },
+  {
+   "i": 6,
+   "beat": "big",
+   "depth": 0,
+   "line": 332,
+   "args": [
+    {
+     "text": "THROW THEM OUT"
+    },
+    {
+     "text": "1400"
+    }
+   ]
+  }
+ ]
+}

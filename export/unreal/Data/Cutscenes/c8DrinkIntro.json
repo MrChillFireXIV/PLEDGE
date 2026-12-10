@@ -1,0 +1,56 @@
+{
+ "id": "c8DrinkIntro",
+ "function": "c8DrinkIntro",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:80",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 80,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const g=c8K('goat'),s=c8K('sheep'),l=c8A('luke');c4Shot(c8W(18,2,12),c8W(20.5,1,7),0);\n  await c8Lines([[g,'Associates. Pick up a bottle.'],[g,'See the clock? That\\'s your timer. You drink until it stops.'],[s,'And it s"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 80,
+   "args": [
+    {
+     "expr": "c8W(18,2,12)"
+    },
+    {
+     "expr": "c8W(20.5,1,7)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(18,2,12)",
+    "lookAt": "c8W(20.5,1,7)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 81,
+   "args": [
+    {
+     "expr": "[[g,'Associates. Pick up a bottle.'],[g,'See the clock? That\\'s your timer. You drink until it stops.'],[s,'And it stops when he says it stops.'],[l,'I told you guys. I don\\'t drink. Like, ever.'],[g,'Tonight you do.']]"
+    }
+   ]
+  }
+ ]
+}

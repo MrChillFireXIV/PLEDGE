@@ -1,0 +1,106 @@
+{
+ "id": "c1RivalEndCine",
+ "function": "c1RivalEndCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21d-chapter1.js:164",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c1Hud",
+   "depth": 0,
+   "line": 164,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1CineOn",
+   "depth": 0,
+   "line": 167,
+   "args": [
+    {
+     "expr": "dt=>{ct+=dt;const k=Math.min(1,ct/9);cam.position.set(86.6-k*1.6,2.7+k*.5,83.8+k*.8);cam.lookAt(79.4-k*3,1.35,75.6-k*5)}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 171,
+   "args": [
+    {
+     "expr": "K[0]"
+    },
+    {
+     "text": "Alright, ALRIGHT. We're going."
+    }
+   ],
+   "speaker": "K[0]",
+   "text": "Alright, ALRIGHT. We're going."
+  },
+  {
+   "i": 3,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 172,
+   "args": [
+    {
+     "expr": "K[2]"
+    },
+    {
+     "text": "My nose… I think he broke my nose…"
+    }
+   ],
+   "speaker": "K[2]",
+   "text": "My nose… I think he broke my nose…"
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 173,
+   "args": [
+    {
+     "expr": "K[0]"
+    },
+    {
+     "text": "Enjoy your little party, ΑΣΡ. We'll be back. Count on it."
+    },
+    {
+     "text": "\"We'll be here.\""
+    }
+   ],
+   "speaker": "K[0]",
+   "text": "Enjoy your little party, ΑΣΡ. We'll be back. Count on it.",
+   "reply": "\"We'll be here.\""
+  },
+  {
+   "i": 5,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 175,
+   "args": [
+    {
+     "expr": "al"
+    },
+    {
+     "text": "Yeah, keep walking! And tell your moms we said hi!"
+    }
+   ],
+   "speaker": "al",
+   "text": "Yeah, keep walking! And tell your moms we said hi!"
+  },
+  {
+   "i": 6,
+   "beat": "c1CineOff",
+   "depth": 0,
+   "line": 177,
+   "args": []
+  }
+ ]
+}

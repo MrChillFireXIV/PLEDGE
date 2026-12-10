@@ -1,0 +1,262 @@
+{
+ "id": "c4TugCine",
+ "function": "c4TugCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:213",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 213,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 213,
+   "args": [
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    },
+    {
+     "expr": "P.face"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 214,
+   "args": [
+    {
+     "expr": "async()=>{c4ShotF(1,-5.5,2.3,-1,-12.4,2.4,0)}"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4ShotF",
+   "depth": 1,
+   "line": 214,
+   "args": [
+    {
+     "text": "1"
+    },
+    {
+     "expr": "-5.5"
+    },
+    {
+     "text": "2.3"
+    },
+    {
+     "expr": "-1"
+    },
+    {
+     "expr": "-12.4"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 215,
+   "args": [
+    {
+     "expr": "em"
+    },
+    {
+     "text": "Event two! Tug-of-war! Alpha Sigma Rho and {so.name}… against Delta Tau Omega!"
+    }
+   ],
+   "speaker": "em",
+   "text": "Event two! Tug-of-war! Alpha Sigma Rho and {so.name}… against Delta Tau Omega!"
+  },
+  {
+   "i": 5,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 216,
+   "args": [
+    {
+     "text": "0"
+    },
+    {
+     "text": "18"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "7.5"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 216,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 7,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 216,
+   "args": [
+    {
+     "expr": "gm.dto[0]"
+    },
+    {
+     "text": "We took your old rival's house. Now we take your Cup."
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "gm.dto[0]",
+   "text": "We took your old rival's house. Now we take your Cup.",
+   "reply": "2.6"
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 216,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 216,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 218,
+   "args": [
+    {
+     "text": "0"
+    },
+    {
+     "text": "12"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "expr": "-2"
+    },
+    {
+     "text": "7.5"
+    },
+    {
+     "text": "1.4"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 218,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 12,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 218,
+   "args": [
+    {
+     "expr": "gm.grant"
+    },
+    {
+     "text": "AGAIN! Their anchor had his foot past the line. The ref says rematch. Pull like they owe you money."
+    }
+   ],
+   "speaker": "gm.grant",
+   "text": "AGAIN! Their anchor had his foot past the line. The ref says rematch. Pull like they owe you money."
+  },
+  {
+   "i": 13,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 219,
+   "args": [
+    {
+     "expr": "gm.tank"
+    },
+    {
+     "text": "THAT'S WHAT I'M TALKING ABOUT!"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "gm.tank",
+   "text": "THAT'S WHAT I'M TALKING ABOUT!",
+   "reply": "2"
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 219,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  }
+ ]
+}

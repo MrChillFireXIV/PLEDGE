@@ -1,0 +1,42 @@
+{
+ "id": "c7BossEnd",
+ "function": "c7BossEnd",
+ "quest": "",
+ "step": null,
+ "source": "js/21q-chapter7.js:312",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c1Hud",
+   "depth": 0,
+   "line": 312,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 312,
+   "args": [
+    {
+     "text": "c7clone"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 312,
+   "args": [
+    {
+     "text": "c7imp"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "id": "dojoDemo",
+ "function": "dojoDemo",
+ "quest": "",
+ "step": null,
+ "source": "js/21x-dojo.js:124",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 124,
+   "args": [
+    {
+     "expr": "async()=>{const s=dojoPup(1),d=DOJO.dummy;\n    c4Shot([x+2.6,y+1.9,z+4.6],[d.x+.5,y+1.15,d.z]);if(i===0)big('LESSON ONE',1400);else if(i===1)big('LESSON TWO',1400);else big('LESSON THREE',1400);\n    await c8Lines([[s,T[0][0]]]);c4Shot([d.x+"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{const d=dojoDummy(1),s=dojoPup(1);s.x=d.x+1.25;s.z=d.z;s.pup.tx=s.x;s.pup.tz=s.z;s.pup.look=[d.x,d.z];s.pup.face=-PI/2;c4PupPlace(s,0);c4DanAt(d.x+1.95,d.z+1.25,Math.atan2(-1.3,-1.25))},\n     after:()=>{const s=dojoPup(0),[x"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 125,
+   "args": [
+    {
+     "expr": "[x+2.6,y+1.9,z+4.6]"
+    },
+    {
+     "expr": "[d.x+.5,y+1.15,d.z]"
+    }
+   ],
+   "camera": {
+    "position": "[x+2.6,y+1.9,z+4.6]",
+    "lookAt": "[d.x+.5,y+1.15,d.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "big",
+   "depth": 1,
+   "line": 125,
+   "args": [
+    {
+     "text": "LESSON ONE"
+    },
+    {
+     "text": "1400"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 1,
+   "line": 125,
+   "args": [
+    {
+     "text": "LESSON TWO"
+    },
+    {
+     "text": "1400"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "big",
+   "depth": 1,
+   "line": 125,
+   "args": [
+    {
+     "text": "LESSON THREE"
+    },
+    {
+     "text": "1400"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 126,
+   "args": [
+    {
+     "expr": "[[s,T[0][0]]]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 126,
+   "args": [
+    {
+     "expr": "[d.x+1.2,y+1.5,d.z+3.4]"
+    },
+    {
+     "expr": "[d.x+.6,y+1.1,d.z]"
+    }
+   ],
+   "camera": {
+    "position": "[d.x+1.2,y+1.5,d.z+3.4]",
+    "lookAt": "[d.x+.6,y+1.1,d.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 126,
+   "args": [
+    {
+     "text": "0.35"
+    }
+   ],
+   "wait": 0.35
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 126,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 9,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 127,
+   "args": [
+    {
+     "expr": "[[s,T[0][1]]]"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 127,
+   "args": [
+    {
+     "text": "0.35"
+    }
+   ],
+   "wait": 0.35
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 127,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 128,
+   "args": [
+    {
+     "expr": "[x+3.6,y+1.7,z+3.2]"
+    },
+    {
+     "expr": "[x+.6,y+1.3,z]"
+    }
+   ],
+   "camera": {
+    "position": "[x+3.6,y+1.7,z+3.2]",
+    "lookAt": "[x+.6,y+1.3,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 128,
+   "args": [
+    {
+     "expr": "[[DANNY,T[1]],[s,T[2]]]"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 129,
+   "args": [
+    {
+     "text": "{d.x}1.95"
+    },
+    {
+     "text": "{d.z}1.25"
+    },
+    {
+     "expr": "Math.atan2(-1.3,-1.25)"
+    }
+   ]
+  }
+ ]
+}

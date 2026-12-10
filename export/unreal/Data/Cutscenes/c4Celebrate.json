@@ -1,0 +1,298 @@
+{
+ "id": "c4Celebrate",
+ "function": "c4Celebrate",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:489",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 491,
+   "args": [
+    {
+     "expr": "[dd.x+STAD.vx*-4+STAD.ux*-3,c4FY()+1.4,dd.z+STAD.vz*-4+STAD.uz*-3]"
+    },
+    {
+     "expr": "[dd.x,c4FY()+.6,dd.z]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[dd.x+STAD.vx*-4+STAD.ux*-3,c4FY()+1.4,dd.z+STAD.vz*-4+STAD.uz*-3]",
+    "lookAt": "[dd.x,c4FY()+.6,dd.z]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 1,
+   "beat": "big",
+   "depth": 0,
+   "line": 492,
+   "args": [
+    {
+     "text": "TOUCHDOWN HAWKS!"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 492,
+   "args": [
+    {
+     "text": "0.18"
+    },
+    {
+     "text": "3.6"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Band",
+   "depth": 0,
+   "line": 492,
+   "args": [
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Confetti",
+   "depth": 0,
+   "line": 492,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "c4FY()"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "900"
+    },
+    {
+     "text": "22"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 494,
+   "args": [
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    },
+    {
+     "expr": "c4A(1,0)"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4ToF",
+   "depth": 1,
+   "line": 494,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "{du}{Math.cos(a)*1.4}"
+    },
+    {
+     "text": "{dv}{Math.sin(a)*1.4}"
+    },
+    {
+     "text": "6"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4ToF",
+   "depth": 0,
+   "line": 495,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "c4UV(n.x,n.z)[0]"
+    },
+    {
+     "text": "{c4UV(n.x,n.z)[1]*.6}8"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 496,
+   "args": [
+    {
+     "expr": "c4P3(du-5,dv-5.5,2.6)"
+    },
+    {
+     "expr": "c4P3(du,dv,1.4)"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "c4P3(du-5,dv-5.5,2.6)",
+    "lookAt": "c4P3(du,dv,1.4)",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 498,
+   "args": [
+    {
+     "expr": "[g.x+STAD.vx*2.4,g.y+2,g.z+STAD.vz*2.4]"
+    },
+    {
+     "expr": "[g.x,g.y+1.6,g.z]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[g.x+STAD.vx*2.4,g.y+2,g.z+STAD.vz*2.4]",
+    "lookAt": "[g.x,g.y+1.6,g.z]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 498,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "I KNEW IT! I ALWAYS KNEW HE HAD IT IN HIM! THAT'S MY PLEDGE! I PICKED HIM! I PICKED HIM!"
+    },
+    {
+     "text": "4.2"
+    }
+   ],
+   "speaker": "g",
+   "text": "I KNEW IT! I ALWAYS KNEW HE HAD IT IN HIM! THAT'S MY PLEDGE! I PICKED HIM! I PICKED HIM!",
+   "reply": "4.2"
+  },
+  {
+   "i": 11,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 498,
+   "args": [
+    {
+     "expr": "C4.sec.br[0]"
+    },
+    {
+     "text": "You literally made him clean the toilets with a toothbrush."
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "C4.sec.br[0]",
+   "text": "You literally made him clean the toilets with a toothbrush.",
+   "reply": "2.6"
+  },
+  {
+   "i": 12,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 498,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "CHARACTER BUILDING! LOOK AT HIM!"
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "g",
+   "text": "CHARACTER BUILDING! LOOK AT HIM!",
+   "reply": "2.6"
+  },
+  {
+   "i": 13,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 499,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 499,
+   "args": [
+    {
+     "expr": "c4P3(du+7,dv-12,7)"
+    },
+    {
+     "expr": "c4P3(du,dv,1)"
+    },
+    {
+     "text": "0.6"
+    }
+   ],
+   "camera": {
+    "position": "c4P3(du+7,dv-12,7)",
+    "lookAt": "c4P3(du,dv,1)",
+    "blend": 0.6
+   }
+  },
+  {
+   "i": 15,
+   "beat": "c4Band",
+   "depth": 0,
+   "line": 499,
+   "args": [
+    {
+     "text": "0"
+    }
+   ]
+  }
+ ]
+}

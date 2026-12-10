@@ -1,0 +1,73 @@
+{
+ "id": "c3WesTalk",
+ "function": "c3WesTalk",
+ "quest": "",
+ "step": null,
+ "source": "js/21i-chapter3.js:367",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 367,
+   "args": [
+    {
+     "expr": "async()=>{const wx=w?w.x:P.x,wz=w?w.z:P.z,y=terrH(wx,wz);\n    c4Shot([(wx+P.x)/2-2.6,y+1.8,(wz+P.z)/2+2.4],[(wx+P.x)/2,y+1.2,(wz+P.z)/2]);\n    const T=t||null,L=[[w,'They grabbed me after the Thursday drop. Bag over my head, then hoods the "
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{if(w&&NP.includes(w)){const[x,z]=c3Free(P.x+1.3,P.z+.6,.4);w.x=x;w.z=z;w.a=Math.atan2(P.x-x,P.z-z);if(w.g){w.g.position.set(x,terrH(x,z),z);w.g.rotation.y=w.a}}c4DanAt(P.x,P.z,w?Math.atan2(w.x-P.x,w.z-P.z):P.face);if(t&&NP.i"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 368,
+   "args": [
+    {
+     "expr": "[(wx+P.x)/2-2.6,y+1.8,(wz+P.z)/2+2.4]"
+    },
+    {
+     "expr": "[(wx+P.x)/2,y+1.2,(wz+P.z)/2]"
+    }
+   ],
+   "camera": {
+    "position": "[(wx+P.x)/2-2.6,y+1.8,(wz+P.z)/2+2.4]",
+    "lookAt": "[(wx+P.x)/2,y+1.2,(wz+P.z)/2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 371,
+   "args": [
+    {
+     "expr": "L.filter(l=>l[0])"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 371,
+   "args": [
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    },
+    {
+     "expr": "w?Math.atan2(w.x-P.x,w.z-P.z):P.face"
+    }
+   ]
+  }
+ ]
+}

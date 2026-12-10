@@ -1,0 +1,80 @@
+{
+ "id": "c10Q3Open",
+ "function": "c10Q3Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:132",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "expr": "...c10X(0,4.4)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "expr": "c10W(0,2.6,8.4)"
+    },
+    {
+     "expr": "c10W(0,.8,0)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(0,2.6,8.4)",
+    "lookAt": "c10W(0,.8,0)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 132,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 134,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 135,
+   "args": [
+    {
+     "expr": "[[null,'The chairs slide into a circle beneath the trees. Five of them. Nobody is sitting in any.',3.2],[DANNY,'(One of these is his. I already know it is.)']]"
+    }
+   ]
+  }
+ ]
+}

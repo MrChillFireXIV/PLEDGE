@@ -1,0 +1,82 @@
+{
+ "id": "c10Value",
+ "function": "c10Value",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:205",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 205,
+   "args": [
+    {
+     "text": "{x}{Math.sin(ry)*1.6}"
+    },
+    {
+     "text": "{z}{Math.cos(ry)*1.6}"
+    },
+    {
+     "text": "{ry}{PI}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 205,
+   "args": [
+    {
+     "expr": "[x+Math.sin(ry)*3.4+Math.cos(ry)*1,terrH(x,z)+1.7,z+Math.cos(ry)*3.4-Math.sin(ry)*1]"
+    },
+    {
+     "expr": "[x,terrH(x,z)+1,z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[x+Math.sin(ry)*3.4+Math.cos(ry)*1,terrH(x,z)+1.7,z+Math.cos(ry)*3.4-Math.sin(ry)*1]",
+    "lookAt": "[x,terrH(x,z)+1,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 205,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 206,
+   "args": [
+    {
+     "expr": "[[null,C9VAL[i].charAt(0)+C9VAL[i].slice(1).toLowerCase()+'. '+sc_,3.4]]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 208,
+   "args": [
+    {
+     "expr": "[[null,i===5?'The stone lights, dimly. Integrity isn\\'t a thing you have. It\\'s a thing you owe.':'The stone lights up.',2.6]]"
+    }
+   ]
+  }
+ ]
+}

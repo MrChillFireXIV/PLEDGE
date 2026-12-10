@@ -1,0 +1,81 @@
+{
+ "id": "c8ConfrontPM",
+ "function": "c8ConfrontPM",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:143",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 143,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c8f');c8Ensure();const g=c8K('goat'),p=c8K('pig');if(g){const[x,z]=c8X(31,6.4);g.x=x;g.z=z;g.pup.tx=x;g.pup.tz=z}if(p){const[x,z]=c8X(29.4,5.6);p.x=x;p.z=z;p.pup.tx=x;p.pup.tz=z}\n  c8Sheet('c8sheetA',34.6,8.4);c4DanAt(...c8"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 143,
+   "args": [
+    {
+     "text": "c8f"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 144,
+   "args": [
+    {
+     "expr": "...c8X(32,8.6)"
+    },
+    {
+     "expr": "PI*1.1"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 144,
+   "args": [
+    {
+     "expr": "c8W(33.6,1.8,10)"
+    },
+    {
+     "expr": "c8W(31,1.6,6.4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(33.6,1.8,10)",
+    "lookAt": "c8W(31,1.6,6.4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 145,
+   "args": [
+    {
+     "expr": "[[g,'Look at him. Look at what you did.'],[DANNY,'What WE did? You killed Luke.'],[g,'Then we both have a body, don\\'t we.'],[g,'Here\\'s the deal. Nobody tells anyone what happened to Andre. Andre panicked and ran. You never saw him again.'"
+    }
+   ]
+  }
+ ]
+}

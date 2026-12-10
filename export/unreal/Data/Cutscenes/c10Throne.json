@@ -1,0 +1,79 @@
+{
+ "id": "c10Throne",
+ "function": "c10Throne",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:110",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 110,
+   "args": [
+    {
+     "text": "c10g"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 110,
+   "args": [
+    {
+     "expr": "...c10X(4.2,-3.6)"
+    },
+    {
+     "expr": "PI*.8"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 110,
+   "args": [
+    {
+     "expr": "c10W(2.6,1.7,-2)"
+    },
+    {
+     "expr": "c10W(6.2,1.4,-6)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(2.6,1.7,-2)",
+    "lookAt": "c10W(6.2,1.4,-6)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 110,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 111,
+   "args": [
+    {
+     "expr": "[[g,'Marcus says you\\'re Big Ed\\'s kid. That true?'],[DANNY,'Yeah.'],[g,'Then you already know what this house is. The question is whether you want it.'],[DANNY,'(That was the first time I really wanted it. Not for Dad. For me.)'],[null,'Th"
+    }
+   ]
+  }
+ ]
+}

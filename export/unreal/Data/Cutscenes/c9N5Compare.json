@@ -1,0 +1,102 @@
+{
+ "id": "c9N5Compare",
+ "function": "c9N5Compare",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:224",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 224,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(5);const e=c9F('ve'),m=c9F('vm');c4DanAt(...c9QX(56.8,4),-PI/2);c4Shot(c9QW(58.6,1.6,6),c9QW(56.2,1.2,4),0);try{tone(900,.05,'square',.04)}catch(x){}await c4Wt(.5);\n  await c8Lines([[e,'Danny? Danny, is that you on the pipe?'"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 224,
+   "args": [
+    {
+     "expr": "...c9QX(56.8,4)"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 224,
+   "args": [
+    {
+     "expr": "c9QW(58.6,1.6,6)"
+    },
+    {
+     "expr": "c9QW(56.2,1.2,4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(58.6,1.6,6)",
+    "lookAt": "c9QW(56.2,1.2,4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "tone",
+   "depth": 1,
+   "line": 224,
+   "args": [
+    {
+     "text": "900"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.04"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 224,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 225,
+   "args": [
+    {
+     "expr": "[[e,'Danny? Danny, is that you on the pipe?'],[e,'They told me you blamed me. For Andre.'],[m,'They told ME you were going to talk. They played me a tape of Ezra saying it.'],[DANNY,'They gave me a note in Carter\\'s handwriting and a tape t"
+    }
+   ]
+  }
+ ]
+}

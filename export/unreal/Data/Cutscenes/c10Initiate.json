@@ -1,0 +1,176 @@
+{
+ "id": "c10Initiate",
+ "function": "c10Initiate",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:233",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 233,
+   "args": [
+    {
+     "expr": "...c10X(0,-4.4)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 233,
+   "args": [
+    {
+     "expr": "ez"
+    },
+    {
+     "expr": "...c10X(-1.4,-4.2)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 233,
+   "args": [
+    {
+     "expr": "mc"
+    },
+    {
+     "expr": "...c10X(1.4,-4.2)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 233,
+   "args": [
+    {
+     "expr": "c10W(0,2,-.4)"
+    },
+    {
+     "expr": "c10W(0,1.4,-5.4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(0,2,-.4)",
+    "lookAt": "c10W(0,1.4,-5.4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 233,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 234,
+   "args": [
+    {
+     "expr": "[[gr,'Ezra Cole. Marcus Bell. Danny Kowalski. Say it with me.'],[gr,'One brotherhood.'],[DANNY,'One brotherhood.'],[gr,'One bond.'],[DANNY,'One bond.'],[gr,'One name.'],[DANNY,'One name.']]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "tone",
+   "depth": 1,
+   "line": 235,
+   "args": [
+    {
+     "text": "523"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 235,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 8,
+   "beat": "big",
+   "depth": 1,
+   "line": 236,
+   "args": [
+    {
+     "text": "ΑΣΡ"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "noise",
+   "depth": 1,
+   "line": 236,
+   "args": [
+    {
+     "text": "1.2"
+    },
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "1100"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 236,
+   "args": [
+    {
+     "expr": "[[null,'Three sets of letters. The circle closes around them.',2.8]]"
+    }
+   ]
+  }
+ ]
+}

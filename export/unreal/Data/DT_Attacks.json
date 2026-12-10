@@ -1,0 +1,106 @@
+[
+ {
+  "Name": "kRound",
+  "Duration": 0.56,
+  "DamageMul": 1.6,
+  "RangeCm": 300,
+  "PushCm": 110,
+  "IsKick": true
+ },
+ {
+  "Name": "kSpin",
+  "Duration": 0.64,
+  "DamageMul": 1.8,
+  "RangeCm": 300,
+  "PushCm": 150,
+  "IsKick": true
+ },
+ {
+  "Name": "kBike",
+  "Duration": 0.72,
+  "DamageMul": 2,
+  "RangeCm": 290,
+  "PushCm": 120,
+  "IsKick": true
+ },
+ {
+  "Name": "knee",
+  "Duration": 0.48,
+  "DamageMul": 1.5,
+  "RangeCm": 230,
+  "PushCm": 60,
+  "IsKick": true
+ },
+ {
+  "Name": "palmD",
+  "Duration": 0.44,
+  "DamageMul": 1.45,
+  "RangeCm": 250,
+  "PushCm": 160,
+  "IsKick": false
+ },
+ {
+  "Name": "chop",
+  "Duration": 0.36,
+  "DamageMul": 1.25,
+  "RangeCm": 240,
+  "PushCm": 0,
+  "IsKick": false
+ },
+ {
+  "Name": "club",
+  "Duration": 0.52,
+  "DamageMul": 1.4,
+  "RangeCm": 280,
+  "PushCm": 70,
+  "IsKick": false
+ },
+ {
+  "Name": "jabL",
+  "Duration": 0.3,
+  "DamageMul": 1,
+  "RangeCm": 250,
+  "PushCm": 0,
+  "IsKick": false
+ },
+ {
+  "Name": "jabR",
+  "Duration": 0.3,
+  "DamageMul": 1,
+  "RangeCm": 250,
+  "PushCm": 0,
+  "IsKick": false
+ },
+ {
+  "Name": "palm",
+  "Duration": 0.36,
+  "DamageMul": 1.05,
+  "RangeCm": 240,
+  "PushCm": 50,
+  "IsKick": false
+ },
+ {
+  "Name": "elbow",
+  "Duration": 0.36,
+  "DamageMul": 1.2,
+  "RangeCm": 190,
+  "PushCm": 0,
+  "IsKick": false
+ },
+ {
+  "Name": "kickF",
+  "Duration": 0.5,
+  "DamageMul": 1.25,
+  "RangeCm": 290,
+  "PushCm": 60,
+  "IsKick": true
+ },
+ {
+  "Name": "kickS",
+  "Duration": 0.52,
+  "DamageMul": 1.3,
+  "RangeCm": 300,
+  "PushCm": 100,
+  "IsKick": true
+ }
+]

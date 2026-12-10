@@ -1,0 +1,302 @@
+{
+ "id": "c4PracticeCine",
+ "function": "c4PracticeCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:430",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 431,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('coach');goOut(...c4F(-20,-12));c4At(Math.max(9,S.gt));c4Roster('scout');c4Jersey(1);if(!C4.cam)c4CamOn();C4FB.on=1;c4Form(30);\n    C4.coach=c4Pup('athletes',...c4F(c4YU(30)-5,-8),c4A(0,1),{tag:'fb2',name:'Coach Hal Brennan'"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 431,
+   "args": [
+    {
+     "text": "coach"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 431,
+   "args": [
+    {
+     "expr": "...c4F(-20,-12)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4CamOn",
+   "depth": 1,
+   "line": 431,
+   "args": []
+  },
+  {
+   "i": 4,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 432,
+   "args": [
+    {
+     "text": "athletes"
+    },
+    {
+     "expr": "...c4F(c4YU(30)-5,-8)"
+    },
+    {
+     "expr": "c4A(0,1)"
+    },
+    {
+     "expr": "{tag:'fb2',name:'Coach Hal Brennan',title:'Head Coach · Harrowgate Hawks',lvl:10,shirt:0x1d1d22,sleeve:0x1d1d22,pants:0x8a8d90,hair:0x9a9a9a,skin:0xe0ac80,scale:1.08}"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "big",
+   "depth": 0,
+   "line": 433,
+   "args": [
+    {
+     "text": "PRACTICE · NIPPERT STADIUM"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 433,
+   "args": [
+    {
+     "expr": "c4YU(30)-14"
+    },
+    {
+     "expr": "-10"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "{c4YU(30)}4"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 433,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 8,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 435,
+   "args": [
+    {
+     "expr": "c4YU(30)-6.5"
+    },
+    {
+     "expr": "-6.4"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "expr": "c4YU(30)-5"
+    },
+    {
+     "expr": "-8"
+    },
+    {
+     "text": "1.6"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 435,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 10,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 436,
+   "args": [
+    {
+     "expr": "C4.coach"
+    },
+    {
+     "text": "{P_.n}. {P_.tip}"
+    }
+   ],
+   "speaker": "C4.coach",
+   "text": "{P_.n}. {P_.tip}"
+  },
+  {
+   "i": 11,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 438,
+   "args": [
+    {
+     "expr": "C4.coach"
+    },
+    {
+     "text": "Again! | Eyes up! AGAIN! | You held it like a pizza box. Again. | Throw it BEFORE he's open."
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "C4.coach",
+   "text": "Again! | Eyes up! AGAIN! | You held it like a pizza box. Again. | Throw it BEFORE he's open.",
+   "reply": "2.2"
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 438,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 13,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 439,
+   "args": [
+    {
+     "expr": "C4.coach"
+    },
+    {
+     "text": "That's it. That's the play. | Better. Ugly, but better. | Okay. Okay!"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "C4.coach",
+   "text": "That's it. That's the play. | Better. Ugly, but better. | Okay. Okay!",
+   "reply": "2.2"
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 439,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 15,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 440,
+   "args": [
+    {
+     "expr": "c4YU(30)-6.5"
+    },
+    {
+     "expr": "-6.4"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "expr": "c4YU(30)-5"
+    },
+    {
+     "expr": "-8"
+    },
+    {
+     "text": "1.6"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 440,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 17,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 441,
+   "args": [
+    {
+     "expr": "C4.coach"
+    },
+    {
+     "text": "It's ugly. It'll have to do. Kickoff's at three. Eat something with vegetables in it."
+    }
+   ],
+   "speaker": "C4.coach",
+   "text": "It's ugly. It'll have to do. Kickoff's at three. Eat something with vegetables in it."
+  }
+ ]
+}

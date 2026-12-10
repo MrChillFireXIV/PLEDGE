@@ -1,0 +1,191 @@
+{
+ "id": "c10ConfMem",
+ "function": "c10ConfMem",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:218",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 218,
+   "args": [
+    {
+     "text": "c10g"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 218,
+   "args": [
+    {
+     "expr": "...c10X(0,3.2)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 218,
+   "args": [
+    {
+     "expr": "c10W(3.2,1.8,4.6)"
+    },
+    {
+     "expr": "c10W(0,1.1,-.4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(3.2,1.8,4.6)",
+    "lookAt": "c10W(0,1.1,-.4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 218,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "expr": "[[null,'The Washout. Andre has Ezra pinned on the wet concrete.',3],[an,'This is YOUR fault! All of you!'],[ez,'DANNY!']]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "expr": "dn"
+    },
+    {
+     "expr": "...c10X(.6,-.2)"
+    },
+    {
+     "text": "4"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 221,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 8,
+   "beat": "noise",
+   "depth": 1,
+   "line": 221,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "160"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "tone",
+   "depth": 1,
+   "line": 221,
+   "args": [
+    {
+     "text": "60"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.12"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 221,
+   "args": [
+    {
+     "text": "0.55"
+    }
+   ],
+   "wait": 0.55
+  },
+  {
+   "i": 11,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 222,
+   "args": [
+    {
+     "expr": "[[null,'Andre doesn\\'t get up.',2.6]]"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 223,
+   "args": [
+    {
+     "expr": "[[gm,'Andre panicked and ran. That\\'s the story. From everybody.'],[dn,'…Agreed.'],[null,'And every day since, he has let the whole house believe it.',3]]"
+    }
+   ]
+  }
+ ]
+}

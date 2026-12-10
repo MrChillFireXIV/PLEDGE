@@ -1,0 +1,65 @@
+{
+ "id": "c10AndreItem",
+ "function": "c10AndreItem",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:141",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 142,
+   "args": [
+    {
+     "text": "c10g"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 142,
+   "args": [
+    {
+     "expr": "[x+(C10C.x-x)*.45,terrH(x,z)+1.5,z+(C10C.z-z)*.45]"
+    },
+    {
+     "expr": "[x,terrH(x,z)+1,z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[x+(C10C.x-x)*.45,terrH(x,z)+1.5,z+(C10C.z-z)*.45]",
+    "lookAt": "[x,terrH(x,z)+1,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 142,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 2,
+   "line": 143,
+   "args": [
+    {
+     "expr": "lines.map(l=>l[0]===0?[an,l[1]]:l)"
+    }
+   ]
+  }
+ ]
+}

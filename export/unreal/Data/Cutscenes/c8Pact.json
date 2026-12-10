@@ -1,0 +1,121 @@
+{
+ "id": "c8Pact",
+ "function": "c8Pact",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:165",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 165,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const g=c8K('goat'),p=c8K('pig'),gr=c8Gr(),e=c8A('ezra'),m=c8A('marcus');c4Shot(c8W(10,1.9,12.4),c8W(10,1.5,8),0);\n  await c8Lines([[gr,'Nobody says what happened to Andre. Not you, not them, not me. Ever.'],[g,'Agreed."
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 165,
+   "args": [
+    {
+     "expr": "c8W(10,1.9,12.4)"
+    },
+    {
+     "expr": "c8W(10,1.5,8)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(10,1.9,12.4)",
+    "lookAt": "c8W(10,1.5,8)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 166,
+   "args": [
+    {
+     "expr": "[[gr,'Nobody says what happened to Andre. Not you, not them, not me. Ever.'],[g,'Agreed.'],[p,'…Agreed.'],[e,'Agreed.'],[m,'Agreed.'],[DANNY,'…Agreed.']]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "{P.x}0.8"
+    },
+    {
+     "expr": "P.z-.6"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "expr": "[P.x+1.6,1.5,P.z+1.2]"
+    },
+    {
+     "expr": "[P.x+.4,1.2,P.z-.3]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[P.x+1.6,1.5,P.z+1.2]",
+    "lookAt": "[P.x+.4,1.2,P.z-.3]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "expr": "[[null,'Danny shakes Carter Vaughn\\'s hand. Neither of them looks at the sheets.',3.2]]"
+    }
+   ]
+  }
+ ]
+}

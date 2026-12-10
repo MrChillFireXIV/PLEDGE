@@ -1,0 +1,327 @@
+{
+ "id": "c5Argue",
+ "function": "c5Argue",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:89",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 89,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 89,
+   "args": [
+    {
+     "expr": "...c3Free(cx-1.2,cz+3.2)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 90,
+   "args": [
+    {
+     "expr": "[cx-.6,2.2,cz+4.6]"
+    },
+    {
+     "expr": "[cx-1.4,1.4,cz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx-.6,2.2,cz+4.6]",
+    "lookAt": "[cx-1.4,1.4,cz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 91,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "You want me to take orders from Alpha Sigma Rho. Two weeks ago your pledge beat my house in a tug-of-war and your president laughed in my face."
+    }
+   ],
+   "speaker": "d",
+   "text": "You want me to take orders from Alpha Sigma Rho. Two weeks ago your pledge beat my house in a tug-of-war and your president laughed in my face."
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 92,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Nobody is taking orders. We share information. We protect each other's people. That's it."
+    }
+   ],
+   "speaker": "g",
+   "text": "Nobody is taking orders. We share information. We protect each other's people. That's it."
+  },
+  {
+   "i": 5,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 93,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "My brothers are DEAD, Grant. Kyle and Austin are dead and you want to talk about sharing information?"
+    }
+   ],
+   "speaker": "d",
+   "text": "My brothers are DEAD, Grant. Kyle and Austin are dead and you want to talk about sharing information?"
+  },
+  {
+   "i": 6,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 94,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "I want to make sure there isn't a fourth photograph."
+    }
+   ],
+   "speaker": "g",
+   "text": "I want to make sure there isn't a fourth photograph."
+  },
+  {
+   "i": 7,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 95,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "Don't. Don't you dare use them to—"
+    }
+   ],
+   "speaker": "d",
+   "text": "Don't. Don't you dare use them to—"
+  },
+  {
+   "i": 8,
+   "beat": "card",
+   "depth": 1,
+   "line": 96,
+   "args": [
+    {
+     "expr": "{title:'The Greek Pact',sp:'Everybody is looking at you',text:'Derek is on his feet. Grant is on his. Six presidents are waiting to see who walks out first.',focus:DANNY,ch:[['\"Derek. Grant called you twelve times last night. I watched him "
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 98,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "expr": "rep"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 98,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 98,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "{(d.x+g.x)/2}0.5"
+    },
+    {
+     "expr": "(d.z+g.z)/2"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 98,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "(d.x+g.x)/2-.5"
+    },
+    {
+     "expr": "(d.z+g.z)/2"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 98,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "expr": "g.x"
+    },
+    {
+     "expr": "g.z"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 98,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "d.x"
+    },
+    {
+     "expr": "d.z"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 98,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 16,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 99,
+   "args": [
+    {
+     "expr": "[cx-.4,1.7,cz+2.6]"
+    },
+    {
+     "expr": "[(d.x+g.x)/2,1.4,(d.z+g.z)/2]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[cx-.4,1.7,cz+2.6]",
+    "lookAt": "[(d.x+g.x)/2,1.4,(d.z+g.z)/2]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 99,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 18,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 99,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "text": "Truce. Until Hughes is over. Then I go back to hating you."
+    }
+   ],
+   "speaker": "d",
+   "text": "Truce. Until Hughes is over. Then I go back to hating you."
+  },
+  {
+   "i": 19,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 99,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "I would expect nothing less."
+    }
+   ],
+   "speaker": "g",
+   "text": "I would expect nothing less."
+  },
+  {
+   "i": 20,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 99,
+   "args": []
+  }
+ ]
+}

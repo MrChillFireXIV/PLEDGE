@@ -1,0 +1,220 @@
+{
+ "id": "c7Interrupt",
+ "function": "c7Interrupt",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:179",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 179,
+   "args": [
+    {
+     "expr": "async()=>{c7Gather(1);const[cx,cz]=C6RAM,v=C4.cast['Vincent Cross'];const g=C7.esc&&C7.esc.fol[0]||C4.cast['Grant Ashby'],d=C7.esc&&C7.esc.fol[1]||C4.cast['Derek Vance'];c4DanAt(cx-1,cz+6.4,PI);if(c4Live(g)){g.x=cx-2.2;g.z=cz+6.8;g.pup.tx=g"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 179,
+   "args": [
+    {
+     "expr": "cx-1"
+    },
+    {
+     "text": "{cz}6.4"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "expr": "[cx+3,2.4,cz+3]"
+    },
+    {
+     "expr": "[cx,2.2,cz-4]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+3,2.4,cz+3]",
+    "lookAt": "[cx,2.2,cz-4]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "expr": "[cx+1.6,2,cz+1]"
+    },
+    {
+     "expr": "[cx-1,1.5,cz+6.6]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx+1.6,2,cz+1]",
+    "lookAt": "[cx-1,1.5,cz+6.6]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 5,
+   "beat": "c4Roar",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Two hundred heads turn. Grant Ashby. Derek Vance. Alive. Human."
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": "2.8"
+    }
+   ],
+   "wait": 2.8
+  },
+  {
+   "i": 8,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 181,
+   "args": [
+    {
+     "expr": "[cx+2.2,2.3,cz+2.2]"
+    },
+    {
+     "expr": "[cx,2.2,cz-4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx+2.2,2.3,cz+2.2]",
+    "lookAt": "[cx,2.2,cz-4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "expr": "cx"
+    },
+    {
+     "expr": "cz-1.6"
+    },
+    {
+     "text": "2.6"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "expr": "[cx-3,2.2,cz+3.4]"
+    },
+    {
+     "expr": "[cx,1.8,cz-1.6]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[cx-3,2.2,cz+3.4]",
+    "lookAt": "[cx,1.8,cz-1.6]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  }
+ ]
+}

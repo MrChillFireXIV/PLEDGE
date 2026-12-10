@@ -1,0 +1,1007 @@
+[
+ {
+  "Name": "grant",
+  "DisplayName": "Grant Ashby",
+  "Title": "ΑΣΡ President",
+  "Clique": "brothers",
+  "Level": 9,
+  "HomeInterior": "asr",
+  "HomeLocation": {
+   "X": 3200,
+   "Y": 136210,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.grant"
+ },
+ {
+  "Name": "tank",
+  "DisplayName": "Tank Hale",
+  "Title": "Big Brother",
+  "Clique": "brothers",
+  "Level": 7,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 8750,
+   "Y": 8100,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.tank"
+ },
+ {
+  "Name": "reese",
+  "DisplayName": "Reese Whitford",
+  "Title": "Big Brother",
+  "Clique": "brothers",
+  "Level": 5,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 8700,
+   "Y": 6950,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.reese"
+ },
+ {
+  "Name": "owen",
+  "DisplayName": "Owen Park",
+  "Title": "Big Brother",
+  "Clique": "brothers",
+  "Level": 4,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 8800,
+   "Y": 8480,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.owen"
+ },
+ {
+  "Name": "brett",
+  "DisplayName": "Brett Calloway",
+  "Title": "ΑΣΡ Brother",
+  "Clique": "brothers",
+  "Level": 5,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 8600,
+   "Y": 8750,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.brett"
+ },
+ {
+  "Name": "marcus",
+  "DisplayName": "Marcus Bell",
+  "Title": "Fellow Pledge",
+  "Clique": "brothers",
+  "Level": 2,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 8600,
+   "Y": 7900,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.marcus"
+ },
+ {
+  "Name": "hunter",
+  "DisplayName": "Hunter Briggs",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 8740,
+   "Y": 6550,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.hunter"
+ },
+ {
+  "Name": "felix",
+  "DisplayName": "Felix Ortega",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 8730,
+   "Y": 8600,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.felix"
+ },
+ {
+  "Name": "cody",
+  "DisplayName": "Cody Ramsey",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "asr",
+  "HomeLocation": {
+   "X": 2900,
+   "Y": 138500,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.cody"
+ },
+ {
+  "Name": "sanjay",
+  "DisplayName": "Sanjay Mehta",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "asr",
+  "HomeLocation": {
+   "X": 2000,
+   "Y": 137600,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.sanjay"
+ },
+ {
+  "Name": "vinny",
+  "DisplayName": "Vinny Russo",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 2,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 26639,
+   "Y": 32173,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.vinny"
+ },
+ {
+  "Name": "andre",
+  "DisplayName": "Andre Wallace",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 2,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 8740,
+   "Y": 7400,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.andre"
+ },
+ {
+  "Name": "miles",
+  "DisplayName": "Miles Tanaka",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "asr",
+  "HomeLocation": {
+   "X": 4775,
+   "Y": 136856.7,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.miles"
+ },
+ {
+  "Name": "kofi",
+  "DisplayName": "Kofi Mensah",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "asr",
+  "HomeLocation": {
+   "X": 6150,
+   "Y": 138600,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.kofi"
+ },
+ {
+  "Name": "theo",
+  "DisplayName": "Theo Lindgren",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "asr_up",
+  "HomeLocation": {
+   "X": 18625,
+   "Y": 139143.3,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.theo"
+ },
+ {
+  "Name": "gavin",
+  "DisplayName": "Gavin Price",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 6100,
+   "Y": 6900,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.gavin"
+ },
+ {
+  "Name": "jaylen",
+  "DisplayName": "Jaylen Brooks",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 19600,
+   "Y": 5800,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.jaylen"
+ },
+ {
+  "Name": "nate",
+  "DisplayName": "Nate Okafor",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "asr",
+  "HomeLocation": {
+   "X": 3850,
+   "Y": 137486.6,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.nate"
+ },
+ {
+  "Name": "tyler",
+  "DisplayName": "Tyler Voss",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 20600,
+   "Y": 6600,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.tyler"
+ },
+ {
+  "Name": "rico",
+  "DisplayName": "Rico Alvarez",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 19000,
+   "Y": 7000,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.rico"
+ },
+ {
+  "Name": "ben",
+  "DisplayName": "Ben Whitaker",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 8740,
+   "Y": 7000,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.ben"
+ },
+ {
+  "Name": "wes",
+  "DisplayName": "Wes Hollis",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "asr_up",
+  "HomeLocation": {
+   "X": 19400,
+   "Y": 139000,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.wes"
+ },
+ {
+  "Name": "pruitt",
+  "DisplayName": "Owen Pruitt",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 19800,
+   "Y": 7400,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.pruitt"
+ },
+ {
+  "Name": "brock",
+  "DisplayName": "Brock Dunmore",
+  "Title": "ΑΣΡ Pledge",
+  "Clique": "brothers",
+  "Level": 2,
+  "HomeInterior": "asr",
+  "HomeLocation": {
+   "X": 5400,
+   "Y": 138000,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.brock"
+ },
+ {
+  "Name": "dean",
+  "DisplayName": "Dean Halvorsen",
+  "Title": "Dean of Students",
+  "Clique": "studentgov",
+  "Level": 4,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 22096.2,
+   "Y": 39527,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.dean"
+ },
+ {
+  "Name": "lena",
+  "DisplayName": "Lena Reyes",
+  "Title": "Organizer",
+  "Clique": "activists",
+  "Level": 4,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 17200,
+   "Y": 60750,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.lena"
+ },
+ {
+  "Name": "charles",
+  "DisplayName": "Charles Ashby",
+  "Title": "ΑΣΡ Alumni Trust",
+  "Clique": "oldguard",
+  "Level": 8,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 12100,
+   "Y": 57000,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.charles"
+ },
+ {
+  "Name": "gus",
+  "DisplayName": "Gus Pappas",
+  "Title": "Groundskeeper",
+  "Clique": "staff",
+  "Level": 4,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 57336,
+   "Y": 5507,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.gus"
+ },
+ {
+  "Name": "marisol",
+  "DisplayName": "Marisol Vega",
+  "Title": "Waitress at Ruby's",
+  "Clique": "townies",
+  "Level": 3,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 17392.2,
+   "Y": 59400,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.marisol"
+ },
+ {
+  "Name": "priya",
+  "DisplayName": "Priya Nair",
+  "Title": "Student Gov Treasurer",
+  "Clique": "studentgov",
+  "Level": 2,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 34220,
+   "Y": 30045.8,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.priya"
+ },
+ {
+  "Name": "tess",
+  "DisplayName": "Tess Okafor",
+  "Title": "Yearbook Editor",
+  "Clique": "studentgov",
+  "Level": 2,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 19750,
+   "Y": 11840.2,
+   "Z": 0
+  },
+  "Named": true,
+  "Source": "NN.tess"
+ },
+ {
+  "Name": "Stranger",
+  "DisplayName": "Stranger",
+  "Title": "Armed mugger",
+  "Clique": "townies",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/11-offcampus-trees-dressing.js:17 (robTick)"
+ },
+ {
+  "Name": "Officer_Pruitt",
+  "DisplayName": "Officer Pruitt",
+  "Title": "Hughes Correctional Institute Security",
+  "Clique": "staff",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/14-npcs-cliques-bosses.js:307 (spawnHughes)"
+ },
+ {
+  "Name": "Old_Guard",
+  "DisplayName": "Old Guard",
+  "Title": "",
+  "Clique": "",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/16-missions-systems.js:22 (runStep)"
+ },
+ {
+  "Name": "Big_Ed_Kowalski",
+  "DisplayName": "Big Ed Kowalski",
+  "Title": "Your Dad · ΑΣΡ Class of '94",
+  "Clique": "staff",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/18-dialogue-scenes-intro.js:375 (introCine)"
+ },
+ {
+  "Name": "Dylan_Moss",
+  "DisplayName": "Dylan Moss",
+  "Title": "ΑΣΡ Brother",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21d-chapter1.js:217 (c1PartyOn)"
+ },
+ {
+  "Name": "Passed_out_Guest",
+  "DisplayName": "Passed-out Guest",
+  "Title": "Rush Party",
+  "Clique": "townies",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21d-chapter1.js:219 (c1PartyOn)"
+ },
+ {
+  "Name": "Marco_Ruiz",
+  "DisplayName": "Marco Ruiz",
+  "Title": "ΑΣΡ Brother",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21d-chapter1.js:226 (c1SleeperHelped)"
+ },
+ {
+  "Name": "Pledge",
+  "DisplayName": "Pledge",
+  "Title": "In the ring",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21e-chapter2.js:298 (c2AfterOn)"
+ },
+ {
+  "Name": "Officer_Dale_Kerrigan",
+  "DisplayName": "Officer Dale Kerrigan",
+  "Title": "Harrowgate PD",
+  "Clique": "cops",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21i-chapter3.js:241 (c3Officer)"
+ },
+ {
+  "Name": "Wes_Morrow",
+  "DisplayName": "Wes Morrow",
+  "Title": "ASR Treasurer",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21i-chapter3.js:326 (c3WesSpawn)"
+ },
+ {
+  "Name": "SWAT",
+  "DisplayName": "SWAT",
+  "Title": "Harrowgate PD",
+  "Clique": "cops",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21i5-framing.js:18 (c3Swat)"
+ },
+ {
+  "Name": "Detective_Alana_Ruiz",
+  "DisplayName": "Detective Alana Ruiz",
+  "Title": "Harrowgate PD",
+  "Clique": "cops",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21i5-framing.js:45 (c3FrameCine)"
+ },
+ {
+  "Name": "Reporter",
+  "DisplayName": "Reporter",
+  "Title": "Press",
+  "Clique": "activists / studentgov",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21i5-framing.js:48 (c3FrameCine)"
+ },
+ {
+  "Name": "Caller",
+  "DisplayName": "Caller",
+  "Title": "",
+  "Clique": "townies",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21i5-framing.js:61 (c3FrameCine)"
+ },
+ {
+  "Name": "Kayla_Brooks",
+  "DisplayName": "Kayla Brooks",
+  "Title": "Homecoming Emcee",
+  "Clique": "studentgov",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:163 (c4KickCast)"
+ },
+ {
+  "Name": "Wes_Talbot",
+  "DisplayName": "Wes Talbot",
+  "Title": "ΑΣΡ Brother",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:302 (c4KegCine)"
+ },
+ {
+  "Name": "Graham_Pike",
+  "DisplayName": "Graham Pike",
+  "Title": "ΑΣΡ Brother · self-appointed DJ",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:346 (c4DjCine)"
+ },
+ {
+  "Name": "Tessa_Moore",
+  "DisplayName": "Tessa Moore",
+  "Title": "Party guest",
+  "Clique": "sororities",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:373 (c4Disturb)"
+ },
+ {
+  "Name": "Trey_Lawson",
+  "DisplayName": "Trey Lawson",
+  "Title": "Quarterback · #12",
+  "Clique": "athletes",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:378 (c4TreyDown)"
+ },
+ {
+  "Name": "Paramedic_Ruiz",
+  "DisplayName": "Paramedic Ruiz",
+  "Title": "Harrowgate EMS",
+  "Clique": "studentgov",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:402 (c4Ambulance)"
+ },
+ {
+  "Name": "Paramedic_Hale",
+  "DisplayName": "Paramedic Hale",
+  "Title": "Harrowgate EMS",
+  "Clique": "studentgov",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:402 (c4Ambulance)"
+ },
+ {
+  "Name": "Marcus_Booker",
+  "DisplayName": "Marcus Booker",
+  "Title": "Running Back · #22",
+  "Clique": "athletes",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:404 (c4Ambulance)"
+ },
+ {
+  "Name": "Deion_Carter",
+  "DisplayName": "Deion Carter",
+  "Title": "Wide Receiver · #1",
+  "Clique": "athletes",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:404 (c4Ambulance)"
+ },
+ {
+  "Name": "Coach_Hal_Brennan",
+  "DisplayName": "Coach Hal Brennan",
+  "Title": "Head Coach · Harrowgate Hawks",
+  "Clique": "athletes",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:422 (c4CoachMeet)"
+ },
+ {
+  "Name": "Mia_Torres",
+  "DisplayName": "Mia Torres",
+  "Title": "HCN Campus News",
+  "Clique": "activists",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:501 (c4Interview)"
+ },
+ {
+  "Name": "Camera_operator",
+  "DisplayName": "Camera operator",
+  "Title": "HCN",
+  "Clique": "studentgov",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:501 (c4Interview)"
+ },
+ {
+  "Name": "Hollis_Grady",
+  "DisplayName": "Hollis Grady",
+  "Title": "ΑΣΡ Senior Brother",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21k-chapter4-game.js:512 (c4AfterParty)"
+ },
+ {
+  "Name": "Preston_Vanderhall",
+  "DisplayName": "Preston Vanderhall",
+  "Title": "Former ΚΘΩ President",
+  "Clique": "hughes",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21m-chapter5-quests.js:166 (c5Reveal)"
+ },
+ {
+  "Name": "Officer",
+  "DisplayName": "Officer",
+  "Title": "",
+  "Clique": "cops",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21m-chapter5-quests.js:192 (c5Collapse)"
+ },
+ {
+  "Name": "Freshman",
+  "DisplayName": "Freshman",
+  "Title": "",
+  "Clique": "townies",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21p-chapter6-quests.js:84 (c6FairCine)"
+ },
+ {
+  "Name": "Cup_Imp_Keg_Goblin_Chair_Fiend_Couch_Gremlin",
+  "DisplayName": "Cup Imp | Keg Goblin | Chair Fiend | Couch Gremlin",
+  "Title": "Transformed party prop",
+  "Clique": "townies",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21q-chapter7.js:301 (c7Imp)"
+ },
+ {
+  "Name": "Kayla",
+  "DisplayName": "Kayla (ΚΚΓ)",
+  "Title": "Dressed as a witch",
+  "Clique": "townies",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21r-chapter7-quests.js:95 (c7PartyOpen)"
+ },
+ {
+  "Name": "Brooke",
+  "DisplayName": "Brooke (ΚΚΓ)",
+  "Title": "Dressed as a cat",
+  "Clique": "townies",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21r-chapter7-quests.js:95 (c7PartyOpen)"
+ },
+ {
+  "Name": "Sierra",
+  "DisplayName": "Sierra (ΚΚΓ)",
+  "Title": "Dressed as an angel",
+  "Clique": "townies",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21r-chapter7-quests.js:120 (c7SummonCine)"
+ },
+ {
+  "Name": "Training_Dummy",
+  "DisplayName": "Training Dummy",
+  "Title": "Wood and rope",
+  "Clique": "staff",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21x-dojo.js:63 (dojoDummy)"
+ },
+ {
+  "Name": "A_robed_brother",
+  "DisplayName": "A robed brother",
+  "Title": "ΑΣΡ",
+  "Clique": "brothers",
+  "Level": 1,
+  "HomeInterior": "",
+  "HomeLocation": {
+   "X": 0,
+   "Y": 0,
+   "Z": 0
+  },
+  "Named": false,
+  "Source": "js/21x-chapter10.js:53 (c10Ring)"
+ }
+]

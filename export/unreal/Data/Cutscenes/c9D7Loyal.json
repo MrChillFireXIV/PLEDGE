@@ -1,0 +1,98 @@
+{
+ "id": "c9D7Loyal",
+ "function": "c9D7Loyal",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:272",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 272,
+   "args": [
+    {
+     "expr": "async()=>{const ca=c9K('carter');c4DanAt(...c9AX(24,17.6),PI);c4To(ca,...c9AX(24,16.2),1.2);c4Shot(c9AW(26,1.8,19.6),c9AW(24,1.6,16),0);\n  await c8Lines([[ca,'Last station. Mine. Tell Grant Ezra slacked this week, and I\\'ll pour wax into yo"
+    },
+    {
+     "expr": "fin"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 272,
+   "args": [
+    {
+     "expr": "...c9AX(24,17.6)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 272,
+   "args": [
+    {
+     "expr": "ca"
+    },
+    {
+     "expr": "...c9AX(24,16.2)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 272,
+   "args": [
+    {
+     "expr": "c9AW(26,1.8,19.6)"
+    },
+    {
+     "expr": "c9AW(24,1.6,16)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9AW(26,1.8,19.6)",
+    "lookAt": "c9AW(24,1.6,16)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 273,
+   "args": [
+    {
+     "expr": "[[ca,'Last station. Mine. Tell Grant Ezra slacked this week, and I\\'ll pour wax into your candle myself.']]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 274,
+   "args": [
+    {
+     "expr": "[[ca,'…Your funeral.']]"
+    }
+   ]
+  }
+ ]
+}

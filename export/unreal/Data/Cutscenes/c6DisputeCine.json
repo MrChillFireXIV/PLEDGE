@@ -1,0 +1,324 @@
+{
+ "id": "c6DisputeCine",
+ "function": "c6DisputeCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:60",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 60,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=[76,120];const a=c6Bro(cx-1,cz,PI/2,{tag:'c6dis',name:'Brett (ΑΣΡ)',house:'asr'}),b=c6Bro(cx+1,cz,-PI/2,{tag:'c6dis',name:'Eli Strand',house:'dto'});c4DanAt(cx,cz+2.4,PI);\n  c4Shot([cx+3.6,1.8,cz+3.4],[cx,1.4,cz],0);a"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>c4Off('c6dis')}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 60,
+   "args": [
+    {
+     "expr": "cx"
+    },
+    {
+     "text": "{cz}2.4"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 61,
+   "args": [
+    {
+     "expr": "[cx+3.6,1.8,cz+3.4]"
+    },
+    {
+     "expr": "[cx,1.4,cz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+3.6,1.8,cz+3.4]",
+    "lookAt": "[cx,1.4,cz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 61,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "card",
+   "depth": 2,
+   "line": 62,
+   "args": [
+    {
+     "expr": "{title:'The Perfect Brother',sp:'Two founding houses, one argument',text:'They both look at you. You\\'re the coalition coordinator.',focus:DANNY,ch:[['\"Split it. Pregame at ΑΣΡ, party at the ballroom.\"',()=>res(0)],['\"Ask the presidents. Th"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 63,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "expr": "['Neither of them likes the compromise. Both of them start talking at once.','\"The presidents? The presidents can\\'t agree on pizza toppings,\" Eli says. Brett nods. That\\'s new.','The coin lands in the grass. Both of them claim they won.']["
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 63,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 7,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 63,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 64,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "expr": "cx"
+    },
+    {
+     "expr": "cz-1.2"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 64,
+   "args": [
+    {
+     "expr": "[cx+2.6,1.8,cz+3]"
+    },
+    {
+     "expr": "[cx,1.5,cz-.4]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[cx+2.6,1.8,cz+3]",
+    "lookAt": "[cx,1.5,cz-.4]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 64,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 11,
+   "beat": "c4Look",
+   "depth": 1,
+   "line": 64,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "expr": "a.x"
+    },
+    {
+     "expr": "a.z"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 67,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c6dis');c4At(23.2);const v2=c6Vin(cx+8,cz+12,PI,{tag:'c6dis'});C6.v2=v2;c4DanAt(cx-6,cz+20,PI*.8);c4Shot([cx-3,2,cz+18],[cx+8,1.8,cz+12],0)}"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 67,
+   "args": [
+    {
+     "text": "c6dis"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 67,
+   "args": [
+    {
+     "expr": "cx-6"
+    },
+    {
+     "text": "{cz}20"
+    },
+    {
+     "expr": "PI*.8"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 67,
+   "args": [
+    {
+     "expr": "[cx-3,2,cz+18]"
+    },
+    {
+     "expr": "[cx+8,1.8,cz+12]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx-3,2,cz+18]",
+    "lookAt": "[cx+8,1.8,cz+12]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 68,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 68,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 18,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 69,
+   "args": [
+    {
+     "expr": "v2"
+    },
+    {
+     "text": "Right on time."
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "v2",
+   "text": "Right on time.",
+   "reply": "2"
+  },
+  {
+   "i": 19,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 69,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 20,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 69,
+   "args": [
+    {
+     "text": "c6dis"
+    }
+   ]
+  }
+ ]
+}

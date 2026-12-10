@@ -1,0 +1,275 @@
+{
+ "id": "c4CrashOut",
+ "function": "c4CrashOut",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:334",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 334,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 336,
+   "args": [
+    {
+     "expr": "[ox-3.4,1.9,oz+5.6]"
+    },
+    {
+     "expr": "[ox,1,oz+2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[ox-3.4,1.9,oz+5.6]",
+    "lookAt": "[ox,1,oz+2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 336,
+   "args": [
+    {
+     "text": "0.7"
+    }
+   ],
+   "wait": 0.7
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 337,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 4,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 338,
+   "args": [
+    {
+     "expr": "cr[0]"
+    },
+    {
+     "text": "Okay! OKAY! We're going! | This party sucks anyway!"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "cr[0]",
+   "text": "Okay! OKAY! We're going! | This party sucks anyway!",
+   "reply": "2.2"
+  },
+  {
+   "i": 5,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 339,
+   "args": [
+    {
+     "expr": "c"
+    },
+    {
+     "text": "{ox}{(i-.5)*.5}"
+    },
+    {
+     "expr": "oz"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 339,
+   "args": [
+    {
+     "expr": "...c4JX(46.3,4.6)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 339,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 8,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 340,
+   "args": [
+    {
+     "expr": "cr[1]"
+    },
+    {
+     "text": "Tell Grant this isn't over!"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "cr[1]",
+   "text": "Tell Grant this isn't over!",
+   "reply": "2"
+  },
+  {
+   "i": 9,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 340,
+   "args": [
+    {
+     "expr": "c"
+    },
+    {
+     "text": "{ox}{(i-.5)*.5}"
+    },
+    {
+     "expr": "oz-2.5"
+    },
+    {
+     "text": "2.4"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 340,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 11,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 340,
+   "args": [
+    {
+     "text": "hit"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "noise",
+   "depth": 0,
+   "line": 340,
+   "args": [
+    {
+     "text": "0.15"
+    },
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "300"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "dmgNum",
+   "depth": 0,
+   "line": 341,
+   "args": [
+    {
+     "expr": "P.x"
+    },
+    {
+     "text": "2.4"
+    },
+    {
+     "expr": "P.z"
+    },
+    {
+     "text": "BOUNCED"
+    },
+    {
+     "text": "#e2b64c"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 341,
+   "args": [
+    {
+     "text": "0.06"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 341,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 16,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 342,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 342,
+   "args": []
+  }
+ ]
+}

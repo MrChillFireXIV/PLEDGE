@@ -1,0 +1,20 @@
+{
+ "gameVersion": "V559",
+ "generated": "2026-12-10",
+ "tables": {
+  "Characters": 67,
+  "Cliques": 13,
+  "CliqueBarks": 356,
+  "AmbientChat": 1182,
+  "Interiors": 90,
+  "Attacks": 13,
+  "HitFeel": 8,
+  "BossMoves": 12,
+  "Quests": 82,
+  "QuestSteps": 650,
+  "Cutscenes": 229,
+  "Dialogue": 1280
+ },
+ "cutsceneFiles": 229,
+ "coordinates": "Unreal cm, Z up: X=x*100, Y=z*100, Z=y*100; yaw(deg)=90-face(rad)*180/PI"
+}

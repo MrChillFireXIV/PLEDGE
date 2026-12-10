@@ -1,0 +1,81 @@
+{
+ "id": "c9N4Contra",
+ "function": "c9N4Contra",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:199",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 199,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(4);const S9=c9S(),j=c9F('judge');S9.ord=[0,1,2,3,4,5];c9N4Draw();c4DanAt(...c9QX(28,7),PI);c4Shot(c9QW(28,2.2,7.6),c9QW(31,2.4,.4),0);\n  await c8Lines([[j,'You have six orders. Satisfy all six.'],[DANNY,'(I can\\'t. Half of th"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 199,
+   "args": [
+    {
+     "expr": "...c9QX(28,7)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 199,
+   "args": [
+    {
+     "expr": "c9QW(28,2.2,7.6)"
+    },
+    {
+     "expr": "c9QW(31,2.4,.4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(28,2.2,7.6)",
+    "lookAt": "c9QW(31,2.4,.4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 200,
+   "args": [
+    {
+     "expr": "[[j,'You have six orders. Satisfy all six.'],[DANNY,'(I can\\'t. Half of them cancel the other half.)']]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  }
+ ]
+}

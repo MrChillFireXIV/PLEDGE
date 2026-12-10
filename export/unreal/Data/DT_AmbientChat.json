@@ -1,0 +1,10727 @@
+[
+ {
+  "Name": "conv.study_0",
+  "Category": "conv.study",
+  "Lines": [
+   "Did you do the {class} reading?",
+   "Nope. Not even a little.",
+   "Same. Quiz is {day}.",
+   "We're so cooked."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_1",
+  "Category": "conv.study",
+  "Lines": [
+   "How was the {class} midterm?",
+   "I wrote my name right, at least.",
+   "That's half a point.",
+   "I'll take it."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_2",
+  "Category": "conv.study",
+  "Lines": [
+   "Who do you have for {class}?",
+   "{prof}.",
+   "Oh no.",
+   "Yeah. Pray for me."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_3",
+  "Category": "conv.study",
+  "Lines": [
+   "Is {prof} a hard grader?",
+   "Brutal. Like, red pen everywhere.",
+   "I heard the curve is generous.",
+   "The curve is a myth."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_4",
+  "Category": "conv.study",
+  "Lines": [
+   "Want to study at {place} later?",
+   "Only if there are snacks.",
+   "I'll bring snacks.",
+   "Then I'm in."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_5",
+  "Category": "conv.study",
+  "Lines": [
+   "I pulled an all-nighter for {class}.",
+   "How'd it go?",
+   "I fell asleep during the exam.",
+   "Iconic."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_6",
+  "Category": "conv.study",
+  "Lines": [
+   "Did you see the {class} grades?",
+   "Don't. I'm not ready.",
+   "You did fine, trust me.",
+   "Wait, you looked?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_7",
+  "Category": "conv.study",
+  "Lines": [
+   "Group project meeting at {time}?",
+   "Can we do later?",
+   "Everyone said {time} works.",
+   "Everyone lied, then."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_8",
+  "Category": "conv.study",
+  "Lines": [
+   "{name} did zero work on our project.",
+   "Put it in the peer review.",
+   "Oh, I'm writing a novel.",
+   "Chapter one: betrayal."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_9",
+  "Category": "conv.study",
+  "Lines": [
+   "I think I'm switching majors.",
+   "To what?",
+   "No idea. Something with less math.",
+   "So, not {class}."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_10",
+  "Category": "conv.study",
+  "Lines": [
+   "Office hours with {prof} were weird.",
+   "Weird how?",
+   "They talked about birds for an hour.",
+   "Did you learn anything?",
+   "About birds, yes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_11",
+  "Category": "conv.study",
+  "Lines": [
+   "Can I borrow your {class} notes?",
+   "Which lecture?",
+   "All of them.",
+   "That's a no."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_12",
+  "Category": "conv.study",
+  "Lines": [
+   "The {class} final is cumulative.",
+   "Since when?",
+   "Since the first day. It's in the syllabus.",
+   "Who reads the syllabus?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_13",
+  "Category": "conv.study",
+  "Lines": [
+   "How many pages is the {class} paper?",
+   "Ten.",
+   "Ten?! I have two.",
+   "You have three days."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_14",
+  "Category": "conv.study",
+  "Lines": [
+   "I finally get {class}.",
+   "Explain it to me.",
+   "…Okay, I sort of get it.",
+   "Classic."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_15",
+  "Category": "conv.study",
+  "Lines": [
+   "{prof} cancelled class!",
+   "Wait, for real?",
+   "Email just came in.",
+   "Best day of my life."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_16",
+  "Category": "conv.study",
+  "Lines": [
+   "Do you have a pencil?",
+   "For the exam? Now?",
+   "It's in five minutes.",
+   "Take two. Good luck."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_17",
+  "Category": "conv.study",
+  "Lines": [
+   "I studied at {place} until close.",
+   "Did it help?",
+   "I learned the vending machine code.",
+   "Valuable skill."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_18",
+  "Category": "conv.study",
+  "Lines": [
+   "Is attendance graded in {class}?",
+   "Ten percent.",
+   "Ugh, I have to wake up?",
+   "Every single time."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_19",
+  "Category": "conv.study",
+  "Lines": [
+   "The library is packed today.",
+   "Midterm season.",
+   "Every outlet is taken.",
+   "My laptop's at four percent."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_20",
+  "Category": "conv.study",
+  "Lines": [
+   "Did you register for next semester?",
+   "The site crashed.",
+   "Again?",
+   "Third time this week."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_21",
+  "Category": "conv.study",
+  "Lines": [
+   "My {class} lab partner ghosted me.",
+   "Rude.",
+   "They took the data with them.",
+   "That's a crime."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_22",
+  "Category": "conv.study",
+  "Lines": [
+   "What did you get on the {class} quiz?",
+   "Don't ask.",
+   "That bad?",
+   "It was a quiz about my feelings."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_23",
+  "Category": "conv.study",
+  "Lines": [
+   "Flashcards or practice tests?",
+   "Panic, mostly.",
+   "Valid strategy.",
+   "Results vary."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_24",
+  "Category": "conv.study",
+  "Lines": [
+   "Should I drop {class}?",
+   "What's your grade?",
+   "Let's say vibes.",
+   "Drop it."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_25",
+  "Category": "conv.study",
+  "Lines": [
+   "I emailed {prof} at three a.m.",
+   "Did they answer?",
+   "At three-oh-five.",
+   "They're built different."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_26",
+  "Category": "conv.study",
+  "Lines": [
+   "We have an exam {day}?",
+   "Since the start of the semester.",
+   "I thought it was next week.",
+   "It's been next week for a week."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_27",
+  "Category": "conv.study",
+  "Lines": [
+   "Is the textbook required for {class}?",
+   "The prof wrote it.",
+   "So yes.",
+   "So yes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_28",
+  "Category": "conv.study",
+  "Lines": [
+   "I did the wrong homework.",
+   "The whole thing?",
+   "Chapter six instead of five.",
+   "At least you're ahead."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.study_29",
+  "Category": "conv.study",
+  "Lines": [
+   "Study group at {place} at {time}?",
+   "Who's going?",
+   "{name} and maybe {name}.",
+   "Count me in."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_0",
+  "Category": "conv.party",
+  "Lines": [
+   "You going out tonight?",
+   "Greek Row, obviously.",
+   "Which house?",
+   "Wherever the music's loudest."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_1",
+  "Category": "conv.party",
+  "Lines": [
+   "I heard {house} is throwing something.",
+   "Theme?",
+   "Something with togas, maybe.",
+   "I don't own a sheet."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_2",
+  "Category": "conv.party",
+  "Lines": [
+   "How was last night?",
+   "I don't remember.",
+   "That good?",
+   "That's what my phone says."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_3",
+  "Category": "conv.party",
+  "Lines": [
+   "Are you pregaming at {name}'s?",
+   "If there's pizza.",
+   "There's always pizza.",
+   "Then yes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_4",
+  "Category": "conv.party",
+  "Lines": [
+   "My feet still hurt from dancing.",
+   "You danced?",
+   "For like four hours.",
+   "Legend."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_5",
+  "Category": "conv.party",
+  "Lines": [
+   "Who was the DJ at {house}?",
+   "Some kid with a laptop.",
+   "He played the same song twice.",
+   "Best song though."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_6",
+  "Category": "conv.party",
+  "Lines": [
+   "Did you see {name} at the party?",
+   "On the table?",
+   "On the table.",
+   "Iconic behavior."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_7",
+  "Category": "conv.party",
+  "Lines": [
+   "I lost {thing} at {house}.",
+   "Did you go back?",
+   "They found it in the fridge.",
+   "Somehow not surprised."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_8",
+  "Category": "conv.party",
+  "Lines": [
+   "What are you wearing tonight?",
+   "Whatever's clean.",
+   "So, nothing.",
+   "Laundry day was Tuesday."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_9",
+  "Category": "conv.party",
+  "Lines": [
+   "The cops broke up the party at {house}.",
+   "Already?",
+   "Before eleven.",
+   "Rookie numbers."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_10",
+  "Category": "conv.party",
+  "Lines": [
+   "Are you coming to the mixer?",
+   "What's the theme?",
+   "Anything but business casual.",
+   "I only own business casual."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_11",
+  "Category": "conv.party",
+  "Lines": [
+   "Beer pong tournament this weekend.",
+   "Who's your partner?",
+   "You, if you want.",
+   "We're going to lose.",
+   "Absolutely."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_12",
+  "Category": "conv.party",
+  "Lines": [
+   "Remember the foam party?",
+   "My shoes never recovered.",
+   "Mine are still in a tree.",
+   "Long story?",
+   "Very long story."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_13",
+  "Category": "conv.party",
+  "Lines": [
+   "I'm not going out tonight.",
+   "You say that every week.",
+   "This time I mean it.",
+   "See you at nine, then."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_14",
+  "Category": "conv.party",
+  "Lines": [
+   "The line at {house} was insane.",
+   "Did you get in?",
+   "Eventually. Then I left.",
+   "Why?",
+   "There was a line for the line."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_15",
+  "Category": "conv.party",
+  "Lines": [
+   "Who has the speaker?",
+   "{name} took it home.",
+   "Of course they did.",
+   "I'll text them."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_16",
+  "Category": "conv.party",
+  "Lines": [
+   "The neighbors called about the noise.",
+   "Again?",
+   "Third time.",
+   "We should invite them."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_17",
+  "Category": "conv.party",
+  "Lines": [
+   "Do you know anyone at {house}?",
+   "My lab partner pledged there.",
+   "Can they get us in?",
+   "Worth a shot."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_18",
+  "Category": "conv.party",
+  "Lines": [
+   "That party was so mid.",
+   "The music?",
+   "The music, the snacks, the vibe.",
+   "We left at ten."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_19",
+  "Category": "conv.party",
+  "Lines": [
+   "I have to be up at {time} tomorrow.",
+   "Then go home early.",
+   "I will.",
+   "You won't."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_20",
+  "Category": "conv.party",
+  "Lines": [
+   "Is it a costume party?",
+   "It's always a costume party.",
+   "I'm going as a tired student.",
+   "Very convincing."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_21",
+  "Category": "conv.party",
+  "Lines": [
+   "Last night's afterparty was at Ruby's.",
+   "At three a.m.?",
+   "Pancakes at three a.m. hit different.",
+   "Agreed."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_22",
+  "Category": "conv.party",
+  "Lines": [
+   "Did you dance with {name}?",
+   "For one song.",
+   "And?",
+   "And they stepped on me."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_23",
+  "Category": "conv.party",
+  "Lines": [
+   "Are formal tickets sold out?",
+   "Since Tuesday.",
+   "Ugh. I waited too long.",
+   "Classic you."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.party_24",
+  "Category": "conv.party",
+  "Lines": [
+   "Who's driving tonight?",
+   "Nobody. We're walking.",
+   "It's cold.",
+   "Then walk faster."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_0",
+  "Category": "conv.greek",
+  "Lines": [
+   "Are you rushing this year?",
+   "Thinking about it.",
+   "Which houses?",
+   "{house}, maybe ΑΣΡ."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_1",
+  "Category": "conv.greek",
+  "Lines": [
+   "Pledging is a full-time job.",
+   "What do they make you do?",
+   "I can't say.",
+   "That bad?",
+   "Worse."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_2",
+  "Category": "conv.greek",
+  "Lines": [
+   "ΑΣΡ is on its last warning.",
+   "With the Dean?",
+   "One more thing and they're out.",
+   "Wild."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_3",
+  "Category": "conv.greek",
+  "Lines": [
+   "The {house} guys are wearing letters again.",
+   "It's Tuesday.",
+   "Every day is a letter day.",
+   "Commitment."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_4",
+  "Category": "conv.greek",
+  "Lines": [
+   "Did you get a bid?",
+   "From {house}!",
+   "No way! Congrats!",
+   "I'm so nervous."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_5",
+  "Category": "conv.greek",
+  "Lines": [
+   "Rush week is exhausting.",
+   "How many houses today?",
+   "Five. I'm out of small talk.",
+   "Talk about the weather.",
+   "I did. Five times."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_6",
+  "Category": "conv.greek",
+  "Lines": [
+   "ΚΘΩ thinks they own Greek Row.",
+   "Their dads basically do.",
+   "Still.",
+   "Still."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_7",
+  "Category": "conv.greek",
+  "Lines": [
+   "My pledge class has to learn every name.",
+   "Of every brother?",
+   "And their hometowns.",
+   "Brutal."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_8",
+  "Category": "conv.greek",
+  "Lines": [
+   "Why do pledges wear those hats?",
+   "Tradition.",
+   "The propellers, though?",
+   "Very important tradition."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_9",
+  "Category": "conv.greek",
+  "Lines": [
+   "Philanthropy week is coming up.",
+   "What's the event?",
+   "A charity dodgeball tournament.",
+   "I'm in."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_10",
+  "Category": "conv.greek",
+  "Lines": [
+   "The {house} house smells like old pizza.",
+   "All of them do.",
+   "Not like this.",
+   "Fair."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_11",
+  "Category": "conv.greek",
+  "Lines": [
+   "Are you going Greek?",
+   "Not sure it's for me.",
+   "Come to one event.",
+   "Fine. One."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_12",
+  "Category": "conv.greek",
+  "Lines": [
+   "Grant runs ΑΣΡ like the army.",
+   "Roll call at six, I heard.",
+   "Every night.",
+   "No thanks."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_13",
+  "Category": "conv.greek",
+  "Lines": [
+   "Did you see the turf fight?",
+   "Which houses?",
+   "{house} and ΚΘΩ.",
+   "Over a lawn?",
+   "Over a lawn."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_14",
+  "Category": "conv.greek",
+  "Lines": [
+   "Our chapter GPA is under 2.5.",
+   "Is that bad?",
+   "We're on probation.",
+   "Oh."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_15",
+  "Category": "conv.greek",
+  "Lines": [
+   "Big Little reveal is tonight!",
+   "Do you know who your big is?",
+   "No clue.",
+   "So exciting."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_16",
+  "Category": "conv.greek",
+  "Lines": [
+   "Greek Week standings are up.",
+   "Where's your house?",
+   "Second to last.",
+   "There's always next year."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_17",
+  "Category": "conv.greek",
+  "Lines": [
+   "The {house} formal was on a boat.",
+   "A real boat?",
+   "A real boat.",
+   "Show-offs."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_18",
+  "Category": "conv.greek",
+  "Lines": [
+   "Initiation is next month.",
+   "Are you ready?",
+   "I memorized the creed.",
+   "Say it.",
+   "Absolutely not."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.greek_19",
+  "Category": "conv.greek",
+  "Lines": [
+   "Why is there a couch on the lawn?",
+   "It's been there since August.",
+   "Is someone living on it?",
+   "Sometimes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_0",
+  "Category": "conv.sports",
+  "Lines": [
+   "The Bearcats look good this year.",
+   "The defense worries me.",
+   "We'll win by ten.",
+   "Bold."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_1",
+  "Category": "conv.sports",
+  "Lines": [
+   "Are you going to {sport}?",
+   "What time?",
+   "{time}.",
+   "I'll be there."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_2",
+  "Category": "conv.sports",
+  "Lines": [
+   "Did you watch the game?",
+   "We lost in overtime.",
+   "Painful.",
+   "I yelled at my TV."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_3",
+  "Category": "conv.sports",
+  "Lines": [
+   "Homecoming is going to be insane.",
+   "Against who?",
+   "{rival}.",
+   "We're going to destroy them."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_4",
+  "Category": "conv.sports",
+  "Lines": [
+   "Nippert was so loud last week.",
+   "My ears are still ringing.",
+   "Best game of the year.",
+   "So far."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_5",
+  "Category": "conv.sports",
+  "Lines": [
+   "Going to {sport} later?",
+   "Who's going?",
+   "Whoever shows up.",
+   "Count me in."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_6",
+  "Category": "conv.sports",
+  "Lines": [
+   "Our quarterback is a beast.",
+   "He's in my {class} class.",
+   "What's he like?",
+   "He sleeps the whole time."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_7",
+  "Category": "conv.sports",
+  "Lines": [
+   "I ran the 5K this morning.",
+   "Before class?",
+   "At six a.m.",
+   "Who are you?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_8",
+  "Category": "conv.sports",
+  "Lines": [
+   "Intramural finals are {day}.",
+   "We're in it?",
+   "By some miracle.",
+   "Let's go!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_9",
+  "Category": "conv.sports",
+  "Lines": [
+   "I pulled a muscle at the Rec.",
+   "Doing what?",
+   "Walking to the water fountain.",
+   "Athlete."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_10",
+  "Category": "conv.sports",
+  "Lines": [
+   "Student section was packed.",
+   "Did you get in?",
+   "Barely. Front row.",
+   "Lucky."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_11",
+  "Category": "conv.sports",
+  "Lines": [
+   "Basketball season starts soon.",
+   "Arena tickets?",
+   "Free with ID.",
+   "Best perk ever."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_12",
+  "Category": "conv.sports",
+  "Lines": [
+   "Is {rival} any good this year?",
+   "They lost to a high school.",
+   "No way.",
+   "Basically."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_13",
+  "Category": "conv.sports",
+  "Lines": [
+   "The tailgate starts at {time}.",
+   "In the morning?",
+   "Tradition.",
+   "I'll bring donuts."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_14",
+  "Category": "conv.sports",
+  "Lines": [
+   "Did you see that catch?",
+   "The one-hand grab?",
+   "Unreal.",
+   "I watched it ten times."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_15",
+  "Category": "conv.sports",
+  "Lines": [
+   "I'm training for a half marathon.",
+   "Why?",
+   "Honestly, I don't know anymore.",
+   "Respect."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_16",
+  "Category": "conv.sports",
+  "Lines": [
+   "The Rec is packed at five.",
+   "Go at six a.m.",
+   "I'd rather not.",
+   "Then wait in line."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_17",
+  "Category": "conv.sports",
+  "Lines": [
+   "Who won the scrimmage?",
+   "Nobody kept score.",
+   "So we won.",
+   "We definitely won."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_18",
+  "Category": "conv.sports",
+  "Lines": [
+   "Coach made them run stairs at Nippert.",
+   "All of them?",
+   "For an hour.",
+   "Oof."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sports_19",
+  "Category": "conv.sports",
+  "Lines": [
+   "Flag football is so competitive.",
+   "{name} tackled someone.",
+   "It's flag football!",
+   "Tell that to {name}."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_0",
+  "Category": "conv.food",
+  "Lines": [
+   "I'm starving.",
+   "Ruby's?",
+   "Hank's has cheap stuff.",
+   "Let's go after this."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_1",
+  "Category": "conv.food",
+  "Lines": [
+   "What did you eat today?",
+   "An energy drink and hope.",
+   "That's not food.",
+   "It's a lifestyle."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_2",
+  "Category": "conv.food",
+  "Lines": [
+   "Want to get {food}?",
+   "Where?",
+   "That place on Calhoun.",
+   "Say less."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_3",
+  "Category": "conv.food",
+  "Lines": [
+   "The dining hall had {food} today.",
+   "Was it good?",
+   "It was hot. That's all I'll say.",
+   "High praise."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_4",
+  "Category": "conv.food",
+  "Lines": [
+   "Ruby's pancakes are elite.",
+   "At two a.m.?",
+   "Especially at two a.m.",
+   "Facts."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_5",
+  "Category": "conv.food",
+  "Lines": [
+   "I tried cooking in the dorm.",
+   "How'd it go?",
+   "The fire alarm went off.",
+   "Again?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_6",
+  "Category": "conv.food",
+  "Lines": [
+   "Do you want half my {food}?",
+   "Seriously?",
+   "I ordered too much.",
+   "Best friend ever."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_7",
+  "Category": "conv.food",
+  "Lines": [
+   "Is the food truck here today?",
+   "By the quad.",
+   "What are they selling?",
+   "{food}, I think."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_8",
+  "Category": "conv.food",
+  "Lines": [
+   "I'm on a budget this week.",
+   "Ramen again?",
+   "Ramen forever.",
+   "Add an egg, at least."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_9",
+  "Category": "conv.food",
+  "Lines": [
+   "Hank's was out of chips.",
+   "All of them?",
+   "Every bag.",
+   "Dark times."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_10",
+  "Category": "conv.food",
+  "Lines": [
+   "I could eat {food} every day.",
+   "You basically do.",
+   "And I'm thriving.",
+   "Debatable."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_11",
+  "Category": "conv.food",
+  "Lines": [
+   "Coffee run?",
+   "You read my mind.",
+   "{drink}?",
+   "Large. Very large."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_12",
+  "Category": "conv.food",
+  "Lines": [
+   "The line at TUC is huge.",
+   "Lunch rush.",
+   "I have class in ten.",
+   "Grab a snack, then."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_13",
+  "Category": "conv.food",
+  "Lines": [
+   "I meal-prepped this week.",
+   "Look at you.",
+   "It's five bowls of rice.",
+   "Still counts."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_14",
+  "Category": "conv.food",
+  "Lines": [
+   "Who ate my leftovers?",
+   "Wasn't me.",
+   "They had my name on them.",
+   "Sounds like a mystery."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_15",
+  "Category": "conv.food",
+  "Lines": [
+   "Late night {food} run?",
+   "It's midnight.",
+   "Exactly.",
+   "I'll get my shoes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_16",
+  "Category": "conv.food",
+  "Lines": [
+   "Is goetta good?",
+   "It's a Cincinnati thing.",
+   "That's not an answer.",
+   "Try it and see."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_17",
+  "Category": "conv.food",
+  "Lines": [
+   "I ate {food} for breakfast.",
+   "Cold?",
+   "Cold.",
+   "Champion."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_18",
+  "Category": "conv.food",
+  "Lines": [
+   "The vending machine ate my dollar.",
+   "Shake it.",
+   "I'm not shaking a machine.",
+   "Then it wins."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food_19",
+  "Category": "conv.food",
+  "Lines": [
+   "Dinner at {place} later?",
+   "What time?",
+   "Like {time}?",
+   "Perfect."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_0",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Did you see what {name} posted?",
+   "No way. Show me.",
+   "That is so messy.",
+   "I did NOT need to see that."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_1",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Okay, I have tea.",
+   "Spill it.",
+   "{name} and {name} broke up.",
+   "Again?!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_2",
+  "Category": "conv.gossip",
+  "Lines": [
+   "You didn't hear it from me…",
+   "I never hear anything from you.",
+   "Exactly. So listen.",
+   "I'm listening."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_3",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Why is {name} avoiding me?",
+   "You forgot their birthday.",
+   "That was last year!",
+   "They remember."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_4",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Someone keyed a car at {house}.",
+   "Whose car?",
+   "The president's.",
+   "Oh, that's war."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_5",
+  "Category": "conv.gossip",
+  "Lines": [
+   "{name} is dating someone from {house}.",
+   "Since when?",
+   "Since Saturday, apparently.",
+   "Bold move."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_6",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Did you hear about the fire alarm?",
+   "At three a.m.?",
+   "Someone made toast.",
+   "Toast!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_7",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Guess who got kicked out of Langsam.",
+   "Who?",
+   "{name}. For snoring.",
+   "In the library?!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_8",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Is it true about the Dean?",
+   "What about the Dean?",
+   "Never mind, then.",
+   "You can't do that!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_9",
+  "Category": "conv.gossip",
+  "Lines": [
+   "The group chat is on fire right now.",
+   "What happened?",
+   "Someone replied-all.",
+   "Classic."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_10",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Who started that rumor?",
+   "Which one?",
+   "The one about ΑΣΡ.",
+   "Probably ΚΘΩ."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_11",
+  "Category": "conv.gossip",
+  "Lines": [
+   "I saw {name} crying outside {place}.",
+   "Is everything okay?",
+   "I think it was allergies.",
+   "I hope so."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_12",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Someone stole the {house} composite.",
+   "The whole photo wall?",
+   "Just one frame.",
+   "Whose?",
+   "Nobody knows."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_13",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Do you think {name} likes me?",
+   "They looked at you twice today.",
+   "Is that good?",
+   "That's huge."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_14",
+  "Category": "conv.gossip",
+  "Lines": [
+   "{name} said what about me?!",
+   "Nothing bad, I swear.",
+   "Then why are you smiling?",
+   "No reason."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_15",
+  "Category": "conv.gossip",
+  "Lines": [
+   "There's drama in my lab group.",
+   "Over what?",
+   "Who gets to hold the beaker.",
+   "High stakes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_16",
+  "Category": "conv.gossip",
+  "Lines": [
+   "The RA wrote up our whole floor.",
+   "For what?",
+   "Someone microwaved fish.",
+   "Unforgivable."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_17",
+  "Category": "conv.gossip",
+  "Lines": [
+   "I heard the Dean drives a golf cart.",
+   "Everywhere?",
+   "To the bathroom, even.",
+   "Legend."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_18",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Who's the new guy?",
+   "Transfer from {rival}.",
+   "Ew.",
+   "Give him a chance."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.gossip_19",
+  "Category": "conv.gossip",
+  "Lines": [
+   "Did you see the fight on the quad?",
+   "Over a parking spot.",
+   "There's no parking on the quad.",
+   "Exactly."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_0",
+  "Category": "conv.dating",
+  "Lines": [
+   "How's the dating app going?",
+   "I matched with my cousin.",
+   "No.",
+   "We had a laugh about it."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_1",
+  "Category": "conv.dating",
+  "Lines": [
+   "Are you going to ask {name} out?",
+   "Maybe {day}.",
+   "You said that last week.",
+   "I'm building courage."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_2",
+  "Category": "conv.dating",
+  "Lines": [
+   "First date at {place}?",
+   "Too casual?",
+   "It's perfect.",
+   "Okay, okay."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_3",
+  "Category": "conv.dating",
+  "Lines": [
+   "They texted me \"k.\"",
+   "Just \"k\"?",
+   "Lowercase.",
+   "It's over."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_4",
+  "Category": "conv.dating",
+  "Lines": [
+   "I think I have a crush.",
+   "On who?",
+   "Not telling.",
+   "It's {name}, isn't it?",
+   "…Maybe."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_5",
+  "Category": "conv.dating",
+  "Lines": [
+   "My date showed up an hour late.",
+   "What'd you do?",
+   "Ate their fries.",
+   "Justice."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_6",
+  "Category": "conv.dating",
+  "Lines": [
+   "Should I text first?",
+   "It's been two days.",
+   "So yes?",
+   "So yes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_7",
+  "Category": "conv.dating",
+  "Lines": [
+   "Valentine's plans?",
+   "Pizza and a movie. Alone.",
+   "Honestly, ideal.",
+   "I know."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_8",
+  "Category": "conv.dating",
+  "Lines": [
+   "{name} asked me to formal!",
+   "What did you say?",
+   "I said \"huh?\" and then yes.",
+   "Smooth."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_9",
+  "Category": "conv.dating",
+  "Lines": [
+   "We've been talking for a month.",
+   "Talking talking?",
+   "Just talking.",
+   "That's a situationship."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_10",
+  "Category": "conv.dating",
+  "Lines": [
+   "I got left on read.",
+   "For how long?",
+   "Six hours.",
+   "They could be busy.",
+   "For six hours?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_11",
+  "Category": "conv.dating",
+  "Lines": [
+   "Who do you like?",
+   "Nobody. I like sleep.",
+   "Same, honestly.",
+   "Sleep never ghosts you."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_12",
+  "Category": "conv.dating",
+  "Lines": [
+   "My ex is in my {class} class.",
+   "Awkward.",
+   "They sit right in front of me.",
+   "Change seats."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_13",
+  "Category": "conv.dating",
+  "Lines": [
+   "Double date this weekend?",
+   "With who?",
+   "{name} and their new person.",
+   "Sure, why not."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_14",
+  "Category": "conv.dating",
+  "Lines": [
+   "Is it weird to bring flowers?",
+   "To a coffee date?",
+   "Too much?",
+   "Bring a nice smile instead."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_15",
+  "Category": "conv.dating",
+  "Lines": [
+   "They said I have nice handwriting.",
+   "That's a compliment.",
+   "Is it flirting?",
+   "In college? Absolutely."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_16",
+  "Category": "conv.dating",
+  "Lines": [
+   "How did you two meet?",
+   "Laundry room.",
+   "Romantic.",
+   "They stole my dryer."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_17",
+  "Category": "conv.dating",
+  "Lines": [
+   "I'm done with dating.",
+   "Since when?",
+   "Since this morning.",
+   "So, until tonight."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_18",
+  "Category": "conv.dating",
+  "Lines": [
+   "Should I go to the party for {name}?",
+   "Just to see them?",
+   "Is that weird?",
+   "It's college. Go."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dating_19",
+  "Category": "conv.dating",
+  "Lines": [
+   "We matched outfits by accident.",
+   "Cute!",
+   "Everyone thinks we planned it.",
+   "Did you?",
+   "…No comment."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_0",
+  "Category": "conv.money",
+  "Lines": [
+   "I have four dollars until Friday.",
+   "What's your plan?",
+   "Free samples at Hank's.",
+   "Genius."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_1",
+  "Category": "conv.money",
+  "Lines": [
+   "Textbooks cost how much?!",
+   "Three hundred for one book.",
+   "For a book!",
+   "With an access code."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_2",
+  "Category": "conv.money",
+  "Lines": [
+   "Did your financial aid come in?",
+   "Not yet.",
+   "Rent is due.",
+   "I know."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_3",
+  "Category": "conv.money",
+  "Lines": [
+   "I sold my old {thing} at the Lucky Pawn.",
+   "For how much?",
+   "Enough for {food}.",
+   "Worth it."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_4",
+  "Category": "conv.money",
+  "Lines": [
+   "Can you spot me for coffee?",
+   "Again?",
+   "I'll pay you back.",
+   "You said that in September."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_5",
+  "Category": "conv.money",
+  "Lines": [
+   "I got a job at the bookstore.",
+   "Discounts?",
+   "Ten percent.",
+   "Get me a hoodie."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_6",
+  "Category": "conv.money",
+  "Lines": [
+   "Tuition went up again.",
+   "By how much?",
+   "Enough to cry about.",
+   "Same."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_7",
+  "Category": "conv.money",
+  "Lines": [
+   "I found five dollars in my jeans!",
+   "Best day ever.",
+   "I'm rich.",
+   "Buy me fries."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_8",
+  "Category": "conv.money",
+  "Lines": [
+   "Spring break fund is at zero.",
+   "Staycation?",
+   "Couch-cation.",
+   "Same thing."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_9",
+  "Category": "conv.money",
+  "Lines": [
+   "My parents cut my allowance.",
+   "Why?",
+   "They saw my Ruby's receipts.",
+   "All of them?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_10",
+  "Category": "conv.money",
+  "Lines": [
+   "Is the laundry machine still two quarters?",
+   "It's a dollar now.",
+   "Inflation hits hard.",
+   "My socks agree."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_11",
+  "Category": "conv.money",
+  "Lines": [
+   "I need a side hustle.",
+   "Tutoring?",
+   "In what?",
+   "Um. Sleeping?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_12",
+  "Category": "conv.money",
+  "Lines": [
+   "Free pizza at TUC!",
+   "Where?",
+   "Some club meeting.",
+   "Do we have to join?",
+   "Just look interested."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_13",
+  "Category": "conv.money",
+  "Lines": [
+   "I owe {name} twenty bucks.",
+   "Pay them.",
+   "I will.",
+   "Today."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.money_14",
+  "Category": "conv.money",
+  "Lines": [
+   "Parking ticket number three.",
+   "Where?",
+   "Calhoun.",
+   "Just walk!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_0",
+  "Category": "conv.dorm",
+  "Lines": [
+   "My roommate is driving me crazy.",
+   "What now?",
+   "They practice trumpet at six a.m.",
+   "Oh no."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_1",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Is your dorm hot too?",
+   "It's like a sauna.",
+   "The heat's stuck on.",
+   "In October."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_2",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Who keeps stealing from the fridge?",
+   "What did they take?",
+   "My name-labeled yogurt.",
+   "Savage."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_3",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Our floor has a cat.",
+   "Is that allowed?",
+   "Absolutely not.",
+   "What's its name?",
+   "Professor."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_4",
+  "Category": "conv.dorm",
+  "Lines": [
+   "The elevator in Daniels is broken.",
+   "Again?",
+   "Twelve floors of stairs.",
+   "Leg day."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_5",
+  "Category": "conv.dorm",
+  "Lines": [
+   "My roommate sleeps all day.",
+   "Lucky.",
+   "Then they vacuum at night.",
+   "Oh."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_6",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Did the fire alarm wake you?",
+   "At four a.m.?",
+   "Someone made popcorn.",
+   "Every time."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_7",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Laundry room is a battlefield.",
+   "Someone moved your stuff?",
+   "Into a puddle.",
+   "Rude."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_8",
+  "Category": "conv.dorm",
+  "Lines": [
+   "The Wi-Fi in my room is dead.",
+   "Same.",
+   "I'm doing homework in the hallway.",
+   "Living the dream."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_9",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Our RA is actually cool.",
+   "Mine writes me up for breathing.",
+   "Unlucky.",
+   "Very."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_10",
+  "Category": "conv.dorm",
+  "Lines": [
+   "I got a mini fridge!",
+   "What's in it?",
+   "Water and one sad lemon.",
+   "Starter pack."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_11",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Do you share a bathroom?",
+   "With eight people.",
+   "Eight?!",
+   "Shower shoes forever."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_12",
+  "Category": "conv.dorm",
+  "Lines": [
+   "I put up string lights.",
+   "Cozy.",
+   "The RA said they're a fire hazard.",
+   "Cozy hazard."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_13",
+  "Category": "conv.dorm",
+  "Lines": [
+   "My roommate's boyfriend never leaves.",
+   "Charge him rent.",
+   "I should.",
+   "He eats my cereal."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_14",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Moving out next year?",
+   "Clifton Heights apartment.",
+   "With who?",
+   "{name} and {name}."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_15",
+  "Category": "conv.dorm",
+  "Lines": [
+   "The walls here are so thin.",
+   "I can hear my neighbor sneeze.",
+   "Bless them?",
+   "Every time."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_16",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Someone left a pizza box in the hall.",
+   "For three days.",
+   "It's becoming a pet.",
+   "Name it."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.dorm_17",
+  "Category": "conv.dorm",
+  "Lines": [
+   "Quiet hours start at ten.",
+   "It's 9:58.",
+   "So we have two minutes.",
+   "Scream now."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_0",
+  "Category": "conv.weather",
+  "Lines": [
+   "Is it supposed to rain?",
+   "All week.",
+   "I left {thing} at home.",
+   "Rookie."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_1",
+  "Category": "conv.weather",
+  "Lines": [
+   "It's freezing out here.",
+   "It's fifty degrees.",
+   "That's freezing!",
+   "You'd never survive up north."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_2",
+  "Category": "conv.weather",
+  "Lines": [
+   "Nice day today.",
+   "Finally.",
+   "Everyone's on the lawn.",
+   "Want to join them?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_3",
+  "Category": "conv.weather",
+  "Lines": [
+   "I got caught in the rain.",
+   "Soaked?",
+   "To the socks.",
+   "The worst kind."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_4",
+  "Category": "conv.weather",
+  "Lines": [
+   "Snow day tomorrow?",
+   "They never cancel.",
+   "Not even for a blizzard?",
+   "Not even then."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_5",
+  "Category": "conv.weather",
+  "Lines": [
+   "It was hot in October.",
+   "Weird weather.",
+   "Then cold the next day.",
+   "Ohio, man."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_6",
+  "Category": "conv.weather",
+  "Lines": [
+   "My umbrella flipped inside out.",
+   "In front of everyone?",
+   "In front of everyone.",
+   "Iconic."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_7",
+  "Category": "conv.weather",
+  "Lines": [
+   "Want to sit outside?",
+   "Is it warm enough?",
+   "In the sun, yeah.",
+   "Let's do it."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_8",
+  "Category": "conv.weather",
+  "Lines": [
+   "The wind on this hill is insane.",
+   "My hat's gone.",
+   "Where?",
+   "Probably Kentucky now."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weather_9",
+  "Category": "conv.weather",
+  "Lines": [
+   "The leaves are finally changing.",
+   "Fall is the best.",
+   "Pumpkin everything.",
+   "Don't start."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_0",
+  "Category": "conv.town",
+  "Lines": [
+   "Have you been to the Starlite?",
+   "The arcade? Not yet.",
+   "They have air hockey.",
+   "We're going."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_1",
+  "Category": "conv.town",
+  "Lines": [
+   "The Rusty Anchor has karaoke {day}.",
+   "Are you singing?",
+   "Only if you do.",
+   "Deal."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_2",
+  "Category": "conv.town",
+  "Lines": [
+   "Calhoun Street is so loud at night.",
+   "Every night.",
+   "I like it, honestly.",
+   "You would."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_3",
+  "Category": "conv.town",
+  "Lines": [
+   "Townies hate us.",
+   "Can you blame them?",
+   "We're loud.",
+   "Very loud."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_4",
+  "Category": "conv.town",
+  "Lines": [
+   "Spin City Laundry has free Wi-Fi.",
+   "Study and wash?",
+   "Multitasking.",
+   "Smart."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_5",
+  "Category": "conv.town",
+  "Lines": [
+   "Is the Lucky Pawn legit?",
+   "I got a guitar there.",
+   "Does it play?",
+   "Kind of."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_6",
+  "Category": "conv.town",
+  "Lines": [
+   "Have you walked downtown at night?",
+   "With friends, sure.",
+   "Stay on the main streets.",
+   "Always."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_7",
+  "Category": "conv.town",
+  "Lines": [
+   "The new place on Calhoun is good.",
+   "What do they have?",
+   "{food}.",
+   "Sold."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_8",
+  "Category": "conv.town",
+  "Lines": [
+   "Hughes is right down the hill.",
+   "The high school?",
+   "It's a correctional institute now.",
+   "Wild."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_9",
+  "Category": "conv.town",
+  "Lines": [
+   "Parking in Clifton is impossible.",
+   "Just bike.",
+   "Up this hill?",
+   "Fair point."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_10",
+  "Category": "conv.town",
+  "Lines": [
+   "The Herald wrote about campus again.",
+   "Good or bad?",
+   "Bad.",
+   "It's always bad."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_11",
+  "Category": "conv.town",
+  "Lines": [
+   "There's a farmers market {day}.",
+   "Free samples?",
+   "Lots of them.",
+   "I'm there."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_12",
+  "Category": "conv.town",
+  "Lines": [
+   "I got lost downtown.",
+   "How?",
+   "Every street looks the same.",
+   "Use your phone.",
+   "Dead battery."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.town_13",
+  "Category": "conv.town",
+  "Lines": [
+   "The diner closes at two now.",
+   "What?!",
+   "Since this week.",
+   "Where will we go?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_0",
+  "Category": "conv.tech",
+  "Lines": [
+   "My laptop died mid-essay.",
+   "Did you save it?",
+   "Autosave saved one sentence.",
+   "Brutal."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_1",
+  "Category": "conv.tech",
+  "Lines": [
+   "Did you see {show}?",
+   "Not yet.",
+   "Watch it tonight.",
+   "No spoilers!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_2",
+  "Category": "conv.tech",
+  "Lines": [
+   "My phone screen is cracked.",
+   "Since when?",
+   "Since I dropped it on the quad.",
+   "Rough."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_3",
+  "Category": "conv.tech",
+  "Lines": [
+   "The campus Wi-Fi is so slow.",
+   "It's fine at the library.",
+   "Everything's fine at the library.",
+   "Fair."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_4",
+  "Category": "conv.tech",
+  "Lines": [
+   "I'm addicted to that new game.",
+   "Which one?",
+   "The farming one.",
+   "Oh no. Goodbye."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_5",
+  "Category": "conv.tech",
+  "Lines": [
+   "Delete the app. You'll be free.",
+   "I did.",
+   "And?",
+   "I reinstalled it an hour later."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_6",
+  "Category": "conv.tech",
+  "Lines": [
+   "Can I charge my phone off you?",
+   "I'm at ten percent.",
+   "We're both doomed.",
+   "Find an outlet."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_7",
+  "Category": "conv.tech",
+  "Lines": [
+   "My printer only prints in pink.",
+   "Why pink?",
+   "Out of every other color.",
+   "Fashion."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_8",
+  "Category": "conv.tech",
+  "Lines": [
+   "Did you finish {show}?",
+   "Last night. Three a.m.",
+   "Worth it?",
+   "The ending, no."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_9",
+  "Category": "conv.tech",
+  "Lines": [
+   "Group chat has two hundred messages.",
+   "What about?",
+   "A meme.",
+   "Of course."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_10",
+  "Category": "conv.tech",
+  "Lines": [
+   "I lost {thing} again.",
+   "Did you check your bag?",
+   "It's in my hand.",
+   "Wow."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_11",
+  "Category": "conv.tech",
+  "Lines": [
+   "Is the portal down?",
+   "Since this morning.",
+   "My homework's due at noon!",
+   "Email the prof."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_12",
+  "Category": "conv.tech",
+  "Lines": [
+   "I made a playlist for studying.",
+   "What's on it?",
+   "Rain sounds and panic.",
+   "Relatable."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.tech_13",
+  "Category": "conv.tech",
+  "Lines": [
+   "Everyone's doing that dance trend.",
+   "You too?",
+   "Badly.",
+   "Show me.",
+   "Never."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_0",
+  "Category": "conv.family",
+  "Lines": [
+   "My mom calls every day.",
+   "Every day?",
+   "Twice on Sundays.",
+   "That's love."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_1",
+  "Category": "conv.family",
+  "Lines": [
+   "Are you going home this weekend?",
+   "For laundry.",
+   "Real reason.",
+   "And food."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_2",
+  "Category": "conv.family",
+  "Lines": [
+   "My little brother is visiting.",
+   "How old?",
+   "Fifteen.",
+   "Keep him away from Greek Row."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_3",
+  "Category": "conv.family",
+  "Lines": [
+   "Parents' weekend is coming.",
+   "Clean your room.",
+   "It's been dirty since August.",
+   "Start now, then."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_4",
+  "Category": "conv.family",
+  "Lines": [
+   "My dad went here too.",
+   "Was he in a frat?",
+   "He won't say.",
+   "That means yes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_5",
+  "Category": "conv.family",
+  "Lines": [
+   "Grandma sent cookies.",
+   "Share?",
+   "Maybe one.",
+   "I'll take one."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_6",
+  "Category": "conv.family",
+  "Lines": [
+   "My parents want me to be a lawyer.",
+   "Do you?",
+   "I want to be a DJ.",
+   "Have you told them?",
+   "Not yet."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_7",
+  "Category": "conv.family",
+  "Lines": [
+   "I miss my dog.",
+   "Show me pictures.",
+   "I have two thousand.",
+   "Show me all of them."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_8",
+  "Category": "conv.family",
+  "Lines": [
+   "My sister is applying here.",
+   "You excited?",
+   "Kind of.",
+   "You'll be the cool older sibling."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.family_9",
+  "Category": "conv.family",
+  "Lines": [
+   "My mom liked my post.",
+   "With a comment?",
+   "\"So proud of you, honey.\"",
+   "Delete it.",
+   "Never."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_0",
+  "Category": "conv.jobs",
+  "Lines": [
+   "How's the internship search?",
+   "Twelve applications.",
+   "Any calls?",
+   "One. It was spam."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_1",
+  "Category": "conv.jobs",
+  "Lines": [
+   "Career fair is {day}.",
+   "Do I need a suit?",
+   "At least a nice shirt.",
+   "I own one hoodie."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_2",
+  "Category": "conv.jobs",
+  "Lines": [
+   "I got the job at the café!",
+   "Free coffee?",
+   "One a shift.",
+   "Living the dream."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_3",
+  "Category": "conv.jobs",
+  "Lines": [
+   "My boss scheduled me for six a.m.",
+   "After closing at midnight?",
+   "Yes.",
+   "Quit."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_4",
+  "Category": "conv.jobs",
+  "Lines": [
+   "What do you want to do after college?",
+   "Nap for a year.",
+   "Solid plan.",
+   "Then panic."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_5",
+  "Category": "conv.jobs",
+  "Lines": [
+   "I updated my résumé.",
+   "What's on it?",
+   "Barista and vibes.",
+   "Strong combo."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_6",
+  "Category": "conv.jobs",
+  "Lines": [
+   "Did you hear back from the lab?",
+   "I start {day}!",
+   "Congrats!",
+   "I have to wear goggles."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_7",
+  "Category": "conv.jobs",
+  "Lines": [
+   "Mock interview went badly.",
+   "How badly?",
+   "I called them \"Mom.\"",
+   "Oh no."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_8",
+  "Category": "conv.jobs",
+  "Lines": [
+   "Want to work at the Rec with me?",
+   "What's the job?",
+   "Wiping down machines.",
+   "Glamorous."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.jobs_9",
+  "Category": "conv.jobs",
+  "Lines": [
+   "My manager is younger than me.",
+   "How?",
+   "She started at fifteen.",
+   "Respect."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_0",
+  "Category": "conv.campus",
+  "Lines": [
+   "Why is there construction everywhere?",
+   "New building.",
+   "Another one?",
+   "We'll never see it finished."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_1",
+  "Category": "conv.campus",
+  "Lines": [
+   "The bookstore line is out the door.",
+   "First week again?",
+   "Somehow, yes.",
+   "Buy online."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_2",
+  "Category": "conv.campus",
+  "Lines": [
+   "Lost {thing} at TUC.",
+   "Lost and found?",
+   "They have six of them.",
+   "Lucky."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_3",
+  "Category": "conv.campus",
+  "Lines": [
+   "The campus shuttle never comes.",
+   "I just walk now.",
+   "Up the hill?",
+   "Calves of steel."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_4",
+  "Category": "conv.campus",
+  "Lines": [
+   "Free T-shirts at the quad.",
+   "What for?",
+   "Who cares? Free shirt.",
+   "Say less."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_5",
+  "Category": "conv.campus",
+  "Lines": [
+   "There's a petting zoo by Langsam.",
+   "For finals?",
+   "Stress relief.",
+   "I need a goat."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_6",
+  "Category": "conv.campus",
+  "Lines": [
+   "The clock on the tower is wrong.",
+   "By how much?",
+   "Like ten minutes.",
+   "So I'm on time!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_7",
+  "Category": "conv.campus",
+  "Lines": [
+   "Someone painted the rock again.",
+   "What color?",
+   "Bright green.",
+   "Bold choice."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_8",
+  "Category": "conv.campus",
+  "Lines": [
+   "The squirrels here are fearless.",
+   "One took my sandwich.",
+   "Right out of your hand?",
+   "Looked me in the eye."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_9",
+  "Category": "conv.campus",
+  "Lines": [
+   "Is the Rec open late?",
+   "Till eleven.",
+   "Want to go?",
+   "Tomorrow. Definitely tomorrow."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_10",
+  "Category": "conv.campus",
+  "Lines": [
+   "I finally found the bell tower stairs.",
+   "Can you go up?",
+   "No. Locked.",
+   "Classic."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_11",
+  "Category": "conv.campus",
+  "Lines": [
+   "They moved my class to a new building.",
+   "Which one?",
+   "I can't find it.",
+   "Use the map."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_12",
+  "Category": "conv.campus",
+  "Lines": [
+   "Daniels Hall is so tall.",
+   "Twelve floors.",
+   "I live on twelve.",
+   "You must have legs of steel."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_13",
+  "Category": "conv.campus",
+  "Lines": [
+   "Commencement is in May.",
+   "Not for us.",
+   "Someday.",
+   "Someday."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus_14",
+  "Category": "conv.campus",
+  "Lines": [
+   "The fountain is green again.",
+   "Food coloring?",
+   "Somebody's prank.",
+   "Every year."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_0",
+  "Category": "conv.night",
+  "Lines": [
+   "Why are you still up?",
+   "Paper due at nine.",
+   "In the morning?",
+   "Pray for me."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_1",
+  "Category": "conv.night",
+  "Lines": [
+   "Want to get late-night {food}?",
+   "It's one a.m.",
+   "So yes?",
+   "So yes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_2",
+  "Category": "conv.night",
+  "Lines": [
+   "The library's open twenty-four hours?",
+   "During finals.",
+   "That's dangerous.",
+   "I live there now."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_3",
+  "Category": "conv.night",
+  "Lines": [
+   "Is it safe to walk back?",
+   "Stick with the group.",
+   "I'll walk you.",
+   "Thanks."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_4",
+  "Category": "conv.night",
+  "Lines": [
+   "Stars are out tonight.",
+   "You can actually see them.",
+   "For once.",
+   "Make a wish."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_5",
+  "Category": "conv.night",
+  "Lines": [
+   "Campus is so quiet at night.",
+   "Except Greek Row.",
+   "Except Greek Row.",
+   "Always."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_6",
+  "Category": "conv.night",
+  "Lines": [
+   "I can't sleep.",
+   "Want to walk around?",
+   "Sure.",
+   "Let's get {drink}."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_7",
+  "Category": "conv.night",
+  "Lines": [
+   "Curfew is at two in Daniels.",
+   "Who checks?",
+   "The RA, sometimes.",
+   "Sometimes is enough."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_8",
+  "Category": "conv.night",
+  "Lines": [
+   "You hear that music?",
+   "It's coming from {house}.",
+   "At this hour?",
+   "Every hour."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.night_9",
+  "Category": "conv.night",
+  "Lines": [
+   "Is the diner still open?",
+   "Ruby's closes at two.",
+   "We have ten minutes.",
+   "Run!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.morning_0",
+  "Category": "conv.morning",
+  "Lines": [
+   "Why do I have class at eight?",
+   "Bad life choices.",
+   "And bad registration.",
+   "Same thing."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.morning_1",
+  "Category": "conv.morning",
+  "Lines": [
+   "Coffee first, words later.",
+   "Okay.",
+   "…",
+   "…"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.morning_2",
+  "Category": "conv.morning",
+  "Lines": [
+   "Did you sleep?",
+   "Three hours.",
+   "Same.",
+   "Who needs sleep?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.morning_3",
+  "Category": "conv.morning",
+  "Lines": [
+   "You look awake.",
+   "I'm on my third {drink}.",
+   "That explains the shaking.",
+   "I'm fine!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.morning_4",
+  "Category": "conv.morning",
+  "Lines": [
+   "Morning run?",
+   "It's seven.",
+   "So?",
+   "So I'm going back to bed."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.morning_5",
+  "Category": "conv.morning",
+  "Lines": [
+   "Breakfast at TUC?",
+   "Is it open?",
+   "At seven, yes.",
+   "Waffles!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.morning_6",
+  "Category": "conv.morning",
+  "Lines": [
+   "I hit snooze five times.",
+   "And you're still on time?",
+   "I skipped breakfast.",
+   "Smart."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.morning_7",
+  "Category": "conv.morning",
+  "Lines": [
+   "Is it Monday already?",
+   "Unfortunately.",
+   "The weekend lasted ten minutes.",
+   "Felt like five."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_0",
+  "Category": "conv.plans",
+  "Lines": [
+   "What are you doing {day}?",
+   "Nothing yet.",
+   "Want to do something?",
+   "Like what?",
+   "Anything."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_1",
+  "Category": "conv.plans",
+  "Lines": [
+   "Road trip this weekend?",
+   "In whose car?",
+   "{name}'s.",
+   "Does it run?",
+   "Mostly."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_2",
+  "Category": "conv.plans",
+  "Lines": [
+   "Movie night at my place?",
+   "What movie?",
+   "{show}.",
+   "I'll bring snacks."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_3",
+  "Category": "conv.plans",
+  "Lines": [
+   "Spring break plans?",
+   "Florida, maybe.",
+   "With what money?",
+   "Good question."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_4",
+  "Category": "conv.plans",
+  "Lines": [
+   "Want to go to the lake?",
+   "Is it warm?",
+   "Warm enough.",
+   "I'm in."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_5",
+  "Category": "conv.plans",
+  "Lines": [
+   "Let's go to the Starlite tonight.",
+   "Air hockey rematch?",
+   "You're going down.",
+   "We'll see."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_6",
+  "Category": "conv.plans",
+  "Lines": [
+   "Thanksgiving at home?",
+   "Six-hour drive.",
+   "Fun.",
+   "With my brother's music.",
+   "Less fun."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_7",
+  "Category": "conv.plans",
+  "Lines": [
+   "Game night {day}?",
+   "Board games?",
+   "And {food}.",
+   "Count me in."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_8",
+  "Category": "conv.plans",
+  "Lines": [
+   "Should we go to the career fair?",
+   "Free pens.",
+   "Okay, I'm sold.",
+   "Easy."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.plans_9",
+  "Category": "conv.plans",
+  "Lines": [
+   "Concert downtown {day}!",
+   "Tickets?",
+   "Twenty bucks.",
+   "I have four."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.music_0",
+  "Category": "conv.music",
+  "Lines": [
+   "What are you listening to?",
+   "Same playlist since August.",
+   "Still good?",
+   "Still good."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.music_1",
+  "Category": "conv.music",
+  "Lines": [
+   "Did you hear the new album?",
+   "Twice already.",
+   "Favorite song?",
+   "Track three."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.music_2",
+  "Category": "conv.music",
+  "Lines": [
+   "The marching band was loud today.",
+   "They practice at {time}.",
+   "Every day?",
+   "Every day."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.music_3",
+  "Category": "conv.music",
+  "Lines": [
+   "I'm learning guitar.",
+   "How's it going?",
+   "My fingers hurt.",
+   "That means it's working."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.music_4",
+  "Category": "conv.music",
+  "Lines": [
+   "Who's playing at the {house} party?",
+   "A cover band.",
+   "Covering what?",
+   "Everything."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.music_5",
+  "Category": "conv.music",
+  "Lines": [
+   "Karaoke at the Rusty Anchor?",
+   "Only if we duet.",
+   "Deal.",
+   "You're singing the high parts."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.music_6",
+  "Category": "conv.music",
+  "Lines": [
+   "My roommate sings in the shower.",
+   "Good?",
+   "Loud.",
+   "Not the same."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.music_7",
+  "Category": "conv.music",
+  "Lines": [
+   "Can you send me that song?",
+   "Which one?",
+   "The one from the party.",
+   "There were fifty."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sleep_0",
+  "Category": "conv.sleep",
+  "Lines": [
+   "I'm so tired.",
+   "Did you sleep?",
+   "I took a nap at {place}.",
+   "Comfy?",
+   "Not at all."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sleep_1",
+  "Category": "conv.sleep",
+  "Lines": [
+   "I fell asleep in {class}.",
+   "Did anyone notice?",
+   "I snored.",
+   "Everyone noticed."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sleep_2",
+  "Category": "conv.sleep",
+  "Lines": [
+   "Nap before the party?",
+   "Twenty minutes.",
+   "You mean three hours.",
+   "Probably."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sleep_3",
+  "Category": "conv.sleep",
+  "Lines": [
+   "My sleep schedule is broken.",
+   "Since when?",
+   "Since freshman year.",
+   "Same."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sleep_4",
+  "Category": "conv.sleep",
+  "Lines": [
+   "I slept twelve hours.",
+   "Feel better?",
+   "I feel worse.",
+   "Classic."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.sleep_5",
+  "Category": "conv.sleep",
+  "Lines": [
+   "Want to nap on the lawn?",
+   "In public?",
+   "Everyone does it.",
+   "Fair point."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.pets_0",
+  "Category": "conv.pets",
+  "Lines": [
+   "There's a dog on the quad!",
+   "Can we pet it?",
+   "Ask the owner.",
+   "Too shy. You ask."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.pets_1",
+  "Category": "conv.pets",
+  "Lines": [
+   "I want a cat.",
+   "In the dorm?",
+   "A secret cat.",
+   "The RA would find out."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.pets_2",
+  "Category": "conv.pets",
+  "Lines": [
+   "Did you see that squirrel?",
+   "The fat one?",
+   "It stole a bagel.",
+   "Respect."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.pets_3",
+  "Category": "conv.pets",
+  "Lines": [
+   "My neighbor has a fish.",
+   "Name?",
+   "Gerald.",
+   "Perfect name."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.pets_4",
+  "Category": "conv.pets",
+  "Lines": [
+   "Therapy dogs at Langsam {day}!",
+   "I'm going.",
+   "For the dogs?",
+   "For my mental health.",
+   "Same thing."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.pets_5",
+  "Category": "conv.pets",
+  "Lines": [
+   "A goose chased me today.",
+   "Where?",
+   "By the lake.",
+   "They're evil.",
+   "Pure evil."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.breaks_0",
+  "Category": "conv.breaks",
+  "Lines": [
+   "Fall break can't come soon enough.",
+   "Two weeks.",
+   "Too long.",
+   "Way too long."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.breaks_1",
+  "Category": "conv.breaks",
+  "Lines": [
+   "Where did you go over break?",
+   "My couch.",
+   "Relaxing?",
+   "Very."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.breaks_2",
+  "Category": "conv.breaks",
+  "Lines": [
+   "I'm going home for Thanksgiving.",
+   "Bring back leftovers.",
+   "If there are any.",
+   "There never are."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.breaks_3",
+  "Category": "conv.breaks",
+  "Lines": [
+   "Winter break is a month long.",
+   "What will you do?",
+   "Sleep. Then sleep more.",
+   "Ambitious."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.breaks_4",
+  "Category": "conv.breaks",
+  "Lines": [
+   "Study abroad next year?",
+   "Spain, maybe.",
+   "Do you speak Spanish?",
+   "Un poquito."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_0",
+  "Category": "conv.odd",
+  "Lines": [
+   "Do you ever think about pigeons?",
+   "Not really.",
+   "They're everywhere.",
+   "Now I will."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_1",
+  "Category": "conv.odd",
+  "Lines": [
+   "If you could have one superpower?",
+   "Never needing sleep.",
+   "Boring.",
+   "Practical."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_2",
+  "Category": "conv.odd",
+  "Lines": [
+   "Is cereal soup?",
+   "No.",
+   "Why not?",
+   "Because I said so."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_3",
+  "Category": "conv.odd",
+  "Lines": [
+   "I saw a guy riding a unicycle.",
+   "On campus?",
+   "Juggling too.",
+   "Nobody blinked."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_4",
+  "Category": "conv.odd",
+  "Lines": [
+   "Hot dog: sandwich or not?",
+   "Absolutely not.",
+   "It's bread with meat in it.",
+   "Get away from me."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_5",
+  "Category": "conv.odd",
+  "Lines": [
+   "What's the best day of the week?",
+   "Friday.",
+   "Wrong. Thursday.",
+   "Why?",
+   "Friday is coming."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_6",
+  "Category": "conv.odd",
+  "Lines": [
+   "Did you hear the bell ring thirteen times?",
+   "At noon?",
+   "Yeah.",
+   "Creepy."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_7",
+  "Category": "conv.odd",
+  "Lines": [
+   "Rate my outfit.",
+   "Seven.",
+   "Only seven?",
+   "The shoes cost you."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_8",
+  "Category": "conv.odd",
+  "Lines": [
+   "I think the library is haunted.",
+   "Why?",
+   "The books move.",
+   "People move them.",
+   "That's what a ghost would say."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_9",
+  "Category": "conv.odd",
+  "Lines": [
+   "What would you do with a million dollars?",
+   "Pay tuition.",
+   "Then?",
+   "Pay tuition again."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_10",
+  "Category": "conv.odd",
+  "Lines": [
+   "I'm starting a podcast.",
+   "About what?",
+   "Pigeons.",
+   "You got me hooked on pigeons!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.odd_11",
+  "Category": "conv.odd",
+  "Lines": [
+   "Can squirrels feel joy?",
+   "That one can.",
+   "It's eating a whole pizza slice.",
+   "Living its best life."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_0",
+  "Category": "conv.people",
+  "Lines": [
+   "Have you seen {name} today?",
+   "At {place}, an hour ago.",
+   "Doing what?",
+   "Sleeping on a couch."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_1",
+  "Category": "conv.people",
+  "Lines": [
+   "Is {name} still dating that {house} guy?",
+   "They broke up {day}.",
+   "Wait, really?",
+   "Over a parking spot."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_2",
+  "Category": "conv.people",
+  "Lines": [
+   "{name} is so funny in {class}.",
+   "They roast {prof} every class.",
+   "To their face?",
+   "Every single time."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_3",
+  "Category": "conv.people",
+  "Lines": [
+   "I ran into {name} at {place}.",
+   "How are they?",
+   "Stressed about {class}.",
+   "Who isn't?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_4",
+  "Category": "conv.people",
+  "Lines": [
+   "Do you know {name}?",
+   "From {class}?",
+   "Yeah.",
+   "They borrowed {thing} and vanished."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_5",
+  "Category": "conv.people",
+  "Lines": [
+   "{name} got a tattoo.",
+   "Of what?",
+   "The {house} letters.",
+   "Bold.",
+   "On their ankle."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_6",
+  "Category": "conv.people",
+  "Lines": [
+   "I think {name} is avoiding me.",
+   "Did you do something?",
+   "I ate their {food}.",
+   "That'd do it."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_7",
+  "Category": "conv.people",
+  "Lines": [
+   "{name} is running for student senate.",
+   "Their slogan?",
+   "\"Free {food} for all.\"",
+   "They have my vote."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_8",
+  "Category": "conv.people",
+  "Lines": [
+   "Is {name} coming tonight?",
+   "They said maybe.",
+   "Maybe means no.",
+   "Maybe means maybe!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_9",
+  "Category": "conv.people",
+  "Lines": [
+   "{name} and {name} are fighting again.",
+   "About what?",
+   "Who's the better DJ.",
+   "Neither."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_10",
+  "Category": "conv.people",
+  "Lines": [
+   "Did {name} pass {class}?",
+   "Barely.",
+   "Good for them.",
+   "They're celebrating at {place}."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_11",
+  "Category": "conv.people",
+  "Lines": [
+   "I keep seeing {name} at {place}.",
+   "Do they live there?",
+   "It's starting to look like it.",
+   "Ask them."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_12",
+  "Category": "conv.people",
+  "Lines": [
+   "{name} said {prof} is retiring.",
+   "No way.",
+   "After this semester.",
+   "End of an era."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_13",
+  "Category": "conv.people",
+  "Lines": [
+   "Who invited {name}?",
+   "I did.",
+   "Why?",
+   "They have a car.",
+   "Fair."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_14",
+  "Category": "conv.people",
+  "Lines": [
+   "{name} won the {house} beer pong thing.",
+   "Again?",
+   "Undefeated.",
+   "Somebody stop them."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_15",
+  "Category": "conv.people",
+  "Lines": [
+   "Have you met {name}'s roommate?",
+   "The quiet one?",
+   "They're secretly hilarious.",
+   "I'll believe it when I see it."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_16",
+  "Category": "conv.people",
+  "Lines": [
+   "{name} is transferring to {rival}.",
+   "Why would anyone?",
+   "Closer to home.",
+   "Still."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_17",
+  "Category": "conv.people",
+  "Lines": [
+   "I owe {name} {food}.",
+   "Why?",
+   "Lost a bet about {class}.",
+   "Pay up."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_18",
+  "Category": "conv.people",
+  "Lines": [
+   "{name} started a band.",
+   "Are they any good?",
+   "They practice in the laundry room.",
+   "So no."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.people_19",
+  "Category": "conv.people",
+  "Lines": [
+   "{name} is pledging {house}.",
+   "Them?",
+   "I know.",
+   "They'll need a hat."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_0",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Meet me at {place} at {time}?",
+   "I'll be late.",
+   "How late?",
+   "Like, me-late."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_1",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Where are you?",
+   "By {place}.",
+   "I don't see you.",
+   "I'm waving!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_2",
+  "Category": "conv.meetup",
+  "Lines": [
+   "{food} at {place}?",
+   "Is it open?",
+   "Till {time}.",
+   "Let's go."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_3",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Are we still on for {day}?",
+   "Of course.",
+   "Bring {thing}.",
+   "Got it."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_4",
+  "Category": "conv.meetup",
+  "Lines": [
+   "I'm outside {place}.",
+   "Which door?",
+   "The one with the bench.",
+   "There are five benches."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_5",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Can you save me a seat at {place}?",
+   "Already did.",
+   "You're the best.",
+   "You owe me {food}."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_6",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Study session at {time}?",
+   "At {place}?",
+   "Yeah, second floor.",
+   "See you there."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_7",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Lunch {day}?",
+   "Can't, I have {class}.",
+   "After?",
+   "Deal."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_8",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Let's meet at the fountain.",
+   "Which side?",
+   "The side with the ducks.",
+   "Every side has ducks."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_9",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Are you walking to {place}?",
+   "Yeah.",
+   "Wait for me.",
+   "Hurry up!"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_10",
+  "Category": "conv.meetup",
+  "Lines": [
+   "I'm running ten minutes late.",
+   "It's fine.",
+   "Make it twenty.",
+   "It's less fine."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_11",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Coffee before {class}?",
+   "Only if it's quick.",
+   "{drink}, in and out.",
+   "Perfect."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_12",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Can you grab {thing} for me?",
+   "From where?",
+   "My room.",
+   "I'm not your mom."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_13",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Meet at the bus stop at {time}?",
+   "To go where?",
+   "Downtown. {place}.",
+   "I'm in."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_14",
+  "Category": "conv.meetup",
+  "Lines": [
+   "Are you coming to {sport}?",
+   "What time?",
+   "Right after {class}.",
+   "I'll run over."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.meetup_15",
+  "Category": "conv.meetup",
+  "Lines": [
+   "We should hang out more.",
+   "We hang out every day.",
+   "More, then.",
+   "You're clingy.",
+   "Yes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_0",
+  "Category": "conv.classes2",
+  "Lines": [
+   "Pop quiz in {class} today.",
+   "From {prof}?",
+   "On a {day}, too.",
+   "Pure evil."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_1",
+  "Category": "conv.classes2",
+  "Lines": [
+   "The {class} final is at {time}.",
+   "In the morning?!",
+   "Bring {drink}.",
+   "Bring two."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_2",
+  "Category": "conv.classes2",
+  "Lines": [
+   "I sit behind {name} in {class}.",
+   "Lucky. They take good notes.",
+   "They draw cartoons.",
+   "Even better."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_3",
+  "Category": "conv.classes2",
+  "Lines": [
+   "Is {class} hard?",
+   "With {prof}? Very.",
+   "With anyone else?",
+   "Still kind of hard."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_4",
+  "Category": "conv.classes2",
+  "Lines": [
+   "I'm tutoring {name} in {class}.",
+   "You?",
+   "I got an A.",
+   "By accident?",
+   "Mostly."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_5",
+  "Category": "conv.classes2",
+  "Lines": [
+   "Does {prof} take attendance?",
+   "With a seating chart.",
+   "Ugh.",
+   "And a camera, probably."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_6",
+  "Category": "conv.classes2",
+  "Lines": [
+   "{class} was cancelled {day}!",
+   "Says who?",
+   "{prof} emailed.",
+   "Best email ever."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_7",
+  "Category": "conv.classes2",
+  "Lines": [
+   "Why is {class} at {time}?",
+   "Someone hates us.",
+   "Specifically us.",
+   "Clearly."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_8",
+  "Category": "conv.classes2",
+  "Lines": [
+   "Can you explain {class} to me?",
+   "In five minutes?",
+   "Three.",
+   "Good luck."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_9",
+  "Category": "conv.classes2",
+  "Lines": [
+   "I fell asleep in {class} again.",
+   "Did {prof} notice?",
+   "They threw chalk.",
+   "Old school."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_10",
+  "Category": "conv.classes2",
+  "Lines": [
+   "{prof} looks like a wizard.",
+   "The beard?",
+   "The robe.",
+   "That's a coat."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_11",
+  "Category": "conv.classes2",
+  "Lines": [
+   "Is the {class} lab due {day}?",
+   "Yesterday.",
+   "What?!",
+   "Kidding. {day}."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_12",
+  "Category": "conv.classes2",
+  "Lines": [
+   "I love {class}.",
+   "Seriously?",
+   "It's the only one I get.",
+   "That counts."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_13",
+  "Category": "conv.classes2",
+  "Lines": [
+   "I took {class} for the easy A.",
+   "How's that going?",
+   "It is not easy.",
+   "Never is."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.classes2_14",
+  "Category": "conv.classes2",
+  "Lines": [
+   "Who's in your {class} group?",
+   "{name}, me and a ghost.",
+   "A ghost?",
+   "They never show up."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_0",
+  "Category": "conv.weekend",
+  "Lines": [
+   "What did you do this weekend?",
+   "Slept, mostly.",
+   "Productive.",
+   "I also ate {food}."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_1",
+  "Category": "conv.weekend",
+  "Lines": [
+   "Weekend plans?",
+   "{house} Friday, {place} Saturday.",
+   "And Sunday?",
+   "Recovery."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_2",
+  "Category": "conv.weekend",
+  "Lines": [
+   "Was the weekend fun?",
+   "I went to {place} with {name}.",
+   "And?",
+   "And we got lost."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_3",
+  "Category": "conv.weekend",
+  "Lines": [
+   "I did nothing all weekend.",
+   "Nothing?",
+   "I watched {show}.",
+   "That's something."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_4",
+  "Category": "conv.weekend",
+  "Lines": [
+   "Brunch at Ruby's Sunday?",
+   "Who's coming?",
+   "{name} and {name}.",
+   "I'm there."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_5",
+  "Category": "conv.weekend",
+  "Lines": [
+   "I spent all Saturday at {place}.",
+   "Studying?",
+   "Napping.",
+   "Same thing."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_6",
+  "Category": "conv.weekend",
+  "Lines": [
+   "Lake trip this weekend?",
+   "Only if it's warm.",
+   "It's supposed to be sunny.",
+   "Then yes."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_7",
+  "Category": "conv.weekend",
+  "Lines": [
+   "I went home for the weekend.",
+   "How was it?",
+   "My mom made {food}.",
+   "Jealous."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_8",
+  "Category": "conv.weekend",
+  "Lines": [
+   "Did you go to {sport}?",
+   "We won!",
+   "No way!",
+   "{name} scored twice."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.weekend_9",
+  "Category": "conv.weekend",
+  "Lines": [
+   "Saturday at the Starlite?",
+   "Arcade night!",
+   "Loser buys {food}.",
+   "Deal."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_0",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "ΑΣΡ and ΚΘΩ almost fought again.",
+   "Over what?",
+   "A turf on {place}.",
+   "Of course."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_1",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "{house} took the turf by {place}.",
+   "Since when?",
+   "Last night.",
+   "Bold move."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_2",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "The Greek Row turf war is getting real.",
+   "Who's winning?",
+   "{house}, I think.",
+   "For now."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_3",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "Why do frats care about turf?",
+   "Pride.",
+   "It's grass.",
+   "Very important grass."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_4",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "Did you hear ΚΘΩ's chant?",
+   "Every night.",
+   "It doesn't even rhyme.",
+   "That's the worst part."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_5",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "Is it safe to walk past {house}?",
+   "In daylight, sure.",
+   "And at night?",
+   "Walk fast."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_6",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "ΑΣΡ has a new pledge.",
+   "Big Ed's kid, right?",
+   "That's the rumor.",
+   "The Big Ed?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_7",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "{house} painted their porch again.",
+   "What color?",
+   "Their colors, obviously.",
+   "Subtle."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_8",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "Somebody stole the {house} flag.",
+   "ΚΘΩ?",
+   "Who else?",
+   "This is going to escalate."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.rivalry_9",
+  "Category": "conv.rivalry",
+  "Lines": [
+   "Turf groups stand around all day.",
+   "Guarding grass.",
+   "It's their job, apparently.",
+   "Weird job."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food2_0",
+  "Category": "conv.food2",
+  "Lines": [
+   "What are you craving?",
+   "{food}.",
+   "At {time}?",
+   "Every time is {food} time."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food2_1",
+  "Category": "conv.food2",
+  "Lines": [
+   "Is {place} any good for food?",
+   "Get the {food}.",
+   "That good?",
+   "Life-changing."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food2_2",
+  "Category": "conv.food2",
+  "Lines": [
+   "I spilled {drink} on my notes.",
+   "All of them?",
+   "The {class} ones.",
+   "Maybe that's a sign."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food2_3",
+  "Category": "conv.food2",
+  "Lines": [
+   "{name} makes the best {food}.",
+   "Homemade?",
+   "In a dorm microwave.",
+   "Impressive."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food2_4",
+  "Category": "conv.food2",
+  "Lines": [
+   "Splitting {food}?",
+   "Only if I get the bigger half.",
+   "There are no halves in friendship.",
+   "Fine, deal."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food2_5",
+  "Category": "conv.food2",
+  "Lines": [
+   "I'm buying {drink}. Want one?",
+   "Yes, please.",
+   "You owe me.",
+   "Add it to the list."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food2_6",
+  "Category": "conv.food2",
+  "Lines": [
+   "Free {food} at {place}!",
+   "Since when?",
+   "Some club event.",
+   "Free is free."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.food2_7",
+  "Category": "conv.food2",
+  "Lines": [
+   "I tried {food} for the first time.",
+   "And?",
+   "I'm a changed person.",
+   "Dramatic."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus2_0",
+  "Category": "conv.campus2",
+  "Lines": [
+   "Did you see the line at {place}?",
+   "For what?",
+   "Free T-shirts.",
+   "I need a free T-shirt."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus2_1",
+  "Category": "conv.campus2",
+  "Lines": [
+   "They closed {place} for repairs.",
+   "Again?",
+   "Until {day}.",
+   "Where do I nap now?"
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus2_2",
+  "Category": "conv.campus2",
+  "Lines": [
+   "Is there an event at {place} today?",
+   "Some club fair.",
+   "Free stuff?",
+   "Always."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus2_3",
+  "Category": "conv.campus2",
+  "Lines": [
+   "Lost {thing} near {place}.",
+   "Check the lost and found.",
+   "Where is it?",
+   "Nobody knows."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus2_4",
+  "Category": "conv.campus2",
+  "Lines": [
+   "The shuttle to {place} is late again.",
+   "Walk with me.",
+   "Up the hill?",
+   "Character building."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus2_5",
+  "Category": "conv.campus2",
+  "Lines": [
+   "Have you been inside {place}?",
+   "Once, freshman year.",
+   "What's it like?",
+   "Echoey."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus2_6",
+  "Category": "conv.campus2",
+  "Lines": [
+   "Someone left a couch outside {place}.",
+   "Free couch!",
+   "It's wet.",
+   "Free wet couch."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "conv.campus2_7",
+  "Category": "conv.campus2",
+  "Lines": [
+   "Fire drill at {place} at {time}.",
+   "During class?",
+   "Mid-lecture.",
+   "Best fire drill ever."
+  ],
+  "Alternating": true
+ },
+ {
+  "Name": "react_0",
+  "Category": "react",
+  "Lines": [
+   "Haha, no way."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_1",
+  "Category": "react",
+  "Lines": [
+   "For real?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_2",
+  "Category": "react",
+  "Lines": [
+   "Same."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_3",
+  "Category": "react",
+  "Lines": [
+   "Wait, what?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_4",
+  "Category": "react",
+  "Lines": [
+   "Facts."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_5",
+  "Category": "react",
+  "Lines": [
+   "LOL."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_6",
+  "Category": "react",
+  "Lines": [
+   "Bro."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_7",
+  "Category": "react",
+  "Lines": [
+   "Stop it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_8",
+  "Category": "react",
+  "Lines": [
+   "Mm-hm."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_9",
+  "Category": "react",
+  "Lines": [
+   "No shot."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_10",
+  "Category": "react",
+  "Lines": [
+   "Literally me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_11",
+  "Category": "react",
+  "Lines": [
+   "I knew it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_12",
+  "Category": "react",
+  "Lines": [
+   "Wild."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_13",
+  "Category": "react",
+  "Lines": [
+   "Hold on."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_14",
+  "Category": "react",
+  "Lines": [
+   "You're lying."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_15",
+  "Category": "react",
+  "Lines": [
+   "That's crazy."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_16",
+  "Category": "react",
+  "Lines": [
+   "Okay, true."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_17",
+  "Category": "react",
+  "Lines": [
+   "Ugh, same."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_18",
+  "Category": "react",
+  "Lines": [
+   "Called it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_19",
+  "Category": "react",
+  "Lines": [
+   "Seriously?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_20",
+  "Category": "react",
+  "Lines": [
+   "No…"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_21",
+  "Category": "react",
+  "Lines": [
+   "Big if true."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_22",
+  "Category": "react",
+  "Lines": [
+   "Love that."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_23",
+  "Category": "react",
+  "Lines": [
+   "Not again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_24",
+  "Category": "react",
+  "Lines": [
+   "Oh my gosh."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_25",
+  "Category": "react",
+  "Lines": [
+   "You're kidding."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_26",
+  "Category": "react",
+  "Lines": [
+   "That tracks."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_27",
+  "Category": "react",
+  "Lines": [
+   "Iconic."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_28",
+  "Category": "react",
+  "Lines": [
+   "Mood."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_29",
+  "Category": "react",
+  "Lines": [
+   "Valid."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_30",
+  "Category": "react",
+  "Lines": [
+   "Hard agree."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_31",
+  "Category": "react",
+  "Lines": [
+   "Absolutely not."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_32",
+  "Category": "react",
+  "Lines": [
+   "I'm dead."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_33",
+  "Category": "react",
+  "Lines": [
+   "How?!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_34",
+  "Category": "react",
+  "Lines": [
+   "Since when?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_35",
+  "Category": "react",
+  "Lines": [
+   "Tell me more."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_36",
+  "Category": "react",
+  "Lines": [
+   "And then?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_37",
+  "Category": "react",
+  "Lines": [
+   "Ooh."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_38",
+  "Category": "react",
+  "Lines": [
+   "Yikes."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_39",
+  "Category": "react",
+  "Lines": [
+   "Rough."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_40",
+  "Category": "react",
+  "Lines": [
+   "Respect."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_41",
+  "Category": "react",
+  "Lines": [
+   "Big mood."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_42",
+  "Category": "react",
+  "Lines": [
+   "Good for you!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_43",
+  "Category": "react",
+  "Lines": [
+   "Huge."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_44",
+  "Category": "react",
+  "Lines": [
+   "Uh-huh."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_45",
+  "Category": "react",
+  "Lines": [
+   "Right?!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_46",
+  "Category": "react",
+  "Lines": [
+   "Classic."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_47",
+  "Category": "react",
+  "Lines": [
+   "Love it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_48",
+  "Category": "react",
+  "Lines": [
+   "No way, dude."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_49",
+  "Category": "react",
+  "Lines": [
+   "Gross."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_50",
+  "Category": "react",
+  "Lines": [
+   "Same thing happened to me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_51",
+  "Category": "react",
+  "Lines": [
+   "You did not."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_52",
+  "Category": "react",
+  "Lines": [
+   "I'd have screamed."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_53",
+  "Category": "react",
+  "Lines": [
+   "Living the dream."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_54",
+  "Category": "react",
+  "Lines": [
+   "That's so you."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_55",
+  "Category": "react",
+  "Lines": [
+   "Honestly? Fair."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_56",
+  "Category": "react",
+  "Lines": [
+   "Correct."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_57",
+  "Category": "react",
+  "Lines": [
+   "I'm stealing that."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_58",
+  "Category": "react",
+  "Lines": [
+   "You're so right."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_59",
+  "Category": "react",
+  "Lines": [
+   "Weird flex."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_60",
+  "Category": "react",
+  "Lines": [
+   "Okay, slay."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_61",
+  "Category": "react",
+  "Lines": [
+   "Bless."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_62",
+  "Category": "react",
+  "Lines": [
+   "Rest in peace."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_63",
+  "Category": "react",
+  "Lines": [
+   "Saved."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_64",
+  "Category": "react",
+  "Lines": [
+   "Noted."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_65",
+  "Category": "react",
+  "Lines": [
+   "Spill."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_66",
+  "Category": "react",
+  "Lines": [
+   "I'm on your side."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_67",
+  "Category": "react",
+  "Lines": [
+   "That's cursed."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_68",
+  "Category": "react",
+  "Lines": [
+   "Unreal."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_69",
+  "Category": "react",
+  "Lines": [
+   "Couldn't be me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_70",
+  "Category": "react",
+  "Lines": [
+   "Every time."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_71",
+  "Category": "react",
+  "Lines": [
+   "Story of my life."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_72",
+  "Category": "react",
+  "Lines": [
+   "That's a lot."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_73",
+  "Category": "react",
+  "Lines": [
+   "You win."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_74",
+  "Category": "react",
+  "Lines": [
+   "Never again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_75",
+  "Category": "react",
+  "Lines": [
+   "Hmm."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_76",
+  "Category": "react",
+  "Lines": [
+   "Let's go!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_77",
+  "Category": "react",
+  "Lines": [
+   "Cute."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_78",
+  "Category": "react",
+  "Lines": [
+   "Oof."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_79",
+  "Category": "react",
+  "Lines": [
+   "So true."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_80",
+  "Category": "react",
+  "Lines": [
+   "Oh, totally."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_81",
+  "Category": "react",
+  "Lines": [
+   "Wait, really?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_82",
+  "Category": "react",
+  "Lines": [
+   "Ha!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_83",
+  "Category": "react",
+  "Lines": [
+   "Get out."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_84",
+  "Category": "react",
+  "Lines": [
+   "No, you didn't."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_85",
+  "Category": "react",
+  "Lines": [
+   "I need details."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_86",
+  "Category": "react",
+  "Lines": [
+   "Calm down."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_87",
+  "Category": "react",
+  "Lines": [
+   "Ew, why?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_88",
+  "Category": "react",
+  "Lines": [
+   "I can't."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_89",
+  "Category": "react",
+  "Lines": [
+   "Unhinged."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_90",
+  "Category": "react",
+  "Lines": [
+   "{name} would love that."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_91",
+  "Category": "react",
+  "Lines": [
+   "Sounds like {name}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_92",
+  "Category": "react",
+  "Lines": [
+   "That's {class} all over."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_93",
+  "Category": "react",
+  "Lines": [
+   "Typical {house}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_94",
+  "Category": "react",
+  "Lines": [
+   "Worse than {class}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_95",
+  "Category": "react",
+  "Lines": [
+   "Better than {food}, at least."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_96",
+  "Category": "react",
+  "Lines": [
+   "That's so {name}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_97",
+  "Category": "react",
+  "Lines": [
+   "{prof} would never."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_98",
+  "Category": "react",
+  "Lines": [
+   "Like {class} all over again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_99",
+  "Category": "react",
+  "Lines": [
+   "Worse than {place} at {time}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_100",
+  "Category": "react",
+  "Lines": [
+   "Same thing happened at {place}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "react_101",
+  "Category": "react",
+  "Lines": [
+   "Ask {name}, they'd know."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_0",
+  "Category": "laugh",
+  "Lines": [
+   "Hahaha!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_1",
+  "Category": "laugh",
+  "Lines": [
+   "HA!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_2",
+  "Category": "laugh",
+  "Lines": [
+   "Stop, I'm dying!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_3",
+  "Category": "laugh",
+  "Lines": [
+   "I can't breathe!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_4",
+  "Category": "laugh",
+  "Lines": [
+   "LMAO."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_5",
+  "Category": "laugh",
+  "Lines": [
+   "Hahaha, no!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_6",
+  "Category": "laugh",
+  "Lines": [
+   "Okay, that's funny."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_7",
+  "Category": "laugh",
+  "Lines": [
+   "Ha! Classic."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_8",
+  "Category": "laugh",
+  "Lines": [
+   "I'm crying."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_9",
+  "Category": "laugh",
+  "Lines": [
+   "Hah! Good one."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_10",
+  "Category": "laugh",
+  "Lines": [
+   "Pfft!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_11",
+  "Category": "laugh",
+  "Lines": [
+   "Haha, stop!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_12",
+  "Category": "laugh",
+  "Lines": [
+   "You're the worst. Haha!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_13",
+  "Category": "laugh",
+  "Lines": [
+   "Ahahaha!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_14",
+  "Category": "laugh",
+  "Lines": [
+   "Wheeze."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_15",
+  "Category": "laugh",
+  "Lines": [
+   "That got me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_16",
+  "Category": "laugh",
+  "Lines": [
+   "I'm screaming."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_17",
+  "Category": "laugh",
+  "Lines": [
+   "Dead. I'm dead."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_18",
+  "Category": "laugh",
+  "Lines": [
+   "Hahaha, why?!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_19",
+  "Category": "laugh",
+  "Lines": [
+   "Okay, okay, haha."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_20",
+  "Category": "laugh",
+  "Lines": [
+   "Snort. Sorry."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_21",
+  "Category": "laugh",
+  "Lines": [
+   "Hehe."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_22",
+  "Category": "laugh",
+  "Lines": [
+   "Bwahaha!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_23",
+  "Category": "laugh",
+  "Lines": [
+   "My stomach hurts."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_24",
+  "Category": "laugh",
+  "Lines": [
+   "Too funny."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_25",
+  "Category": "laugh",
+  "Lines": [
+   "Not the {food}! Haha!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_26",
+  "Category": "laugh",
+  "Lines": [
+   "{name} would lose it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_27",
+  "Category": "laugh",
+  "Lines": [
+   "Ha! Tell {name}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_28",
+  "Category": "laugh",
+  "Lines": [
+   "I'm telling everyone."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "laugh_29",
+  "Category": "laugh",
+  "Lines": [
+   "That's going in the group chat."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_0",
+  "Category": "hi",
+  "Lines": [
+   "Hey!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_1",
+  "Category": "hi",
+  "Lines": [
+   "Yo!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_2",
+  "Category": "hi",
+  "Lines": [
+   "There you are!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_3",
+  "Category": "hi",
+  "Lines": [
+   "Hey, what's up?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_4",
+  "Category": "hi",
+  "Lines": [
+   "Oh hey!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_5",
+  "Category": "hi",
+  "Lines": [
+   "Hi!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_6",
+  "Category": "hi",
+  "Lines": [
+   "Sup?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_7",
+  "Category": "hi",
+  "Lines": [
+   "Long time!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_8",
+  "Category": "hi",
+  "Lines": [
+   "Look who it is!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_9",
+  "Category": "hi",
+  "Lines": [
+   "Heyyy!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_10",
+  "Category": "hi",
+  "Lines": [
+   "Morning!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_11",
+  "Category": "hi",
+  "Lines": [
+   "Hey, stranger!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_12",
+  "Category": "hi",
+  "Lines": [
+   "What's good?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_13",
+  "Category": "hi",
+  "Lines": [
+   "Yo, what's up?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_14",
+  "Category": "hi",
+  "Lines": [
+   "Hey, you!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_15",
+  "Category": "hi",
+  "Lines": [
+   "Finally!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_16",
+  "Category": "hi",
+  "Lines": [
+   "How are you?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_17",
+  "Category": "hi",
+  "Lines": [
+   "Hey, hey!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_18",
+  "Category": "hi",
+  "Lines": [
+   "Hiii!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_19",
+  "Category": "hi",
+  "Lines": [
+   "Howdy!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_20",
+  "Category": "hi",
+  "Lines": [
+   "Oh, nice, it's you!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_21",
+  "Category": "hi",
+  "Lines": [
+   "I was looking for you!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_22",
+  "Category": "hi",
+  "Lines": [
+   "Hey, got a sec?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_23",
+  "Category": "hi",
+  "Lines": [
+   "Wait up!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_24",
+  "Category": "hi",
+  "Lines": [
+   "Hey! Over here!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_25",
+  "Category": "hi",
+  "Lines": [
+   "Hey, how was {class}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_26",
+  "Category": "hi",
+  "Lines": [
+   "Yo, you see {name}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_27",
+  "Category": "hi",
+  "Lines": [
+   "Hey, coming from {place}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_28",
+  "Category": "hi",
+  "Lines": [
+   "Hey! You going to {sport}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_29",
+  "Category": "hi",
+  "Lines": [
+   "What's up, {name}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_30",
+  "Category": "hi",
+  "Lines": [
+   "Ayyy!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_31",
+  "Category": "hi",
+  "Lines": [
+   "Hello, hello!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_32",
+  "Category": "hi",
+  "Lines": [
+   "Fancy seeing you here."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_33",
+  "Category": "hi",
+  "Lines": [
+   "Good to see you!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_34",
+  "Category": "hi",
+  "Lines": [
+   "Hey there!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_35",
+  "Category": "hi",
+  "Lines": [
+   "You made it!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_36",
+  "Category": "hi",
+  "Lines": [
+   "Perfect timing!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_37",
+  "Category": "hi",
+  "Lines": [
+   "Hey, quick question."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_38",
+  "Category": "hi",
+  "Lines": [
+   "Yo, guess what."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_39",
+  "Category": "hi",
+  "Lines": [
+   "Hey! I have news."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_40",
+  "Category": "hi",
+  "Lines": [
+   "Hey, did you eat?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_41",
+  "Category": "hi",
+  "Lines": [
+   "Hey! Nice shirt."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_42",
+  "Category": "hi",
+  "Lines": [
+   "You look tired."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_43",
+  "Category": "hi",
+  "Lines": [
+   "Hey, sleepyhead."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_44",
+  "Category": "hi",
+  "Lines": [
+   "How's it going?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_45",
+  "Category": "hi",
+  "Lines": [
+   "How's your day?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_46",
+  "Category": "hi",
+  "Lines": [
+   "What are you up to?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_47",
+  "Category": "hi",
+  "Lines": [
+   "Hey, I owe you {food}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_48",
+  "Category": "hi",
+  "Lines": [
+   "Hey! Coffee?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_49",
+  "Category": "hi",
+  "Lines": [
+   "Yo! {house} tonight?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_50",
+  "Category": "hi",
+  "Lines": [
+   "Yo, {name}! Over here!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_51",
+  "Category": "hi",
+  "Lines": [
+   "Hey! Did you see {name}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_52",
+  "Category": "hi",
+  "Lines": [
+   "Hey, heading to {place}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_53",
+  "Category": "hi",
+  "Lines": [
+   "Oh hey! Got {food}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_54",
+  "Category": "hi",
+  "Lines": [
+   "Hey, {class} buddy!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_55",
+  "Category": "hi",
+  "Lines": [
+   "Yo! {day}, right?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_56",
+  "Category": "hi",
+  "Lines": [
+   "Hey, {name} says hi."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "hi_57",
+  "Category": "hi",
+  "Lines": [
+   "Sup! Coming from {class}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_0",
+  "Category": "bye",
+  "Lines": [
+   "Later!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_1",
+  "Category": "bye",
+  "Lines": [
+   "See ya."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_2",
+  "Category": "bye",
+  "Lines": [
+   "Text me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_3",
+  "Category": "bye",
+  "Lines": [
+   "Catch you later."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_4",
+  "Category": "bye",
+  "Lines": [
+   "Bye!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_5",
+  "Category": "bye",
+  "Lines": [
+   "Peace."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_6",
+  "Category": "bye",
+  "Lines": [
+   "See you in {class}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_7",
+  "Category": "bye",
+  "Lines": [
+   "Gotta run!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_8",
+  "Category": "bye",
+  "Lines": [
+   "Talk soon."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_9",
+  "Category": "bye",
+  "Lines": [
+   "Take care."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_10",
+  "Category": "bye",
+  "Lines": [
+   "Good luck {day}!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_11",
+  "Category": "bye",
+  "Lines": [
+   "See you at {place}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_12",
+  "Category": "bye",
+  "Lines": [
+   "Don't be a stranger."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_13",
+  "Category": "bye",
+  "Lines": [
+   "Later, nerd."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_14",
+  "Category": "bye",
+  "Lines": [
+   "Bye-bye!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_15",
+  "Category": "bye",
+  "Lines": [
+   "I'm late. Bye!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_16",
+  "Category": "bye",
+  "Lines": [
+   "Love you, bye!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_17",
+  "Category": "bye",
+  "Lines": [
+   "See you tonight."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_18",
+  "Category": "bye",
+  "Lines": [
+   "Gotta go, sorry!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_19",
+  "Category": "bye",
+  "Lines": [
+   "Ciao!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_20",
+  "Category": "bye",
+  "Lines": [
+   "Same time tomorrow?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_21",
+  "Category": "bye",
+  "Lines": [
+   "Text me later."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_22",
+  "Category": "bye",
+  "Lines": [
+   "Bring {food} next time."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_23",
+  "Category": "bye",
+  "Lines": [
+   "I have class. Bye!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_24",
+  "Category": "bye",
+  "Lines": [
+   "Go study!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_25",
+  "Category": "bye",
+  "Lines": [
+   "Don't forget the {class} reading."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_26",
+  "Category": "bye",
+  "Lines": [
+   "Later, {name}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_27",
+  "Category": "bye",
+  "Lines": [
+   "Have fun!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_28",
+  "Category": "bye",
+  "Lines": [
+   "Be safe."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_29",
+  "Category": "bye",
+  "Lines": [
+   "Get some sleep!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_30",
+  "Category": "bye",
+  "Lines": [
+   "Okay, bye for real."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_31",
+  "Category": "bye",
+  "Lines": [
+   "Wait, one more thing… nah, bye."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_32",
+  "Category": "bye",
+  "Lines": [
+   "See you at {sport}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_33",
+  "Category": "bye",
+  "Lines": [
+   "Say hi to {name}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_34",
+  "Category": "bye",
+  "Lines": [
+   "Gotta catch the shuttle."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_35",
+  "Category": "bye",
+  "Lines": [
+   "I'll call you."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_36",
+  "Category": "bye",
+  "Lines": [
+   "Laters."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_37",
+  "Category": "bye",
+  "Lines": [
+   "Toodles!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_38",
+  "Category": "bye",
+  "Lines": [
+   "Adios!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_39",
+  "Category": "bye",
+  "Lines": [
+   "Off I go."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_40",
+  "Category": "bye",
+  "Lines": [
+   "Wish me luck."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_41",
+  "Category": "bye",
+  "Lines": [
+   "Byeee!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_42",
+  "Category": "bye",
+  "Lines": [
+   "Okay, I'm out."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_43",
+  "Category": "bye",
+  "Lines": [
+   "Duty calls."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_44",
+  "Category": "bye",
+  "Lines": [
+   "Coffee calls."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_45",
+  "Category": "bye",
+  "Lines": [
+   "My nap calls."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_46",
+  "Category": "bye",
+  "Lines": [
+   "See you Monday."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_47",
+  "Category": "bye",
+  "Lines": [
+   "Save me a seat."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_48",
+  "Category": "bye",
+  "Lines": [
+   "Don't be late!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_49",
+  "Category": "bye",
+  "Lines": [
+   "Bye, have a good one."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_50",
+  "Category": "bye",
+  "Lines": [
+   "Tell {name} I said hi."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_51",
+  "Category": "bye",
+  "Lines": [
+   "See you at {place} at {time}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_52",
+  "Category": "bye",
+  "Lines": [
+   "Bring {thing} {day}!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_53",
+  "Category": "bye",
+  "Lines": [
+   "Later! Save me {food}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_54",
+  "Category": "bye",
+  "Lines": [
+   "Good luck in {class}!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_55",
+  "Category": "bye",
+  "Lines": [
+   "Text me about {day}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_56",
+  "Category": "bye",
+  "Lines": [
+   "Say hi to {prof} for me. Kidding."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bye_57",
+  "Category": "bye",
+  "Lines": [
+   "Catch you at {sport}!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_0",
+  "Category": "solo.phone",
+  "Lines": [
+   "lol what"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_1",
+  "Category": "solo.phone",
+  "Lines": [
+   "Who even texts anymore?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_2",
+  "Category": "solo.phone",
+  "Lines": [
+   "Ugh, group chat."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_3",
+  "Category": "solo.phone",
+  "Lines": [
+   "Why is it 2% already?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_4",
+  "Category": "solo.phone",
+  "Lines": [
+   "Seen at 2:14. Nice."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_5",
+  "Category": "solo.phone",
+  "Lines": [
+   "Delete. Delete. Delete."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_6",
+  "Category": "solo.phone",
+  "Lines": [
+   "This app is so slow."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_7",
+  "Category": "solo.phone",
+  "Lines": [
+   "Who is this number?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_8",
+  "Category": "solo.phone",
+  "Lines": [
+   "Oh no, I liked an old post."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_9",
+  "Category": "solo.phone",
+  "Lines": [
+   "Seventeen notifications."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_10",
+  "Category": "solo.phone",
+  "Lines": [
+   "Wait, the quiz is TODAY?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_11",
+  "Category": "solo.phone",
+  "Lines": [
+   "I hate autocorrect."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_12",
+  "Category": "solo.phone",
+  "Lines": [
+   "Low battery again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_13",
+  "Category": "solo.phone",
+  "Lines": [
+   "Okay, that meme is good."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_14",
+  "Category": "solo.phone",
+  "Lines": [
+   "Why did I open this app?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_15",
+  "Category": "solo.phone",
+  "Lines": [
+   "{name} posted again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_16",
+  "Category": "solo.phone",
+  "Lines": [
+   "Ugh, {class} grades are up."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_17",
+  "Category": "solo.phone",
+  "Lines": [
+   "Send. No, unsend!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_18",
+  "Category": "solo.phone",
+  "Lines": [
+   "Where's the map app…"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_19",
+  "Category": "solo.phone",
+  "Lines": [
+   "My screen time is embarrassing."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_20",
+  "Category": "solo.phone",
+  "Lines": [
+   "Doomscrolling."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_21",
+  "Category": "solo.phone",
+  "Lines": [
+   "That's a scam text."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_22",
+  "Category": "solo.phone",
+  "Lines": [
+   "\"Are you up?\" No."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_23",
+  "Category": "solo.phone",
+  "Lines": [
+   "Mom sent a minion meme."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_24",
+  "Category": "solo.phone",
+  "Lines": [
+   "Who keeps calling me?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_25",
+  "Category": "solo.phone",
+  "Lines": [
+   "One more video."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_26",
+  "Category": "solo.phone",
+  "Lines": [
+   "Okay, one more."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_27",
+  "Category": "solo.phone",
+  "Lines": [
+   "The Wi-Fi hates me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_28",
+  "Category": "solo.phone",
+  "Lines": [
+   "Typing… stopped typing…"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_29",
+  "Category": "solo.phone",
+  "Lines": [
+   "{house} tonight? Hmm."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_30",
+  "Category": "solo.phone",
+  "Lines": [
+   "Ugh, an email from {prof}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_31",
+  "Category": "solo.phone",
+  "Lines": [
+   "Who reacts with a thumbs up?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_32",
+  "Category": "solo.phone",
+  "Lines": [
+   "Why do I follow this guy?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_33",
+  "Category": "solo.phone",
+  "Lines": [
+   "Of course it's raining."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_34",
+  "Category": "solo.phone",
+  "Lines": [
+   "Forty unread emails."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_35",
+  "Category": "solo.phone",
+  "Lines": [
+   "Unsubscribe. Unsubscribe."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_36",
+  "Category": "solo.phone",
+  "Lines": [
+   "I need a bigger phone."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_37",
+  "Category": "solo.phone",
+  "Lines": [
+   "Who's {name} dating now?!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_38",
+  "Category": "solo.phone",
+  "Lines": [
+   "Is that our quad?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.phone_39",
+  "Category": "solo.phone",
+  "Lines": [
+   "Downloading… forever."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_0",
+  "Category": "solo.call",
+  "Lines": [
+   "Yeah, Mom, I'm eating."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_1",
+  "Category": "solo.call",
+  "Lines": [
+   "No, I'm on campus."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_2",
+  "Category": "solo.call",
+  "Lines": [
+   "Can I call you back?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_3",
+  "Category": "solo.call",
+  "Lines": [
+   "Hello? Hello?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_4",
+  "Category": "solo.call",
+  "Lines": [
+   "You're breaking up."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_5",
+  "Category": "solo.call",
+  "Lines": [
+   "I said I'd be there by {time}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_6",
+  "Category": "solo.call",
+  "Lines": [
+   "No, I didn't forget."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_7",
+  "Category": "solo.call",
+  "Lines": [
+   "Okay, love you, bye."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_8",
+  "Category": "solo.call",
+  "Lines": [
+   "Wait, which building?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_9",
+  "Category": "solo.call",
+  "Lines": [
+   "I can't hear you!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_10",
+  "Category": "solo.call",
+  "Lines": [
+   "Yes, I'm wearing a coat."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_11",
+  "Category": "solo.call",
+  "Lines": [
+   "Grandma says hi?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_12",
+  "Category": "solo.call",
+  "Lines": [
+   "Tell Dad I said hi."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_13",
+  "Category": "solo.call",
+  "Lines": [
+   "I'm at {place}. Where are you?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_14",
+  "Category": "solo.call",
+  "Lines": [
+   "Is it about {class}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_15",
+  "Category": "solo.call",
+  "Lines": [
+   "Yeah, I got the package."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_16",
+  "Category": "solo.call",
+  "Lines": [
+   "I'll be home {day}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_17",
+  "Category": "solo.call",
+  "Lines": [
+   "No, I'm not cold."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_18",
+  "Category": "solo.call",
+  "Lines": [
+   "Can you send money? Kidding. Mostly."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_19",
+  "Category": "solo.call",
+  "Lines": [
+   "I passed! I think."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_20",
+  "Category": "solo.call",
+  "Lines": [
+   "Wait, slow down."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_21",
+  "Category": "solo.call",
+  "Lines": [
+   "Who told you that?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_22",
+  "Category": "solo.call",
+  "Lines": [
+   "Okay, okay, I'm listening."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_23",
+  "Category": "solo.call",
+  "Lines": [
+   "The dog did WHAT?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_24",
+  "Category": "solo.call",
+  "Lines": [
+   "Put the dog on."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_25",
+  "Category": "solo.call",
+  "Lines": [
+   "I'm walking, it's loud."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_26",
+  "Category": "solo.call",
+  "Lines": [
+   "Call {name}, not me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_27",
+  "Category": "solo.call",
+  "Lines": [
+   "Sorry, wrong number."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_28",
+  "Category": "solo.call",
+  "Lines": [
+   "Mm-hm. Mm-hm. Yep."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.call_29",
+  "Category": "solo.call",
+  "Lines": [
+   "I have to go to class."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_0",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Third coffee today."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_1",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Midterms, man."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_2",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Too hot. Ow."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_3",
+  "Category": "solo.coffee",
+  "Lines": [
+   "This is mostly sugar."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_4",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Liquid motivation."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_5",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Why is this six dollars?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_6",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Coffee is a personality."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_7",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Ahh, that's better."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_8",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Cold already?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_9",
+  "Category": "solo.coffee",
+  "Lines": [
+   "I need a refill."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_10",
+  "Category": "solo.coffee",
+  "Lines": [
+   "One more and I'm flying."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_11",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Who wrote \"Brain\" on my cup?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_12",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Decaf? Who did this?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_13",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Okay, now I'm awake."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_14",
+  "Category": "solo.coffee",
+  "Lines": [
+   "{drink} hits different."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_15",
+  "Category": "solo.coffee",
+  "Lines": [
+   "My hands are shaking."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_16",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Coffee before {class}. Always."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_17",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Spilled some. Classic."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_18",
+  "Category": "solo.coffee",
+  "Lines": [
+   "This is my fourth. Shh."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.coffee_19",
+  "Category": "solo.coffee",
+  "Lines": [
+   "Oat milk forever."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_0",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Long day."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_1",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Oof, my back."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_2",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Ahh, that's the spot."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_3",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Too much sitting."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_4",
+  "Category": "solo.stretch",
+  "Lines": [
+   "My legs fell asleep."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_5",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Need to hit the Rec."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_6",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Crack."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_7",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Stretching counts as exercise."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_8",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Ow, my shoulder."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_9",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Okay, I'm loose."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_10",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Desk posture is ruining me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_11",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Yoga at {time}? Maybe."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_12",
+  "Category": "solo.stretch",
+  "Lines": [
+   "My neck hurts from reading."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_13",
+  "Category": "solo.stretch",
+  "Lines": [
+   "Gotta stay limber."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.stretch_14",
+  "Category": "solo.stretch",
+  "Lines": [
+   "I'm stiff as a board."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_0",
+  "Category": "solo.dance",
+  "Lines": [
+   "This song slaps."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_1",
+  "Category": "solo.dance",
+  "Lines": [
+   "♪ ♪"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_2",
+  "Category": "solo.dance",
+  "Lines": [
+   "♪ La la la ♪"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_3",
+  "Category": "solo.dance",
+  "Lines": [
+   "Okay, okay!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_4",
+  "Category": "solo.dance",
+  "Lines": [
+   "Don't look at me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_5",
+  "Category": "solo.dance",
+  "Lines": [
+   "I can't help it!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_6",
+  "Category": "solo.dance",
+  "Lines": [
+   "Turn it up!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_7",
+  "Category": "solo.dance",
+  "Lines": [
+   "My song!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_8",
+  "Category": "solo.dance",
+  "Lines": [
+   "Watch this move."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_9",
+  "Category": "solo.dance",
+  "Lines": [
+   "♪ Hey! ♪"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_10",
+  "Category": "solo.dance",
+  "Lines": [
+   "Dance break!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_11",
+  "Category": "solo.dance",
+  "Lines": [
+   "No one's watching. Right?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_12",
+  "Category": "solo.dance",
+  "Lines": [
+   "Living my best life."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_13",
+  "Category": "solo.dance",
+  "Lines": [
+   "♪ Doo doo doo ♪"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_14",
+  "Category": "solo.dance",
+  "Lines": [
+   "I've been practicing."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_15",
+  "Category": "solo.dance",
+  "Lines": [
+   "Spin!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_16",
+  "Category": "solo.dance",
+  "Lines": [
+   "This beat, though."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_17",
+  "Category": "solo.dance",
+  "Lines": [
+   "Shoulder shimmy!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_18",
+  "Category": "solo.dance",
+  "Lines": [
+   "Groove time."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.dance_19",
+  "Category": "solo.dance",
+  "Lines": [
+   "Can't stop, won't stop."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_0",
+  "Category": "solo.look",
+  "Lines": [
+   "Where'd they go?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_1",
+  "Category": "solo.look",
+  "Lines": [
+   "Which way is {place}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_2",
+  "Category": "solo.look",
+  "Lines": [
+   "Huh."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_3",
+  "Category": "solo.look",
+  "Lines": [
+   "Did I lock my door?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_4",
+  "Category": "solo.look",
+  "Lines": [
+   "Is that {name}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_5",
+  "Category": "solo.look",
+  "Lines": [
+   "Where am I parked?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_6",
+  "Category": "solo.look",
+  "Lines": [
+   "Was it this building?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_7",
+  "Category": "solo.look",
+  "Lines": [
+   "Weird."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_8",
+  "Category": "solo.look",
+  "Lines": [
+   "Something smells good."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_9",
+  "Category": "solo.look",
+  "Lines": [
+   "I'm lost again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_10",
+  "Category": "solo.look",
+  "Lines": [
+   "Was the meeting today?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_11",
+  "Category": "solo.look",
+  "Lines": [
+   "Where's my group?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_12",
+  "Category": "solo.look",
+  "Lines": [
+   "Hmm…"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_13",
+  "Category": "solo.look",
+  "Lines": [
+   "Oh, is that a dog?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_14",
+  "Category": "solo.look",
+  "Lines": [
+   "Who's shouting?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_15",
+  "Category": "solo.look",
+  "Lines": [
+   "I swear it was here."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_16",
+  "Category": "solo.look",
+  "Lines": [
+   "Wrong building, again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_17",
+  "Category": "solo.look",
+  "Lines": [
+   "Which floor was it?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_18",
+  "Category": "solo.look",
+  "Lines": [
+   "Did the bus leave?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.look_19",
+  "Category": "solo.look",
+  "Lines": [
+   "Where is everyone?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_0",
+  "Category": "solo.wave",
+  "Lines": [
+   "Hey!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_1",
+  "Category": "solo.wave",
+  "Lines": [
+   "Over here!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_2",
+  "Category": "solo.wave",
+  "Lines": [
+   "Yoo-hoo!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_3",
+  "Category": "solo.wave",
+  "Lines": [
+   "Hi, {name}!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_4",
+  "Category": "solo.wave",
+  "Lines": [
+   "HEY!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_5",
+  "Category": "solo.wave",
+  "Lines": [
+   "Wait up!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_6",
+  "Category": "solo.wave",
+  "Lines": [
+   "Hi hi!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_7",
+  "Category": "solo.wave",
+  "Lines": [
+   "Over here, dummy!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_8",
+  "Category": "solo.wave",
+  "Lines": [
+   "You see me?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.wave_9",
+  "Category": "solo.wave",
+  "Lines": [
+   "Woo!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.tie_0",
+  "Category": "solo.tie",
+  "Lines": [
+   "Hold on."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.tie_1",
+  "Category": "solo.tie",
+  "Lines": [
+   "These laces hate me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.tie_2",
+  "Category": "solo.tie",
+  "Lines": [
+   "Double knot."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.tie_3",
+  "Category": "solo.tie",
+  "Lines": [
+   "One sec."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.tie_4",
+  "Category": "solo.tie",
+  "Lines": [
+   "Stupid shoelace."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.tie_5",
+  "Category": "solo.tie",
+  "Lines": [
+   "There."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_0",
+  "Category": "solo.pray",
+  "Lines": [
+   "Please let the exam be easy."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_1",
+  "Category": "solo.pray",
+  "Lines": [
+   "…amen."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_2",
+  "Category": "solo.pray",
+  "Lines": [
+   "Please, please, please."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_3",
+  "Category": "solo.pray",
+  "Lines": [
+   "Just a B. That's all."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_4",
+  "Category": "solo.pray",
+  "Lines": [
+   "Let {prof} be in a good mood."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_5",
+  "Category": "solo.pray",
+  "Lines": [
+   "Please curve it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_6",
+  "Category": "solo.pray",
+  "Lines": [
+   "Help me pass {class}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_7",
+  "Category": "solo.pray",
+  "Lines": [
+   "Give me strength."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_8",
+  "Category": "solo.pray",
+  "Lines": [
+   "One good grade. Please."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pray_9",
+  "Category": "solo.pray",
+  "Lines": [
+   "Thank you. Amen."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_0",
+  "Category": "solo.pic",
+  "Lines": [
+   "Smile!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_1",
+  "Category": "solo.pic",
+  "Lines": [
+   "Hold still!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_2",
+  "Category": "solo.pic",
+  "Lines": [
+   "One more!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_3",
+  "Category": "solo.pic",
+  "Lines": [
+   "Got it!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_4",
+  "Category": "solo.pic",
+  "Lines": [
+   "Wait, you blinked."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_5",
+  "Category": "solo.pic",
+  "Lines": [
+   "Say cheese!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_6",
+  "Category": "solo.pic",
+  "Lines": [
+   "Perfect."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_7",
+  "Category": "solo.pic",
+  "Lines": [
+   "Ooh, good light."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_8",
+  "Category": "solo.pic",
+  "Lines": [
+   "Move left. Little more."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_9",
+  "Category": "solo.pic",
+  "Lines": [
+   "Okay, one with the building."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_10",
+  "Category": "solo.pic",
+  "Lines": [
+   "That one's blurry."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_11",
+  "Category": "solo.pic",
+  "Lines": [
+   "Do a silly one!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_12",
+  "Category": "solo.pic",
+  "Lines": [
+   "Posting this."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_13",
+  "Category": "solo.pic",
+  "Lines": [
+   "Look at the camera!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pic_14",
+  "Category": "solo.pic",
+  "Lines": [
+   "Everybody squeeze in!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_0",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Angles. It's all about angles."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_1",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Ooh, good light."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_2",
+  "Category": "solo.selfie",
+  "Lines": [
+   "One more."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_3",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Hair check."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_4",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Hmm. Filter?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_5",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Okay, cute."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_6",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Wait, I blinked."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_7",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Golden hour!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_8",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Tongue out? No."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_9",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Posting it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_10",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Background's perfect."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_11",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Campus in the back. Nice."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_12",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Need a better angle."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_13",
+  "Category": "solo.selfie",
+  "Lines": [
+   "Selfie number forty."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.selfie_14",
+  "Category": "solo.selfie",
+  "Lines": [
+   "This is the one."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_0",
+  "Category": "solo.pose",
+  "Lines": [
+   "Mood."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_1",
+  "Category": "solo.pose",
+  "Lines": [
+   "Main character energy."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_2",
+  "Category": "solo.pose",
+  "Lines": [
+   "Am I doing this right?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_3",
+  "Category": "solo.pose",
+  "Lines": [
+   "Hold it…"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_4",
+  "Category": "solo.pose",
+  "Lines": [
+   "Model walk."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_5",
+  "Category": "solo.pose",
+  "Lines": [
+   "Strike a pose."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_6",
+  "Category": "solo.pose",
+  "Lines": [
+   "Serving."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_7",
+  "Category": "solo.pose",
+  "Lines": [
+   "Okay, how's this?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_8",
+  "Category": "solo.pose",
+  "Lines": [
+   "Fierce."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.pose_9",
+  "Category": "solo.pose",
+  "Lines": [
+   "Candid. Totally candid."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_0",
+  "Category": "solo.sit",
+  "Lines": [
+   "Finally, a bench."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_1",
+  "Category": "solo.sit",
+  "Lines": [
+   "My feet hurt."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_2",
+  "Category": "solo.sit",
+  "Lines": [
+   "Ahh, sitting is nice."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_3",
+  "Category": "solo.sit",
+  "Lines": [
+   "Five-minute break."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_4",
+  "Category": "solo.sit",
+  "Lines": [
+   "People-watching time."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_5",
+  "Category": "solo.sit",
+  "Lines": [
+   "This bench is wet."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_6",
+  "Category": "solo.sit",
+  "Lines": [
+   "I could sit here all day."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_7",
+  "Category": "solo.sit",
+  "Lines": [
+   "Nice view."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_8",
+  "Category": "solo.sit",
+  "Lines": [
+   "Just resting my eyes."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.sit_9",
+  "Category": "solo.sit",
+  "Lines": [
+   "Don't make me get up."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_0",
+  "Category": "solo.walk",
+  "Lines": [
+   "Late, late, late!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_1",
+  "Category": "solo.walk",
+  "Lines": [
+   "Which way was it?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_2",
+  "Category": "solo.walk",
+  "Lines": [
+   "Okay, almost there."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_3",
+  "Category": "solo.walk",
+  "Lines": [
+   "Gotta hurry."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_4",
+  "Category": "solo.walk",
+  "Lines": [
+   "So many stairs."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_5",
+  "Category": "solo.walk",
+  "Lines": [
+   "This hill, man."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_6",
+  "Category": "solo.walk",
+  "Lines": [
+   "Left or right?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_7",
+  "Category": "solo.walk",
+  "Lines": [
+   "Short cut!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_8",
+  "Category": "solo.walk",
+  "Lines": [
+   "Why is it so far?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "solo.walk_9",
+  "Category": "solo.walk",
+  "Lines": [
+   "Keep walking, keep walking."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_0",
+  "Category": "watch",
+  "Lines": [
+   "FIGHT!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_1",
+  "Category": "watch",
+  "Lines": [
+   "Oh no…"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_2",
+  "Category": "watch",
+  "Lines": [
+   "Somebody stop them!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_3",
+  "Category": "watch",
+  "Lines": [
+   "Yo, is that Danny?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_4",
+  "Category": "watch",
+  "Lines": [
+   "WORLDSTAR!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_5",
+  "Category": "watch",
+  "Lines": [
+   "Get him!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_6",
+  "Category": "watch",
+  "Lines": [
+   "Whoa, whoa, whoa!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_7",
+  "Category": "watch",
+  "Lines": [
+   "Break it up!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_8",
+  "Category": "watch",
+  "Lines": [
+   "Is somebody calling the cops?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_9",
+  "Category": "watch",
+  "Lines": [
+   "I'm filming this."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_10",
+  "Category": "watch",
+  "Lines": [
+   "Not on the quad!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_11",
+  "Category": "watch",
+  "Lines": [
+   "Oh, he's done."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_12",
+  "Category": "watch",
+  "Lines": [
+   "Duck!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_13",
+  "Category": "watch",
+  "Lines": [
+   "That had to hurt."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_14",
+  "Category": "watch",
+  "Lines": [
+   "Is he okay?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_15",
+  "Category": "watch",
+  "Lines": [
+   "Somebody call an RA!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_16",
+  "Category": "watch",
+  "Lines": [
+   "Ohhh!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_17",
+  "Category": "watch",
+  "Lines": [
+   "Did you see that?!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_18",
+  "Category": "watch",
+  "Lines": [
+   "This is going in the group chat."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_19",
+  "Category": "watch",
+  "Lines": [
+   "Again?!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_20",
+  "Category": "watch",
+  "Lines": [
+   "Typical Greek Row."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_21",
+  "Category": "watch",
+  "Lines": [
+   "Somebody grab his arm!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_22",
+  "Category": "watch",
+  "Lines": [
+   "He swung first!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_23",
+  "Category": "watch",
+  "Lines": [
+   "Stay out of it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_24",
+  "Category": "watch",
+  "Lines": [
+   "Let's get out of here."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_25",
+  "Category": "watch",
+  "Lines": [
+   "I'm not getting involved."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_26",
+  "Category": "watch",
+  "Lines": [
+   "Campus police are coming!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_27",
+  "Category": "watch",
+  "Lines": [
+   "Over a parking spot?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_28",
+  "Category": "watch",
+  "Lines": [
+   "Leave him alone!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_29",
+  "Category": "watch",
+  "Lines": [
+   "That's a {house} thing."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_30",
+  "Category": "watch",
+  "Lines": [
+   "Ooh, right in the face."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_31",
+  "Category": "watch",
+  "Lines": [
+   "Back up, back up!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_32",
+  "Category": "watch",
+  "Lines": [
+   "Don't look, keep walking."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_33",
+  "Category": "watch",
+  "Lines": [
+   "Is that blood?!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_34",
+  "Category": "watch",
+  "Lines": [
+   "Ref! REF!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_35",
+  "Category": "watch",
+  "Lines": [
+   "Fight! Fight! Fight!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_36",
+  "Category": "watch",
+  "Lines": [
+   "Somebody call his mom."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_37",
+  "Category": "watch",
+  "Lines": [
+   "He's got this."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_38",
+  "Category": "watch",
+  "Lines": [
+   "He's getting wrecked."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_39",
+  "Category": "watch",
+  "Lines": [
+   "I can't watch."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_40",
+  "Category": "watch",
+  "Lines": [
+   "Popcorn, anyone?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_41",
+  "Category": "watch",
+  "Lines": [
+   "This is better than {show}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_42",
+  "Category": "watch",
+  "Lines": [
+   "Not again, guys."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_43",
+  "Category": "watch",
+  "Lines": [
+   "Stop! Just stop!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_44",
+  "Category": "watch",
+  "Lines": [
+   "He tripped. I saw it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_45",
+  "Category": "watch",
+  "Lines": [
+   "Rematch?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_46",
+  "Category": "watch",
+  "Lines": [
+   "Yikes."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_47",
+  "Category": "watch",
+  "Lines": [
+   "Okay, that's enough."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_48",
+  "Category": "watch",
+  "Lines": [
+   "Somebody separate them!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "watch_49",
+  "Category": "watch",
+  "Lines": [
+   "Phones out!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_0",
+  "Category": "bump",
+  "Lines": [
+   "Watch it!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_1",
+  "Category": "bump",
+  "Lines": [
+   "Whoa!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_2",
+  "Category": "bump",
+  "Lines": [
+   "Excuse you."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_3",
+  "Category": "bump",
+  "Lines": [
+   "Hey!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_4",
+  "Category": "bump",
+  "Lines": [
+   "Easy!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_5",
+  "Category": "bump",
+  "Lines": [
+   "Ow!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_6",
+  "Category": "bump",
+  "Lines": [
+   "Rude."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_7",
+  "Category": "bump",
+  "Lines": [
+   "Slow down!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_8",
+  "Category": "bump",
+  "Lines": [
+   "Look where you're going!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_9",
+  "Category": "bump",
+  "Lines": [
+   "Seriously?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_10",
+  "Category": "bump",
+  "Lines": [
+   "Hey, careful!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_11",
+  "Category": "bump",
+  "Lines": [
+   "Dude!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_12",
+  "Category": "bump",
+  "Lines": [
+   "Watch out!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_13",
+  "Category": "bump",
+  "Lines": [
+   "Yikes."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_14",
+  "Category": "bump",
+  "Lines": [
+   "My coffee!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_15",
+  "Category": "bump",
+  "Lines": [
+   "Personal space!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_16",
+  "Category": "bump",
+  "Lines": [
+   "You almost hit me!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_17",
+  "Category": "bump",
+  "Lines": [
+   "Sorry! Wait, you're sorry."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_18",
+  "Category": "bump",
+  "Lines": [
+   "In a hurry?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_19",
+  "Category": "bump",
+  "Lines": [
+   "Track team tryouts are over."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_20",
+  "Category": "bump",
+  "Lines": [
+   "Who taught you to walk?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_21",
+  "Category": "bump",
+  "Lines": [
+   "Hey, slow down, Flash."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_22",
+  "Category": "bump",
+  "Lines": [
+   "Okay, rude."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_23",
+  "Category": "bump",
+  "Lines": [
+   "Excuse me?!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_24",
+  "Category": "bump",
+  "Lines": [
+   "Mind the elbows!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_25",
+  "Category": "bump",
+  "Lines": [
+   "I was walking here!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_26",
+  "Category": "bump",
+  "Lines": [
+   "Easy, tiger."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_27",
+  "Category": "bump",
+  "Lines": [
+   "No running on the quad!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_28",
+  "Category": "bump",
+  "Lines": [
+   "You dropped… never mind."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "bump_29",
+  "Category": "bump",
+  "Lines": [
+   "Late for class?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_0",
+  "Category": "clique.legacies",
+  "Lines": [
+   "My father knows the Dean. Personally."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_1",
+  "Category": "clique.legacies",
+  "Lines": [
+   "This campus used to be a polo field."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_2",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Our house has its own crest."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_3",
+  "Category": "clique.legacies",
+  "Lines": [
+   "I summer, I don't \"go on vacation.\""
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_4",
+  "Category": "clique.legacies",
+  "Lines": [
+   "The library wing? We paid for it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_5",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Ivy wasn't an option. Tragic."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_6",
+  "Category": "clique.legacies",
+  "Lines": [
+   "My watch costs more than your car."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_7",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Valet parking should exist here."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_8",
+  "Category": "clique.legacies",
+  "Lines": [
+   "I don't do public transit."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_9",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Grandfather built half of Calhoun."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_10",
+  "Category": "clique.legacies",
+  "Lines": [
+   "My allowance is a tax bracket."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_11",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Brunch is a sport."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_12",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Our family has a box at Nippert."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_13",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Do you know who I am?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_14",
+  "Category": "clique.legacies",
+  "Lines": [
+   "I have a guy for that."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_15",
+  "Category": "clique.legacies",
+  "Lines": [
+   "ΚΘΩ is a family tradition."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_16",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Sailing team is basically social."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_17",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Monogrammed everything."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_18",
+  "Category": "clique.legacies",
+  "Lines": [
+   "The help is off today."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_19",
+  "Category": "clique.legacies",
+  "Lines": [
+   "I'm legacy at three houses."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_20",
+  "Category": "clique.legacies",
+  "Lines": [
+   "This blazer is vintage. Literally."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_21",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Is this the \"fun\" part of campus?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_22",
+  "Category": "clique.legacies",
+  "Lines": [
+   "I've never done laundry."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_23",
+  "Category": "clique.legacies",
+  "Lines": [
+   "My trust fund trusts me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_24",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Gala season is exhausting."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_25",
+  "Category": "clique.legacies",
+  "Lines": [
+   "We vacation where we summer."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_26",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Dad says I can be anything. In the firm."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_27",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Tuition is a rounding error."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_28",
+  "Category": "clique.legacies",
+  "Lines": [
+   "I don't carry cash. Or cards."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.legacies_29",
+  "Category": "clique.legacies",
+  "Lines": [
+   "Polo practice ran late."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_0",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Leg day, every day."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_1",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Protein shake number four."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_2",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Coach says hydrate."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_3",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Two-a-days are killing me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_4",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Ice bath tonight."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_5",
+  "Category": "clique.athletes",
+  "Lines": [
+   "I can deadlift a pledge class."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_6",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Film session at six."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_7",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Did you see my stats?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_8",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Rest day? Never heard of it."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_9",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Bulking season."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_10",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Game face on."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_11",
+  "Category": "clique.athletes",
+  "Lines": [
+   "I eat for three."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_12",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Stretch, lift, eat, sleep."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_13",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Can't party, game {day}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_14",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Bearcats, baby!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_15",
+  "Category": "clique.athletes",
+  "Lines": [
+   "My hamstring is tight."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_16",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Practice is mandatory."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_17",
+  "Category": "clique.athletes",
+  "Lines": [
+   "I'm on a meal plan. A real one."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_18",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Recovery shake."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_19",
+  "Category": "clique.athletes",
+  "Lines": [
+   "We're winning the conference."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_20",
+  "Category": "clique.athletes",
+  "Lines": [
+   "The trainer taped me again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_21",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Who wants to spot me?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_22",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Speed and agility drills."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_23",
+  "Category": "clique.athletes",
+  "Lines": [
+   "I've got a scholarship to keep."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_24",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Lift, class, lift."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_25",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Cardio is a lie."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_26",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Coach yelled my name. Good sign?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_27",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Need more chicken."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_28",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Sore everywhere."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.athletes_29",
+  "Category": "clique.athletes",
+  "Lines": [
+   "Gym at the Rec. Now."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_0",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Point of order."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_1",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "The motion carries."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_2",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Vote in the campus election!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_3",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Our budget is a mess."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_4",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "I'm drafting a resolution."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_5",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Quorum, please."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_6",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "The senate meets {day}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_7",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "We need more parking."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_8",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Accountability. Transparency."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_9",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Sign my petition for better Wi-Fi."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_10",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "I'm running for president."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_11",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Meeting minutes are posted."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_12",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Constituents first."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_13",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Fund the clubs!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_14",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Let's table that."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_15",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "I have a clipboard. I'm official."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_16",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Committee meeting at {time}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_17",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Dining hall reform now."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_18",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Read the bylaws."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_19",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Every vote counts."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_20",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "We passed the bench resolution."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_21",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Respect the gavel."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_22",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Points of information only."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_23",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Roberts Rules, people!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_24",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Elections are rigged. By me."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_25",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "I'm on four committees."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_26",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Vending machine task force."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_27",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Bring snacks to the senate."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_28",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Amendment to the amendment."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.studentgov_29",
+  "Category": "clique.studentgov",
+  "Lines": [
+   "Ask me about the budget."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_0",
+  "Category": "clique.activists",
+  "Lines": [
+   "Ask me about the workers' contract."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_1",
+  "Category": "clique.activists",
+  "Lines": [
+   "Sign our petition!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_2",
+  "Category": "clique.activists",
+  "Lines": [
+   "Fossil fuels out of campus!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_3",
+  "Category": "clique.activists",
+  "Lines": [
+   "The fountain wastes so much water."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_4",
+  "Category": "clique.activists",
+  "Lines": [
+   "Where does tuition go?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_5",
+  "Category": "clique.activists",
+  "Lines": [
+   "Rally at {time}!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_6",
+  "Category": "clique.activists",
+  "Lines": [
+   "Fair wages for TAs!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_7",
+  "Category": "clique.activists",
+  "Lines": [
+   "Greek life needs reform."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_8",
+  "Category": "clique.activists",
+  "Lines": [
+   "Read the zine!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_9",
+  "Category": "clique.activists",
+  "Lines": [
+   "March with us {day}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_10",
+  "Category": "clique.activists",
+  "Lines": [
+   "Meatless Mondays!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_11",
+  "Category": "clique.activists",
+  "Lines": [
+   "Recycle that, please."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_12",
+  "Category": "clique.activists",
+  "Lines": [
+   "The Dean dodged our email."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_13",
+  "Category": "clique.activists",
+  "Lines": [
+   "We're occupying the lawn."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_14",
+  "Category": "clique.activists",
+  "Lines": [
+   "Power to the students!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_15",
+  "Category": "clique.activists",
+  "Lines": [
+   "Bring a sign."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_16",
+  "Category": "clique.activists",
+  "Lines": [
+   "Teach-in at the quad."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_17",
+  "Category": "clique.activists",
+  "Lines": [
+   "Bike lanes now!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_18",
+  "Category": "clique.activists",
+  "Lines": [
+   "Divest!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_19",
+  "Category": "clique.activists",
+  "Lines": [
+   "Who owns this campus?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_20",
+  "Category": "clique.activists",
+  "Lines": [
+   "Did you register to vote?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_21",
+  "Category": "clique.activists",
+  "Lines": [
+   "Support local farms."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_22",
+  "Category": "clique.activists",
+  "Lines": [
+   "Free textbooks for all!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_23",
+  "Category": "clique.activists",
+  "Lines": [
+   "Housing is a right."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_24",
+  "Category": "clique.activists",
+  "Lines": [
+   "No more tuition hikes!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_25",
+  "Category": "clique.activists",
+  "Lines": [
+   "We need a student union. A real one."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_26",
+  "Category": "clique.activists",
+  "Lines": [
+   "Chalk the walks!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_27",
+  "Category": "clique.activists",
+  "Lines": [
+   "Protest at noon."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_28",
+  "Category": "clique.activists",
+  "Lines": [
+   "Ask questions. Always."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.activists_29",
+  "Category": "clique.activists",
+  "Lines": [
+   "Solidarity!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_0",
+  "Category": "clique.townies",
+  "Lines": [
+   "College kids think they own this town."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_1",
+  "Category": "clique.townies",
+  "Lines": [
+   "The diner used to be cheaper."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_2",
+  "Category": "clique.townies",
+  "Lines": [
+   "My uncle paved this road."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_3",
+  "Category": "clique.townies",
+  "Lines": [
+   "Parking's a nightmare."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_4",
+  "Category": "clique.townies",
+  "Lines": [
+   "I liked Clifton before the coffee shops."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_5",
+  "Category": "clique.townies",
+  "Lines": [
+   "Students drive like maniacs."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_6",
+  "Category": "clique.townies",
+  "Lines": [
+   "Rent went up again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_7",
+  "Category": "clique.townies",
+  "Lines": [
+   "Back in my day…"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_8",
+  "Category": "clique.townies",
+  "Lines": [
+   "The Herald gets it right sometimes."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_9",
+  "Category": "clique.townies",
+  "Lines": [
+   "Keep it down at night!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_10",
+  "Category": "clique.townies",
+  "Lines": [
+   "I've lived here forty years."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_11",
+  "Category": "clique.townies",
+  "Lines": [
+   "Who are you rooting for?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_12",
+  "Category": "clique.townies",
+  "Lines": [
+   "The Anchor's the only real bar."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_13",
+  "Category": "clique.townies",
+  "Lines": [
+   "Townies built this town."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_14",
+  "Category": "clique.townies",
+  "Lines": [
+   "Watch out for the hill when it snows."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_15",
+  "Category": "clique.townies",
+  "Lines": [
+   "Bus is late again."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_16",
+  "Category": "clique.townies",
+  "Lines": [
+   "Gas prices, man."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_17",
+  "Category": "clique.townies",
+  "Lines": [
+   "My kid goes here. Scholarship."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_18",
+  "Category": "clique.townies",
+  "Lines": [
+   "Get off my lawn."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_19",
+  "Category": "clique.townies",
+  "Lines": [
+   "The lake was nicer before."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_20",
+  "Category": "clique.townies",
+  "Lines": [
+   "Ruby's pancakes, best in town."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_21",
+  "Category": "clique.townies",
+  "Lines": [
+   "Calhoun used to be quiet."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_22",
+  "Category": "clique.townies",
+  "Lines": [
+   "I work two jobs, kid."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_23",
+  "Category": "clique.townies",
+  "Lines": [
+   "Students and their scooters."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_24",
+  "Category": "clique.townies",
+  "Lines": [
+   "The arcade's been here forever."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_25",
+  "Category": "clique.townies",
+  "Lines": [
+   "Hughes used to be a school."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_26",
+  "Category": "clique.townies",
+  "Lines": [
+   "Football traffic is the worst."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_27",
+  "Category": "clique.townies",
+  "Lines": [
+   "Saturday? Don't even drive."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_28",
+  "Category": "clique.townies",
+  "Lines": [
+   "I miss the old bowling alley."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.townies_29",
+  "Category": "clique.townies",
+  "Lines": [
+   "You lost? Campus is that way."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_0",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Philanthropy gala in two weeks!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_1",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Recruitment is so intense."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_2",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Our house mom bakes the best cookies."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_3",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Formal's at the lake house."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_4",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Matching outfits, obviously."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_5",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Chapter meeting at {time}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_6",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Sisterhood retreat {day}!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_7",
+  "Category": "clique.sororities",
+  "Lines": [
+   "I need a date for formal."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_8",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Bid day was magical."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_9",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Craft night!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_10",
+  "Category": "clique.sororities",
+  "Lines": [
+   "We won Greek Week!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_11",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Our GPA is the highest on the Row."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_12",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Mixer with {house}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_13",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Dress code is brutal."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_14",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Paddle crafting is an art."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_15",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Big Little week!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_16",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Pink is a lifestyle."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_17",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Brunch after chapter?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_18",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Service hours due {day}."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_19",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Our letters are vintage."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_20",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Philanthropy 5K, sign up!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_21",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Group photo, everyone!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_22",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Who has the glitter?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_23",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Sisters before misters."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_24",
+  "Category": "clique.sororities",
+  "Lines": [
+   "We're hosting a bake sale."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_25",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Chapter dues, ugh."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_26",
+  "Category": "clique.sororities",
+  "Lines": [
+   "House tour at four!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_27",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Our composite is iconic."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_28",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Formal shoes are a nightmare."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.sororities_29",
+  "Category": "clique.sororities",
+  "Lines": [
+   "Love you, sisters!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_0",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Who's got the keg key?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_1",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Intramurals at four."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_2",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Don't sit on that couch."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_3",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Chapter at seven, be there."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_4",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Grant's on the warpath."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_5",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Pledges, clean the porch."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_6",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Brotherhood forever."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_7",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Our composite's from 1952."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_8",
+  "Category": "clique.brothers",
+  "Lines": [
+   "ΑΣΡ runs this Row."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_9",
+  "Category": "clique.brothers",
+  "Lines": [
+   "The basement's off limits."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_10",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Big Ed's kid is a pledge, huh?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_11",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Who ate my wings?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_12",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Roll call at six!"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_13",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Party Saturday, spread the word."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_14",
+  "Category": "clique.brothers",
+  "Lines": [
+   "The Dean's watching us."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_15",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Lantern Walk is coming."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_16",
+  "Category": "clique.brothers",
+  "Lines": [
+   "We need more chairs."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_17",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Who broke the TV?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_18",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Pledge, fetch the cooler."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_19",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Throne room is sacred."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_20",
+  "Category": "clique.brothers",
+  "Lines": [
+   "ΚΘΩ is going down."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_21",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Rent's due to the house."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_22",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Formal date ideas?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_23",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Somebody fix the stairs."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_24",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Grill out tonight."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_25",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Who's DJing?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_26",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Turf war with {house}?"
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_27",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Brothers stick together."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_28",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Initiation is no joke."
+  ],
+  "Alternating": false
+ },
+ {
+  "Name": "clique.brothers_29",
+  "Category": "clique.brothers",
+  "Lines": [
+   "Respect the letters."
+  ],
+  "Alternating": false
+ }
+]

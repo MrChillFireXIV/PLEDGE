@@ -1,0 +1,90 @@
+[
+ {
+  "Name": "light",
+  "HitStop": 0.045,
+  "Trauma": 0.22,
+  "FovKick": 0,
+  "SparkSize": 0.55,
+  "SparkColor": "#fff6d8",
+  "RumbleStrong": 0.25,
+  "RumbleWeak": 0.45,
+  "RumbleMs": 70
+ },
+ {
+  "Name": "heavy",
+  "HitStop": 0.085,
+  "Trauma": 0.38,
+  "FovKick": 1.6,
+  "SparkSize": 0.85,
+  "SparkColor": "#ffd27a",
+  "RumbleStrong": 0.55,
+  "RumbleWeak": 0.6,
+  "RumbleMs": 120
+ },
+ {
+  "Name": "combo",
+  "HitStop": 0.12,
+  "Trauma": 0.55,
+  "FovKick": 3,
+  "SparkSize": 1.1,
+  "SparkColor": "#ffb14a",
+  "RumbleStrong": 0.8,
+  "RumbleWeak": 0.7,
+  "RumbleMs": 160
+ },
+ {
+  "Name": "ko",
+  "HitStop": 0.14,
+  "Trauma": 0.62,
+  "FovKick": 4,
+  "SparkSize": 1.25,
+  "SparkColor": "#ffffff",
+  "RumbleStrong": 1,
+  "RumbleWeak": 0.8,
+  "RumbleMs": 260
+ },
+ {
+  "Name": "hurt",
+  "HitStop": 0.06,
+  "Trauma": 0.48,
+  "FovKick": 0,
+  "SparkSize": 0.6,
+  "SparkColor": "#ff6a5a",
+  "RumbleStrong": 0.7,
+  "RumbleWeak": 0.9,
+  "RumbleMs": 180
+ },
+ {
+  "Name": "block",
+  "HitStop": 0.05,
+  "Trauma": 0.18,
+  "FovKick": 0,
+  "SparkSize": 0.7,
+  "SparkColor": "#7fd8ff",
+  "RumbleStrong": 0.3,
+  "RumbleWeak": 0.5,
+  "RumbleMs": 80
+ },
+ {
+  "Name": "dodge",
+  "HitStop": 0,
+  "Trauma": 0,
+  "FovKick": 0,
+  "SparkSize": 0,
+  "SparkColor": "",
+  "RumbleStrong": 0,
+  "RumbleWeak": 0.25,
+  "RumbleMs": 60
+ },
+ {
+  "Name": "down",
+  "HitStop": 0.25,
+  "Trauma": 0.9,
+  "FovKick": 5,
+  "SparkSize": 0,
+  "SparkColor": "",
+  "RumbleStrong": 1,
+  "RumbleWeak": 1,
+  "RumbleMs": 500
+ }
+]

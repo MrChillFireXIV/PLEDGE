@@ -1,0 +1,476 @@
+{
+ "id": "c3CokeParty",
+ "function": "c3CokeParty",
+ "quest": "",
+ "step": null,
+ "source": "js/21i5-framing.js:78",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 79,
+   "args": [
+    {
+     "expr": "o.cl||'brothers'"
+    },
+    {
+     "expr": "px"
+    },
+    {
+     "expr": "pz"
+    },
+    {
+     "expr": "a"
+    },
+    {
+     "expr": "Object.assign({},O,o)"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 84,
+   "args": [
+    {
+     "expr": "async()=>{\n    (async()=>{let t0=TT;while(run){const dt=Math.min(.05,Math.max(.001,TT-t0));t0=TT;if(snow)snow.tick(dt);if(C3.disco&&C3.disco[0])C3.disco[0].rotation.y+=dt*1.4;await W(.033)}})();\n    /* 1. the room */\n    c4Shot([I.x0+MX+9,4"
+    },
+    {
+     "expr": "()=>{run=0;if(done)done()}"
+    },
+    {
+     "expr": "{\n    fade:async()=>{if(P.inside!=='asr')goIn('asr');c3Party(1);if(C3.party){crowdWas=C3.party.g.visible;C3.party.g.visible=false}snow=c3Snow(I);\n      mound=new THREE.Mesh(new THREE.SphereGeometry(1.9,24,12,0,TAU,0,PI/2),new THREE.MeshStan"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 87,
+   "args": [
+    {
+     "expr": "[I.x0+MX+9,4.2,I.z0+MZ+8.5]"
+    },
+    {
+     "expr": "[I.x0+MX,1.2,I.z0+MZ-1]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+MX+9,4.2,I.z0+MZ+8.5]",
+    "lookAt": "[I.x0+MX,1.2,I.z0+MZ-1]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 87,
+   "args": [
+    {
+     "expr": "[I.x0+MX+7.5,3.6,I.z0+MZ+7.5]"
+    },
+    {
+     "expr": "[I.x0+MX,1.2,I.z0+MZ-1]"
+    },
+    {
+     "text": "0.25"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+MX+7.5,3.6,I.z0+MZ+7.5]",
+    "lookAt": "[I.x0+MX,1.2,I.z0+MZ-1]",
+    "blend": 0.25
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 88,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "That night the house is shaking. Every face in the room is white to the eyebrows."
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 90,
+   "args": [
+    {
+     "expr": "[I.x0+MX+3.6,2.2,I.z0+MZ+4.2]"
+    },
+    {
+     "expr": "[I.x0+MX,.8,I.z0+MZ]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+MX+3.6,2.2,I.z0+MZ+4.2]",
+    "lookAt": "[I.x0+MX,.8,I.z0+MZ]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 90,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 91,
+   "args": [
+    {
+     "expr": "pour"
+    },
+    {
+     "text": "MAKE IT RAIN, BOYS!"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "pour",
+   "text": "MAKE IT RAIN, BOYS!",
+   "reply": "2"
+  },
+  {
+   "i": 8,
+   "beat": "noise",
+   "depth": 1,
+   "line": 92,
+   "args": [
+    {
+     "text": "0.15"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "text": "500"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 93,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Somebody tips a whole duffel bag out onto the living-room floor. It keeps coming."
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 93,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 95,
+   "args": [
+    {
+     "expr": "[I.x0+MX-3.2,3,I.z0+MZ+3.4]"
+    },
+    {
+     "expr": "[I.x0+MX,.6,I.z0+MZ]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+MX-3.2,3,I.z0+MZ+3.4]",
+    "lookAt": "[I.x0+MX,.6,I.z0+MZ]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 96,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "4.2"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 96,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "SNOW ANGELS!"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "speaker": "n",
+   "text": "SNOW ANGELS!",
+   "reply": "1.6"
+  },
+  {
+   "i": 14,
+   "beat": "noise",
+   "depth": 1,
+   "line": 96,
+   "args": [
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "700"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 99,
+   "args": [
+    {
+     "expr": "[I.x0+MX-5.6,2.7,I.z0+MZ+6]"
+    },
+    {
+     "expr": "[I.x0+MX+.5,2.3,I.z0+MZ-1]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+MX-5.6,2.7,I.z0+MZ+6]",
+    "lookAt": "[I.x0+MX+.5,2.3,I.z0+MZ-1]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 16,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 100,
+   "args": [
+    {
+     "expr": "t"
+    },
+    {
+     "text": "WOOOOOOO!"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "speaker": "t",
+   "text": "WOOOOOOO!",
+   "reply": "1.4"
+  },
+  {
+   "i": 17,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 101,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Handfuls of it go up at the ceiling and come down over everybody, like the first snow of the year."
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 101,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 103,
+   "args": [
+    {
+     "expr": "[I.x0+MX+.6,2.8,I.z0+MZ+5.5]"
+    },
+    {
+     "expr": "[g.x,2.1,g.z]"
+    },
+    {
+     "text": "1.3"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+MX+.6,2.8,I.z0+MZ+5.5]",
+    "lookAt": "[g.x,2.1,g.z]",
+    "blend": 1.3
+   }
+  },
+  {
+   "i": 20,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 103,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "LAST! HOUSE! STANDING!"
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "g",
+   "text": "LAST! HOUSE! STANDING!",
+   "reply": "2.4"
+  },
+  {
+   "i": 21,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 104,
+   "args": [
+    {
+     "expr": "[P.x-1.6,1.8,P.z+2.2]"
+    },
+    {
+     "expr": "[P.x,1.45,P.z]"
+    },
+    {
+     "text": "0.8"
+    }
+   ],
+   "camera": {
+    "position": "[P.x-1.6,1.8,P.z+2.2]",
+    "lookAt": "[P.x,1.45,P.z]",
+    "blend": 0.8
+   }
+  },
+  {
+   "i": 22,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 104,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "You hold a glass of water and try not to breathe through your nose."
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 104,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "goIn",
+   "depth": 1,
+   "line": 106,
+   "args": [
+    {
+     "text": "asr"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 114,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "Math.atan2(I.x0+MX-dx,I.z0+MZ-dz)"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 115,
+   "args": [
+    {
+     "text": "c3cp"
+    }
+   ]
+  }
+ ]
+}

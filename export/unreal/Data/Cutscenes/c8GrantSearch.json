@@ -1,0 +1,525 @@
+{
+ "id": "c8GrantSearch",
+ "function": "c8GrantSearch",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:150",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 150,
+   "args": [
+    {
+     "expr": "async()=>{c4At(Math.max(S.gt,3.2)<5?3.2:S.gt);goIn('asr',16,26);const I=INT.asr,o={tag:'c8g',int:'asr'};const g=c4Dup('grant',I.x0+16,I.z0+24,PI,Object.assign({pup:1},o)),t=c4Dup('tank',I.x0+18,I.z0+26,-PI/2,Object.assign({pup:1},o));\n  c4D"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{PM.visible=true}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "goIn",
+   "depth": 1,
+   "line": 150,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "16"
+    },
+    {
+     "text": "26"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 150,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "text": "{I.x0}16"
+    },
+    {
+     "text": "{I.z0}24"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "Object.assign({pup:1},o)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 150,
+   "args": [
+    {
+     "text": "tank"
+    },
+    {
+     "text": "{I.x0}18"
+    },
+    {
+     "text": "{I.z0}26"
+    },
+    {
+     "expr": "-PI/2"
+    },
+    {
+     "expr": "Object.assign({pup:1},o)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 151,
+   "args": [
+    {
+     "text": "{I.x0}60"
+    },
+    {
+     "text": "{I.z0}30"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 151,
+   "args": [
+    {
+     "expr": "[I.x0+19.4,1.9,I.z0+28.4]"
+    },
+    {
+     "expr": "[I.x0+16.8,1.5,I.z0+24.6]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+19.4,1.9,I.z0+28.4]",
+    "lookAt": "[I.x0+16.8,1.5,I.z0+24.6]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 151,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 7,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 152,
+   "args": [
+    {
+     "expr": "[[null,'3:12 AM. The ΑΣΡ house.',2.4],[g,'Tank. Have you seen Danny?'],[t,'Not since he went to bed. Why?'],[g,'His phone\\'s been going to voicemail for four hours.']]"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "expr": "async()=>{c4To(g,I.x0+3,I.z0+6,2);g.x=I.x0+4;g.z=I.z0+7;c4Group('c8tinsel',1,G=>{for(let i=0;i<9;i++){const m=new THREE.Mesh(bgeo(.12,.01,.03),mt(0xc8202e,.5));m.position.set(I.x0+2.6+i*.5,.02,I.z0+5+i*.6);m.rotation.y=i;G.add(m)}});c4Shot("
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 153,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "{I.x0}3"
+    },
+    {
+     "text": "{I.z0}6"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 153,
+   "args": [
+    {
+     "expr": "[I.x0+6,1.6,I.z0+9]"
+    },
+    {
+     "expr": "[I.x0+3,.6,I.z0+5.4]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+6,1.6,I.z0+9]",
+    "lookAt": "[I.x0+3,.6,I.z0+5.4]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 11,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 154,
+   "args": [
+    {
+     "expr": "[[null,'Danny\\'s bunk is empty. The sheets are on the floor. A trail of red fabric leads out the door.',3.4],[g,'…Red felt. Like a Santa sack.'],[g,'Carter\\'s been carrying a Santa sack around all week.']]"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 155,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c8g');c4Group('c8tinsel',0);goOut(24,40);c8Bulk(1);const[bx,bz]=C8.bulkP;const g2=c4Dup('grant',bx+3,bz+4,Math.atan2(-3,-4),{tag:'c8g',pup:1,int:null});c4To(g2,bx+.4,bz+1.2,2.4);c4Shot([bx+5,2.2,bz+6],[bx,.6,bz],0)}"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 155,
+   "args": [
+    {
+     "text": "c8g"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "goOut",
+   "depth": 2,
+   "line": 155,
+   "args": [
+    {
+     "text": "24"
+    },
+    {
+     "text": "40"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Dup",
+   "depth": 2,
+   "line": 155,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "text": "{bx}3"
+    },
+    {
+     "text": "{bz}4"
+    },
+    {
+     "expr": "Math.atan2(-3,-4)"
+    },
+    {
+     "expr": "{tag:'c8g',pup:1,int:null}"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 155,
+   "args": [
+    {
+     "expr": "g2"
+    },
+    {
+     "text": "{bx}0.4"
+    },
+    {
+     "text": "{bz}1.2"
+    },
+    {
+     "text": "2.4"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 155,
+   "args": [
+    {
+     "expr": "[bx+5,2.2,bz+6]"
+    },
+    {
+     "expr": "[bx,.6,bz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[bx+5,2.2,bz+6]",
+    "lookAt": "[bx,.6,bz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 156,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 19,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 156,
+   "args": [
+    {
+     "expr": "[[null,'Behind the old Kappa house, under the ivy: a cellar door nobody has opened in years. Fresh scratches around the lock.',3.6],[C4.cast['Grant Ashby'],'HAZE ROOM.'],[null,'Grant goes down.',2]]"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 158,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c8g');PM.visible=true;c8Ensure();c4DanAt(...c8X(14,14),-PI/2);const g3=c4Dup('grant',...c8X(1.2,5),PI/2,{tag:'c8g',pup:1,int:'c8haze'});C8.gr=g3;c8S().grant=1;c4Shot(c8W(6,2,9),c8W(1,1.5,5),0)}"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 158,
+   "args": [
+    {
+     "text": "c8g"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 158,
+   "args": [
+    {
+     "expr": "...c8X(14,14)"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Dup",
+   "depth": 2,
+   "line": 158,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "...c8X(1.2,5)"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'c8g',pup:1,int:'c8haze'}"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 158,
+   "args": [
+    {
+     "expr": "c8W(6,2,9)"
+    },
+    {
+     "expr": "c8W(1,1.5,5)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(6,2,9)",
+    "lookAt": "c8W(1,1.5,5)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 25,
+   "beat": "noise",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "0.25"
+    },
+    {
+     "text": "180"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "beat": "noise",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "900"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 28,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "expr": "C8.gr"
+    },
+    {
+     "expr": "...c8X(6,7)"
+    },
+    {
+     "text": "2.6"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 30,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 159,
+   "args": [
+    {
+     "expr": "c8W(8,1.9,12)"
+    },
+    {
+     "expr": "c8W(5,1.6,7)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c8W(8,1.9,12)",
+    "lookAt": "c8W(5,1.6,7)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 31,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 160,
+   "args": [
+    {
+     "expr": "[[null,'Grant takes it in: the survivors, the dog, a sheet over Luke, another over Andre, Carter and Logan by the Washout.',3.8],[C8.gr,'What the hell happened down here?'],[C8.gr,'Nobody move. Nobody leaves. I\\'m in charge now.']]"
+    }
+   ]
+  }
+ ]
+}

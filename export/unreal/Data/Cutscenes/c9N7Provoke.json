@@ -1,0 +1,161 @@
+{
+ "id": "c9N7Provoke",
+ "function": "c9N7Provoke",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:290",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 290,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(7);const ez=c9F('ez'),mc=c9F('mc'),s=c9F('r2'),j=c9F('r5');c4DanAt(...c9QX(20,24),PI);if(s)c4To(s,...c9QX(17.6,24.6),2);if(j)c4To(j,...c9QX(22.6,24.6),2);c4Shot(c9QW(20,2,28.6),c9QW(20,1.4,20),0);await c4Wt(1.6);\n  await c8Li"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 290,
+   "args": [
+    {
+     "expr": "...c9QX(20,24)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 290,
+   "args": [
+    {
+     "expr": "s"
+    },
+    {
+     "expr": "...c9QX(17.6,24.6)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 290,
+   "args": [
+    {
+     "expr": "j"
+    },
+    {
+     "expr": "...c9QX(22.6,24.6)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 290,
+   "args": [
+    {
+     "expr": "c9QW(20,2,28.6)"
+    },
+    {
+     "expr": "c9QW(20,1.4,20)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(20,2,28.6)",
+    "lookAt": "c9QW(20,1.4,20)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 290,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 291,
+   "args": [
+    {
+     "expr": "[[s,'Look at the candles, Ezra. His is taller than yours. Ask yourself why.'],[ez,'…'],[j,'Kowalski. Blow out Marcus\\'s candle and yours burns forever. That\\'s a promise.']]"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 293,
+   "args": [
+    {
+     "expr": "[[mc,'Told you he wouldn\\'t.'],[ez,'Yeah. You did.']]"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 293,
+   "args": [
+    {
+     "expr": "s"
+    },
+    {
+     "expr": "...c9QX(20+Math.cos(TAU*2/7-PI/2)*12.6,18+Math.sin(TAU*2/7-PI/2)*12.6)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 293,
+   "args": [
+    {
+     "expr": "j"
+    },
+    {
+     "expr": "...c9QX(20+Math.cos(TAU*5/7-PI/2)*12.6,18+Math.sin(TAU*5/7-PI/2)*12.6)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  }
+ ]
+}

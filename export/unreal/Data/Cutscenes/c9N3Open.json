@@ -1,0 +1,56 @@
+{
+ "id": "c9N3Open",
+ "function": "c9N3Open",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:172",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 172,
+   "args": [
+    {
+     "expr": "async()=>{await c9Unveil(3,2,33,0,[6,2,30],[2,1.4,38]);c4Shot(c9QW(3,1.8,34),c9QW(10,1.4,40),1.4);\n  await c8Lines([[null,'A long black corridor. Red lights. Strips of cloth hanging in the dark.',3]])}"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "expr": "c9QW(3,1.8,34)"
+    },
+    {
+     "expr": "c9QW(10,1.4,40)"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(3,1.8,34)",
+    "lookAt": "c9QW(10,1.4,40)",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 173,
+   "args": [
+    {
+     "expr": "[[null,'A long black corridor. Red lights. Strips of cloth hanging in the dark.',3]]"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "c8RefuseHose",
+ "function": "c8RefuseHose",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:93",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 93,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();const g=c8K('goat'),e=c8A('ezra');c4Shot(c8W(31,1.8,10),c8W(34,1.5,6.5),0);\n  await c8Lines([[g,'Your turn, Kowalski. Take the hose. Spray them down and you\\'re done for the night.']]);\n  await c8Choose(g,'The Washout',"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 93,
+   "args": [
+    {
+     "expr": "c8W(31,1.8,10)"
+    },
+    {
+     "expr": "c8W(34,1.5,6.5)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(31,1.8,10)",
+    "lookAt": "c8W(34,1.5,6.5)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 94,
+   "args": [
+    {
+     "expr": "[[g,'Your turn, Kowalski. Take the hose. Spray them down and you\\'re done for the night.']]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 96,
+   "args": [
+    {
+     "expr": "[[g,'Suit yourself.'],[e,'…Thanks, Danny.']]"
+    }
+   ]
+  }
+ ]
+}

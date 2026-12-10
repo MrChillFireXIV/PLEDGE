@@ -1,0 +1,90 @@
+{
+ "id": "c1BlackoutCine",
+ "function": "c1BlackoutCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21d-chapter1.js:280",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c1CineOn",
+   "depth": 0,
+   "line": 280,
+   "args": [
+    {
+     "expr": "()=>{cam.position.set(P.x+Math.sin(P.face+PI)*2.2,2.5,P.z+Math.cos(P.face+PI)*2.2);cam.lookAt(P.x,1.5,P.z)}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "tone",
+   "depth": 0,
+   "line": 281,
+   "args": [
+    {
+     "text": "90 / 60"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.06"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "tone",
+   "depth": 0,
+   "line": 281,
+   "args": [
+    {
+     "text": "220"
+    },
+    {
+     "text": "0.6"
+    },
+    {
+     "text": "sawtooth"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "tone",
+   "depth": 0,
+   "line": 281,
+   "args": [
+    {
+     "text": "110"
+    },
+    {
+     "text": "0.9"
+    },
+    {
+     "text": "sawtooth"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "0.1"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c1CineOff",
+   "depth": 0,
+   "line": 285,
+   "args": []
+  }
+ ]
+}

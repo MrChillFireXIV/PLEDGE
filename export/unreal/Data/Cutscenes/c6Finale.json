@@ -1,0 +1,488 @@
+{
+ "id": "c6Finale",
+ "function": "c6Finale",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:182",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 182,
+   "args": [
+    {
+     "expr": "async()=>{c4At(1.5);if(PM.userData.c6frog){PM.remove(PM.userData.c6frog);PM.userData.c6frog=null}c6GrantHide(1);const fr=c6Frog(I.x0+24,I.z0+3.0,0,.98);fr.int='asr';c4DanAt(I.x0+24,I.z0+6.4,PI);\n  c4Shot([I.x0+25.6,1.5,I.z0+7],[I.x0+24,1.05"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c6fin');c4Off('c6wiz');c6Hut(0);PM.visible=true;c6GrantHide(0);goIn('asr',24,9)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 182,
+   "args": [
+    {
+     "text": "{I.x0}24"
+    },
+    {
+     "text": "{I.z0}6.4"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 183,
+   "args": [
+    {
+     "expr": "[I.x0+25.6,1.5,I.z0+7]"
+    },
+    {
+     "expr": "[I.x0+24,1.05,I.z0+3]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+25.6,1.5,I.z0+7]",
+    "lookAt": "[I.x0+24,1.05,I.z0+3]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 183,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 4,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 183,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Danny sets the frog on the throne. The frog adjusts its tie."
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 183,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 184,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 185,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 185,
+   "args": [
+    {
+     "text": "1.8"
+    }
+   ],
+   "wait": 1.8
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 186,
+   "args": [
+    {
+     "expr": "[I.x0+24.4,1.6,I.z0+5.4]"
+    },
+    {
+     "expr": "[I.x0+24,1.6,I.z0+6.4]"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+24.4,1.6,I.z0+5.4]",
+    "lookAt": "[I.x0+24,1.6,I.z0+6.4]",
+    "blend": 1.6
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 186,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 187,
+   "args": [
+    {
+     "expr": "[I.x0+24.4,1.2,I.z0+4.8]"
+    },
+    {
+     "expr": "[I.x0+24,1.05,I.z0+3]"
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+24.4,1.2,I.z0+4.8]",
+    "lookAt": "[I.x0+24,1.05,I.z0+3]",
+    "blend": 1.8
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 187,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 13,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 187,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Grant stares at him. He blinks one eye, and then the other."
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 187,
+   "args": [
+    {
+     "text": "2.8"
+    }
+   ],
+   "wait": 2.8
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 187,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  },
+  {
+   "i": 16,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 189,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c6frog');goOut(C6HUT[0]-6,C6HUT[1]-8);c6Hut(1);const[hx,hz]=C6HUT,o={tag:'c6fin'};const W=c6Wizard(hx,hz+1,PI,Object.assign({},o,{tag:'c6wiz'})),v=c6Vin(hx-.6,hz-.9,0,o);c4Face(W,Math.atan2(v.x-W.x,v.z-W.z));c4Face(v,Math.a"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 189,
+   "args": [
+    {
+     "text": "c6frog"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "goOut",
+   "depth": 2,
+   "line": 189,
+   "args": [
+    {
+     "expr": "C6HUT[0]-6"
+    },
+    {
+     "expr": "C6HUT[1]-8"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4Face",
+   "depth": 2,
+   "line": 189,
+   "args": [
+    {
+     "expr": "W"
+    },
+    {
+     "expr": "Math.atan2(v.x-W.x,v.z-W.z)"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Face",
+   "depth": 2,
+   "line": 189,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "expr": "Math.atan2(W.x-v.x,W.z-v.z)"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 189,
+   "args": [
+    {
+     "expr": "[hx-2.6,1.8,hz-3.4]"
+    },
+    {
+     "expr": "[hx,1.5,hz+.5]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[hx-2.6,1.8,hz-3.4]",
+    "lookAt": "[hx,1.5,hz+.5]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 22,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 192,
+   "args": [
+    {
+     "expr": "[hx-1.6,1.6,hz-1.6]"
+    },
+    {
+     "expr": "[hx,1.4,hz+1]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[hx-1.6,1.6,hz-1.6]",
+    "lookAt": "[hx,1.4,hz+1]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 23,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 192,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 24,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 192,
+   "args": [
+    {
+     "text": "0.22"
+    }
+   ],
+   "wait": 0.22
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 195,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 26,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "expr": "[hx-9,3.4,hz-11]"
+    },
+    {
+     "expr": "[hx,1.6,hz+1]"
+    },
+    {
+     "text": "0.4"
+    }
+   ],
+   "camera": {
+    "position": "[hx-9,3.4,hz-11]",
+    "lookAt": "[hx,1.6,hz+1]",
+    "blend": 0.4
+   }
+  },
+  {
+   "i": 27,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 28,
+   "beat": "big",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "THREE HOUSES. ONE COALITION. ONE WIZARD."
+    },
+    {
+     "text": "3600"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "3.6"
+    }
+   ],
+   "wait": 3.6
+  },
+  {
+   "i": 30,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "c6fin"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "c6wiz"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "beat": "goIn",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "asr"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "9"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "id": "c10Q3End",
+ "function": "c10Q3End",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:147",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 147,
+   "args": [
+    {
+     "text": "{x}{(C10C.x-x)*.3}"
+    },
+    {
+     "text": "{z}{(C10C.z-z)*.3}"
+    },
+    {
+     "expr": "Math.atan2(x-C10C.x,z-C10C.z)"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 147,
+   "args": [
+    {
+     "expr": "[x+(C10C.x-x)*.7,terrH(x,z)+1.7,z+(C10C.z-z)*.7]"
+    },
+    {
+     "expr": "[x,terrH(x,z)+.8,z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[x+(C10C.x-x)*.7,terrH(x,z)+1.7,z+(C10C.z-z)*.7]",
+    "lookAt": "[x,terrH(x,z)+.8,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 149,
+   "args": [
+    {
+     "expr": "[[null,'Brotherhood isn\\'t only the people still in the room. It\\'s the ones who got hurt. The ones who didn\\'t come back.',3.8]]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 150,
+   "args": [
+    {
+     "expr": "c10W(0,3,9)"
+    },
+    {
+     "expr": "c10W(0,1,-2)"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "c10W(0,3,9)",
+    "lookAt": "c10W(0,1,-2)",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 150,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 150,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  },
+  {
+   "i": 6,
+   "beat": "noise",
+   "depth": 1,
+   "line": 151,
+   "args": [
+    {
+     "text": "1"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "180"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 151,
+   "args": [
+    {
+     "expr": "[[null,'The chairs fade. Smoke comes up out of the grass, and in the smoke, a room he knows: a chalkboard, a clock, a steel door.',3.6]]"
+    }
+   ]
+  }
+ ]
+}

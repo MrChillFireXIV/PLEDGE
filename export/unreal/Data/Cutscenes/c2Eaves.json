@@ -1,0 +1,211 @@
+{
+ "id": "c2Eaves",
+ "function": "c2Eaves",
+ "quest": "",
+ "step": null,
+ "source": "js/21e-chapter2.js:255",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "card",
+   "depth": 0,
+   "line": 256,
+   "args": [
+    {
+     "expr": "{title:'Overheard',sp:'By the basement door',alert:1,text:'\"…Kowalski at five to one. Last pledge standing takes the pot, same as always.\"',ch:[['…Last pledge standing?',null]]}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1CineOn",
+   "depth": 0,
+   "line": 263,
+   "args": [
+    {
+     "expr": "()=>{cam.position.set(hx,1.7,hz);cam.lookAt(lx,1.25,lz)}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c1Card",
+   "depth": 1,
+   "line": 264,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "n.name"
+    },
+    {
+     "text": "Overheard · {n.title||''}"
+    },
+    {
+     "text": "\"{t}\""
+    },
+    {
+     "expr": "[['▸ Keep listening',null]]"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 266,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Two alumni are talking low past the corner. Danny stays out of sight and listens."
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 266,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c1Card",
+   "depth": 1,
+   "line": 269,
+   "args": [
+    {
+     "expr": "DANNY"
+    },
+    {
+     "text": "Danny"
+    },
+    {
+     "text": "Thinking"
+    },
+    {
+     "text": "(…Are they talking about me?)"
+    },
+    {
+     "expr": "[['▸ Keep listening',null]]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "tone",
+   "depth": 1,
+   "line": 271,
+   "args": [
+    {
+     "text": "2600"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "tone",
+   "depth": 1,
+   "line": 271,
+   "args": [
+    {
+     "text": "3100"
+    },
+    {
+     "text": "0.16"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 271,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "They clink glasses and head for the bar. Neither of them saw him."
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 272,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c1Card",
+   "depth": 1,
+   "line": 273,
+   "args": [
+    {
+     "expr": "DANNY"
+    },
+    {
+     "text": "Overheard"
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": "(…Last pledge standing?)"
+    },
+    {
+     "expr": "[['▸ Continue',null]]"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 273,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c1CineOff",
+   "depth": 1,
+   "line": 273,
+   "args": []
+  }
+ ]
+}

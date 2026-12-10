@@ -1,0 +1,88 @@
+{
+ "id": "c6MeetCine",
+ "function": "c6MeetCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:24",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 24,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=C6RAM,o={tag:'c6meet'};const g=c6Pres('Grant Ashby',cx-1.6,cz-1.6,PI*.25,o),d=c6Pres('Derek Vance',cx+1.6,cz-1.6,-PI*.25,o),s=c6Pres('Silas Okoro',cx,cz-3,0,o);c4DanAt(cx,cz+1.6,PI);\n  c4Shot([cx+5,2.2,cz+4],[cx,1.4,c"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>c4Off('c6meet')}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 24,
+   "args": [
+    {
+     "expr": "cx"
+    },
+    {
+     "text": "{cz}1.6"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 25,
+   "args": [
+    {
+     "expr": "[cx+5,2.2,cz+4]"
+    },
+    {
+     "expr": "[cx,1.4,cz-1.6]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+5,2.2,cz+4]",
+    "lookAt": "[cx,1.4,cz-1.6]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 25,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 26,
+   "args": [
+    {
+     "text": "c6meet"
+    }
+   ]
+  }
+ ]
+}

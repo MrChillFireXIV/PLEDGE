@@ -1,0 +1,151 @@
+{
+ "id": "c1IntroCine",
+ "function": "c1IntroCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21d-chapter1.js:69",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goOut",
+   "depth": 0,
+   "line": 69,
+   "args": [
+    {
+     "text": "64.7"
+    },
+    {
+     "expr": "ZA"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "tone",
+   "depth": 0,
+   "line": 93,
+   "args": [
+    {
+     "text": "150"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "tone",
+   "depth": 0,
+   "line": 99,
+   "args": [
+    {
+     "text": "180"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "tone",
+   "depth": 0,
+   "line": 99,
+   "args": [
+    {
+     "text": "140"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "0.1"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "card",
+   "depth": 2,
+   "line": 101,
+   "args": [
+    {
+     "expr": "{title:'Big Ed Kowalski',sp:ED,text,focus:dad,ch:(ch||[['Continue',null]]).map(([l,f])=>[l,()=>{mode='cine';res(f?f():0)}])}"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "bubble",
+   "depth": 0,
+   "line": 106,
+   "args": [
+    {
+     "expr": "dad"
+    },
+    {
+     "text": "MAKE ME PROUD!"
+    },
+    {
+     "text": "2.5"
+    }
+   ],
+   "speaker": "dad",
+   "text": "MAKE ME PROUD!",
+   "reply": "2.5"
+  },
+  {
+   "i": 6,
+   "beat": "tone",
+   "depth": 0,
+   "line": 107,
+   "args": [
+    {
+     "text": "180"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "big",
+   "depth": 0,
+   "line": 112,
+   "args": [
+    {
+     "text": "FIND THE HOUSE"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,482 @@
+{
+ "id": "c3CopsCine",
+ "function": "c3CopsCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21i2-kto-party.js:135",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 142,
+   "args": [
+    {
+     "expr": "async()=>{\n    await c4Wt(.6);\n    pls.forEach((p,i)=>c4To(p,X+14+i*4.5,Z+16.6,5.6));\n    c1Say(pls[1],'SIRENS! GO GO GO!',1.6);await c4Wt(.8);c1Say(pls[3],'The back door! THE BACK DOOR!',1.6);await c4Wt(1.4);\n    c4Off('c3pl');\n    /* the "
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{\n      C3CP.bros=bros;C3CP.on=1;C3CP.nx=.5;c3SirenOverlay(true);\n      bros.forEach((n,i)=>{const x=X+24+SP[i][0],z=Z+27+SP[i][1];n.hidden=0;n.c3wired=0;n.c3wiredAt=0;n.aggro=0;n.tgt=null;n.down=0;n.x=x;n.z=z;n.path=null;\n  "
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 143,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 2,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 144,
+   "args": [
+    {
+     "expr": "p"
+    },
+    {
+     "text": "{X}14{i*4.5}"
+    },
+    {
+     "text": "{Z}16.6"
+    },
+    {
+     "text": "5.6"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 145,
+   "args": [
+    {
+     "expr": "pls[1]"
+    },
+    {
+     "text": "SIRENS! GO GO GO!"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "speaker": "pls[1]",
+   "text": "SIRENS! GO GO GO!",
+   "reply": "1.6"
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 145,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 5,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 145,
+   "args": [
+    {
+     "expr": "pls[3]"
+    },
+    {
+     "text": "The back door! THE BACK DOOR!"
+    },
+    {
+     "text": "1.6"
+    }
+   ],
+   "speaker": "pls[3]",
+   "text": "The back door! THE BACK DOOR!",
+   "reply": "1.6"
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 145,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 7,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 146,
+   "args": [
+    {
+     "text": "c3pl"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 148,
+   "args": [
+    {
+     "expr": "p"
+    },
+    {
+     "text": "{X}{[20,24,28,31][i]}"
+    },
+    {
+     "text": "{Z}{[32.5,33.5,32.5,30.5][i]}"
+    },
+    {
+     "text": "5"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 149,
+   "args": [
+    {
+     "expr": "cops[0]"
+    },
+    {
+     "text": "HARROWGATE PD! HANDS! LET ME SEE HANDS!"
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "cops[0]",
+   "text": "HARROWGATE PD! HANDS! LET ME SEE HANDS!",
+   "reply": "2.6"
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 149,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 11,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 151,
+   "args": [
+    {
+     "expr": "bros[0]"
+    },
+    {
+     "text": "*ACHOO* It's flour. This is a baking party."
+    },
+    {
+     "text": "2.6"
+    }
+   ],
+   "speaker": "bros[0]",
+   "text": "*ACHOO* It's flour. This is a baking party.",
+   "reply": "2.6"
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 151,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 13,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 152,
+   "args": [
+    {
+     "expr": "cops[2]"
+    },
+    {
+     "text": "Nobody move. Everybody stays on the floor."
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "cops[2]",
+   "text": "Nobody move. Everybody stays on the floor.",
+   "reply": "2.4"
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 152,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 15,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "expr": "bros[4]"
+    },
+    {
+     "text": "My father is going to hear about this."
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "bros[4]",
+   "text": "My father is going to hear about this.",
+   "reply": "2.4"
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 153,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 17,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 154,
+   "args": [
+    {
+     "text": "Danny"
+    },
+    {
+     "text": "...do not move. Do not breathe."
+    },
+    {
+     "text": "2.4"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 154,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 19,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 155,
+   "args": [
+    {
+     "expr": "cops[1]"
+    },
+    {
+     "text": "Somebody get Detective Ruiz in here."
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "cops[1]",
+   "text": "Somebody get Detective Ruiz in here.",
+   "reply": "2.4"
+  },
+  {
+   "i": 20,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 155,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 21,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 156,
+   "args": [
+    {
+     "expr": "async()=>{}"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 163,
+   "args": [
+    {
+     "text": "{X}13"
+    },
+    {
+     "text": "{Z}24.7"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Dup",
+   "depth": 2,
+   "line": 164,
+   "args": [
+    {
+     "expr": "k"
+    },
+    {
+     "text": "{X}14{i*4.5}"
+    },
+    {
+     "text": "{Z}21.5{(i%2)*1.2}"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "{tag:'c3pl',pup:1,int:'kto'}"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 165,
+   "args": [
+    {
+     "text": "cops"
+    },
+    {
+     "text": "{X}22{i*1.3}"
+    },
+    {
+     "text": "{Z}37.6"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "{tag:'c3cp',int:'kto',name:'Officer '+['Dunn','Okafor','Brandt','Silva'][i],title:'Harrowgate PD',lvl:6}"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 166,
+   "args": [
+    {
+     "expr": "[X+24,2.5,Z+18.3]"
+    },
+    {
+     "expr": "[X+24,1.2,Z+30]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[X+24,2.5,Z+18.3]",
+    "lookAt": "[X+24,1.2,Z+30]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 26,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 166,
+   "args": [
+    {
+     "expr": "[X+24,2.3,Z+19.6]"
+    },
+    {
+     "expr": "[X+24,1.2,Z+30]"
+    },
+    {
+     "text": "0.1"
+    }
+   ],
+   "camera": {
+    "position": "[X+24,2.3,Z+19.6]",
+    "lookAt": "[X+24,1.2,Z+30]",
+    "blend": 0.1
+   }
+  },
+  {
+   "i": 27,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "text": "c3pl"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 167,
+   "args": [
+    {
+     "text": "c3cp"
+    }
+   ]
+  }
+ ]
+}

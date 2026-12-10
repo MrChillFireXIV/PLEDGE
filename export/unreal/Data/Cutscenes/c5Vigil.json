@@ -1,0 +1,376 @@
+{
+ "id": "c5Vigil",
+ "function": "c5Vigil",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:66",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 66,
+   "args": [
+    {
+     "expr": "async()=>{c4At(21);c4Off('c5dto');if(P.inside)goOut(64,30);c4CamOn();c5VigilSet(1)}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 66,
+   "args": [
+    {
+     "text": "c5dto"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 66,
+   "args": [
+    {
+     "text": "64"
+    },
+    {
+     "text": "30"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4CamOn",
+   "depth": 1,
+   "line": 66,
+   "args": []
+  },
+  {
+   "i": 4,
+   "beat": "c4Dup",
+   "depth": 0,
+   "line": 67,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "cx-1.2"
+    },
+    {
+     "expr": "cz-2.6"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "expr": "{tag:'c5vig',pup:1}"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 67,
+   "args": [
+    {
+     "expr": "cx-2.6"
+    },
+    {
+     "text": "{cz}3.4"
+    },
+    {
+     "expr": "PI*.9"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 68,
+   "args": [
+    {
+     "expr": "[cx+12,6,cz+10]"
+    },
+    {
+     "expr": "[cx,1.2,cz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+12,6,cz+10]",
+    "lookAt": "[cx,1.2,cz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 7,
+   "beat": "big",
+   "depth": 0,
+   "line": 68,
+   "args": [
+    {
+     "text": "THE VIGIL"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 68,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 68,
+   "args": [
+    {
+     "expr": "[cx+3,1.6,cz+4.6]"
+    },
+    {
+     "expr": "[cx,1.3,cz-3.2]"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "[cx+3,1.6,cz+4.6]",
+    "lookAt": "[cx,1.3,cz-3.2]",
+    "blend": 1
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 68,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 11,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 69,
+   "args": [
+    {
+     "expr": "dv"
+    },
+    {
+     "text": "Kyle Bennett was a junior. He wanted to be a nurse. He went to the corner store for chips."
+    }
+   ],
+   "speaker": "dv",
+   "text": "Kyle Bennett was a junior. He wanted to be a nurse. He went to the corner store for chips."
+  },
+  {
+   "i": 12,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 70,
+   "args": [
+    {
+     "expr": "dv"
+    },
+    {
+     "text": "Austin Reyes went back for him. That's who Austin was. He always went back."
+    }
+   ],
+   "speaker": "dv",
+   "text": "Austin Reyes went back for him. That's who Austin was. He always went back."
+  },
+  {
+   "i": 13,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 71,
+   "args": [
+    {
+     "expr": "dv"
+    },
+    {
+     "text": "Tyler Ng wasn't ours. He was Sigma Delta Rho. But he delivered our food every Friday, and he knew all our names."
+    }
+   ],
+   "speaker": "dv",
+   "text": "Tyler Ng wasn't ours. He was Sigma Delta Rho. But he delivered our food every Friday, and he knew all our names."
+  },
+  {
+   "i": 14,
+   "beat": "big",
+   "depth": 0,
+   "line": 72,
+   "args": [
+    {
+     "text": "A MOMENT OF SILENCE"
+    },
+    {
+     "text": "3200"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 72,
+   "args": [
+    {
+     "expr": "[cx-6,2.4,cz+7]"
+    },
+    {
+     "expr": "[cx,1,cz-1]"
+    },
+    {
+     "text": "0.6"
+    }
+   ],
+   "camera": {
+    "position": "[cx-6,2.4,cz+7]",
+    "lookAt": "[cx,1,cz-1]",
+    "blend": 0.6
+   }
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 72,
+   "args": [
+    {
+     "text": "4.6"
+    }
+   ],
+   "wait": 4.6
+  },
+  {
+   "i": 17,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 73,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Delta Tau Omega opened its doors two weeks ago. This is not how anybody should meet their neighbors."
+    }
+   ],
+   "speaker": "g",
+   "text": "Delta Tau Omega opened its doors two weeks ago. This is not how anybody should meet their neighbors."
+  },
+  {
+   "i": 18,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 74,
+   "args": [
+    {
+     "expr": "dv"
+    },
+    {
+     "text": "Grant. …Thank you for coming."
+    }
+   ],
+   "speaker": "dv",
+   "text": "Grant. …Thank you for coming."
+  },
+  {
+   "i": 19,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 74,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 74,
+   "args": [
+    {
+     "expr": "[cx+2.6,1.5,cz+5.4]"
+    },
+    {
+     "expr": "[cx-2.6,1.5,cz+3.4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx+2.6,1.5,cz+5.4]",
+    "lookAt": "[cx-2.6,1.5,cz+3.4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 21,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 74,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 22,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 75,
+   "args": [
+    {
+     "expr": "async()=>{c5VigilSet(0);c4Off('c5vig');c4CamOff()}"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 75,
+   "args": [
+    {
+     "text": "c5vig"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 75,
+   "args": []
+  }
+ ]
+}

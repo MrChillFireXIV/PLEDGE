@@ -1,0 +1,165 @@
+{
+ "id": "c9N1Final",
+ "function": "c9N1Final",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:138",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 138,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(1);c4DanAt(...c9QX(20,5.4),PI);c4Shot(c9QW(22.4,2,8.4),c9QW(20,2,1),0);await c4Wt(.6);c9OpenDoor(C9.finalD,1);await c4Wt(1.2);if(C9.nby)C9.nby.visible=true;try{noise(.6,.12,120);tone(55,1,'sawtooth',.05)}catch(e){}\n  c4Shot(c"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 138,
+   "args": [
+    {
+     "expr": "...c9QX(20,5.4)"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 138,
+   "args": [
+    {
+     "expr": "c9QW(22.4,2,8.4)"
+    },
+    {
+     "expr": "c9QW(20,2,1)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(22.4,2,8.4)",
+    "lookAt": "c9QW(20,2,1)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 138,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 138,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 5,
+   "beat": "noise",
+   "depth": 1,
+   "line": 138,
+   "args": [
+    {
+     "text": "0.6"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "120"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "tone",
+   "depth": 1,
+   "line": 138,
+   "args": [
+    {
+     "text": "55"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "sawtooth"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "expr": "c9QW(20,2.2,6.6)"
+    },
+    {
+     "expr": "c9QW(20,2.3,.4)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(20,2.2,6.6)",
+    "lookAt": "c9QW(20,2.3,.4)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 9,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "expr": "[[null,'Painted on the wall behind the last door: NOT A BROTHER YET.',3],[c9F('f3'),'Not yet.'],[DANNY,'(Not yet. But not never.)']]"
+    }
+   ]
+  }
+ ]
+}

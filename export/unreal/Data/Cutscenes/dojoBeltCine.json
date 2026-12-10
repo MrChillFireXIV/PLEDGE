@@ -1,0 +1,614 @@
+{
+ "id": "dojoBeltCine",
+ "function": "dojoBeltCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21x-dojo.js:218",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 218,
+   "args": [
+    {
+     "expr": "async()=>{const s=dojoPup(1);\n    /* V496 the first thing Danny says is the question */\n    c4Shot([x-1.6,y+1.55,z+1.7],[x+.5,y+1.3,z]);\n    await c8Lines([[DANNY,'Hold on. Back up. You threw FIRE at me. Out of your hands.'],[DANNY,'A wave."
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{DOJO.hide=0;for(const n of AM?AM.temps.slice():[])if(n.dojoFoe&&NP.includes(n)){despawn(n)}const s=dojoPup(1);s.x=x+.9;s.z=z;s.pup.tx=s.x;s.pup.tz=s.z;s.pup.face=-PI/2;c4PupPlace(s,0);c4DanAt(x-.3,z,PI/2);s.pup.look=[P.x,P.z"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "expr": "[x-1.6,y+1.55,z+1.7]"
+    },
+    {
+     "expr": "[x+.5,y+1.3,z]"
+    }
+   ],
+   "camera": {
+    "position": "[x-1.6,y+1.55,z+1.7]",
+    "lookAt": "[x+.5,y+1.3,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 221,
+   "args": [
+    {
+     "expr": "[[DANNY,'Hold on. Back up. You threw FIRE at me. Out of your hands.'],[DANNY,'A wave. A tornado. A rock the size of a car. How is any of that real?'],\n      [s,'Fire, water, air, earth. The open hand holds all four. Most people only ever op"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 225,
+   "args": [
+    {
+     "text": "townies"
+    },
+    {
+     "expr": "ma"
+    },
+    {
+     "expr": "mz"
+    },
+    {
+     "expr": "Math.atan2(s.x-ma,s.z-mz)"
+    },
+    {
+     "expr": "Object.assign({tag:'dojoMsg',int:null,name:'Student',title:'The Open Hand',lvl:5},NINJAO)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 226,
+   "args": [
+    {
+     "expr": "[x+2.4,y+2.6,z+5.4]"
+    },
+    {
+     "expr": "[x+3.4,y+2.2,z+.4]"
+    },
+    {
+     "text": "0.3"
+    }
+   ],
+   "camera": {
+    "position": "[x+2.4,y+2.6,z+5.4]",
+    "lookAt": "[x+3.4,y+2.2,z+.4]",
+    "blend": 0.3
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 227,
+   "args": [
+    {
+     "text": "0.033"
+    }
+   ],
+   "wait": 0.033
+  },
+  {
+   "i": 6,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 228,
+   "args": [
+    {
+     "text": "hit"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 228,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 229,
+   "args": [
+    {
+     "expr": "[x+1.2,y+1.5,z+3.6]"
+    },
+    {
+     "expr": "[x+2.6,y+1,z+.2]"
+    },
+    {
+     "text": "0.6"
+    }
+   ],
+   "camera": {
+    "position": "[x+1.2,y+1.5,z+3.6]",
+    "lookAt": "[x+2.6,y+1,z+.2]",
+    "blend": 0.6
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "expr": "[[msg||s,'Sensei. Forgive me. I ran the whole way.'],[s,'Breathe. Then speak.'],[msg||s,'It is Ren. He has gone rogue.'],\n      [msg||s,'He is taking out the other students, one by one. Not to win. To kill. Three are already gone.'],[s,'Not"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 234,
+   "args": [
+    {
+     "expr": "[x+3,y+1.5,z+2.4]"
+    },
+    {
+     "expr": "[x+.5,y+1.35,z]"
+    },
+    {
+     "text": "0.6"
+    }
+   ],
+   "camera": {
+    "position": "[x+3,y+1.5,z+2.4]",
+    "lookAt": "[x+.5,y+1.35,z]",
+    "blend": 0.6
+   }
+  },
+  {
+   "i": 11,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 235,
+   "args": [
+    {
+     "expr": "[[s,'Then the training stops today, Daniel-san. Not because of you. Because of him.'],[DANNY,'Today? What about the fire? You said tomorrow.'],[s,'I know what I said. Ren comes first. When this is over, I will teach you the rest. Stand stil"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 237,
+   "args": [
+    {
+     "expr": "[x+1.6,y+1.25,z+1.9]"
+    },
+    {
+     "expr": "[x+.35,y+1,z]"
+    }
+   ],
+   "camera": {
+    "position": "[x+1.6,y+1.25,z+1.9]",
+    "lookAt": "[x+.35,y+1,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 237,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "He ties a black belt round his waist, twice, and pulls the knot hard enough to hurt."
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 237,
+   "args": [
+    {
+     "text": "lvl"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 237,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  },
+  {
+   "i": 16,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 237,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "big",
+   "depth": 1,
+   "line": 237,
+   "args": [
+    {
+     "text": "BLACK BELT"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 238,
+   "args": [
+    {
+     "expr": "[x+3,y+1.6,z+2.6]"
+    },
+    {
+     "expr": "[x+.4,y+1.3,z]"
+    }
+   ],
+   "camera": {
+    "position": "[x+3,y+1.6,z+2.6]",
+    "lookAt": "[x+.4,y+1.3,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 19,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 239,
+   "args": [
+    {
+     "expr": "[[s,'A belt holds up your pants. What you learned holds up everything else.'],[s,'Do not start fights. Finish them. And do not follow me.'],[DANNY,'Will I see you again?'],[s,'When you are ready to open the hand all the way.']]"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 241,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 21,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 241,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 22,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 242,
+   "args": [
+    {
+     "expr": "[x-1.2,y+1.2,z+4.2]"
+    },
+    {
+     "expr": "[x+1.5,y+5,z]"
+    },
+    {
+     "text": "0.4"
+    }
+   ],
+   "camera": {
+    "position": "[x-1.2,y+1.2,z+4.2]",
+    "lookAt": "[x+1.5,y+5,z]",
+    "blend": 0.4
+   }
+  },
+  {
+   "i": 23,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 242,
+   "args": [
+    {
+     "text": "whiff"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 244,
+   "args": [
+    {
+     "text": "0.033"
+    }
+   ],
+   "wait": 0.033
+  },
+  {
+   "i": 25,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 245,
+   "args": [
+    {
+     "text": "dojoMsg"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 246,
+   "args": [
+    {
+     "expr": "[x-2.2,y+1.6,z+3]"
+    },
+    {
+     "expr": "[x+2,y+3,z-2]"
+    },
+    {
+     "text": "0.8"
+    }
+   ],
+   "camera": {
+    "position": "[x-2.2,y+1.6,z+3]",
+    "lookAt": "[x+2,y+3,z-2]",
+    "blend": 0.8
+   }
+  },
+  {
+   "i": 27,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 246,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Then nothing up there but the wind."
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 246,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 29,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 246,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 248,
+   "args": [
+    {
+     "expr": "async()=>{S.dojoGone=1;DOJO.hide=1;goOut(cx+6,cz+5);c4DanAt(cx+6,cz+5,Math.atan2(-6,-5));C4.dan.v=1.45;C4.dan.tx=cx+1.2;C4.dan.tz=cz+.9;c4Shot([cx-2,terrH(cx,cz)+3.2,cz-2],[cx+3.5,terrH(cx,cz)+1,cz+3])/* V485 clear of the lamp posts; he wal"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "beat": "goOut",
+   "depth": 2,
+   "line": 248,
+   "args": [
+    {
+     "text": "{cx}6"
+    },
+    {
+     "text": "{cz}5"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 248,
+   "args": [
+    {
+     "text": "{cx}6"
+    },
+    {
+     "text": "{cz}5"
+    },
+    {
+     "expr": "Math.atan2(-6,-5)"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 248,
+   "args": [
+    {
+     "expr": "[cx-2,terrH(cx,cz)+3.2,cz-2]"
+    },
+    {
+     "expr": "[cx+3.5,terrH(cx,cz)+1,cz+3]"
+    }
+   ],
+   "camera": {
+    "position": "[cx-2,terrH(cx,cz)+3.2,cz-2]",
+    "lookAt": "[cx+3.5,terrH(cx,cz)+1,cz+3]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 34,
+   "beat": "big",
+   "depth": 1,
+   "line": 249,
+   "args": [
+    {
+     "text": "BACK ON CAMPUS"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 249,
+   "args": [
+    {
+     "text": "4.2"
+    }
+   ],
+   "wait": 4.2
+  },
+  {
+   "i": 36,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 250,
+   "args": [
+    {
+     "expr": "[cx+2.6,terrH(cx,cz)+1.6,cz+2.8]"
+    },
+    {
+     "expr": "[cx+1,terrH(cx,cz)+1.2,cz+.6]"
+    },
+    {
+     "text": "0.6"
+    }
+   ],
+   "camera": {
+    "position": "[cx+2.6,terrH(cx,cz)+1.6,cz+2.8]",
+    "lookAt": "[cx+1,terrH(cx,cz)+1.2,cz+.6]",
+    "blend": 0.6
+   }
+  },
+  {
+   "i": 37,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 251,
+   "args": [
+    {
+     "expr": "[[DANNY,'Right here. This is where he found me.'],[DANNY,'Black belt. Somewhere a guy named Ren is hunting his classmates. And I have a nine a.m.'],[null,'Danny keeps the headband in his pocket.',3]]"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 252,
+   "args": [
+    {
+     "expr": "x-.3"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 253,
+   "args": [
+    {
+     "text": "dojoMsg"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 253,
+   "args": [
+    {
+     "text": "{a}1.2"
+    },
+    {
+     "text": "{b}0.9"
+    }
+   ]
+  }
+ ]
+}

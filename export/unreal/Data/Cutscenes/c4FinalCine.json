@@ -1,0 +1,171 @@
+{
+ "id": "c4FinalCine",
+ "function": "c4FinalCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:471",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 471,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 472,
+   "args": [
+    {
+     "expr": "c4YU(72)-10.5"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "6.4"
+    },
+    {
+     "text": "{c4YU(72)}7"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 473,
+   "args": [
+    {
+     "text": "Coach Hal Brennan"
+    },
+    {
+     "text": "Four verticals. Somebody gets open. Somebody always gets open. Then you throw it."
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 473,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "big",
+   "depth": 1,
+   "line": 477,
+   "args": [
+    {
+     "text": "SCRAMBLE!"
+    },
+    {
+     "text": "900"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "big",
+   "depth": 1,
+   "line": 481,
+   "args": [
+    {
+     "text": "THROW IT!"
+    },
+    {
+     "text": "900"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "tone",
+   "depth": 1,
+   "line": 483,
+   "args": [
+    {
+     "text": "520"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "triangle"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 484,
+   "args": [
+    {
+     "expr": "(tp,tl)=>{const b=c4Ball().position,y=c4FY(),[bu,bv]=c4UV(b.x,b.z),[x,z]=c4F(bu-7,bv*.4-6),[lx,lz]=c4F(bu+2,bv);tp.set(x,y+4.2,z);tl.set(lx,b.y*.3+y*.7+.5,lz)}"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 487,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "FLAG ON THE PLAY. Holding, Cedar Valley. Replay the down. Eight seconds."
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "big",
+   "depth": 0,
+   "line": 487,
+   "args": [
+    {
+     "text": "FLAG"
+    },
+    {
+     "text": "1200"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 487,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  }
+ ]
+}

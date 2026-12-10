@@ -1,0 +1,258 @@
+{
+ "id": "c4Tug",
+ "function": "c4Tug",
+ "quest": "",
+ "step": null,
+ "source": "js/21j-chapter4.js:284",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 285,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 289,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "20"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 289,
+   "args": [
+    {
+     "expr": "q.n"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Face",
+   "depth": 1,
+   "line": 289,
+   "args": [
+    {
+     "expr": "q.n"
+    },
+    {
+     "expr": "face"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 292,
+   "args": [
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 292,
+   "args": [
+    {
+     "expr": "uc"
+    },
+    {
+     "text": "{vt}10.5"
+    },
+    {
+     "text": "3.6"
+    },
+    {
+     "expr": "uc"
+    },
+    {
+     "expr": "vt"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "tone",
+   "depth": 1,
+   "line": 295,
+   "args": [
+    {
+     "text": "150{rnd()*40}"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.03"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "big",
+   "depth": 0,
+   "line": 297,
+   "args": [
+    {
+     "text": "READY…"
+    },
+    {
+     "text": "900"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "big",
+   "depth": 0,
+   "line": 297,
+   "args": [
+    {
+     "text": "PULL!"
+    },
+    {
+     "text": "800"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 297,
+   "args": [
+    {
+     "text": "whistle"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "bubble",
+   "depth": 2,
+   "line": 298,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "pick(cfg.taunts||['HEAVE!','PULL!','Again!'])"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "speaker": "n",
+   "text": "pick(cfg.taunts||['HEAVE!','PULL!','Again!'])",
+   "reply": "1"
+  },
+  {
+   "i": 11,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 305,
+   "args": []
+  },
+  {
+   "i": 12,
+   "beat": "big",
+   "depth": 0,
+   "line": 305,
+   "args": [
+    {
+     "expr": "cfg.win||'YOU WIN!'"
+    },
+    {
+     "text": "2000"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 305,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "big",
+   "depth": 0,
+   "line": 305,
+   "args": [
+    {
+     "text": "THEY WIN"
+    },
+    {
+     "text": "1600"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 305,
+   "args": [
+    {
+     "text": "bad"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 305,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  }
+ ]
+}

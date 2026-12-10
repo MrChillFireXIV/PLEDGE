@@ -1,0 +1,344 @@
+{
+ "id": "el2RenCine",
+ "function": "el2RenCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-elements.js:371",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 371,
+   "args": [
+    {
+     "expr": "async()=>{elTgClear();const s=dojoPup(1);s.x=x+3.4;s.z=z-1.2;s.pup.tx=s.x;s.pup.tz=s.z;c4PupPlace(s,0);c4DanAt(x-.2,z-1.6,0);\n    c4Shot([x+.2,y+1.8,z-5],[x,y+1.6,z+3]);await c4Wt(.6);c1Sub('','The wind stops. Every bird on the mountain goe"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('ren');const s=dojoPup(0);if(s){s.x=x+7;s.z=z-3;DOJO.hide=0}}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 371,
+   "args": [
+    {
+     "expr": "x-.2"
+    },
+    {
+     "expr": "z-1.6"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 372,
+   "args": [
+    {
+     "expr": "[x+.2,y+1.8,z-5]"
+    },
+    {
+     "expr": "[x,y+1.6,z+3]"
+    }
+   ],
+   "camera": {
+    "position": "[x+.2,y+1.8,z-5]",
+    "lookAt": "[x,y+1.6,z+3]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 372,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 4,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 372,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "The wind stops. Every bird on the mountain goes quiet at once."
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 372,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 6,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 372,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 373,
+   "args": [
+    {
+     "expr": "[x-2.6,y+2.4,z-3]"
+    },
+    {
+     "expr": "[x,y+3,z+5]"
+    }
+   ],
+   "camera": {
+    "position": "[x-2.6,y+2.4,z-3]",
+    "lookAt": "[x,y+3,z+5]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 373,
+   "args": [
+    {
+     "text": "0.033"
+    }
+   ],
+   "wait": 0.033
+  },
+  {
+   "i": 9,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 374,
+   "args": [
+    {
+     "text": "bust"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 374,
+   "args": [
+    {
+     "text": "0.7"
+    }
+   ],
+   "wait": 0.7
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 375,
+   "args": [
+    {
+     "expr": "[x+1.6,y+1.6,z-3.2]"
+    },
+    {
+     "expr": "[x-.4,y+1.4,z+4]"
+    }
+   ],
+   "camera": {
+    "position": "[x+1.6,y+1.6,z-3.2]",
+    "lookAt": "[x-.4,y+1.4,z+4]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 376,
+   "args": [
+    {
+     "expr": "[[r||s,'Sensei. You found a replacement. In a propeller hat.'],[s,'Ren. It is not too late to stop.'],[r||s,'It was too late when you gave him my belt.'],[r||s,'You. Pledge. You and me, here, now. Nobody helps you. Not even him.']]"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 377,
+   "args": [
+    {
+     "expr": "[[r||s,'Fight me.'],[DANNY,'Fine. Let\\'s go.'],[r||s,'Good. I want you to see what the open hand really is.']]"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 379,
+   "args": [
+    {
+     "expr": "[x+4.5,y+2.2,z-4.5]"
+    },
+    {
+     "expr": "[x,y+3,z+5.5]"
+    },
+    {
+     "text": "0.5"
+    }
+   ],
+   "camera": {
+    "position": "[x+4.5,y+2.2,z-4.5]",
+    "lookAt": "[x,y+3,z+5.5]",
+    "blend": 0.5
+   }
+  },
+  {
+   "i": 15,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 379,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Ren opens both hands. Black smoke pours out of the mask."
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 380,
+   "args": [
+    {
+     "text": "0.04"
+    }
+   ],
+   "wait": 0.04
+  },
+  {
+   "i": 17,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 381,
+   "args": [
+    {
+     "text": "ren"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 381,
+   "args": [
+    {
+     "text": "bust"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 382,
+   "args": [
+    {
+     "text": "0.033"
+    }
+   ],
+   "wait": 0.033
+  },
+  {
+   "i": 20,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 383,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 383,
+   "args": [
+    {
+     "expr": "[x-.5,y+2.4,z-6]"
+    },
+    {
+     "expr": "[x,y+4,z+5.5]"
+    },
+    {
+     "text": "0.6"
+    }
+   ],
+   "camera": {
+    "position": "[x-.5,y+2.4,z-6]",
+    "lookAt": "[x,y+4,z+5.5]",
+    "blend": 0.6
+   }
+  },
+  {
+   "i": 22,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 383,
+   "args": [
+    {
+     "text": "0.033"
+    }
+   ],
+   "wait": 0.033
+  },
+  {
+   "i": 23,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 384,
+   "args": [
+    {
+     "text": "ren"
+    }
+   ]
+  }
+ ]
+}

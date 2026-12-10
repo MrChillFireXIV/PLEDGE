@@ -1,0 +1,379 @@
+{
+ "id": "c7PartyOpen",
+ "function": "c7PartyOpen",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:87",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 87,
+   "args": [
+    {
+     "expr": "async()=>{c4At(22.2);c7S().party=1;c7Party(1);const[sx,sz]=C7STAGE,[dx,dz]=C7DANCE,sy=terrH(sx,sz)+.8;c4DanAt(C7GATE[0],C7GATE[1]+2.4,PI);\n  let a=0;c4Follow((tp,tl,dt)=>{a+=dt*.16;tp.set(dx+Math.cos(a)*16,7,dz+Math.sin(a)*16);tl.set(dx,1.4"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c7po');c4Off('c7wiz');if(C6.leash){sc.remove(C6.leash.line);C6.leash=null}}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 87,
+   "args": [
+    {
+     "expr": "C7GATE[0]"
+    },
+    {
+     "text": "{C7GATE[1]}2.4"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 88,
+   "args": [
+    {
+     "expr": "(tp,tl,dt)=>{a+=dt*.16;tp.set(dx+Math.cos(a)*16,7,dz+Math.sin(a)*16);tl.set(dx,1.4,dz)}"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 1,
+   "line": 88,
+   "args": [
+    {
+     "text": "WIZARDS & SLUTS"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 88,
+   "args": [
+    {
+     "text": "1.3"
+    }
+   ],
+   "wait": 1.3
+  },
+  {
+   "i": 5,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 88,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 89,
+   "args": [
+    {
+     "expr": "[sx,2.6,sz+9]"
+    },
+    {
+     "expr": "[sx,2.4,sz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[sx,2.6,sz+9]",
+    "lookAt": "[sx,2.4,sz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 89,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 89,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 91,
+   "args": [
+    {
+     "text": "0.22"
+    }
+   ],
+   "wait": 0.22
+  },
+  {
+   "i": 10,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 91,
+   "args": [
+    {
+     "text": "c7wiz"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Roar",
+   "depth": 1,
+   "line": 92,
+   "args": [
+    {
+     "text": "0.15"
+    },
+    {
+     "text": "2.8"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 92,
+   "args": [
+    {
+     "expr": "[sx+.4,2.4,sz+5.6]"
+    },
+    {
+     "expr": "[sx+1.2,2.3,sz+.6]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[sx+.4,2.4,sz+5.6]",
+    "lookAt": "[sx+1.2,2.3,sz+.6]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 92,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 14,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 95,
+   "args": [
+    {
+     "expr": "async()=>{w.pup.y=null;w.x=dx+3;w.z=dz+4;w.pup.tx=w.x;w.pup.tz=w.z;d.pup.y=null;d.x=dx+4.4;d.z=dz+3.2;d.pup.tx=d.x;d.pup.tz=d.z;const g1=c4Pup('townies',dx+4.6,dz+5.4,-PI*.7,{tag:'c7po',name:'Kayla (ΚΚΓ)',title:'Dressed as a witch',fem:true"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Pup",
+   "depth": 2,
+   "line": 95,
+   "args": [
+    {
+     "text": "townies"
+    },
+    {
+     "text": "{dx}4.6"
+    },
+    {
+     "text": "{dz}5.4"
+    },
+    {
+     "expr": "-PI*.7"
+    },
+    {
+     "expr": "{tag:'c7po',name:'Kayla (ΚΚΓ)',title:'Dressed as a witch',fem:true,lvl:2,shirt:0x1a1a1c,sleeve:0x1a1a1c}"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Pup",
+   "depth": 2,
+   "line": 95,
+   "args": [
+    {
+     "text": "townies"
+    },
+    {
+     "text": "{dx}5.4"
+    },
+    {
+     "text": "{dz}4.4"
+    },
+    {
+     "expr": "-PI*.6"
+    },
+    {
+     "expr": "{tag:'c7po',name:'Brooke (ΚΚΓ)',title:'Dressed as a cat',fem:true,lvl:2,shirt:0xff8ac0,sleeve:0xff8ac0}"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Look",
+   "depth": 2,
+   "line": 95,
+   "args": [
+    {
+     "expr": "w"
+    },
+    {
+     "expr": "g1.x"
+    },
+    {
+     "expr": "g1.z"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 95,
+   "args": [
+    {
+     "expr": "[dx+1.6,1.9,dz+6.8]"
+    },
+    {
+     "expr": "[dx+4,1.5,dz+4.6]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[dx+1.6,1.9,dz+6.8]",
+    "lookAt": "[dx+4,1.5,dz+4.6]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 19,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 97,
+   "args": [
+    {
+     "expr": "async()=>{c4DanAt(C7GATE[0],C7GATE[1]+1.6,PI);c4Shot([C7GATE[0]+2.4,2,C7GATE[1]+4.6],[C7GATE[0],1.6,C7GATE[1]-6],0)}"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 97,
+   "args": [
+    {
+     "expr": "C7GATE[0]"
+    },
+    {
+     "text": "{C7GATE[1]}1.6"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 97,
+   "args": [
+    {
+     "expr": "[C7GATE[0]+2.4,2,C7GATE[1]+4.6]"
+    },
+    {
+     "expr": "[C7GATE[0],1.6,C7GATE[1]-6]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[C7GATE[0]+2.4,2,C7GATE[1]+4.6]",
+    "lookAt": "[C7GATE[0],1.6,C7GATE[1]-6]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 22,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 97,
+   "args": [
+    {
+     "text": "c7po"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 97,
+   "args": [
+    {
+     "text": "c7wiz"
+    }
+   ]
+  }
+ ]
+}

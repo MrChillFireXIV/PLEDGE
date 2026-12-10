@@ -1,0 +1,1007 @@
+{
+ "id": "c7Ending",
+ "function": "c7Ending",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:199",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 199,
+   "args": [
+    {
+     "expr": "async()=>{c4At(16.5);c7Gather(0);c4Off('c7');c4Off('c7esc');c4Off('c7gt');const b=B.find(b=>b.id==='kto');\n  // the Delta Gamma Rho House is cleared out\n  c4Group('c7box',1,g=>{for(let i=0;i<9;i++){const[x,z]=fpos(b,b.face,b.da-4+i,8+(i%3)*"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c7end6');c4Off('c7end2');c4Off('c7end3');c4Off('c7end4');c4Off('c7end5');c4Group('c7box',0);c4Group('c7vroom',0);PM.visible=true;c7S().restored=1;c6GrantHide(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 199,
+   "args": [
+    {
+     "text": "c7"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 199,
+   "args": [
+    {
+     "text": "c7esc"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 199,
+   "args": [
+    {
+     "text": "c7gt"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 201,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "...fpos(b,b.face,b.da-3+i*2.5,9)"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "text": "60"
+    },
+    {
+     "text": "33"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "text": "62"
+    },
+    {
+     "text": "30"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "expr": "[60,2.6,38]"
+    },
+    {
+     "expr": "[48,6,32]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[60,2.6,38]",
+    "lookAt": "[48,6,32]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "The ΔΓΡ letters come down. The banners. The merch. Two hundred navy hoodies in a dumpster."
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  },
+  {
+   "i": 12,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 202,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 204,
+   "args": [
+    {
+     "expr": "[sx,2,sz]"
+    },
+    {
+     "expr": "[d.x,1.6,d.z]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[sx,2,sz]",
+    "lookAt": "[d.x,1.6,d.z]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 204,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 15,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 204,
+   "args": [
+    {
+     "expr": "d"
+    },
+    {
+     "expr": "...fpos(b,b.face,b.da,2.5)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 204,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 17,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 206,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c7end2');c4Group('c7box',0);const a=B.find(b=>b.id==='asr');const g=c4Dup('grant',...c7Free(...fpos(a,a.face,a.da,9)),fry(a.face)+PI,{tag:'c7end3',pup:1,int:null});C7.eg=g;{const[sx,sz]=fpos(a,a.face,a.da+4,14);c4Shot([sx,2"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 206,
+   "args": [
+    {
+     "text": "c7end2"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4Dup",
+   "depth": 2,
+   "line": 206,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "...c7Free(...fpos(a,a.face,a.da,9))"
+    },
+    {
+     "text": "{fry(a.face)}{PI}"
+    },
+    {
+     "expr": "{tag:'c7end3',pup:1,int:null}"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 206,
+   "args": [
+    {
+     "expr": "[sx,2.2,sz]"
+    },
+    {
+     "expr": "[g.x,1.6,g.z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[sx,2.2,sz]",
+    "lookAt": "[g.x,1.6,g.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 21,
+   "beat": "c4To",
+   "depth": 2,
+   "line": 206,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "...fpos(a,a.face,a.da,2.6)"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 206,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 23,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 208,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c7end3');c7Memorial(1);const[mx,mz]=C7GWZ();const ring=[];for(let i=0;i<6;i++){const a=i/6*TAU,[x,z]=c7Free(mx+Math.cos(a)*2.6,mz+Math.sin(a)*2.6);ring.push(c5Greek(x,z,Math.atan2(mx-x,mz-z),'gge',{tag:'c7end4',pup:1,armor:"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 208,
+   "args": [
+    {
+     "text": "c7end3"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 208,
+   "args": [
+    {
+     "expr": "[mx+5,2.6,mz+5]"
+    },
+    {
+     "expr": "[mx,1,mz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[mx+5,2.6,mz+5]",
+    "lookAt": "[mx,1,mz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 26,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 211,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c7end4');c7Memorial(0);goIn('asr_up',12,10);const I=INT.asr_up;c4Group('c7vroom',1,g=>{for(let i=0;i<5;i++)c4M(bgeo(.6,.45,.45),mt(0xb8925a,.9),I.x0+9+i*.7,.23+(i%2)*.45,I.z0+6+(i%2)*.6,g)});const v=c7Vin(I.x0+12,I.z0+8,PI,"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 211,
+   "args": [
+    {
+     "text": "c7end4"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "beat": "goIn",
+   "depth": 2,
+   "line": 211,
+   "args": [
+    {
+     "text": "asr_up"
+    },
+    {
+     "text": "12"
+    },
+    {
+     "text": "10"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 211,
+   "args": [
+    {
+     "text": "{I.x0}2"
+    },
+    {
+     "text": "{I.z0}30"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 211,
+   "args": [
+    {
+     "expr": "[I.x0+14.4,1.9,I.z0+10.6]"
+    },
+    {
+     "expr": "[I.x0+12,1.4,I.z0+8]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+14.4,1.9,I.z0+10.6]",
+    "lookAt": "[I.x0+12,1.4,I.z0+8]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 31,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 32,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Nearly everyone who supported him is gone. Vincent packs alone."
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "text": "2.8"
+    }
+   ],
+   "wait": 2.8
+  },
+  {
+   "i": 34,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "beat": "tone",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "text": "880"
+    },
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "beat": "tone",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "text": "1180"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "0.12"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "expr": "[C7.ev.x+.8,1.7,C7.ev.z+1]"
+    },
+    {
+     "expr": "[C7.ev.x,1.5,C7.ev.z]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[C7.ev.x+.8,1.7,C7.ev.z+1]",
+    "lookAt": "[C7.ev.x,1.5,C7.ev.z]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 38,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 39,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 214,
+   "args": [
+    {
+     "expr": "[C7.ev.x+.3,1.62,C7.ev.z+.6]"
+    },
+    {
+     "expr": "[C7.ev.x,1.6,C7.ev.z]"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "camera": {
+    "position": "[C7.ev.x+.3,1.62,C7.ev.z+.6]",
+    "lookAt": "[C7.ev.x,1.6,C7.ev.z]",
+    "blend": 2
+   }
+  },
+  {
+   "i": 40,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 214,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Vincent stares at the screen."
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 214,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 42,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 214,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 216,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c7end5');c4Group('c7vroom',0);PM.visible=true;goOut(84,79);c4At(17.8);const a=B.find(b=>b.id==='asr');const[x,z]=fpos(a,a.face,a.da,7);c4DanAt(x,z+.8,fry(a.face)+PI);const g=c4Dup('grant',x,z-.8,fry(a.face)+PI,{tag:'c7end6'"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 216,
+   "args": [
+    {
+     "text": "c7end5"
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "beat": "goOut",
+   "depth": 2,
+   "line": 216,
+   "args": [
+    {
+     "text": "84"
+    },
+    {
+     "text": "79"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 216,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "text": "{z}0.8"
+    },
+    {
+     "text": "{fry(a.face)}{PI}"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "beat": "c4Dup",
+   "depth": 2,
+   "line": 216,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z-.8"
+    },
+    {
+     "text": "{fry(a.face)}{PI}"
+    },
+    {
+     "expr": "{tag:'c7end6',pup:1,int:null}"
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 216,
+   "args": [
+    {
+     "expr": "[x-4,2.2,z]"
+    },
+    {
+     "expr": "[a.ex,7.6,a.ez]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[x-4,2.2,z]",
+    "lookAt": "[a.ex,7.6,a.ez]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 49,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 217,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 50,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 217,
+   "args": [
+    {
+     "expr": "[x-2.6,1.7,z+.2]"
+    },
+    {
+     "expr": "[x,1.6,z]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[x-2.6,1.7,z+.2]",
+    "lookAt": "[x,1.6,z]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 51,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 217,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 52,
+   "beat": "tone",
+   "depth": 1,
+   "line": 219,
+   "args": [
+    {
+     "text": "330"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "beat": "tone",
+   "depth": 1,
+   "line": 219,
+   "args": [
+    {
+     "text": "392"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "0.18"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 219,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 55,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 219,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "a.ex"
+    },
+    {
+     "expr": "a.ez"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 219,
+   "args": [
+    {
+     "expr": "a.ex"
+    },
+    {
+     "text": "{a.ez}0.6"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 219,
+   "args": [
+    {
+     "expr": "(tp,tl,dt)=>{t+=dt;tp.set(x-6-t*2.6,2.2+t*1.4,z+t*.6);tl.set(a.ex,4,a.ez)}"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 219,
+   "args": [
+    {
+     "text": "5"
+    }
+   ],
+   "wait": 5
+  },
+  {
+   "i": 59,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 219,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "beat": "big",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "text": "CHAPTER 7 · WIZARDS AND SLUTS · COMPLETE"
+    },
+    {
+     "text": "3200"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  },
+  {
+   "i": 62,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "text": "c7end6"
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "text": "c7end2"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "text": "c7end3"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "text": "c7end4"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 220,
+   "args": [
+    {
+     "text": "c7end5"
+    }
+   ]
+  }
+ ]
+}

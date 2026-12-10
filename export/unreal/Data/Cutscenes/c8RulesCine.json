@@ -1,0 +1,146 @@
+{
+ "id": "c8RulesCine",
+ "function": "c8RulesCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:63",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 63,
+   "args": [
+    {
+     "expr": "async()=>{c8Ensure();c8Chalk([]);const g=c8K('goat');if(g)c4To(g,...c8X(11,2),1.4);c4Shot(c8W(13,2,8),c8W(13,1.9,.4),0);await c4Wt(1.4);\n  await c8Lines([[g,'The House Rules. Learn them. Live by them.']]);const L=[];\n  for(const[k,r]of C8RU"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 63,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "expr": "...c8X(11,2)"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 63,
+   "args": [
+    {
+     "expr": "c8W(13,2,8)"
+    },
+    {
+     "expr": "c8W(13,1.9,.4)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c8W(13,2,8)",
+    "lookAt": "c8W(13,1.9,.4)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 63,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 4,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 64,
+   "args": [
+    {
+     "expr": "[[g,'The House Rules. Learn them. Live by them.']]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "noise",
+   "depth": 1,
+   "line": 65,
+   "args": [
+    {
+     "text": "0.5"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "2800"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 65,
+   "args": [
+    {
+     "expr": "[[n,r.replace(/^\\d\\. /,'')]]"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 66,
+   "args": [
+    {
+     "expr": "c8W(12,1.8,13)"
+    },
+    {
+     "expr": "c8W(12,1.6,6.5)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c8W(12,1.8,13)",
+    "lookAt": "c8W(12,1.6,6.5)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 66,
+   "args": [
+    {
+     "expr": "[[c8K('pig'),'And the Pig gets the final word.']]"
+    }
+   ]
+  }
+ ]
+}

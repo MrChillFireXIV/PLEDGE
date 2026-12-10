@@ -1,0 +1,13 @@
+Name,DisplayName,Element,CloseRange
+fireballs,Fireballs,FIRE,false
+beam,Fire Beam,FIRE,false
+bubble,Bubble,WATER,false
+tsunami,Tsunami,WATER,false
+tornado,Tornadoes,AIR,false
+soar,Soaring Strike,AIR,false
+wall,Rock Wall,EARTH,false
+boulder,Boulder,EARTH,false
+flamepalm,Flame Palm,FIRE,true
+gust,Gust,AIR,true
+whip,Water Whip,WATER,false
+spikes,Stone Spikes,EARTH,false

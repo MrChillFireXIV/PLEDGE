@@ -1,0 +1,653 @@
+{
+ "id": "scene_null_L17",
+ "function": "",
+ "quest": "",
+ "step": null,
+ "source": "js/21y-chapter10-quests.js:17",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goOut",
+   "depth": 0,
+   "line": 18,
+   "args": [
+    {
+     "expr": "...c9Front(5,0)"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 18,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 18,
+   "args": [
+    {
+     "text": "c10x"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 23,
+   "args": [
+    {
+     "text": "brothers"
+    },
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "{-PI/2}{out} / {PI/2}{out}"
+    },
+    {
+     "expr": "{tag:'c10x',int:null,name:'A robed brother',title:'ΑΣΡ',lvl:6,house:'asr'}"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 24,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "expr": "f"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 24,
+   "args": [
+    {
+     "expr": "[sx,terrH(sx,sz)+3.2,sz]"
+    },
+    {
+     "expr": "[lx,terrH(lx,lz)+1.4,lz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[sx,terrH(sx,sz)+3.2,sz]",
+    "lookAt": "[lx,terrH(lx,lz)+1.4,lz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 6,
+   "beat": "big",
+   "depth": 0,
+   "line": 25,
+   "args": [
+    {
+     "text": "CHAPTER 10 · RITUAL"
+    },
+    {
+     "text": "2800"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 25,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 8,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 26,
+   "args": [
+    {
+     "expr": "[[null,'Initiation night. Hell Week is over. The Lantern Walk isn\\'t.',3],[null,'Black robes and blank masks for the brothers. White cloaks for the pledges.',3]]"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 27,
+   "args": [
+    {
+     "expr": "[a+1.6,1.75,b+1.2].map((v,i)=>i===1?v+terrH(a,b):v)"
+    },
+    {
+     "expr": "[gr.x,terrH(gr.x,gr.z)+1.6,gr.z]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[a+1.6,1.75,b+1.2].map((v,i)=>i===1?v+terrH(a,b):v)",
+    "lookAt": "[gr.x,terrH(gr.x,gr.z)+1.6,gr.z]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 10,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 28,
+   "args": [
+    {
+     "expr": "[[gr,'Every class since 1952 has walked the lantern to the Lodge. Tonight it\\'s yours.'],[gr,'No faces tonight. Only the house.'],()=>{c10Mask(gr.g,1);try{noise(.2,.05,1800)}catch(e){}},1,[ez,'Danny. Did you know it was a walk into the wood"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "noise",
+   "depth": 1,
+   "line": 28,
+   "args": [
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "1800"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 30,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c10x');c10Base();c10Ring();for(let i=0;i<10;i++){const n=c10RingN(i);if(!n)continue;const[x,z]=c10X(-18+i*.9,7+(i%2)*1.2);const tx=n.pup.tx,tz=n.pup.tz;n.x=x;n.z=z;n.pup.tx=x;n.pup.tz=z;n.c10to=[tx,tz]}\n    const g2=c10Cast"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 30,
+   "args": [
+    {
+     "text": "c10x"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 32,
+   "args": [
+    {
+     "expr": "...c10X(-18,5.6)"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 32,
+   "args": [
+    {
+     "expr": "c10W(-2,2.8,13)"
+    },
+    {
+     "expr": "c10W(-12,1.2,5)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c10W(-2,2.8,13)",
+    "lookAt": "c10W(-12,1.2,5)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 16,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 33,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "expr": "...n.c10to"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 33,
+   "args": [
+    {
+     "expr": "c10K('grant')"
+    },
+    {
+     "expr": "...c10X(0,-7)"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 33,
+   "args": [
+    {
+     "expr": "c10K('carter')"
+    },
+    {
+     "expr": "...c10X(-2.4,-6.6)"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 33,
+   "args": [
+    {
+     "expr": "c10K('logan')"
+    },
+    {
+     "expr": "...c10X(2.4,-6.6)"
+    },
+    {
+     "text": "1.5"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 34,
+   "args": [
+    {
+     "expr": "c10K('ezra')"
+    },
+    {
+     "expr": "...c10X(-2.7,2.8)"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 34,
+   "args": [
+    {
+     "expr": "c10K('marcus')"
+    },
+    {
+     "expr": "...c10X(2.7,2.8)"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 34,
+   "args": [
+    {
+     "expr": "...c10X(0,3.4)"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 35,
+   "args": [
+    {
+     "expr": "[[null,'Fourteen lanterns down Lake Road. Into the trees. To the Lodge.',3]]"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 35,
+   "args": [
+    {
+     "expr": "c10W(6,3.2,13)"
+    },
+    {
+     "expr": "c10W(-2,1,2)"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "camera": {
+    "position": "c10W(6,3.2,13)",
+    "lookAt": "c10W(-2,1,2)",
+    "blend": 1
+   }
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 35,
+   "args": [
+    {
+     "text": "4.6"
+    }
+   ],
+   "wait": 4.6
+  },
+  {
+   "i": 26,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 37,
+   "args": [
+    {
+     "expr": "c10W(3.6,1.9,6.4)"
+    },
+    {
+     "expr": "c10W(0,1.2,0)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c10W(3.6,1.9,6.4)",
+    "lookAt": "c10W(0,1.2,0)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 27,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 37,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 28,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 38,
+   "args": [
+    {
+     "expr": "[[g3,'Before the oath, the drink. It\\'s older than the house.'],[lo2,'Ayahuasca. Drink all of it. Then sit down, before the ground does it for you.'],[g3,'It shows you who you are. When it\\'s over, you decide whether you can say the oath an"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 39,
+   "args": [
+    {
+     "expr": "ca2"
+    },
+    {
+     "expr": "...c10X(-.6,2.2)"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 39,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 31,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 39,
+   "args": [
+    {
+     "text": "1.1"
+    }
+   ],
+   "wait": 1.1
+  },
+  {
+   "i": 32,
+   "beat": "tone",
+   "depth": 0,
+   "line": 39,
+   "args": [
+    {
+     "text": "150"
+    },
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "beat": "noise",
+   "depth": 0,
+   "line": 39,
+   "args": [
+    {
+     "text": "0.25"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "text": "600"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 39,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 35,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 41,
+   "args": [
+    {
+     "expr": "[[m3,'It tastes like dirt and pennies.'],[e3,'Is it supposed to… breathe?']]"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 43,
+   "args": [
+    {
+     "expr": "c10W(0,1.5,8)"
+    },
+    {
+     "expr": "c10W(-6,3,-13)"
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "camera": {
+    "position": "c10W(0,1.5,8)",
+    "lookAt": "c10W(-6,3,-13)",
+    "blend": 1.8
+   }
+  },
+  {
+   "i": 37,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 43,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 38,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 43,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 39,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 44,
+   "args": [
+    {
+     "expr": "[[null,'The trees lean in. The Lodge windows glow one at a time. In every one of them, someone small is waiting.',3.6],[DANNY,'(…Oh. Oh, here it comes.)']]"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "beat": "big",
+   "depth": 0,
+   "line": 45,
+   "args": [
+    {
+     "text": "PHASE I · THE SELF"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 45,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 42,
+   "beat": "c4Fade",
+   "depth": 0,
+   "line": 45,
+   "args": [
+    {
+     "expr": "async()=>{c4CamOff()}"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "beat": "c4CamOff",
+   "depth": 1,
+   "line": 45,
+   "args": []
+  }
+ ]
+}

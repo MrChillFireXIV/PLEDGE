@@ -1,0 +1,188 @@
+{
+ "id": "c7VincentFalls",
+ "function": "c7VincentFalls",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:194",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 194,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=C6RAM,v=C4.cast['Vincent Cross'],F=C7.front||[],g=C4.cast['Grant Ashby'];c4Shot([cx,4.4,cz+10],[cx,2,cz-3],0);\n  await c7Lines([[g,'All in favor of removing Vincent Cross from Delta Gamma Rho. Right now.',3]]);for(con"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{const v=C4.cast['Vincent Cross'];if(c4Live(v))despawn(v)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 194,
+   "args": [
+    {
+     "expr": "[cx,4.4,cz+10]"
+    },
+    {
+     "expr": "[cx,2,cz-3]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx,4.4,cz+10]",
+    "lookAt": "[cx,2,cz-3]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Roar",
+   "depth": 1,
+   "line": 195,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "2.4"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 195,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "expr": "[cx+1.4,2.4,cz-.6]"
+    },
+    {
+     "expr": "[cx,2.2,cz-4]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[cx+1.4,2.4,cz-.6]",
+    "lookAt": "[cx,2.2,cz-4]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 6,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 197,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "expr": "cx-14"
+    },
+    {
+     "expr": "cz-6"
+    },
+    {
+     "text": "2.2"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 197,
+   "args": [
+    {
+     "expr": "[cx+3,2.2,cz+2]"
+    },
+    {
+     "expr": "[cx-8,1.6,cz-5]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[cx+3,2.2,cz+2]",
+    "lookAt": "[cx-8,1.6,cz-5]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 197,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 9,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 197,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Vincent Cross walks off the lawn. Nobody follows him."
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 197,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  }
+ ]
+}

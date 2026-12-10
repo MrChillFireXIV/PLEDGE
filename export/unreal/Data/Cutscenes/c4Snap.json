@@ -1,0 +1,122 @@
+{
+ "id": "c4Snap",
+ "function": "c4Snap",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:49",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 49,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 50,
+   "args": [
+    {
+     "expr": "F.u0-10.5"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "6.4"
+    },
+    {
+     "text": "{F.u0}7"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "2.2 / 0"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 54,
+   "args": [
+    {
+     "text": "Danny"
+    },
+    {
+     "expr": "cad"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 54,
+   "args": [
+    {
+     "text": "Danny"
+    },
+    {
+     "text": "Set… HUT!"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "tone",
+   "depth": 0,
+   "line": 54,
+   "args": [
+    {
+     "text": "300"
+    },
+    {
+     "text": "0.06"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.06"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 54,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Follow",
+   "depth": 0,
+   "line": 57,
+   "args": [
+    {
+     "expr": "(tp,tl)=>{const b=c4Ball().position,[bu,bv]=c4UV(b.x,b.z),y=c4FY(),lu=Math.max(bu,F.u0-2),[x,z]=c4F(lu-9.5,bv*.55),[lx,lz]=c4F(lu+4,bv*.8);tp.set(x,y+6,z);tl.set(lx,y+.6,lz)}"
+    },
+    {
+     "text": "2.6"
+    }
+   ]
+  }
+ ]
+}

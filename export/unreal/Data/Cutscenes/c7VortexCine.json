@@ -1,0 +1,356 @@
+{
+ "id": "c7VortexCine",
+ "function": "c7VortexCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:134",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 134,
+   "args": [
+    {
+     "expr": "async()=>{const{w,d}=c7WD([C7TENT[0]+2.4,C7TENT[1]+.4]);C7.dFollow=0;const[tx,tz]=C7TENT;c7Blink2(w,tx+2.6,tz+1.2);c4DanAt(tx+.4,tz+2.6,PI*.4);c4Look(w,P.x,P.z);c4Shot([tx+4.6,2.1,tz+4.2],[tx+1.6,1.6,tz+1.6],0);await c4Wt(.6);\n  await c7Lin"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c7wiz');C7.w2=null}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 134,
+   "args": [
+    {
+     "text": "{tx}0.4"
+    },
+    {
+     "text": "{tz}2.6"
+    },
+    {
+     "expr": "PI*.4"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Look",
+   "depth": 1,
+   "line": 134,
+   "args": [
+    {
+     "expr": "w"
+    },
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 134,
+   "args": [
+    {
+     "expr": "[tx+4.6,2.1,tz+4.2]"
+    },
+    {
+     "expr": "[tx+1.6,1.6,tz+1.6]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[tx+4.6,2.1,tz+4.2]",
+    "lookAt": "[tx+1.6,1.6,tz+1.6]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 134,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 5,
+   "beat": "noise",
+   "depth": 2,
+   "line": 135,
+   "args": [
+    {
+     "text": "0.6"
+    },
+    {
+     "text": "0.18"
+    },
+    {
+     "text": "180"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 139,
+   "args": [
+    {
+     "expr": "[dx+18,4,dz+22]"
+    },
+    {
+     "expr": "[dx,12,dz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[dx+18,4,dz+22]",
+    "lookAt": "[dx,12,dz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 140,
+   "args": [
+    {
+     "text": "0.35"
+    }
+   ],
+   "wait": 0.35
+  },
+  {
+   "i": 8,
+   "beat": "c4Roar",
+   "depth": 1,
+   "line": 140,
+   "args": [
+    {
+     "text": "0.14"
+    },
+    {
+     "text": "2.4"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 140,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 140,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 11,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 142,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c7vx');c4Group('c7fun',0);C7.fun=null;c7S().partyDone=1;c7Party(0);c4Off('c7wiz');if(C6.leash){sc.remove(C6.leash.line);C6.leash=null}goIn('c7nexus',30,46);c7NexusCrowd(1);const I=INT.c7nexus;c4DanAt(I.x0+30,I.z0+44,PI);con"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 142,
+   "args": [
+    {
+     "text": "c7vx"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 142,
+   "args": [
+    {
+     "text": "c7wiz"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "goIn",
+   "depth": 2,
+   "line": 142,
+   "args": [
+    {
+     "text": "c7nexus"
+    },
+    {
+     "text": "30"
+    },
+    {
+     "text": "46"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 142,
+   "args": [
+    {
+     "text": "{I.x0}30"
+    },
+    {
+     "text": "{I.z0}44"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 142,
+   "args": [
+    {
+     "expr": "[I.x0+30,3,I.z0+50]"
+    },
+    {
+     "expr": "[I.x0+30,3,I.z0+30]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+30,3,I.z0+50]",
+    "lookAt": "[I.x0+30,3,I.z0+30]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 17,
+   "beat": "big",
+   "depth": 1,
+   "line": 143,
+   "args": [
+    {
+     "text": "THE NEXUS"
+    },
+    {
+     "text": "2400"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 143,
+   "args": [
+    {
+     "expr": "(tp,tl,dt)=>{b+=dt*.18;tp.set(R.cx+Math.sin(b)*26,6+b*2,R.cz+Math.cos(b)*26);tl.set(R.cx,4,R.cz)}"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 143,
+   "args": [
+    {
+     "text": "4.2"
+    }
+   ],
+   "wait": 4.2
+  },
+  {
+   "i": 20,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 143,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 144,
+   "args": [
+    {
+     "expr": "[I.x0+31.6,2,I.z0+40]"
+    },
+    {
+     "expr": "[I.x0+30,2.4,I.z0+24]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+31.6,2,I.z0+40]",
+    "lookAt": "[I.x0+30,2.4,I.z0+24]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 22,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 144,
+   "args": [
+    {
+     "text": "c7wiz"
+    }
+   ]
+  }
+ ]
+}

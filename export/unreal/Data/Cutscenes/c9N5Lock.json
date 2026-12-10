@@ -1,0 +1,256 @@
+{
+ "id": "c9N5Lock",
+ "function": "c9N5Lock",
+ "quest": "",
+ "step": null,
+ "source": "js/21w-chapter9-quests.js:230",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 230,
+   "args": [
+    {
+     "expr": "async()=>{c9NE(5);c4DanAt(...c9QX(57,8.3),-PI/2);c4Shot(c9QW(58.6,1.7,7),c9QW(56.1,1.4,8.3),0);await c4Wt(.4);\n  await c8Choose(null,'Night 5 · The Betrayal Game','The lock has three dials.',[['Book · Star · Lamp',0,[()=>{try{tone(120,.3,'s"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 230,
+   "args": [
+    {
+     "expr": "...c9QX(57,8.3)"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 230,
+   "args": [
+    {
+     "expr": "c9QW(58.6,1.7,7)"
+    },
+    {
+     "expr": "c9QW(56.1,1.4,8.3)"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(58.6,1.7,7)",
+    "lookAt": "c9QW(56.1,1.4,8.3)",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 230,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 4,
+   "beat": "tone",
+   "depth": 2,
+   "line": 231,
+   "args": [
+    {
+     "text": "120"
+    },
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "tone",
+   "depth": 2,
+   "line": 231,
+   "args": [
+    {
+     "text": "120"
+    },
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "square"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "tone",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "text": "880"
+    },
+    {
+     "text": "0.15"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.06"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "tone",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "text": "1320"
+    },
+    {
+     "text": "0.2"
+    },
+    {
+     "text": "sine"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 9,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "expr": "...c9QX(52,14)"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "expr": "ez"
+    },
+    {
+     "expr": "...c9QX(52.8,13)"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "expr": "mc"
+    },
+    {
+     "expr": "...c9QX(51.2,13.4)"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "expr": "c9QW(52,2,16.6)"
+    },
+    {
+     "expr": "c9QW(52,1.4,12)"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "c9QW(52,2,16.6)",
+    "lookAt": "c9QW(52,1.4,12)",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 232,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  },
+  {
+   "i": 14,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 233,
+   "args": [
+    {
+     "expr": "[[null,'All three doors open at once. It only ever worked if all three of them told the truth.',3.2],[c9F('mc'),'Nobody believe a single thing they say down here. Deal?'],[DANNY,'Deal.']]"
+    }
+   ]
+  }
+ ]
+}

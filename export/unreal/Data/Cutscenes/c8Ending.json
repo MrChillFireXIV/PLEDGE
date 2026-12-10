@@ -1,0 +1,379 @@
+{
+ "id": "c8Ending",
+ "function": "c8Ending",
+ "quest": "",
+ "step": null,
+ "source": "js/21u-chapter8-quests.js:168",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c8Cine",
+   "depth": 0,
+   "line": 168,
+   "args": [
+    {
+     "expr": "async()=>{c4At(Math.max(S.gt,5.8)<7?5.8:S.gt);c4Off('c8k');c4Off('c8a');c4Off('c8g');goOut(24,40);c8Bulk(1);const[bx,bz]=C8.bulkP;const o={tag:'c8g',pup:1,int:null};\n  const gr=c4Dup('grant',bx+1.6,bz+2,PI*.8,o),e=c8Assoc('ezra',0,0,0,{tag:"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c8g');c8Dog(0);PM.visible=true}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "c8k"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "c8a"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "c8g"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "goOut",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "24"
+    },
+    {
+     "text": "40"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Dup",
+   "depth": 1,
+   "line": 169,
+   "args": [
+    {
+     "text": "grant"
+    },
+    {
+     "text": "{bx}1.6"
+    },
+    {
+     "text": "{bz}2"
+    },
+    {
+     "expr": "PI*.8"
+    },
+    {
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 170,
+   "args": [
+    {
+     "text": "{bx}0.2"
+    },
+    {
+     "text": "{bz}2.2"
+    },
+    {
+     "expr": "PI"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 171,
+   "args": [
+    {
+     "expr": "[bx+5,2,bz+6]"
+    },
+    {
+     "expr": "[bx,1.2,bz+2]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[bx+5,2,bz+6]",
+    "lookAt": "[bx,1.2,bz+2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 171,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 9,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 171,
+   "args": [
+    {
+     "expr": "[[null,'Dawn. Greek Row is quiet. The cellar door closes behind them.',3],[gr,'Go home. Sleep. We never talk about tonight.'],[e,'…See you around, Danny.']]"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "{n.x}14"
+    },
+    {
+     "text": "{n.z}10"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 12,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 173,
+   "args": [
+    {
+     "expr": "async()=>{c4Off('c8g');c4Group('c8bulk',0);goOut(80,80);const a=B.find(b=>b.id==='asr');const[x,z]=fpos(a,a.face,a.da,9);c4DanAt(x,z+.6,fry(a.face)+PI);if(C8.dog){C8.dog.x=x+.9;C8.dog.z=z+1.2;C8.dog.tx=C8.dog.x;C8.dog.tz=C8.dog.z}c4Shot([x-"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Off",
+   "depth": 2,
+   "line": 173,
+   "args": [
+    {
+     "text": "c8g"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "goOut",
+   "depth": 2,
+   "line": 173,
+   "args": [
+    {
+     "text": "80"
+    },
+    {
+     "text": "80"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 173,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "text": "{z}0.6"
+    },
+    {
+     "text": "{fry(a.face)}{PI}"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 173,
+   "args": [
+    {
+     "expr": "[x-5,2.2,z+3]"
+    },
+    {
+     "expr": "[a.ex,4,a.ez]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[x-5,2.2,z+3]",
+    "lookAt": "[a.ex,4,a.ez]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 174,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 18,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 174,
+   "args": [
+    {
+     "expr": "[[null,'Danny Kowalski goes home with a dog nobody else wanted…',3],[null,'…and a secret that could destroy what\\'s left of Alpha Sigma Rho.',3.4]]"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "expr": "a.ex"
+    },
+    {
+     "text": "{a.ez}0.6"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "expr": "(tp,tl,dt)=>{t+=dt;tp.set(x-5-t*2.2,2.2+t*1.2,z+3+t*.4);tl.set(a.ex,4,a.ez)}"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "text": "4.6"
+    }
+   ],
+   "wait": 4.6
+  },
+  {
+   "i": 22,
+   "beat": "c4Follow",
+   "depth": 1,
+   "line": 175,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "big",
+   "depth": 1,
+   "line": 176,
+   "args": [
+    {
+     "text": "CHAPTER 8 · INTO THE HAZE ROOM · COMPLETE"
+    },
+    {
+     "text": "3200"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 176,
+   "args": [
+    {
+     "text": "3.4"
+    }
+   ],
+   "wait": 3.4
+  },
+  {
+   "i": 25,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 176,
+   "args": [
+    {
+     "text": "c8g"
+    }
+   ]
+  }
+ ]
+}

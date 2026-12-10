@@ -1,0 +1,469 @@
+{
+ "id": "c4DjCine",
+ "function": "c4DjCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21k-chapter4-game.js:345",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 345,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 345,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "Math.atan2(tx-dx,tz-dz)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 346,
+   "args": [
+    {
+     "text": "brothers"
+    },
+    {
+     "expr": "...c4JX(12.5,32.3)"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "{tag:'party',int:'asr',name:'Graham Pike',title:'ΑΣΡ Brother · self-appointed DJ',house:'asr',lvl:5}"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 346,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 347,
+   "args": [
+    {
+     "expr": "[tx+2.4,1.9,tz-3.4]"
+    },
+    {
+     "expr": "[tx,1.1,tz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[tx+2.4,1.9,tz-3.4]",
+    "lookAt": "[tx,1.1,tz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 5,
+   "beat": "tone",
+   "depth": 0,
+   "line": 347,
+   "args": [
+    {
+     "expr": "[196,247,294][i]"
+    },
+    {
+     "text": "0.5"
+    },
+    {
+     "text": "triangle"
+    },
+    {
+     "text": "0.04"
+    },
+    {
+     "expr": "i*.45"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 348,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "text": "It's my acoustic covers playlist. Forty-one minutes of Wonderwall, but every one is a different guy. It's a VIBE."
+    },
+    {
+     "text": "\"It's a funeral, Graham. Move.\""
+    }
+   ],
+   "speaker": "b",
+   "text": "It's my acoustic covers playlist. Forty-one minutes of Wonderwall, but every one is a different guy. It's a VIBE.",
+   "reply": "\"It's a funeral, Graham. Move.\""
+  },
+  {
+   "i": 7,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 349,
+   "args": [
+    {
+     "expr": "[tx-4.5,2.6,tz-6.5]"
+    },
+    {
+     "expr": "[tx+2,1,tz-4]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[tx-4.5,2.6,tz-6.5]",
+    "lookAt": "[tx+2,1,tz-4]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 349,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 9,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 349,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "text": "…they're just sad listening, it's a whole thing."
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "b",
+   "text": "…they're just sad listening, it's a whole thing.",
+   "reply": "2"
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 349,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 11,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 351,
+   "args": [
+    {
+     "expr": "px"
+    },
+    {
+     "expr": "pz"
+    },
+    {
+     "text": "2.4"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 351,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "expr": "...c4JX(10.4,31.6)"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 351,
+   "args": [
+    {
+     "expr": "[tx+1.8,1.6,tz-2.4]"
+    },
+    {
+     "expr": "[tx,.9,tz]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[tx+1.8,1.6,tz-2.4]",
+    "lookAt": "[tx,.9,tz]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 351,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 15,
+   "beat": "noise",
+   "depth": 0,
+   "line": 353,
+   "args": [
+    {
+     "text": "0.35"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "2600"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "tone",
+   "depth": 0,
+   "line": 353,
+   "args": [
+    {
+     "text": "880"
+    },
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "sawtooth"
+    },
+    {
+     "text": "0.05"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "tone",
+   "depth": 0,
+   "line": 353,
+   "args": [
+    {
+     "text": "440"
+    },
+    {
+     "text": "0.18"
+    },
+    {
+     "text": "sawtooth"
+    },
+    {
+     "text": "0.05"
+    },
+    {
+     "text": "0.1"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 353,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 19,
+   "beat": "noise",
+   "depth": 0,
+   "line": 356,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "0.18"
+    },
+    {
+     "text": "90"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Song",
+   "depth": 0,
+   "line": 356,
+   "args": [
+    {
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4Song",
+   "depth": 1,
+   "line": 356,
+   "args": [
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "big",
+   "depth": 0,
+   "line": 356,
+   "args": [
+    {
+     "text": "DROP IT"
+    },
+    {
+     "text": "1100"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 356,
+   "args": [
+    {
+     "text": "0.09"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 357,
+   "args": [
+    {
+     "expr": "[tx-1.6,2.9,tz+.8]"
+    },
+    {
+     "expr": "[tx+5,.9,tz-5]"
+    },
+    {
+     "text": "1.1"
+    }
+   ],
+   "camera": {
+    "position": "[tx-1.6,2.9,tz+.8]",
+    "lookAt": "[tx+5,.9,tz-5]",
+    "blend": 1.1
+   }
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 357,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 26,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 358,
+   "args": [
+    {
+     "expr": "b"
+    },
+    {
+     "text": "…Okay. Okay, that slaps. I'll allow it."
+    },
+    {
+     "text": "\"You're welcome, Graham.\""
+    }
+   ],
+   "speaker": "b",
+   "text": "…Okay. Okay, that slaps. I'll allow it.",
+   "reply": "\"You're welcome, Graham.\""
+  },
+  {
+   "i": 27,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 359,
+   "args": []
+  }
+ ]
+}

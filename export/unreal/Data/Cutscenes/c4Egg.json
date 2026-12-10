@@ -1,0 +1,227 @@
+{
+ "id": "c4Egg",
+ "function": "c4Egg",
+ "quest": "",
+ "step": null,
+ "source": "js/21j-chapter4.js:308",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 309,
+   "args": []
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 315,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "expr": "c4A(1,0)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 315,
+   "args": [
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    },
+    {
+     "expr": "P.face"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4DanTo",
+   "depth": 0,
+   "line": 315,
+   "args": [
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 315,
+   "args": [
+    {
+     "expr": "thrower"
+    },
+    {
+     "expr": "tx"
+    },
+    {
+     "expr": "tz"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Look",
+   "depth": 0,
+   "line": 315,
+   "args": [
+    {
+     "expr": "thrower"
+    },
+    {
+     "expr": "dx"
+    },
+    {
+     "expr": "dz"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4ShotF",
+   "depth": 0,
+   "line": 316,
+   "args": [
+    {
+     "text": "{ue}{d/2}"
+    },
+    {
+     "text": "{ve}6{d*.55}"
+    },
+    {
+     "text": "2.6{d*.12}"
+    },
+    {
+     "text": "{ue}{d/2}"
+    },
+    {
+     "expr": "ve"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "2 / 0"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 320,
+   "args": [
+    {
+     "text": "bad"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 321,
+   "args": [
+    {
+     "expr": "thrower"
+    },
+    {
+     "text": "Oops, it slipped! | Oops! It slipped. My bad! | Okay, that one's on me. It slipped!"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "thrower",
+   "text": "Oops, it slipped! | Oops! It slipped. My bad! | Okay, that one's on me. It slipped!",
+   "reply": "2.2"
+  },
+  {
+   "i": 9,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 327,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 330,
+   "args": [
+    {
+     "text": "bad"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 331,
+   "args": [
+    {
+     "expr": "thrower"
+    },
+    {
+     "expr": "cfg.miss"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "thrower",
+   "text": "cfg.miss",
+   "reply": "2.2"
+  },
+  {
+   "i": 12,
+   "beat": "c4Roar",
+   "depth": 0,
+   "line": 332,
+   "args": []
+  },
+  {
+   "i": 13,
+   "beat": "big",
+   "depth": 0,
+   "line": 332,
+   "args": [
+    {
+     "expr": "cfg.win||'PERFECT TOSS'"
+    },
+    {
+     "text": "2000"
+    }
+   ]
+  }
+ ]
+}

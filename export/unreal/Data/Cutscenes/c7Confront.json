@@ -1,0 +1,59 @@
+{
+ "id": "c7Confront",
+ "function": "c7Confront",
+ "quest": "",
+ "step": null,
+ "source": "js/21r-chapter7-quests.js:183",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c7Cine",
+   "depth": 0,
+   "line": 183,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=C6RAM,v=C4.cast['Vincent Cross'],F=C7.front||[];c4Shot([cx+2.6,2.3,cz+2.6],[cx,2.2,cz-4],0);\n  await c7Lines([[v,'This is INSANE. A wizard? Brothers. Listen to yourselves. He\\'s a PLEDGE.',3],[F[0],'He did say he talk"
+    },
+    {
+     "expr": "done"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 183,
+   "args": [
+    {
+     "expr": "[cx+2.6,2.3,cz+2.6]"
+    },
+    {
+     "expr": "[cx,2.2,cz-4]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+2.6,2.3,cz+2.6]",
+    "lookAt": "[cx,2.2,cz-4]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Roar",
+   "depth": 2,
+   "line": 184,
+   "args": [
+    {
+     "text": "0.06"
+    },
+    {
+     "text": "1.4"
+    }
+   ]
+  }
+ ]
+}

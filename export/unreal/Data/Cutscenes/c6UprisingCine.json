@@ -1,0 +1,349 @@
+{
+ "id": "c6UprisingCine",
+ "function": "c6UprisingCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:112",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 112,
+   "args": [
+    {
+     "expr": "async()=>{c4At(20.5);const cx=78,cz=76;c6Crowd(1,c6Rows(cx,cz,PI/2,9,5,1.05).map(s=>[s[0]-3,s[1],PI/2]),'c6up');const o=Object.assign({tag:'c6upr',y:terrH(89,76)+.6},DG);\n  const g=c6Pres('Grant Ashby',88.6,74.5,-PI/2,o),d=c6Pres('Derek Van"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>{c4Off('c6upr');c6Crowd(0)}}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 113,
+   "args": [
+    {
+     "text": "84"
+    },
+    {
+     "text": "82.5"
+    },
+    {
+     "expr": "PI*.9"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 114,
+   "args": [
+    {
+     "expr": "[70,4.5,76]"
+    },
+    {
+     "expr": "[88,2,76]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[70,4.5,76]",
+    "lookAt": "[88,2,76]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 1,
+   "line": 114,
+   "args": [
+    {
+     "text": "EMERGENCY MEETING"
+    },
+    {
+     "text": "2200"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 114,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 5,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 114,
+   "args": [
+    {
+     "expr": "[84,2.3,71.5]"
+    },
+    {
+     "expr": "[88.6,2,76]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[84,2.3,71.5]",
+    "lookAt": "[88.6,2,76]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 6,
+   "beat": "c4Roar",
+   "depth": 2,
+   "line": 115,
+   "args": [
+    {
+     "text": "0.1"
+    },
+    {
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 116,
+   "args": [
+    {
+     "text": "Two hundred brothers"
+    },
+    {
+     "expr": "L"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Roar",
+   "depth": 1,
+   "line": 116,
+   "args": [
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "1.2"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 116,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 10,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 116,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 118,
+   "args": [
+    {
+     "expr": "[82.5,1.8,81.5]"
+    },
+    {
+     "expr": "[80.5,1.6,79.6]"
+    },
+    {
+     "text": "1.3"
+    }
+   ],
+   "camera": {
+    "position": "[82.5,1.8,81.5]",
+    "lookAt": "[80.5,1.6,79.6]",
+    "blend": 1.3
+   }
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 118,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 13,
+   "beat": "c1Say",
+   "depth": 1,
+   "line": 118,
+   "args": [
+    {
+     "expr": "v"
+    },
+    {
+     "text": "Brothers! Let's hear them out!"
+    },
+    {
+     "text": "2.2"
+    }
+   ],
+   "speaker": "v",
+   "text": "Brothers! Let's hear them out!",
+   "reply": "2.2"
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 118,
+   "args": [
+    {
+     "text": "1.4"
+    }
+   ],
+   "wait": 1.4
+  },
+  {
+   "i": 15,
+   "beat": "c4Roar",
+   "depth": 1,
+   "line": 118,
+   "args": [
+    {
+     "text": "0.12"
+    },
+    {
+     "text": "2.4"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 118,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "He says \"hear them out\". The crowd surges forward anyway."
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 118,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 18,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 119,
+   "args": [
+    {
+     "expr": "[72,3.5,70]"
+    },
+    {
+     "expr": "[88,1.8,76]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[72,3.5,70]",
+    "lookAt": "[88,1.8,76]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 19,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 119,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "94{rnd()}"
+    },
+    {
+     "text": "70{rnd()*12}"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 119,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 21,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 119,
+   "args": [
+    {
+     "text": "c6upr"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "id": "pqIntro",
+ "function": "pqIntro",
+ "quest": "",
+ "step": null,
+ "source": "js/22d-pledge-quota.js:157",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 159,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "One more thing, {R_.n}. Every pledge in this house carries a quota. The job is not a costume. It is a debt."
+    }
+   ],
+   "speaker": "g",
+   "text": "One more thing, {R_.n}. Every pledge in this house carries a quota. The job is not a costume. It is a debt."
+  },
+  {
+   "i": 1,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 160,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Three ways to pay it. One: do the job. {D.tv}, {D.t} times. Different people. I will know. /  When a brother asks, you deliver. I will know. /  Press T. I will know."
+    }
+   ],
+   "speaker": "g",
+   "text": "Three ways to pay it. One: do the job. {D.tv}, {D.t} times. Different people. I will know. /  When a brother asks, you deliver. I will know. /  Press T. I will know."
+  },
+  {
+   "i": 2,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 161,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Two: five special cases around campus. Places where a {R_.n} is expected to show up. They are marked. Go to each one."
+    }
+   ],
+   "speaker": "g",
+   "text": "Two: five special cases around campus. Places where a {R_.n} is expected to show up. They are marked. Go to each one."
+  },
+  {
+   "i": 3,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 162,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "Three: three trials that only a {R_.n} can run. Also marked. Pass all three."
+    }
+   ],
+   "speaker": "g",
+   "text": "Three: three trials that only a {R_.n} can run. Also marked. Pass all three."
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 0,
+   "line": 163,
+   "args": [
+    {
+     "expr": "g"
+    },
+    {
+     "text": "The patch under your job shows the number. Nobody walks into Hell Week under one hundred percent. Nobody."
+    }
+   ],
+   "speaker": "g",
+   "text": "The patch under your job shows the number. Nobody walks into Hell Week under one hundred percent. Nobody."
+  },
+  {
+   "i": 5,
+   "beat": "c8Lines",
+   "depth": 0,
+   "line": 164,
+   "args": [
+    {
+     "expr": "[[DANNY,'(A quota. Of course there is a quota.)']]"
+    }
+   ]
+  }
+ ]
+}

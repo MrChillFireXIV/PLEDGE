@@ -1,0 +1,111 @@
+{
+ "id": "c6FairCine",
+ "function": "c6FairCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:84",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 84,
+   "args": [
+    {
+     "expr": "async()=>{const[cx,cz]=C6FAIR;const b=[0,1,2].map(i=>c6Bro(cx-1.6+i*1.6,cz-.9,PI,{tag:'c6fair'})),f=[0,1,2].map(i=>c4Pup('townies',cx-1.6+i*1.6,cz+1.6,0,{tag:'c6fair',name:'Freshman',lvl:2,fem:i===1}));c4DanAt(cx+3.4,cz+.4,-PI/2);\n  c4Shot("
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>c4Off('c6fair')}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Pup",
+   "depth": 2,
+   "line": 84,
+   "args": [
+    {
+     "text": "townies"
+    },
+    {
+     "text": "{cx-1.6}{i*1.6}"
+    },
+    {
+     "text": "{cz}1.6"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "expr": "{tag:'c6fair',name:'Freshman',lvl:2,fem:i===1}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 84,
+   "args": [
+    {
+     "text": "{cx}3.4"
+    },
+    {
+     "text": "{cz}0.4"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 85,
+   "args": [
+    {
+     "expr": "[cx+4.4,1.8,cz+3]"
+    },
+    {
+     "expr": "[cx,1.4,cz]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[cx+4.4,1.8,cz+3]",
+    "lookAt": "[cx,1.4,cz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 85,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 5,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 86,
+   "args": [
+    {
+     "text": "c6fair"
+    }
+   ]
+  }
+ ]
+}

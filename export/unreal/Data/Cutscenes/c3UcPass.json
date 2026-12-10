@@ -1,0 +1,552 @@
+{
+ "id": "c3UcPass",
+ "function": "c3UcPass",
+ "quest": "",
+ "step": null,
+ "source": "js/21i-chapter3.js:264",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 265,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 267,
+   "args": [
+    {
+     "expr": "async()=>{let dx=n.x-P.x,dz=n.z-P.z,L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;if(L<1.5||L>2.6){const[x,z]=c3Free(n.x-dx*1.9,n.z-dz*1.9);P.x=x;P.z=z;dx=n.x-P.x;dz=n.z-P.z;L=Math.hypot(dx,dz)||1;dx/=L;dz/=L}\n    const y=terrH(P.x,P.z),mx=(P.x+n.x)/2"
+    },
+    {
+     "expr": "end"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 269,
+   "args": [
+    {
+     "expr": "P.x"
+    },
+    {
+     "expr": "P.z"
+    },
+    {
+     "expr": "fa"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 271,
+   "args": [
+    {
+     "expr": "[mx+sx*3.6,y+1.7,mz+sz*3.6]"
+    },
+    {
+     "expr": "[mx,y+1.2,mz]"
+    }
+   ],
+   "camera": {
+    "position": "[mx+sx*3.6,y+1.7,mz+sz*3.6]",
+    "lookAt": "[mx,y+1.2,mz]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 4,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 271,
+   "args": [
+    {
+     "expr": "[mx+sx*3.1,y+1.6,mz+sz*3.1]"
+    },
+    {
+     "expr": "[mx,y+1.2,mz]"
+    },
+    {
+     "text": "0.25"
+    }
+   ],
+   "camera": {
+    "position": "[mx+sx*3.1,y+1.6,mz+sz*3.1]",
+    "lookAt": "[mx,y+1.2,mz]",
+    "blend": 0.25
+   }
+  },
+  {
+   "i": 5,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 272,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Danny puts his hands in his pockets and keeps his mouth shut."
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 272,
+   "args": [
+    {
+     "text": "2.6"
+    }
+   ],
+   "wait": 2.6
+  },
+  {
+   "i": 7,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 272,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 273,
+   "args": [
+    {
+     "expr": "[P.x-dx*.9+sx*.75,y+1.75,P.z-dz*.9+sz*.75]"
+    },
+    {
+     "expr": "[n.x,y+1.45,n.z]"
+    }
+   ],
+   "camera": {
+    "position": "[P.x-dx*.9+sx*.75,y+1.75,P.z-dz*.9+sz*.75]",
+    "lookAt": "[n.x,y+1.45,n.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 9,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 274,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "A hundred, kid. One bag. Nobody's looking. …Well?"
+    }
+   ],
+   "speaker": "n",
+   "text": "A hundred, kid. One bag. Nobody's looking. …Well?"
+  },
+  {
+   "i": 10,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 275,
+   "args": [
+    {
+     "expr": "[n.x+dx*.6-sx*.7,y+1.7,n.z+dz*.6-sz*.7]"
+    },
+    {
+     "expr": "[P.x,y+1.5,P.z]"
+    }
+   ],
+   "camera": {
+    "position": "[n.x+dx*.6-sx*.7,y+1.7,n.z+dz*.6-sz*.7]",
+    "lookAt": "[P.x,y+1.5,P.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 11,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 275,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "He waits. Danny waits longer."
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 275,
+   "args": [
+    {
+     "text": "2.8"
+    }
+   ],
+   "wait": 2.8
+  },
+  {
+   "i": 13,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 275,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 279,
+   "args": [
+    {
+     "expr": "[n.x-dx*1.05+sx*.62,y+1.42,n.z-dz*1.05+sz*.62]"
+    },
+    {
+     "expr": "[n.x,y+1.28,n.z]"
+    }
+   ],
+   "camera": {
+    "position": "[n.x-dx*1.05+sx*.62,y+1.42,n.z-dz*1.05+sz*.62]",
+    "lookAt": "[n.x,y+1.28,n.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 279,
+   "args": [
+    {
+     "expr": "[n.x-dx*.9+sx*.5,y+1.4,n.z-dz*.9+sz*.5]"
+    },
+    {
+     "expr": "[n.x,y+1.26,n.z]"
+    },
+    {
+     "text": "0.3"
+    }
+   ],
+   "camera": {
+    "position": "[n.x-dx*.9+sx*.5,y+1.4,n.z-dz*.9+sz*.5]",
+    "lookAt": "[n.x,y+1.26,n.z]",
+    "blend": 0.3
+   }
+  },
+  {
+   "i": 16,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 279,
+   "args": [
+    {
+     "text": "ui"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 280,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "His shoulders drop. A silver badge swings out on its chain."
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 280,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 19,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 280,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 281,
+   "args": [
+    {
+     "expr": "[P.x-dx*.9+sx*.75,y+1.75,P.z-dz*.9+sz*.75]"
+    },
+    {
+     "expr": "[n.x,y+1.45,n.z]"
+    }
+   ],
+   "camera": {
+    "position": "[P.x-dx*.9+sx*.75,y+1.75,P.z-dz*.9+sz*.75]",
+    "lookAt": "[n.x,y+1.45,n.z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 21,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 282,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "Narcotics. Smart kid. Next time I won't be this patient."
+    }
+   ],
+   "speaker": "n",
+   "text": "Narcotics. Smart kid. Next time I won't be this patient."
+  },
+  {
+   "i": 22,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 285,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "{n.x}{Math.sin(wa)*15}"
+    },
+    {
+     "text": "{n.z}{Math.cos(wa)*15}"
+    },
+    {
+     "text": "1.9"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 286,
+   "args": [
+    {
+     "expr": "[P.x-dx*2.3+sx*1.3,y+1.9,P.z-dz*2.3+sz*1.3]"
+    },
+    {
+     "expr": "[n.x+Math.sin(wa)*5,y+1.2,n.z+Math.cos(wa)*5]"
+    }
+   ],
+   "camera": {
+    "position": "[P.x-dx*2.3+sx*1.3,y+1.9,P.z-dz*2.3+sz*1.3]",
+    "lookAt": "[n.x+Math.sin(wa)*5,y+1.2,n.z+Math.cos(wa)*5]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 24,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 286,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "He walks away without looking back."
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 286,
+   "args": [
+    {
+     "text": "3.6"
+    }
+   ],
+   "wait": 3.6
+  },
+  {
+   "i": 26,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 286,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "beat": "c4DanTo",
+   "depth": 1,
+   "line": 290,
+   "args": [
+    {
+     "expr": "gx-Math.sin(da)*.55"
+    },
+    {
+     "expr": "gz-Math.cos(da)*.55"
+    },
+    {
+     "text": "1.8"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 291,
+   "args": [
+    {
+     "expr": "[gx+sx*2.3+dx*.6,gy+1.7,gz+sz*2.3+dz*.6]"
+    },
+    {
+     "expr": "[gx-sx*.2,gy+.6,gz-sz*.2]"
+    }
+   ],
+   "camera": {
+    "position": "[gx+sx*2.3+dx*.6,gy+1.7,gz+sz*2.3+dz*.6]",
+    "lookAt": "[gx-sx*.2,gy+.6,gz-sz*.2]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 29,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 291,
+   "args": [
+    {
+     "text": "1.9"
+    }
+   ],
+   "wait": 1.9
+  },
+  {
+   "i": 30,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 292,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 31,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 294,
+   "args": [
+    {
+     "text": "0.035"
+    }
+   ],
+   "wait": 0.035
+  },
+  {
+   "i": 32,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 294,
+   "args": [
+    {
+     "text": "coin"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 295,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "The last 8 ball goes down a storm drain."
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 295,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 35,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 295,
+   "args": [
+    {
+     "text": "1.3"
+    }
+   ],
+   "wait": 1.3
+  },
+  {
+   "i": 36,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 295,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  }
+ ]
+}

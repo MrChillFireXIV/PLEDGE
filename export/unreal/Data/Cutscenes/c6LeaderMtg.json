@@ -1,0 +1,113 @@
+{
+ "id": "c6LeaderMtg",
+ "function": "c6LeaderMtg",
+ "quest": "",
+ "step": null,
+ "source": "js/21p-chapter6-quests.js:95",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 95,
+   "args": [
+    {
+     "expr": "async()=>{const I=c5AI();const W=(x,z)=>c3Free(I.x0+x,I.z0+z),o={tag:'c6lm',int:'asr'};const v=c6Vin(...W(11,24.6),0,o);const ppl=[];for(let i=0;i<9;i++)ppl.push(c6Bro(...W(7.5+(i%5)*1.8,28+Math.floor(i/5)*1.6),PI,Object.assign({int:'asr'},"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{after:()=>c4Off('c6lm')}"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 95,
+   "args": [
+    {
+     "expr": "...W(16.5,27.4)"
+    },
+    {
+     "expr": "-PI*.7"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 96,
+   "args": [
+    {
+     "expr": "[I.x0+15,2.2,I.z0+30.5]"
+    },
+    {
+     "expr": "[I.x0+11,1.5,I.z0+24.6]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[I.x0+15,2.2,I.z0+30.5]",
+    "lookAt": "[I.x0+11,1.5,I.z0+24.6]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 1,
+   "line": 96,
+   "args": [
+    {
+     "text": "BROTHERHOOD MEETING"
+    },
+    {
+     "text": "2000"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 96,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  },
+  {
+   "i": 5,
+   "beat": "c4Roar",
+   "depth": 2,
+   "line": 97,
+   "args": [
+    {
+     "text": "0.06"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 98,
+   "args": [
+    {
+     "text": "c6lm"
+    }
+   ]
+  }
+ ]
+}

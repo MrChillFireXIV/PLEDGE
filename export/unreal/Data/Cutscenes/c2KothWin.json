@@ -1,0 +1,99 @@
+{
+ "id": "c2KothWin",
+ "function": "c2KothWin",
+ "quest": "",
+ "step": null,
+ "source": "js/21e-chapter2.js:494",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c1Hud",
+   "depth": 0,
+   "line": 494,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c1CineOn",
+   "depth": 0,
+   "line": 494,
+   "args": [
+    {
+     "expr": "dt=>{const a=TT*.2;cam.position.set(P.x+Math.sin(a)*5,2.8,P.z+Math.cos(a)*5);cam.lookAt(P.x,1.4,P.z)}"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "beat": "sfx",
+   "depth": 0,
+   "line": 495,
+   "args": [
+    {
+     "text": "lvl"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 0,
+   "line": 495,
+   "args": [
+    {
+     "text": "LAST PLEDGE STANDING"
+    },
+    {
+     "text": "2400"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 497,
+   "args": [
+    {
+     "expr": "pell"
+    },
+    {
+     "text": "Big Ed's boy. Well, well. {b} thousand on you at five to one. I just made a great deal of money on you, son. / Big Ed's boy. Well, well. {b} thousand on the right horse, and the right horse was you. Five to one, son. / Big Ed's boy. Well, well. Twenty-five thousand on whoever was still standing, and that's you. Five to one, son."
+    }
+   ],
+   "speaker": "pell",
+   "text": "Big Ed's boy. Well, well. {b} thousand on you at five to one. I just made a great deal of money on you, son. / Big Ed's boy. Well, well. {b} thousand on the right horse, and the right horse was you. Five to one, son. / Big Ed's boy. Well, well. Twenty-five thousand on whoever was still standing, and that's you. Five to one, son."
+  },
+  {
+   "i": 5,
+   "beat": "c1Line",
+   "depth": 1,
+   "line": 497,
+   "args": [
+    {
+     "expr": "pell"
+    },
+    {
+     "text": "Consider Alpha Sigma Rho… funded. Half of it goes to the house, as promised. And consider yourself noticed."
+    },
+    {
+     "text": "\"…Thank you, sir?\""
+    }
+   ],
+   "speaker": "pell",
+   "text": "Consider Alpha Sigma Rho… funded. Half of it goes to the house, as promised. And consider yourself noticed.",
+   "reply": "\"…Thank you, sir?\""
+  },
+  {
+   "i": 6,
+   "beat": "c1CineOff",
+   "depth": 1,
+   "line": 498,
+   "args": []
+  }
+ ]
+}

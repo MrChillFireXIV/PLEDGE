@@ -1,0 +1,786 @@
+{
+ "id": "dojoMontage",
+ "function": "dojoMontage",
+ "quest": "",
+ "step": null,
+ "source": "js/21x-dojo.js:160",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 161,
+   "args": [
+    {
+     "expr": "async()=>{const s=dojoPup(1);/* C4.dan is replaced by every c4DanAt, so always reach for the current one */\n    /* 0. the headband */\n    c4Shot([x+2.6,y+1.75,z+2.4],[x+1,y+1.45,z],0);c4Shot([x+2.2,y+1.7,z+2],[x+1,y+1.5,z],.3);\n    /* V495 "
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{dojoDummy(0);const s=dojoPup(1);s.x=x+1.4;s.z=z;s.pup.tx=s.x;s.pup.tz=s.z;s.pup.look=null;s.pup.face=-PI/2;c4PupPlace(s,0);c4DanAt(x+.3,z,PI/2)},\n     after:()=>{if(stick&&stick.parent)stick.parent.remove(stick);for(const m "
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 163,
+   "args": [
+    {
+     "expr": "[x+2.6,y+1.75,z+2.4]"
+    },
+    {
+     "expr": "[x+1,y+1.45,z]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[x+2.6,y+1.75,z+2.4]",
+    "lookAt": "[x+1,y+1.45,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 163,
+   "args": [
+    {
+     "expr": "[x+2.2,y+1.7,z+2]"
+    },
+    {
+     "expr": "[x+1,y+1.5,z]"
+    },
+    {
+     "text": "0.3"
+    }
+   ],
+   "camera": {
+    "position": "[x+2.2,y+1.7,z+2]",
+    "lookAt": "[x+1,y+1.5,z]",
+    "blend": 0.3
+   }
+  },
+  {
+   "i": 3,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 165,
+   "args": [
+    {
+     "expr": "[[s,'Good. Now we see what three weeks does to you.'],[DANNY,'Three weeks? I have classes.'],[s,'Mornings. Before your classes, before the sun. Every day.'],[DANNY,'Every day?'],[s,'Every day. Starting now.']]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.45"
+    }
+   ],
+   "wait": 0.45
+  },
+  {
+   "i": 5,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "ui"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 168,
+   "args": [
+    {
+     "text": "0.2"
+    }
+   ],
+   "wait": 0.2
+  },
+  {
+   "i": 8,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 169,
+   "args": [
+    {
+     "expr": "[[s,'Before we begin. This was mine. Now it is yours.'],[DANNY,'A headband?'],[s,'It keeps the sweat out of your eyes. And it reminds you why you came up here. Tie it.']]"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 170,
+   "args": [
+    {
+     "text": "0.04"
+    }
+   ],
+   "wait": 0.04
+  },
+  {
+   "i": 10,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "text": "1.1"
+    }
+   ],
+   "wait": 1.1
+  },
+  {
+   "i": 11,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "text": "ui"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "beat": "big",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "text": "THREE WEEKS"
+    },
+    {
+     "text": "1800"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 172,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 14,
+   "beat": "c4Fade",
+   "depth": 2,
+   "line": 173,
+   "args": [
+    {
+     "expr": "async()=>{S.gt=gt;try{lighting()}catch(e){}c4Shot(cam[0],cam[1]);c4Shot(cam[2],cam[1],.2)}"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "beat": "c4Shot",
+   "depth": 3,
+   "line": 173,
+   "args": [
+    {
+     "expr": "cam[0]"
+    },
+    {
+     "expr": "cam[1]"
+    }
+   ],
+   "camera": {
+    "position": "cam[0]",
+    "lookAt": "cam[1]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 16,
+   "beat": "c4Shot",
+   "depth": 3,
+   "line": 173,
+   "args": [
+    {
+     "expr": "cam[2]"
+    },
+    {
+     "expr": "cam[1]"
+    },
+    {
+     "text": "0.2"
+    }
+   ],
+   "camera": {
+    "position": "cam[2]",
+    "lookAt": "cam[1]",
+    "blend": 0.2
+   }
+  },
+  {
+   "i": 17,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 173,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "expr": "sub"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 173,
+   "args": [
+    {
+     "text": "0.25"
+    }
+   ],
+   "wait": 0.25
+  },
+  {
+   "i": 19,
+   "beat": "c1Sub",
+   "depth": 2,
+   "line": 173,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 177,
+   "args": [
+    {
+     "expr": "async()=>{S.gt=9.5;try{lighting()}catch(e){}c4DanAt(x,z+.4,PI/2);s.x=s.pup.tx=x+1.75;s.z=s.pup.tz=z+.4;s.pup.face=-PI/2;s.pup.look=null;c4PupPlace(s,0);dojoBand(PM,1,1);\n      stick=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,1.35,8"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 177,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "text": "{z}0.4"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 179,
+   "args": [
+    {
+     "expr": "[x+.9,y+1.5,z+3.6]"
+    },
+    {
+     "expr": "[x+.85,y+1.2,z+.4]"
+    }
+   ],
+   "camera": {
+    "position": "[x+.9,y+1.5,z+3.6]",
+    "lookAt": "[x+.85,y+1.2,z+.4]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 23,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 179,
+   "args": [
+    {
+     "expr": "[x+.9,y+1.4,z+3.2]"
+    },
+    {
+     "expr": "[x+.85,y+1.2,z+.4]"
+    },
+    {
+     "text": "0.15"
+    }
+   ],
+   "camera": {
+    "position": "[x+.9,y+1.4,z+3.2]",
+    "lookAt": "[x+.85,y+1.2,z+.4]",
+    "blend": 0.15
+   }
+  },
+  {
+   "i": 24,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 180,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Blindfolded. He only says \"listen.\""
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 184,
+   "args": [
+    {
+     "text": "0.033"
+    }
+   ],
+   "wait": 0.033
+  },
+  {
+   "i": 26,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 184,
+   "args": [
+    {
+     "text": "0.15"
+    }
+   ],
+   "wait": 0.15
+  },
+  {
+   "i": 27,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 185,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 187,
+   "args": [
+    {
+     "expr": "async()=>{S.gt=13.2;try{lighting()}catch(e){}dojoBand(PM,0,1);if(stick){stick.parent&&stick.parent.remove(stick);stick=null}\n      const RX=x-2.6,RZ=z-1.4,PH=4.6,BM=new THREE.MeshStandardMaterial({color:0xc9a24a,roughness:.55}),BN=new THREE"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 191,
+   "args": [
+    {
+     "expr": "RX"
+    },
+    {
+     "expr": "RZ"
+    },
+    {
+     "expr": "PI*.5"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 195,
+   "args": [
+    {
+     "expr": "[RX+5.2,y+1.2,RZ+3.6]"
+    },
+    {
+     "expr": "[RX,top-.6,RZ]"
+    }
+   ],
+   "camera": {
+    "position": "[RX+5.2,y+1.2,RZ+3.6]",
+    "lookAt": "[RX,top-.6,RZ]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 31,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 195,
+   "args": [
+    {
+     "expr": "[RX+4.6,y+1.4,RZ+3.2]"
+    },
+    {
+     "expr": "[RX,top-.3,RZ]"
+    },
+    {
+     "text": "0.12"
+    }
+   ],
+   "camera": {
+    "position": "[RX+4.6,y+1.4,RZ+3.2]",
+    "lookAt": "[RX,top-.3,RZ]",
+    "blend": 0.12
+   }
+  },
+  {
+   "i": 32,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "On one foot, on top of a bamboo pole. The sensei holds the bottom. Some days."
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "4.2"
+    }
+   ],
+   "wait": 4.2
+  },
+  {
+   "i": 34,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 196,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 198,
+   "args": [
+    {
+     "expr": "async()=>{S.gt=17.4;try{lighting()}catch(e){}SCENE=null;c4DanAt(x-.6,z+1.6,PI/2);s.x=s.pup.tx=x+1.4;s.z=s.pup.tz=z+2.2;s.pup.look=[x-.6,z+1.6];s.pup.face=Math.atan2(-2,-.6);c4PupPlace(s,0);\n      c4Shot([x+.6,y+1.2,z+4.6],[x-.4,y+1,z+1.6]);"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 198,
+   "args": [
+    {
+     "expr": "x-.6"
+    },
+    {
+     "text": "{z}1.6"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 199,
+   "args": [
+    {
+     "expr": "[x+.6,y+1.2,z+4.6]"
+    },
+    {
+     "expr": "[x-.4,y+1,z+1.6]"
+    }
+   ],
+   "camera": {
+    "position": "[x+.6,y+1.2,z+4.6]",
+    "lookAt": "[x-.4,y+1,z+1.6]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 38,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 199,
+   "args": [
+    {
+     "expr": "[x+.5,y+1.1,z+4.2]"
+    },
+    {
+     "expr": "[x-.4,y+1,z+1.6]"
+    },
+    {
+     "text": "0.12"
+    }
+   ],
+   "camera": {
+    "position": "[x+.5,y+1.1,z+4.2]",
+    "lookAt": "[x-.4,y+1,z+1.6]",
+    "blend": 0.12
+   }
+  },
+  {
+   "i": 39,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 201,
+   "args": [
+    {
+     "text": "1.7"
+    }
+   ],
+   "wait": 1.7
+  },
+  {
+   "i": 40,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 204,
+   "args": [
+    {
+     "expr": "async()=>{S.gt=18.1;try{lighting()}catch(e){}SCENE=null;c4DanAt(x,z,PI/2);s.x=s.pup.tx=x+.82;s.z=s.pup.tz=z;s.pup.face=-PI/2;s.pup.look=[x,z];c4PupPlace(s,0);C4.dan.look=[x+.82,z];\n      c4Shot([x+.6,y+1.5,z+3.4],[x+.41,y+1.25,z]);c4Shot([x"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 204,
+   "args": [
+    {
+     "expr": "x"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 205,
+   "args": [
+    {
+     "expr": "[x+.6,y+1.5,z+3.4]"
+    },
+    {
+     "expr": "[x+.41,y+1.25,z]"
+    }
+   ],
+   "camera": {
+    "position": "[x+.6,y+1.5,z+3.4]",
+    "lookAt": "[x+.41,y+1.25,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 43,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 205,
+   "args": [
+    {
+     "expr": "[x+.5,y+1.45,z+2.8]"
+    },
+    {
+     "expr": "[x+.41,y+1.25,z]"
+    },
+    {
+     "text": "0.12"
+    }
+   ],
+   "camera": {
+    "position": "[x+.5,y+1.45,z+2.8]",
+    "lookAt": "[x+.41,y+1.25,z]",
+    "blend": 0.12
+   }
+  },
+  {
+   "i": 44,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 206,
+   "args": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Then he starts hitting back."
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "beat": "sfx",
+   "depth": 3,
+   "line": 208,
+   "args": [
+    {
+     "text": "hit"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "beat": "c4Wt",
+   "depth": 2,
+   "line": 208,
+   "args": [
+    {
+     "text": "0.12"
+    }
+   ],
+   "wait": 0.12
+  },
+  {
+   "i": 47,
+   "beat": "c1Sub",
+   "depth": 1,
+   "line": 209,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 211,
+   "args": [
+    {
+     "expr": "async()=>{S.gt=6.1;try{lighting()}catch(e){}c4DanAt(x+.1,z,0);C4.dan.look=null;s.x=s.pup.tx=x+1.9;s.z=s.pup.tz=z;s.pup.look=null;s.pup.face=0;c4PupPlace(s,0);c4Shot([x+3.6,y+1.7,z+3.2],[x+.6,y+1.3,z])}"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "beat": "c4DanAt",
+   "depth": 2,
+   "line": 211,
+   "args": [
+    {
+     "text": "{x}0.1"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "beat": "c4Shot",
+   "depth": 2,
+   "line": 211,
+   "args": [
+    {
+     "expr": "[x+3.6,y+1.7,z+3.2]"
+    },
+    {
+     "expr": "[x+.6,y+1.3,z]"
+    }
+   ],
+   "camera": {
+    "position": "[x+3.6,y+1.7,z+3.2]",
+    "lookAt": "[x+.6,y+1.3,z]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 51,
+   "beat": "c8Lines",
+   "depth": 1,
+   "line": 212,
+   "args": [
+    {
+     "expr": "[[s,'Three weeks, Daniel-san. You are no longer embarrassing. That is not the same as good.'],[DANNY,'What\\'s left?'],[s,'A small test. Stand in the middle of the deck.']]"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "beat": "c4DanAt",
+   "depth": 1,
+   "line": 213,
+   "args": [
+    {
+     "text": "{x}0.3"
+    },
+    {
+     "expr": "z"
+    },
+    {
+     "expr": "PI/2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+Name,DisplayName,Color,ShirtColor,PantsColor,FemaleShare,LevelMin,LevelMax
+legacies,Legacies,#4a6ac0,#1f2c52,#cbb98f,0.3,3,6
+athletes,Athletes,#d0453a,#a3232a,#2b2d34,0.2,4,7
+studentgov,Student Gov,#5aa86a,#3f6e47,#5b524a,0.5,1,3
+activists,Activists,#e09a3e,#6b6a3a,#3a3a44,0.5,2,5
+townies,Townies,#b07a44,#6d4a2e,#2e3d5c,0.25,3,7
+sororities,Sororities,#e07aa8,#dc8aa6,#efe7da,0.92,2,4
+brothers,Alpha Sigma Rho,#c03a4c,#7d1f2c,#2a2c33,0,4,7
+oldguard,Old Guard,#8a8f9b,#262a33,#262a33,0,6,8
+staff,Staff,#c9c1ad,#5a5e66,#2a2c33,0.4,3,5
+police,Campus Police,#5aa7e0,#7d9cc6,#1a2236,0.2,6,8
+ra,Resident Advisor,#e2b64c,#e3b83a,#3a3d48,0.4,3,5
+hughes,Hughes Correctional Institute,#c8202e,#b3212c,#2a2f3a,0.4,3,6
+cops,Harrowgate PD,#8ab4e8,#23272f,#23272f,0.15,7,9

@@ -1,0 +1,564 @@
+{
+ "id": "c3CctvCine",
+ "function": "c3CctvCine",
+ "quest": "",
+ "step": null,
+ "source": "js/21i-chapter3.js:472",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "c6Cine",
+   "depth": 0,
+   "line": 477,
+   "args": [
+    {
+     "expr": "async()=>{\n    await c4Wt(2.1);\n    /* in through the door: Preston first, with the key */\n    c4To(pre,...W(6,14.6),2.3);await c4Wt(.55);c4To(chip,...W(7.4,15),2.3);await c4Wt(1.25);c4To(pre,...W(5.1,13.8),2.1);c4To(chip,...W(3.8,13.6),2.1"
+    },
+    {
+     "expr": "done"
+    },
+    {
+     "expr": "{fade:async()=>{\n      c3SafeProp(1);const g=new THREE.Group();g.userData.noMerge=1;\n      const body=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.74,14).rotateZ(PI/2),mt(0x22262e,.7));body.position.y=.18;g.add(body);\n      c3M(bgeo(."
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 478,
+   "args": [
+    {
+     "text": "2.1"
+    }
+   ],
+   "wait": 2.1
+  },
+  {
+   "i": 2,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "expr": "pre"
+    },
+    {
+     "expr": "...W(6,14.6)"
+    },
+    {
+     "text": "2.3"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "text": "0.55"
+    }
+   ],
+   "wait": 0.55
+  },
+  {
+   "i": 4,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "expr": "chip"
+    },
+    {
+     "expr": "...W(7.4,15)"
+    },
+    {
+     "text": "2.3"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "text": "1.25"
+    }
+   ],
+   "wait": 1.25
+  },
+  {
+   "i": 6,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "expr": "pre"
+    },
+    {
+     "expr": "...W(5.1,13.8)"
+    },
+    {
+     "text": "2.1"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "expr": "chip"
+    },
+    {
+     "expr": "...W(3.8,13.6)"
+    },
+    {
+     "text": "2.1"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "text": "0.8"
+    }
+   ],
+   "wait": 0.8
+  },
+  {
+   "i": 9,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "expr": "pre"
+    },
+    {
+     "expr": "...W(sf[0],sf[1]-1.05)"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "expr": "chip"
+    },
+    {
+     "expr": "...W(C3BAG[0]-.1,C3BAG[1]-.75)"
+    },
+    {
+     "text": "1.6"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 480,
+   "args": [
+    {
+     "text": "1.2"
+    }
+   ],
+   "wait": 1.2
+  },
+  {
+   "i": 12,
+   "beat": "c4Look",
+   "depth": 1,
+   "line": 481,
+   "args": [
+    {
+     "expr": "pre"
+    },
+    {
+     "expr": "...W(sf[0],sf[1])"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "beat": "c4Look",
+   "depth": 1,
+   "line": 481,
+   "args": [
+    {
+     "expr": "chip"
+    },
+    {
+     "expr": "...W(C3BAG[0],C3BAG[1])"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 482,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 15,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 484,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 16,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 485,
+   "args": [
+    {
+     "text": "0.4"
+    }
+   ],
+   "wait": 0.4
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 494,
+   "args": [
+    {
+     "text": "0.42"
+    }
+   ],
+   "wait": 0.42
+  },
+  {
+   "i": 18,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 495,
+   "args": [
+    {
+     "text": "0.5"
+    }
+   ],
+   "wait": 0.5
+  },
+  {
+   "i": 19,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 497,
+   "args": [
+    {
+     "text": "0.7"
+    }
+   ],
+   "wait": 0.7
+  },
+  {
+   "i": 20,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 498,
+   "args": [
+    {
+     "text": "0.7"
+    }
+   ],
+   "wait": 0.7
+  },
+  {
+   "i": 21,
+   "beat": "c4Look",
+   "depth": 1,
+   "line": 500,
+   "args": [
+    {
+     "expr": "pre"
+    },
+    {
+     "expr": "cx"
+    },
+    {
+     "expr": "cz"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 500,
+   "args": [
+    {
+     "text": "0.9"
+    }
+   ],
+   "wait": 0.9
+  },
+  {
+   "i": 23,
+   "beat": "c4Look",
+   "depth": 1,
+   "line": 500,
+   "args": [
+    {
+     "expr": "chip"
+    },
+    {
+     "expr": "cx"
+    },
+    {
+     "expr": "cz"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 500,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 502,
+   "args": [
+    {
+     "text": "0.25"
+    }
+   ],
+   "wait": 0.25
+  },
+  {
+   "i": 26,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 503,
+   "args": [
+    {
+     "text": "3.6"
+    }
+   ],
+   "wait": 3.6
+  },
+  {
+   "i": 27,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 505,
+   "args": [
+    {
+     "expr": "pre"
+    },
+    {
+     "expr": "...W(5.1,13.6)"
+    },
+    {
+     "text": "1.7"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 505,
+   "args": [
+    {
+     "expr": "chip"
+    },
+    {
+     "expr": "...W(3.8,13.7)"
+    },
+    {
+     "text": "1.7"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 505,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 30,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 505,
+   "args": [
+    {
+     "expr": "pre"
+    },
+    {
+     "expr": "...W(6,16.4)"
+    },
+    {
+     "text": "1.7"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 505,
+   "args": [
+    {
+     "expr": "chip"
+    },
+    {
+     "expr": "...W(6.8,17.6)"
+    },
+    {
+     "text": "1.7"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "beat": "c4Wt",
+   "depth": 1,
+   "line": 505,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 33,
+   "beat": "c4Fade",
+   "depth": 1,
+   "line": 506,
+   "args": [
+    {
+     "expr": "async()=>{}"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 517,
+   "args": [
+    {
+     "text": "legacies"
+    },
+    {
+     "expr": "a[0]"
+    },
+    {
+     "expr": "a[1]"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "Object.assign({name:'KTO Brother A'},o)"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "beat": "c4Pup",
+   "depth": 1,
+   "line": 517,
+   "args": [
+    {
+     "text": "legacies"
+    },
+    {
+     "expr": "b[0]"
+    },
+    {
+     "expr": "b[1]"
+    },
+    {
+     "expr": "PI"
+    },
+    {
+     "expr": "Object.assign({name:'KTO Brother B'},o)"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "beat": "c4Shot",
+   "depth": 1,
+   "line": 521,
+   "args": [
+    {
+     "expr": "cc.pos.map((v,i)=>i==1?v:(i==0?U.x0+v:U.z0+v))"
+    },
+    {
+     "expr": "[U.x0+cc.look[0],cc.look[1],U.z0+cc.look[2]]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "cc.pos.map((v,i)=>i==1?v:(i==0?U.x0+v:U.z0+v))",
+    "lookAt": "[U.x0+cc.look[0],cc.look[1],U.z0+cc.look[2]]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 37,
+   "beat": "c4Off",
+   "depth": 1,
+   "line": 522,
+   "args": [
+    {
+     "text": "c3cc"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "c2PitchRun",
+ "function": "c2PitchRun",
+ "quest": "",
+ "step": null,
+ "source": "js/21e-chapter2.js:241",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 245,
+   "args": [
+    {
+     "text": "bad"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "sfx",
+   "depth": 1,
+   "line": 246,
+   "args": [
+    {
+     "text": "ok"
+    }
+   ]
+  }
+ ]
+}

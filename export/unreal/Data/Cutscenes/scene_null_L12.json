@@ -1,0 +1,481 @@
+{
+ "id": "scene_null_L12",
+ "function": "",
+ "quest": "",
+ "step": null,
+ "source": "js/21m-chapter5-quests.js:12",
+ "beats": [
+  {
+   "i": 0,
+   "beat": "goOut",
+   "depth": 0,
+   "line": 12,
+   "args": [
+    {
+     "text": "160"
+    },
+    {
+     "text": "584"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "beat": "c4CamOn",
+   "depth": 0,
+   "line": 12,
+   "args": []
+  },
+  {
+   "i": 2,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 13,
+   "args": [
+    {
+     "expr": "[110,40,560]"
+    },
+    {
+     "expr": "[40,10,640]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[110,40,560]",
+    "lookAt": "[40,10,640]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 3,
+   "beat": "big",
+   "depth": 0,
+   "line": 13,
+   "args": [
+    {
+     "text": "CHAPTER 5 · THE HUGHES WAR"
+    },
+    {
+     "text": "2800"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "beat": "tone",
+   "depth": 1,
+   "line": 13,
+   "args": [
+    {
+     "text": "640 / 880"
+    },
+    {
+     "text": "0.45"
+    },
+    {
+     "text": "sawtooth"
+    },
+    {
+     "text": "0.025"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 14,
+   "args": [
+    {
+     "text": "3"
+    }
+   ],
+   "wait": 3
+  },
+  {
+   "i": 6,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 14,
+   "args": [
+    {
+     "expr": "[72,4,646]"
+    },
+    {
+     "expr": "[50,3,636]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[72,4,646]",
+    "lookAt": "[50,3,636]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 7,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 14,
+   "args": [
+    {
+     "text": "0.6"
+    }
+   ],
+   "wait": 0.6
+  },
+  {
+   "i": 8,
+   "beat": "c4To",
+   "depth": 1,
+   "line": 16,
+   "args": [
+    {
+     "expr": "n"
+    },
+    {
+     "text": "70{rnd()*8}"
+    },
+    {
+     "text": "624{rnd()*22}"
+    },
+    {
+     "text": "5{rnd()}"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "beat": "c4Pup",
+   "depth": 0,
+   "line": 17,
+   "args": [
+    {
+     "text": "staff"
+    },
+    {
+     "text": "58"
+    },
+    {
+     "text": "628"
+    },
+    {
+     "expr": "PI/2"
+    },
+    {
+     "expr": "{tag:'c5intro',name:'Officer Pruitt',title:'Hughes Security',shirt:0x23272f,sleeve:0x23272f,pants:0x23272f,v:5.5}"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "beat": "c4To",
+   "depth": 0,
+   "line": 17,
+   "args": [
+    {
+     "expr": "pr"
+    },
+    {
+     "text": "76"
+    },
+    {
+     "text": "598"
+    },
+    {
+     "text": "5.6"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 17,
+   "args": [
+    {
+     "expr": "pr"
+    },
+    {
+     "text": "THEY'RE OUT! ALL OF THEM! THE DOORS ARE OPEN!"
+    },
+    {
+     "text": "2.4"
+    }
+   ],
+   "speaker": "pr",
+   "text": "THEY'RE OUT! ALL OF THEM! THE DOORS ARE OPEN!",
+   "reply": "2.4"
+  },
+  {
+   "i": 12,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 18,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 13,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 18,
+   "args": [
+    {
+     "expr": "out[2]"
+    },
+    {
+     "text": "NO MORE LIGHTS OUT!"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "speaker": "out[2]",
+   "text": "NO MORE LIGHTS OUT!",
+   "reply": "2"
+  },
+  {
+   "i": 14,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 18,
+   "args": [
+    {
+     "text": "2"
+    }
+   ],
+   "wait": 2
+  },
+  {
+   "i": 15,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 18,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 20,
+   "args": [
+    {
+     "expr": "[84,2.4,612]"
+    },
+    {
+     "expr": "[69,1.5,598]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[84,2.4,612]",
+    "lookAt": "[69,1.5,598]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 17,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 20,
+   "args": [
+    {
+     "text": "1.6"
+    }
+   ],
+   "wait": 1.6
+  },
+  {
+   "i": 18,
+   "beat": "c1Say",
+   "depth": 0,
+   "line": 20,
+   "args": [
+    {
+     "expr": "out[5]"
+    },
+    {
+     "text": "FLIP IT! FLIP IT!"
+    },
+    {
+     "text": "1.8"
+    }
+   ],
+   "speaker": "out[5]",
+   "text": "FLIP IT! FLIP IT!",
+   "reply": "1.8"
+  },
+  {
+   "i": 19,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 20,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 20,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 21,
+   "args": [
+    {
+     "expr": "[88,6,560]"
+    },
+    {
+     "expr": "[72,1,578]"
+    },
+    {
+     "text": "1.2"
+    }
+   ],
+   "camera": {
+    "position": "[88,6,560]",
+    "lookAt": "[72,1,578]",
+    "blend": 1.2
+   }
+  },
+  {
+   "i": 21,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 21,
+   "args": [
+    {
+     "text": "2.4"
+    }
+   ],
+   "wait": 2.4
+  },
+  {
+   "i": 22,
+   "beat": "c1Sub",
+   "depth": 0,
+   "line": 21,
+   "args": [
+    {
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "beat": "c4DanAt",
+   "depth": 0,
+   "line": 23,
+   "args": [
+    {
+     "expr": "...c3Free(160,584)"
+    },
+    {
+     "expr": "-PI/2"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 23,
+   "args": [
+    {
+     "expr": "[150,2.2,588]"
+    },
+    {
+     "expr": "[95,9,620]"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "camera": {
+    "position": "[150,2.2,588]",
+    "lookAt": "[95,9,620]",
+    "blend": 0
+   }
+  },
+  {
+   "i": 25,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 23,
+   "args": [
+    {
+     "text": "2.2"
+    }
+   ],
+   "wait": 2.2
+  },
+  {
+   "i": 26,
+   "beat": "c4Shot",
+   "depth": 0,
+   "line": 23,
+   "args": [
+    {
+     "expr": "[163.5,1.9,582]"
+    },
+    {
+     "expr": "[160,1.6,584]"
+    },
+    {
+     "text": "1.4"
+    }
+   ],
+   "camera": {
+    "position": "[163.5,1.9,582]",
+    "lookAt": "[160,1.6,584]",
+    "blend": 1.4
+   }
+  },
+  {
+   "i": 27,
+   "beat": "c4Wt",
+   "depth": 0,
+   "line": 23,
+   "args": [
+    {
+     "text": "1"
+    }
+   ],
+   "wait": 1
+  },
+  {
+   "i": 28,
+   "beat": "c4Off",
+   "depth": 0,
+   "line": 25,
+   "args": [
+    {
+     "text": "c5intro"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "beat": "c4CamOff",
+   "depth": 0,
+   "line": 25,
+   "args": []
+  }
+ ]
+}
