@@ -15,7 +15,8 @@ const GCZ4=new THREE.Vector4();function gpuChrPal0(){const a=[];for(let i=0;i<NP
 
 // ---- sky dome and the environment-light sky (were ShaderMaterials)
 function gpuSkyMat(u){const{uniform,vec3,mix,pow,clamp,normalize,positionLocal}=TSL;const m=new THREE.MeshBasicNodeMaterial({side:THREE.BackSide,depthWrite:false,fog:false});
-  const h=normalize(positionLocal).y,t=clamp(h.mul(1.7).add(.12),0,1);m.colorNode=mix(uniform(u.bot.value),uniform(u.top.value),pow(t,.75));return m}
+  const d=normalize(positionLocal),h=d.y,t=clamp(h.mul(1.7).add(.12),0,1);const base=mix(uniform(u.bot.value),uniform(u.top.value),pow(t,.75));
+  /* V565 sun halo and horizon band, same as the WebGL sky */if(u.sunDir){const{dot,max,exp,abs}=TSL;const s=max(dot(d,uniform(u.sunDir.value)),0),band=exp(abs(h.sub(.02)).mul(-7)).mul(pow(s,2).mul(.65).add(.35));m.colorNode=base.add(uniform(u.glow.value).mul(uniform(u.glowK)).mul(band.mul(.75).add(pow(s,10).mul(.55)).add(pow(s,90).mul(.9))))}else m.colorNode=base;return m}
 function gpuEnvSkyMat(u){const{uniform,mix,pow,clamp,normalize,positionLocal,select}=TSL;const m=new THREE.MeshBasicNodeMaterial({side:THREE.BackSide,fog:false});
   const h=normalize(positionLocal).y,top=uniform(u.top.value),bot=uniform(u.bot.value),gnd=uniform(u.gnd.value);
   m.colorNode=select(h.greaterThan(0),mix(bot,top,pow(clamp(h.mul(1.6),0,1),.7)),mix(bot.mul(.8),gnd,clamp(h.negate().mul(4),0,1)));return m}
