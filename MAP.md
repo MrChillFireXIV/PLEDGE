@@ -1,6 +1,6 @@
 # PLEDGE: file map
 
-One-line purpose per file, in load order (`src/order.txt`). Sizes are in KB, and 1 KB is about 300 tokens. Find code with `grep -n "function foo" src/js/*.js`, then read just that part with `sed -n 'A,Bp'`.
+One-line purpose per file, in load order (`src/order.txt`). Sizes are in KB (Allman-formatted since V566; indentation is cheap, so 1 KB is about 200 tokens). Find code with `grep -n "function foo" src/js/*.js`, then read just that part with `sed -n 'A,Bp'` (functions now span many lines; read 40–80 lines around a match).
 
 ## Never open
 - `src/data/ucd.js` (363 KB, one line): the campus map data. The building list is `UCD.B`.
@@ -13,33 +13,33 @@ One-line purpose per file, in load order (`src/order.txt`). Sizes are in KB, and
 ## World and engine
 | file | KB | what |
 |---|---|---|
-| 01-core-audio-renderer | 11 | utils (clamp, rnd, `$`), collision grid (`markR`, `freeAt`, `cidx`), `tone`/`noise`/`sfx`, renderer, `fmtT`/`fmtH`, `NOW` |
-| 02-graphics-postfx | 22 | post FX, outlines (`addOutline`), PBR, night lights |
-| 03-materials-facades | 27 | `mt` `bm` `box` `cyl` `ctex` caches, facades, `signMesh` |
-| 04-world-geometry | 34 | `bld` `flat` `road` `path`, trees, fences, `B` (building list), lake constants |
-| 05-campus-base | 31 | polygon tools, columns/stairs, `terrH` |
-| 06-campus-tuc-paving | 58 | ground bake, `buildCampus`, Daniels Hall `danielsX` (glass ground floor, piers, canopy) |
-| 07-campus-decks-buildings | 35 | walkable decks (`deckY`, `mvOK`), footbridges, TUC |
-| 08-campus-zimmer-ccm | 57 | west-campus buildings |
+| 01-core-audio-renderer | 27 | utils (clamp, rnd, `$`), collision grid (`markR`, `freeAt`, `cidx`), `tone`/`noise`/`sfx`, renderer, `fmtT`/`fmtH`, `NOW` |
+| 02-graphics-postfx | 35 | post FX, outlines (`addOutline`), PBR, night lights |
+| 03-materials-facades | 46 | `mt` `bm` `box` `cyl` `ctex` caches, facades, `signMesh` |
+| 04-world-geometry | 67 | `bld` `flat` `road` `path`, trees, fences, `B` (building list), lake constants |
+| 05-campus-base | 49 | polygon tools, columns/stairs, `terrH` |
+| 06-campus-tuc-paving | 111 | ground bake, `buildCampus`, Daniels Hall `danielsX` (glass ground floor, piers, canopy) |
+| 07-campus-decks-buildings | 65 | walkable decks (`deckY`, `mvOK`), footbridges, TUC |
+| 08-campus-zimmer-ccm | 93 | west-campus buildings |
 | 09-campus-nippert, 09b-clifton-court | 16+21 | stadium; Clifton Court Hall |
-| 10-world-build | 62 | `buildWorld`, roll-call ring, statues |
-| 11-offcampus-trees-dressing | 66 | stickups, frat backyards (`YARDS`, `YDEF`, `frYard`: pong + beer die tables), trees, merging |
-| 11b-hughes | 38 | Hughes Correctional Institute building |
-| 12-characters-geometry | 53 | body mesh `buildBody(o,lod)` (clothing `cl2`: tee/polo/hoodie/flannel/tank/**bare**), head, hair. V306 proportions: `CHR_PROP` + `chrWarp` (in `gBuild`), `bonePos` (warped) vs `bonePos0` (raw), eye scale `EYF`; `?oldchars` = old look |
-| 13-characters-rig-statues | 37 | palette `PS` slots, `mkPerson`, `animP` (states, `g.HOLD` poses: tray/box/up/bucket/overhead), ragdoll |
+| 10-world-build | 100 | `buildWorld`, roll-call ring, statues |
+| 11-offcampus-trees-dressing | 103 | stickups, frat backyards (`YARDS`, `YDEF`, `frYard`: pong + beer die tables), trees, merging |
+| 11b-hughes | 56 | Hughes Correctional Institute building |
+| 12-characters-geometry | 118 | body mesh `buildBody(o,lod)` (clothing `cl2`: tee/polo/hoodie/flannel/tank/**bare**), head, hair. V306 proportions: `CHR_PROP` + `chrWarp` (in `gBuild`), `bonePos` (warped) vs `bonePos0` (raw), eye scale `EYF`; `?oldchars` = old look |
+| 13-characters-rig-statues | 58 | palette `PS` slots, `mkPerson`, `animP` (states, `g.HOLD` poses: tray/box/up/bucket/overhead), ragdoll |
 
 ## People, state, systems
 | file | KB | what |
 |---|---|---|
-| 14-npcs-cliques-bosses | 38 | `CL` cliques, `NAMED` roster, `spawn`, `spawnAll` ambient table `SP`, Grant's throne |
-| 15-state-ui-story | 35 | `S` (state), `P` (player), `card`, `toast`, `big`, `ITM` items, `M` quest list (old chapters), `BBM` Big Brother quests, step builders `C_` `go` `evt` `fight` |
-| 16-missions-systems | 38 | quest engine (`startMission` `nextStep` `failMission` `availM` `mAt` `checkChapter`), inventory `invAdd`/`useInv`, trail studs `trailUpd`, markers `markersUpd`, E-prompts `nearest()`, fast travel `fastTo`/`fastSpots`, `evRun` (football retry) |
-| 16b-loot-story-items | 9 | "Story" item strip (`kitList`), loot dressers/crates/dumpsters (`LOOTC`, `lootOpen`), new items |
-| 17-interiors | 49 | `mkInt`, `goIn`/`goOut`, `showInt`, house layouts, stairs (`STX0` `STZT` `STZB` `STH`, `stairY`, `stairCheck`, `intStair`), `guideTarget` (routing between floors) |
+| 14-npcs-cliques-bosses | 78 | `CL` cliques, `NAMED` roster, `spawn`, `spawnAll` ambient table `SP`, Grant's throne |
+| 15-state-ui-story | 61 | `S` (state), `P` (player), `card`, `toast`, `big`, `ITM` items, `M` quest list (old chapters), `BBM` Big Brother quests, step builders `C_` `go` `evt` `fight` |
+| 16-missions-systems | 66 | quest engine (`startMission` `nextStep` `failMission` `availM` `mAt` `checkChapter`), inventory `invAdd`/`useInv`, trail studs `trailUpd`, markers `markersUpd`, E-prompts `nearest()`, fast travel `fastTo`/`fastSpots`, `evRun` (football retry) |
+| 16b-loot-story-items | 21 | "Story" item strip (`kitList`), loot dressers/crates/dumpsters (`LOOTC`, `lootOpen`), new items |
+| 17-interiors | 80 | `mkInt`, `goIn`/`goOut`, `showInt`, house layouts, stairs (`STX0` `STZT` `STZB` `STH`, `stairY`, `stairCheck`, `intStair`), `guideTarget` (routing between floors) |
 | 17b-interiors-decor, 17c-dungeon | 44+19 | per-house decor; the ΑΣΡ basement (`DUNG`) |
-| 18-dialogue-scenes-intro | 59 | talk wheel, `sceneCam`, truck `mkTruck`, `cineDrive` (`{ax:'x', ease}`), Big Ed `mkDad` |
+| 18-dialogue-scenes-intro | 95 | talk wheel, `sceneCam`, truck `mkTruck`, `cineDrive` (`{ax:'x', ease}`), Big Ed `mkDad` |
 | 19/20-pledge-job-a/b | 38+38 | pledge jobs (`PR`), slot machine `prSpin` (unlimited spins) |
-| 21-traffic-wheel-ai-player | 70 | cars, wheel, `npcUpd` (NPC AI), `allyLead`, `navTo`, player movement/combat `punch` |
+| 21-traffic-wheel-ai-player | 143 | cars, wheel, `npcUpd` (NPC AI), `allyLead`, `navTo`, player movement/combat `punch` |
 | 21b-motion-audio, 21c-rollcall-grab | 18+5 | footstep sounds; roll call |
 | 21f-gigs, 21g-chapter-select | 16+3 | odd jobs; chapter select |
 | 21h-crowd, 21h2-ambient-life | 5+5 | crowd streaming (`CROWD`); idle activities (`ambLife`/`ambPose`) |
@@ -47,16 +47,16 @@ One-line purpose per file, in load order (`src/order.txt`). Sizes are in KB, and
 | 22f-trial-stage | ~9 | V411 pledge trials on an animated stage: `TRS` (active stage), `mgEv(type,data)` hooks fired by the 22c engines, `TRL[job+i]` act table, `trOpen/trClose/trTick`, acts `trMeter` (`TRMETER`), `trBeat`, `trMem`, `trSort`, `trQuiz`, `trGrid`; live sneaking trials `TRSNEAK`, `trSneak`, `TSN`, `trSnTick` (reuse `stealthVis` cones via `st.pqg`/`n.pqg`) |
 | 22d-pledge-quota | ~34 | V318 pledge quota: `PQ[role]` (T count, 5 special cases, 3 trials on `PHOTOS` landmarks), `S.pq`, `pqPct`, `pqGate` (blocks chapter 9), `pqIntro` (Grant's speech), `pqHud`/`pqHTML`, markers `pqMarks`; trials reuse `MGF` engines via `MGD['pq_…']` |
 | 21h3-house-pledges | ~12 | the other fraternities' own pledges: `HPR` roles, `HP_HOUSE` (3 per house), `housePledges`, `hpProp`, `hpTick` |
-| 21s-stealth-vis | 4 | stealth step visuals |
-| 22-events-minigames-maps | 35 | `startEvent` (pong/football/kart/radio/die), `openMG`, `mgPong`, minimap |
-| 22b-beer-die | 24 | `mgDie`: 2v2 beer die, drawn as a top-down backyard (`BG`/`FG` cached layers, `person()`, `BY` bystanders) (offense meter with a sweet zone; defense catch / H height / F FIFA) |
+| 21s-stealth-vis | 11 | stealth step visuals |
+| 22-events-minigames-maps | 62 | `startEvent` (pong/football/kart/radio/die), `openMG`, `mgPong`, minimap |
+| 22b-beer-die | 56 | `mgDie`: 2v2 beer die, drawn as a top-down backyard (`BG`/`FG` cached layers, `person()`, `BY` bystanders) (offense meter with a sweet zone; defense catch / H height / F FIFA) |
 | 23-campus-map, 23b-territories | 36+19 | full map, building cards `cardForBuilding`/`mapCardDraw` (fast-travel buttons), map key `mapLegend`, minigame icons `MGIC`; frat turf `TERR`, `turfTake`, `terrLegend` |
-| 23z-save-slots | 4 | 3 save slots (`slotKey`, `slotsOpen`, `saveMeta`, `S.playT`) |
-| 24a-bug-report | 8 | Report-a-Bug tab (`BUG_URL` = Discord webhook), save export/import. V302 developer mode: 3 fast clicks on the tab (`bugDevTap`), password checked by hash (`DEVH`), dark form `devOpen`, details `devMeta`, error ring `DEV.errs`; Submit copies a prompt and opens `DEVCHAT` (override: localStorage `pledge.devChat`) |
-| 24b-testmode | 2 | `?test` mode helpers |
-| 24-planner-save-lighting-main-boot | 45 | planner tabs `TABS`/`renderPlanner`, Settings `setPage`, `saveGame`/`loadGame` (`SAVEK`), lighting, `update()` main loop, keys, `boot`, `begin` |
+| 23z-save-slots | 7 | 3 save slots (`slotKey`, `slotsOpen`, `saveMeta`, `S.playT`) |
+| 24a-bug-report | 24 | Report-a-Bug tab (`BUG_URL` = Discord webhook), save export/import. V302 developer mode: 3 fast clicks on the tab (`bugDevTap`), password checked by hash (`DEVH`), dark form `devOpen`, details `devMeta`, error ring `DEV.errs`; Submit copies a prompt and opens `DEVCHAT` (override: localStorage `pledge.devChat`) |
+| 24b-testmode | 3 | `?test` mode helpers |
+| 24-planner-save-lighting-main-boot | 94 | planner tabs `TABS`/`renderPlanner`, Settings `setPage`, `saveGame`/`loadGame` (`SAVEK`), lighting, `update()` main loop, keys, `boot`, `begin` |
 | 21z-look | ~24 | V519 character creator: `S.look` (types + sliders -1..1, colours, clothes, `tat`, `pier`, `vp` voice pitch), `LOOK0` = original Danny, `lookDerive` → `LKC` (file 12 head warp `lookFwd`/`lookInv`, head shape numbers), `lookApply` (rebuild via `pmBody(true)` + palette), `lookSync` every frame (load / chapter jump), `lookOpen`/`lookClose` screen (mode `'look'`, studio at y+160, `lookCam`). New game opens it unless `?test` or `window.__nolook` |
-| 21x-dojo | 60 | V423 side story The Open Hand (after `c5fall`): Sensei Walt Ambrose's deck outside the Rec Center (`dojoYard`, `DOJO_AT`), lessons on a hittable dummy (`n.dummy`, `dojoHit`), `dojoMove` (atkPose in cutscenes), montage, test fight; sets `S.belt` (Black Belt perk: extra `ATK` moves + `atkPick` pool in file 21, belt mesh `dojoBelt`) |
+| 21x-dojo | 165 | V423 side story The Open Hand (after `c5fall`): Sensei Walt Ambrose's deck outside the Rec Center (`dojoYard`, `DOJO_AT`), lessons on a hittable dummy (`n.dummy`, `dojoHit`), `dojoMove` (atkPose in cutscenes), montage, test fight; sets `S.belt` (Black Belt perk: extra `ATK` moves + `atkPick` pool in file 21, belt mesh `dojoBelt`) |
 
 ## Story chapters (each chapter is usually two files: a builder file and a quest file)
 | ch | files | title | quest ids |

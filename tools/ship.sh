@@ -11,6 +11,8 @@ V=$1; TITLE=$2; HIST=$3
 [ "$(git branch --show-current)" = next ] || { echo "not on next"; exit 1; }
 tools/lv stop >/dev/null 2>&1 || true          # one browser at a time; preview.sh may build
 if [ -n "$HIST" ] && ! grep -q "^- $V " docs/HISTORY.md; then echo "- $V (${HIST%%: *}): ${HIST#*: }" >> docs/HISTORY.md; fi
+[ -d tools/fmt/node_modules ] || (cd tools/fmt && npm i -s >/dev/null 2>&1) || true
+[ -d tools/fmt/node_modules ] && node tools/fmt/fmt.js | tail -1
 python3 build.py --check | tail -1
 git add -A
 git commit -q -m "$V: $TITLE" -m "$(cat .git/ship-trailer 2>/dev/null)"
