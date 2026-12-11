@@ -118,7 +118,7 @@ function renderPost(){ppResize();
 // ---- image-based light: the sky colours baked into a PMREM environment, refreshed as the day turns
 let ENVS=null,ENVT=null,ENVK=-1,PMG=null,ENVBAD=0;
 let ENVC=0;function envUpdate(force){if(GFX!=='enhanced'||ENVBAD)return;if(GPU&&ENVT&&++ENVC%240===0)try{gpuEnvMats(ENVT.texture)}catch(e){}/* catches materials made since the last update */try{envUpdate_(force)}catch(e){ENVBAD=1;console.warn('environment light off:',e)}}
-function envUpdate_(force){if(!GPUOK){ENVK=-9;return}/* V540 WebGPU: wait until the renderer is up */const k=Math.round((1-NIGHT)*12);if(!force&&k===ENVK)return;ENVK=k;
+function envUpdate_(force){if(!GPUOK){ENVK=-9;return}/* V540 WebGPU: wait until the renderer is up */const k=Math.round((1-NIGHT)*32)/* V565 finer steps so reflections don't jump at dusk */;if(!force&&k===ENVK)return;ENVK=k;
   if(!ENVS){ENVS=new THREE.Scene();const u={top:{value:new THREE.Color()},bot:{value:new THREE.Color()},gnd:{value:new THREE.Color()}};ENVS.userData.u=u;
     ENVS.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),GPU?gpuEnvSkyMat(u):new THREE.ShaderMaterial({uniforms:u,side:THREE.BackSide,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top,bot,gnd;varying vec3 p;void main(){float h=p.y;vec3 c=h>0.?mix(bot,top,pow(clamp(h*1.6,0.,1.),.7)):mix(bot*.8,gnd,clamp(-h*4.,0.,1.));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'})));PMG=new THREE.PMREMGenerator(R)}
   const u=ENVS.userData.u;u.top.value.copy(skyU.top.value);u.bot.value.copy(skyU.bot.value);u.gnd.value.setRGB(.36,.29,.19).multiplyScalar(.35+.65*(1-NIGHT));
