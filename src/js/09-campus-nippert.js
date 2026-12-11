@@ -112,3 +112,12 @@ function coneInit(D){const hs=(x,z)=>{const v=Math.sin(x*12.9898+z*78.233)*43758
 function coneGrab(c){const r=RS(),first=r.cnD!==S.day;c.gD=S.day;c.m.visible=false;r.cnD=S.day;r.cnN=(r.cnN||0)+1;sfx('ok');noise(.05,.1,2500);
   if(first){gainXP(10);money(.5);stand(1);big('CONE GET',1000);toast('Snagged a traffic cone. Andre will want to see it at roll call. +10 XP.',3200)}else toast('Another cone. Your room is going to look great. ('+r.cnN+' total)',2200);
   if(NP.some(m=>m.auth&&m.dp<18&&canSee(m,18))){trouble(20);toast('Campus police saw you take that cone!',2600)}prApply()}
+
+/* V564 the grass gap between the west stands and the south-west stand block (about x 350-370, z 395-405) looked like a way into the stadium but ends in the stand railings.
+   It is fenced off now: a black iron fence across the gap and the narrow slit beside it, with collision, so walkers and the quest trail use the real entrances instead */
+function nipGapClose(){const m=mt(0x18191c,.6,.4);const fence=(xa,xb,z)=>{const n=Math.max(2,Math.round((xb-xa)/1.2)+1);for(let i=0;i<n;i++){const x=xa+(xb-xa)*i/(n-1),y=terrH(x,z);const p=new THREE.Mesh(GC.ngPost||(GC.ngPost=new THREE.BoxGeometry(.09,1.7,.09)),m);p.position.set(x,y+.85,z);sc.add(p);const t=new THREE.Mesh(GC.ngTop||(GC.ngTop=new THREE.SphereGeometry(.07,8,6)),m);t.position.set(x,y+1.74,z);sc.add(t)}
+    for(let i=0;i<n-1;i++){const xa_=xa+(xb-xa)*i/(n-1),xb_=xa+(xb-xa)*(i+1)/(n-1),ya=terrH(xa_,z),yb=terrH(xb_,z),L=Math.hypot(xb_-xa_,yb-ya),ang=Math.atan2(yb-ya,xb_-xa_);
+      for(const h of[.25,1.0,1.55]){const r=new THREE.Mesh(new THREE.BoxGeometry(L,.05,.05),m);r.position.set((xa_+xb_)/2,(ya+yb)/2+h,z);r.rotation.z=ang;sc.add(r)}
+      for(let k=1;k<6;k++){const f=k/6,x=xa_+(xb_-xa_)*f,y=ya+(yb-ya)*f;const b=new THREE.Mesh(GC.ngBar||(GC.ngBar=new THREE.BoxGeometry(.025,1.4,.025)),m);b.position.set(x,y+.9,z);sc.add(b)}}};
+  fence(359.2,367.4,399.5);fence(350.4,355.2,399.5);
+  markR(349,397,370,401.9,2)}

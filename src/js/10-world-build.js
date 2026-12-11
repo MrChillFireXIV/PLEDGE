@@ -438,7 +438,7 @@ function buildWorld(){
   fdBuild();buildTrees();buildLamps();nightLights();buildSurroundings();buildDressing();
   // shrubs
   {const sg=new THREE.IcosahedronGeometry(.8,0),pts=[];for(const b of B){if(!b.face||b.poly)continue;for(let k=-3;k<=3;k++){if(Math.abs(k)<2)continue;const[x,z]=fpos(b,b.face,b.da+k*2.2,.8);if(!onRoad(x,z))pts.push([x,z])}}const im=new THREE.InstancedMesh(sg,SM({roughness:.9,flatShading:true}),pts.length),m=new THREE.Matrix4(),c=new THREE.Color();pts.forEach(([x,z],i)=>{m.makeScale(1,.75,1);m.setPosition(x,.5,z);im.setMatrixAt(i,m);c.setHSL(.27+rnd()*.06,.45,.22+rnd()*.06);im.setColorAt(i,c)});im.castShadow=true;im.frustumCulled=false;im.userData.chunk=999;sc.add(im)}
-  campusSpots();bootT('interiors',buildInteriors);bootT('paths',buildPW);bootT('map',()=>{WORLDC=prerenderMap()});
+  try{nipGapClose()}catch(e){console.warn('nipGapClose',e)}/* V564 after the static merge, before the walk grid is read */campusSpots();bootT('interiors',buildInteriors);bootT('paths',buildPW);bootT('map',()=>{WORLDC=prerenderMap()});
 }
 // V131 Gettler Stadium (the sunken soccer field and track by Varsity Village): a simple steel chain-link fence round the outside of the
 // track, as in the photo; the stand/garage side (the south straight) is left open, and there are gaps at the middle of the north straight
