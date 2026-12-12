@@ -1849,6 +1849,12 @@ function c4RelayTick(dt)
         c4RelayFoul(R);
         return
     }
+    if (R.state === 'lostw')
+    {
+        R.lw -= dt;
+        if (R.lw <= 0) R.state = 'done';
+        return
+    }
     if (R.state === 'count')
     {
         R.t -= dt;
@@ -1924,6 +1930,19 @@ function c4RelayTick(dt)
     {
         c1Hud(null);
         sfx('bad');
+        if (c.once)
+        {
+            /* V569 the Greek Games count every event once: a lost relay is a lost relay */
+            const w = R.ancFin || R.first,
+                i = c.anchor ? c.anchor.opps.indexOf(w) : c.opp.indexOf(w);
+            R.won = 0;
+            R.winI = i < 0 ? c.opp.indexOf(w) : i;
+            big(String(w.name).split(' (')[0].toUpperCase() + ' TAKES IT', 2200);
+            if (c.anchor && c.anchor.mate) bubble(c.anchor.mate, 'No no no… they beat us to the line!', 2.4);
+            R.state = 'lostw';
+            R.lw = 2.4;
+            return
+        }
         R.state = 'lostc';
         const w = R.ancFin || R.first;
         card(
@@ -1958,6 +1977,7 @@ function c4RelayTick(dt)
         {
             sfx('ok');
             c4Roar();
+            R.won = 1;
             R.state = 'done'
         }
     }
@@ -2101,6 +2121,8 @@ async function c4RelayAnchor()
             if (!win) await c4Wt(.05)
         }
         won = !win || win === a.mate;
+        R.won = won ? 1 : 0;
+        R.winI = won ? -1 : ops.indexOf(win);
         if (won)
         {
             c4Roar(.12, 2.2);
@@ -2125,7 +2147,7 @@ async function c4RelayAnchor()
         console.warn('relay anchor', e)
     }
     c4CamOff();
-    if (won) R.state = 'done';
+    if (won || c.once) R.state = 'done';
     else
     {
         R.state = 'lostc';
