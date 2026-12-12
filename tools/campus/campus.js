@@ -661,6 +661,7 @@ async function campusBoot()
     }
     if (q.has('t')) S.gt = clamp(+q.get('t') || 13.5, 0, 24);
     $('tod').value = S.gt;
+    tmInit();
     P.dk = null;
     P.y = fpGround();
     fpInput();
@@ -697,11 +698,13 @@ async function campusBoot()
             fT = 0
         }
         campusStep(dt);
+        if (TMV.on) return;
         if ((wT -= dt) <= 0)
         {
             wT = .5;
             fpWhere()
         }
+        if (TMV.on) return; /* the map covers the screen: no 3D while it's open */
         try
         {
             compassTick()

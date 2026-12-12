@@ -27,22 +27,32 @@ for n in names:
     os.makedirs(os.path.dirname(os.path.join(DEST, 'src', n)), exist_ok=True)
     shutil.copyfile(os.path.join(ROOT, 'src', n), os.path.join(DEST, 'src', n))
 os.makedirs(os.path.join(DEST, 'src', 'campus'), exist_ok=True)
-for f in ('campus-pre.js', 'campus.js', 'campus.css', 'template.html'):
+for f in ('campus-pre.js', 'tour-map.js', 'campus.js', 'campus.css', 'template.html'):
     shutil.copyfile(os.path.join(HERE, f), os.path.join(DEST, 'src', 'campus', f))
 os.makedirs(os.path.join(DEST, 'vendor'), exist_ok=True)
 open(os.path.join(DEST, 'vendor', 'three-r187.min.js'), 'w', encoding='utf-8', newline='').write(rd(os.path.join(ROOT, 'vendor', 'three-r187.min.js')).replace(' for PLEDGE (V540, FSR 1 since V541)', ''))
 shutil.copyfile(os.path.join(HERE, 'site-build.py'), os.path.join(DEST, 'build.py'))
 shutil.copyfile(os.path.join(HERE, 'README.md'), os.path.join(DEST, 'README.md'))
 open(os.path.join(DEST, '.nojekyll'), 'w').close()
-order = ['# load order: the viewer\'s game-state stand-ins, the game\'s world files, then the viewer', 'campus/campus-pre.js'] + names + ['campus/campus.js']
+order = ['# load order: the tour\'s stand-ins, the world files, the map drawing and building notes, then the tour', 'campus/campus-pre.js'] + names + ['campus/map-game.js', 'campus/tour-map.js', 'campus/campus.js']
 open(os.path.join(DEST, 'src', 'order.txt'), 'w').write('\n'.join(order) + '\n')
 hv = re.findall(r'^- (V\d+)', rd(os.path.join(ROOT, 'docs', 'HISTORY.md')), re.M)
 open(os.path.join(DEST, 'src', 'VERSION'), 'w').write((hv[-1] if hv else '?') + '\n')
+# the map drawing (MAPLBL, prerenderMap) and the building notes (HBTYP, BLDINFO), cut from the game's map files
+def cut(f, a, b):
+    s = rd(os.path.join(ROOT, 'src', 'js', f))
+    i = s.index(a)
+    j = s.index(b, i) + len(b)
+    return s[i:j]
+mg = '/* cut from the game files 22-events-minigames-maps.js and 23-campus-map.js by export.py */\n' + cut('22-events-minigames-maps.js', 'const MAPLBL = [', '    return c\n}\n') + '\n' + cut('23-campus-map.js', 'const HBTYP = {', '\n};\n') + cut('23-campus-map.js', 'const BLDINFO = {', '\n};\n')
+mg = mg.replace("    ['GREEK ROW', 70, 6],\n", '')
+open(os.path.join(DEST, 'src', 'campus', 'map-game.js'), 'w', encoding='utf-8', newline='').write(mg)
 # the tour's own changes to the world files (each must still match, or the export stops)
 PATCHES = [
     ('js/04-world-geometry.js', 'function bld(id, x0, z0, x1, z1, h, kind, o = {})\n{\n', 'function bld(id, x0, z0, x1, z1, h, kind, o = {})\n{\n    o = tourBld(id, o);\n'),
     ('js/11-offcampus-trees-dressing.js', "const sg = signMesh('GREEK ROW', 6.4, 1.1, '#2b2620', '#e2c27a');", 'const sg = new THREE.Group();'),
     ('js/11-offcampus-trees-dressing.js', 'function buildFratYards()\n{\n    for (const id in YDEF) frYard(id, YDEF[id])\n}', 'function buildFratYards()\n{}'),
+    ('js/11b-hughes.js', "signMesh('HUGHES DETENTION CENTER'", "signMesh('HUGHES HALL'"),
     ('js/10-world-build.js', '        g.position.set(127, 0, 70);\n        sc.add(g);\n        markR(125.6, 69.2, 128.4, 70.8, 1.1);\n', '        g.position.set(127, 0, 70);\n'),
     ('js/10-world-build.js', '    box(59.5, .6, 24, 1.6, 1.2, 2.4, 0xb9ad92);\n    markC(59.5, 24, 1.3, 2.5);\n    ram = mkRam();\n    ram.position.set(59.5, 1.2, 24);\n    sc.add(ram);', '    ram = mkRam();\n    ram.position.set(59.5, 1.2, 24);'),
 ]

@@ -14,9 +14,12 @@ Walk the campus in first person. There are no people, no story and no buildings 
 | Shift | Run |
 | Space | Jump (hold it while flying to go up) |
 | F | Fly on or off (noclip). C goes down while flying |
-| Esc | Release the mouse |
+| M | Open or close the campus map |
+| Esc | Release the mouse (or close the map) |
 
 On a phone or tablet, drag on the left side of the screen to walk and on the right side to look. Double-tap on the right side to jump.
+
+The **Campus map** button (or M) opens a map of the whole campus. Drag to move it, scroll or pinch to zoom, and click or tap a building for its card: what it is, what's inside and how tall it is, with a **Walk here** button that puts you outside it.
 
 The **Time** slider (top left) sets the time of day, from sunrise and noon through sunset and night. The line under it names the building you're closest to. The compass at the top shows which way you're facing.
 
@@ -29,7 +32,8 @@ The **Time** slider (top left) sets the time of day, from sunrise and noon throu
 ## How it's made
 
 - `src/js` and `src/data` are the world files: the renderer, terrain, roads, campus buildings, the stadium, trees and street dressing, and the statues. They're exported with a few tour changes applied (see `PATCHES` in the exporter).
-- `src/campus` is the tour itself: the first-person walker, the sky and day/night lighting, the time slider, the compass and the main loop.
+- `src/campus/map-game.js` is the map drawing and the building notes, cut from the source project's map files.
+- `src/campus` is the tour itself: the first-person walker, the sky and day/night lighting, the time slider, the compass, the campus map (`tour-map.js`) and the main loop.
 
 ## Build
 

@@ -98,11 +98,6 @@ function buildInteriors()
 function buildPW()
 {}
 
-function prerenderMap()
-{
-    return null
-}
-
 function rcDay()
 {
     return false
