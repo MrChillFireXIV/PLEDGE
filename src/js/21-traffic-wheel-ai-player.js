@@ -2271,7 +2271,8 @@ function folSlot(n)
 
 function hitNPC(t, dmg, src)
 {
-    if (t.kid || t.mute) return; /* V423 a training dummy takes the hit and nothing else happens */
+    if (t.kid || t.mute) return;
+    if (t.c4star && c4StarHit(t, dmg)) return; /* V571 they don't go down: they come for Danny */ /* V423 a training dummy takes the hit and nothing else happens */
     if (t.dummy)
     {
         dmg = Math.max(1, Math.round(dmg));
@@ -4146,7 +4147,7 @@ function punch()
         fz = Math.cos(P.face);
     for (const n of NP)
     {
-        if (n.down || n.ally || n.follow || n.actor || n.hidden || n.kid || n.mute || !n.g.visible || (n.int || null) !== (P.inside || null)) continue;
+        if (n.down || n.ally || n.follow || (n.actor && !n.c4star) || n.hidden || n.kid || n.mute || !n.g.visible || (n.int || null) !== (P.inside || null)) continue; /* V571 the All-Stars can be swung at */
         if (P.dk != null && Math.abs(P.y - terrH(n.x, n.z)) > 1.4) continue;
         const dx = n.x - P.x,
             dz = n.z - P.z,
