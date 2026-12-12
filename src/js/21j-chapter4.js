@@ -1149,11 +1149,11 @@ function c4FanGeo()
         M = (x, y, z, rx = 0, ry = 0, rz = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1));
     const cyl = (r0, r1, h, x, y, z, rx = 0, rz = 0, sx = 1, sz = 1) =>
         {
-            const g = new THREE.CylinderGeometry(r1, r0, h, 8, 1);
+            const g = new THREE.CylinderGeometry(r1, r0, h, 6, 1); /* V567 low-poly: 3,000+ fans, seen from the field */
             g.scale(sx, 1, sz);
             return T(g, M(x, y, z, rx, 0, rz))
         },
-        sph = (r, x, y, z, sx = 1, sy = 1, sz = 1, ws = 12, hs = 9, t0 = 0, t1 = PI) =>
+        sph = (r, x, y, z, sx = 1, sy = 1, sz = 1, ws = 6, hs = 4, t0 = 0, t1 = PI) =>
         {
             const g = new THREE.SphereGeometry(r, ws, hs, 0, TAU, t0, t1);
             g.scale(sx, sy, sz);
@@ -1175,24 +1175,24 @@ function c4FanGeo()
         r.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3));
         return r
     };
-    const head = (y, z = 0) => [sph(.115, 0, y, z, .9, 1.05, .95, 14, 10), sph(.022, 0, y - .01, z + .105, 1, 1, 1, 6, 4)],
-        hair = (y, z = 0) => [sph(.122, 0, y + .012, z - .01, .95, 1, 1, 14, 8, 0, PI * .5), sph(.11, 0, y - .01, z - .04, .95, .9, .9, 10, 6, PI * .35, PI * .4)];
+    const head = (y, z = 0) => [sph(.115, 0, y, z, .9, 1.05, .95, 9, 6)],
+        hair = (y, z = 0) => [sph(.122, 0, y + .012, z - .01, .95, 1, 1, 9, 3, 0, PI * .5), sph(.11, 0, y - .01, z - .04, .95, .9, .9, 7, 2, PI * .35, PI * .4)];
     /* seated: seat at y 0, facing +z; thighs forward, shins down to the row below, hands on knees */
     const seat = {
         shirt: merge([cyl(.15, .17, .5, 0, .33, -.02, 0, 0, 1.15, .75), cyl(.05, .045, .28, -.21, .42, .04, -.5, .12), cyl(.05, .045, .28, .21, .42, .04, -.5, -.12)]),
         pants: merge([cyl(.15, .15, .12, 0, .08, -.02, 0, 0, 1.15, .8), cyl(.07, .06, .42, -.09, .06, .2, PI / 2), cyl(.07, .06, .42, .09, .06, .2, PI / 2), cyl(.055, .05, .44, -.09, -.17, .42), cyl(.055, .05, .44, .09, -.17, .42)]),
-        skin: merge([...head(.72), cyl(.045, .045, .08, 0, .6, -.01), cyl(.04, .036, .24, -.22, .24, .2, -1.25, .05), cyl(.04, .036, .24, .22, .24, .2, -1.25, -.05), sph(.045, -.2, .18, .33), sph(.045, .2, .18, .33)]),
+        skin: merge([...head(.72), cyl(.045, .045, .08, 0, .6, -.01), cyl(.04, .036, .24, -.22, .24, .2, -1.25, .05), cyl(.04, .036, .24, .22, .24, .2, -1.25, -.05), sph(.045, -.2, .18, .33, 1, 1, 1, 5, 3), sph(.045, .2, .18, .33, 1, 1, 1, 5, 3)]),
         hair: merge(hair(.72)),
-        shoe: merge([sph(.06, -.09, -.42, .46, 1, .6, 1.7, 8, 6), sph(.06, .09, -.42, .46, 1, .6, 1.7, 8, 6)])
+        shoe: merge([sph(.06, -.09, -.42, .46, 1, .6, 1.7, 6, 3), sph(.06, .09, -.42, .46, 1, .6, 1.7, 6, 3)])
     };
     /* standing: feet at y -.9 below the seat level, so the same instance position works for both poses */
     const sy = -.9,
         stand = {
             shirt: merge([cyl(.15, .17, .52, 0, sy + 1.24, 0, 0, 0, 1.15, .75), cyl(.05, .045, .3, -.23, sy + 1.33, 0, 0, .15), cyl(.05, .045, .3, .23, sy + 1.33, 0, 0, -.15)]),
             pants: merge([cyl(.15, .15, .12, 0, sy + .92, 0, 0, 0, 1.15, .8), cyl(.07, .055, .86, -.09, sy + .45, 0), cyl(.07, .055, .86, .09, sy + .45, 0)]),
-            skin: merge([...head(sy + 1.64), cyl(.045, .045, .08, 0, sy + 1.52, 0), cyl(.04, .036, .28, -.26, sy + 1.05, 0, 0, .08), cyl(.04, .036, .28, .26, sy + 1.05, 0, 0, -.08), sph(.045, -.27, sy + .88, 0), sph(.045, .27, sy + .88, 0)]),
+            skin: merge([...head(sy + 1.64), cyl(.045, .045, .08, 0, sy + 1.52, 0), cyl(.04, .036, .28, -.26, sy + 1.05, 0, 0, .08), cyl(.04, .036, .28, .26, sy + 1.05, 0, 0, -.08), sph(.045, -.27, sy + .88, 0, 1, 1, 1, 5, 3), sph(.045, .27, sy + .88, 0, 1, 1, 1, 5, 3)]),
             hair: merge(hair(sy + 1.64)),
-            shoe: merge([sph(.06, -.09, sy + .03, .05, 1, .6, 1.7, 8, 6), sph(.06, .09, sy + .03, .05, 1, .6, 1.7, 8, 6)])
+            shoe: merge([sph(.06, -.09, sy + .03, .05, 1, .6, 1.7, 6, 3), sph(.06, .09, sy + .03, .05, 1, .6, 1.7, 6, 3)])
         };
     return C4.fanG = {
         seat,
@@ -1232,6 +1232,10 @@ function c4FanCrowd(spots, pal)
             shoe: pick([0xeae8e2, 0x23242a, 0xeae8e2, 0x8a2a2a, 0x2c3a5a])
         }
     });
+    const pm = {
+        seat: [],
+        stand: []
+    };
     for (const pose of ['seat', 'stand'])
         for (const k of ['shirt', 'pants', 'skin', 'hair', 'shoe'])
         {
@@ -1249,7 +1253,8 @@ function c4FanCrowd(spots, pal)
             }
             m.instanceColor.needsUpdate = true;
             g.add(m);
-            meshes.push(m)
+            meshes.push(m);
+            pm[pose].push([m, k])
         }
     const C = {
         g,
@@ -1257,12 +1262,15 @@ function c4FanCrowd(spots, pal)
         N,
         data,
         fan: 1,
-        hype: 0
+        hype: 0,
+        pm,
+        cols
     };
     c4FanUpd(C, 0);
     return C
 }
-const _c4z = new THREE.Matrix4().makeScale(0, 0, 0);
+const _c4z = new THREE.Matrix4().makeScale(0, 0, 0),
+    _c4col = new THREE.Color();
 
 function c4FanUpd(C, t)
 {
@@ -1279,20 +1287,66 @@ function c4FanUpd(C, t)
         }
     }
     const hy = (C4.stand && C4.stand.hype) || 0;
+    /* V567 each fan is drawn in one pose only: seated fans fill the first slots of the seated meshes and standing fans the first slots of the
+       standing meshes, and each mesh draws just that many (it used to draw every fan in both poses, the unused one shrunk to nothing: ~10 million
+       triangles a frame). The slots are re-dealt, colours too, only when someone sits down or stands up. */
+    const U = C.upA || (C.upA = new Uint8Array(C.N).fill(2)),
+        sl = C.slot || (C.slot = new Int32Array(C.N));
+    let ch = 0;
     for (let i = 0; i < C.N; i++)
     {
         const d = C.data[i],
-            up = d.x0 != null || (hy > .45 && d.up0),
+            up = d.x0 != null || (hy > .45 && d.up0) ? 1 : 0;
+        if (U[i] !== up)
+        {
+            U[i] = up;
+            ch = 1
+        }
+    }
+    if (ch)
+    {
+        let ns = 0,
+            nt = 0;
+        for (let i = 0; i < C.N; i++)
+        {
+            const j = U[i] ? nt++ : ns++,
+                L = U[i] ? C.pm.stand : C.pm.seat;
+            sl[i] = j;
+            for (const [m, k] of L) m.setColorAt(j, _c4col.setHex(C.cols[i][k]))
+        }
+        for (const [m] of C.pm.seat)
+        {
+            m.count = ns;
+            m.instanceColor.needsUpdate = true
+        }
+        for (const [m] of C.pm.stand)
+        {
+            m.count = nt;
+            m.instanceColor.needsUpdate = true
+        }
+    }
+    for (let i = 0; i < C.N; i++)
+    {
+        const d = C.data[i],
+            up = U[i],
             b = Math.abs(Math.sin(t * d.sp + d.ph)) * d.amp * (up ? 1 : .35);
         _c1e.set(0, d.a + Math.sin(t * .9 + d.ph) * (up ? .25 : .12), 0);
         _c1q.setFromEuler(_c1e);
         _c1v.set(d.x, (d.y || 0) + b + (up ? .9 : 0), d.z);
         _c1s.set(d.s, d.s, d.s);
         _c1m.compose(_c1v, _c1q, _c1s);
-        for (const [m, k] of d.ms) m.setMatrixAt(k, up ? _c4z : _c1m);
-        for (const [m, k] of d.mt) m.setMatrixAt(k, up ? _c1m : _c4z)
+        for (const [m] of up ? C.pm.stand : C.pm.seat) m.setMatrixAt(sl[i], _c1m)
     }
-    for (const m of C.meshes) m.instanceMatrix.needsUpdate = true
+    for (const m of C.meshes)
+    {
+        const A = m.instanceMatrix;
+        if (A.clearUpdateRanges)
+        {
+            A.clearUpdateRanges();
+            A.addUpdateRange(0, m.count * 16)
+        }
+        A.needsUpdate = true
+    }
 }
 
 function c4Stands()
