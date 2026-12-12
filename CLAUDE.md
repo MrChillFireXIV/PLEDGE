@@ -76,6 +76,10 @@ Testing runs in headless Chromium.
   - Flags: `n.temp`, `n.actor`, `n.foe`, `n.ally`, `n.follow`.
 - **Saves:** `saveGame()` writes `{S,px,pz,meta}` to `SAVEK`, the current slot (`pledge.save.v1`, `.s2`, `.s3`).
 
+## Campus walkaround (separate repo, since V570)
+- https://github.com/MrChillFireXIV/campus (live at https://mrchillfirexiv.github.io/campus/) is the campus map alone in first person: no story, people or gameplay. It is generated from this repo by `tools/campus/`: `campus-pre.js` (stand-ins for game state), `campus.js` (walker, lighting, loop), `campus.css`, `template.html`, `site-build.py`, `README.md`.
+- Update it after world changes: `python3 tools/campus/export.py ../campus --check`, then commit and push in `../campus` (attach the repo with add_repo first). It copies src/js 01 to 13 plus the map data; a new world file earlier in order.txt is picked up automatically, and a name the world files now need from a later file must get a stand-in in `campus-pre.js`.
+
 ## How the user works
 - **Two test servers (user rule since V440):**
   - **PC test server** https://mrchillfirexiv.github.io/PLEDGE/preview/ is built from the `next` branch (`tools/preview.sh`). It must never get console work: no Xbox / Edge low-memory (LITE) work, no game-controller work, no console diagnostics, until it is live.
