@@ -1753,7 +1753,7 @@ function c4RelayStep()
         lab: () =>
         {
             const R = C4.relay;
-            return !R || R.state === 'wait' ? 'Line up in lane 2 at the start of the relay' : R.state === 'count' ? 'On your mark…' : 'Sprint to Madison at the far line (hold Shift)'
+            return R && R.state === 'foul' ? 'No bikes! The race restarts' : !R || R.state === 'wait' ? 'Line up in lane 2 at the start of the relay' : R.state === 'count' ? 'On your mark…' : 'Sprint to Madison at the far line (hold Shift)'
         },
         ok: () => C4.relay && C4.relay.state === 'done',
         goal: () =>
@@ -2309,7 +2309,7 @@ function c4FaceSteps(k)
             lab: () =>
             {
                 const R = C4.relay;
-                return !R || R.state === 'wait' ? 'Line up next to Deion for the forty' : R.state === 'count' ? 'On your mark…' : 'Beat Deion to the far line (hold Shift)'
+                return R && R.state === 'foul' ? 'No bikes! The race restarts' : !R || R.state === 'wait' ? 'Line up next to Deion for the forty' : R.state === 'count' ? 'On your mark…' : 'Beat Deion to the far line (hold Shift)'
             },
             ok: () => C4.relay && C4.relay.state === 'done',
             goal: () =>
