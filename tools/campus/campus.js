@@ -572,6 +572,67 @@ function fpWhere()
     }
     $('where').textContent = best ? (bd < 1 ? 'At ' : 'Near ') + best.name : ''
 }
+/* the compass strip at the top of the screen (the game's, from 21d-chapter1.js) */
+const CMP = {
+        q: null,
+        h: 1e9
+    },
+    CMPL = {
+        0: 'N',
+        45: 'NE',
+        90: 'E',
+        135: 'SE',
+        180: 'S',
+        225: 'SW',
+        270: 'W',
+        315: 'NW'
+    };
+
+function compassTick()
+{
+    const q = CMP.q || (CMP.q = $('cmpc').getContext('2d')),
+        e = cam.matrixWorld.elements,
+        h = (((Math.atan2(-e[8], e[10]) * 180 / PI) % 360) + 360) % 360,
+        dd = Math.abs(h - CMP.h);
+    if (CMP.h <= 360 && Math.min(dd, 360 - dd) < .05) return;
+    CMP.h = h;
+    const W = 560,
+        H = 34,
+        PPD = W / 110,
+        ctr = W / 2;
+    q.clearRect(0, 0, W, H);
+    q.textAlign = 'center';
+    q.textBaseline = 'middle';
+    for (let a = Math.ceil((h - 58) / 5) * 5; a <= h + 58; a += 5)
+    {
+        const x = ctr + (a - h) * PPD,
+            n = ((a % 360) + 360) % 360,
+            l = CMPL[n];
+        if (l)
+        {
+            q.font = (l.length === 1 ? '700 17px' : '700 12px') + ' Graduate,Georgia';
+            q.fillStyle = l === 'N' ? '#e2b64c' : '#f2e6c8';
+            q.shadowColor = 'rgba(0,0,0,.8)';
+            q.shadowBlur = 3;
+            q.fillText(l, x, 13);
+            q.shadowBlur = 0;
+            q.fillRect(x - .75, 26, 1.5, 7)
+        }
+        else
+        {
+            q.fillStyle = n % 15 === 0 ? 'rgba(242,230,200,.85)' : 'rgba(242,230,200,.45)';
+            q.fillRect(x - .5, n % 15 === 0 ? 24 : 28, 1, n % 15 === 0 ? 9 : 5)
+        }
+    }
+    q.fillStyle = '#e2b64c';
+    q.beginPath();
+    q.moveTo(ctr - 5, 0);
+    q.lineTo(ctr + 5, 0);
+    q.lineTo(ctr, 6);
+    q.closePath();
+    q.fill()
+}
+
 // ---------------------------------------------------------------- boot + main loop
 async function campusBoot()
 {
@@ -602,6 +663,16 @@ async function campusBoot()
     P.dk = null;
     P.y = fpGround();
     fpInput();
+    /* the canvas was sized for the window at load: follow the window (as the game does) */
+    const fit = () =>
+    {
+        R.setSize(innerWidth, innerHeight);
+        cam.aspect = innerWidth / innerHeight;
+        cam.updateProjectionMatrix()
+    };
+    addEventListener('resize', fit);
+    if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+    fit();
     mode = 'play';
     $('loading').hidden = true;
     $('start').hidden = false;
@@ -630,6 +701,12 @@ async function campusBoot()
             wT = .5;
             fpWhere()
         }
+        try
+        {
+            compassTick()
+        }
+        catch (e)
+        {}
         renderFrame()
     })()
 }

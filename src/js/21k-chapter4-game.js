@@ -2174,7 +2174,7 @@ const C4STAR = [
 
 function c4StarsScene()
 {
-    if (c4Live(C4.cast['Trey Lawson']) && C4.cast['Trey Lawson'].c4tag === 'stars') return;
+    if (C4.st && C4.st.length === 3 && C4.st.every(n => c4Live(n) && n.c4tag === 'stars')) return; /* V571 all three, not just Trey */
     c4Off('stars');
     C4.st = C4STAR.map(([nm, ti], i) => c4Pup('athletes', ...c4F(-2 + i * 1.4, -6.2), c4A(0, -1),
     {
@@ -2185,7 +2185,8 @@ function c4StarsScene()
         scale: [1.06, 1.14, 1.02][i],
         lvl: 9,
         v: 3.2
-    }))
+    }));
+    C4.st.forEach(n => n.c4star = 1)
 }
 async function c4StarsArrive(done)
 {
@@ -2252,36 +2253,393 @@ async function c4StarsArrive(done)
 }
 const c4StarN = () => [0, 1, 2].filter(i => c4S().stars && c4S().stars[i]).length;
 
-function c4Star(i)
+/* V571 each All-Star has three openers, each with three replies for Danny, then a follow-up question with two answers. Talking to the same
+   star again moves on to his next opener, so the lines cycle instead of repeating. */
+const C4STALK = [
+{
+    op: [
+        ['"Trey Lawson. You\'ve seen me on the jumbotron. Probably in your dreams too. Don\'t ask for a selfie, I\'ll offer."', [
+            ['"Danny Kowalski. Big fan."', 'Course you are. Everybody\'s a big fan. Keep it up.'],
+            ['"I deliver pizza to your dorm. You tip two dollars."', '…That was YOU? Okay. That\'s fair. Three dollars next time.'],
+            ['"Selfie? Sure. Lean in, you\'re blocking my good side."', 'You don\'t HAVE a good side… wait. I like you.']
+        ]],
+        ['"Hold up. Propeller hat. You\'re the pledge who\'s been running around all day. They working you hard?"', [
+            ['"Since six this morning."', 'Respect. Feels like two-a-days in August. You\'ll live.'],
+            ['"Harder than your offensive line works."', 'Ha! Don\'t let Lou hear that. He\'ll sit on you.'],
+            ['"It builds character. Apparently."', 'That\'s what Coach says right before wind sprints.']
+        ]],
+        ['"Quarterback. Captain. Two-time player of the week. And you are… the guy with the hat?"', [
+            ['"Danny. The guy with the hat."', 'Danny-with-the-hat. Got it. Memorable.'],
+            ['"Two-time? I heard it was one and a half."', 'Somebody reads the comment section. Bold.'],
+            ['"Can you sign my hat?"', 'Sign the propeller? Hand it… wait, does it spin? It SPINS.']
+        ]]
+    ],
+    fu: [
+        ['So what\'s the play here? Your house wants us at the party tonight, right?', [
+            ['"Best party on Greek Row. You\'ll see."', 'Big words. We\'ll see if they cash.'],
+            ['"There\'ll be food. Real food."', 'Now you\'re talking. Tell Marcus, not me.']
+        ]],
+        ['Real talk, though. Don\'t let these frat guys run you into the ground. You good?', [
+            ['"I\'m good. Thanks, man."', 'Good. Go get \'em, Danny.'],
+            ['"Ask me again after midnight."', 'Ha. Fair.']
+        ]]
+    ]
+},
+{
+    op: [
+        ['"Marcus. They told us there would be wings. I see a lot of eggs and no wings."', [
+            ['"Danny Kowalski. Big fan."', 'Big fan of WINGS, I hope. Because I\'m starving.'],
+            ['"The eggs are for tossing, not eating."', 'Says you. I\'ve eaten worse before a game.'],
+            ['"I\'ll find you wings. Give me ten minutes."', 'Ten minutes. I\'m timing you. Starting… now.']
+        ]],
+        ['"Marcus Booker. Two hundred yards rushing last week, and I haven\'t eaten since. Where\'s the food at?"', [
+            ['"The grill\'s going at the end of the field."', 'Don\'t play with me. Is the grill actually on, or is that just smoke?'],
+            ['"You ran two hundred yards on an empty stomach?"', 'Breakfast is a mindset.'],
+            ['"I deliver pizza to your dorm. You tip two dollars."', 'Two dollars is a GREAT tip! …Isn\'t it?']
+        ]],
+        ['"You with Alpha Sigma Rho? Your house throws the parties with the good chips, right?"', [
+            ['"The good chips. The really good ones."', 'The kettle ones? Say less. I\'m there.'],
+            ['"We have a fruit-based pledge program, actually."', '…I\'m gonna pretend I didn\'t hear that.'],
+            ['"Danny Kowalski. Big fan."', 'Appreciate you. Bring chips.']
+        ]]
+    ],
+    fu: [
+        ['Be honest. Who\'s winning the Cup this year?', [
+            ['"Alpha Sigma Rho. Obviously."', 'Loyal. I like that.'],
+            ['"Whoever has the most wings."', 'Then it\'s me. I\'m the Cup.']
+        ]],
+        ['What do they feed pledges, anyway? You look hungry.', [
+            ['"Whatever falls off the grill."', 'That\'s a running back diet. Respect.'],
+            ['"Fruit. A LOT of fruit."', 'That explains a lot.']
+        ]]
+    ]
+},
+{
+    op: [
+        ['', [
+            ['"That was me. Propeller and all."', 'Respect. The hat\'s aerodynamic, huh?'],
+            ['"Danny Kowalski. Big fan."', 'Big fan of you too, man. That was clean.'],
+            ['"I deliver pizza to your dorm. You tip two dollars."', 'Bro. …Okay. I\'ll send you a dollar.']
+        ]],
+        ['"Deion Carter. Love the hat, man. Real question: does it spin, or is it just for show?"', [
+            ['"It spins. Watch."', '…It spins! Okay, that\'s legit.'],
+            ['"It\'s load-bearing. Don\'t touch it."', 'Respect the hat. Got it.'],
+            ['"Danny Kowalski. Big fan."', 'Appreciate you. The hat\'s the real star, though.']
+        ]],
+        ['"Who\'s running the music at this thing? Because whoever it is, we need to talk."', [
+            ['"Not me. I swear."', 'Good, \'cause I was about to fight somebody. Verbally.'],
+            ['"What\'s wrong with it?"', 'Same four songs, man. On loop. My ears are tired.'],
+            ['"I\'ll fix it. What do you want on?"', 'Anything with bass. ANYTHING with bass.']
+        ]]
+    ],
+    fu: [
+        ['You coming to the game next week? We could use the noise.', [
+            ['"Front row. Loud."', 'That\'s what I want to hear.'],
+            ['"If I survive pledging, sure."', 'Ha. Survive first. Then come yell.']
+        ]],
+        ['Real one: your guy Grant over there. Is he always this stressed?', [
+            ['"This is him relaxed."', 'Oh no. Oh, that\'s worse.'],
+            ['"He has a clipboard. It\'s a whole thing."', 'Clipboard guys. Every team\'s got one.']
+        ]]
+    ]
+}];
+/* a conversation-box question that resolves with the index of Danny's reply */
+function c4Ask(n, sp, text, ch)
+{
+    return new Promise(res => card(
+    {
+        title: 'The All-Stars',
+        sp,
+        text,
+        focus: n,
+        ch: ch.map((l, k) => [l, () => res(k)])
+    }))
+}
+/* the star Danny is talking to: C4.st first (the three standing on the field), the name table only as a fallback */
+function c4StarN_(i)
+{
+    const n = C4.st && C4.st[i];
+    return c4Live(n) ? n : C4.cast[C4STAR[i][0]]
+}
+async function c4Star(i)
 {
     const s = c4S();
     s.stars = s.stars ||
     {};
-    const [nm, ti, line0] = C4STAR[i], n = C4.cast[nm],
-        gw = c4S().gw,
-        line = i === 2 && gw && !gw.ev.some(e => e.ev === 'relay' && e.win === 'asr') ? '"Deion. I heard somebody in a propeller hat pulled Delta Tau Omega off their feet in the tug-of-war. That you? Respect."' : line0;
-    if (!c4Live(n)) return;
-    card(
+    s.stalk = s.stalk || [0, 0, 0];
+    const [nm, ti] = C4STAR[i],
+        n = c4StarN_(i);
+    if (!c4Live(n) || C4.brawl || C4.stalking) return;
+    C4.stalking = 1;
+    try
     {
-        title: 'The All-Stars',
-        sp: nm + ' · ' + ti,
-        text: line,
-        focus: n,
-        ch: [
-            ['"Danny Kowalski. Big fan."', () =>
-            {
-                s.stars[i] = 1;
-                bubble(n, pick(['Course you are.', 'Appreciate you, pledge.', 'Love the hat, man.']), 2.4);
-                updObj()
-            }],
-            ['"I deliver pizza to your dorm. You tip two dollars."', () =>
-            {
-                s.stars[i] = 1;
-                bubble(n, pick(['…That was YOU?', 'Okay, that\'s fair.', 'Bro.']), 2.4);
-                updObj()
-            }]
-        ]
+        const T = C4STALK[i],
+            k = s.stalk[i]++,
+            [op0, rep] = T.op[k % 3],
+            gw = s.gw;
+        let op = op0;
+        if (i === 2 && !op) op = gw && !gw.ev.some(e => e.ev === 'relay' && e.win === 'asr') ? '"Deion. I heard somebody in a propeller hat pulled Delta Tau Omega off their feet in the tug-of-war. That you? Respect."' : '"Deion. I heard somebody in a propeller hat beat Delta Tau Omega in the relay. That you? Respect."';
+        c4Look(n, P.x, P.z);
+        const a = await c4Ask(n, nm + ' · ' + ti, op, rep.map(r => r[0])),
+            [fq, fr] = T.fu[k % 2],
+            b = await c4Ask(n, nm + ' · ' + ti, '"' + rep[a][1] + ' ' + fq + '"', fr.map(r => r[0]));
+        bubble(n, fr[b][1], 2.8);
+        s.stars[i] = 1;
+        updObj()
+    }
+    catch (e)
+    {
+        console.warn('c4Star', e)
+    }
+    C4.stalking = 0
+}
+/* V571 the three stars keep standing where they should be seen: their bodies are rebuilt, re-shown and put back where the game thinks they are
+   if anything left one of them invisible (a player reported Deion missing while his marker and prompt were there) */
+function c4StarsHeal()
+{
+    if (!C4.st || mode !== 'play') return;
+    if ((C4.healT = (C4.healT || 0) + 1) % 20) return;
+    C4.st.forEach((n, i) =>
+    {
+        if (!c4Live(n) || !n.g) return;
+        const g = n.g,
+            fix = [];
+        if (g.userData.lazy)
+        {
+            bodyBuild(g);
+            fix.push('built')
+        }
+        if (g.parent !== sc)
+        {
+            sc.attach(g);
+            fix.push('parent')
+        }
+        if (!g.visible)
+        {
+            g.visible = true;
+            fix.push('visible')
+        }
+        if (n.hidden)
+        {
+            n.hidden = 0;
+            fix.push('hidden')
+        }
+        if (n.int)
+        {
+            n.int = null;
+            fix.push('int')
+        }
+        if (!(g.scale.x > .2))
+        {
+            g.scale.setScalar(1);
+            fix.push('scale')
+        }
+        if (Math.hypot(g.position.x - n.x, g.position.z - n.z) > 1)
+        {
+            c4PupPlace(n, 0);
+            fix.push('moved')
+        }
+        if (C4.cast[C4STAR[i][0]] !== n)
+        {
+            C4.cast[C4STAR[i][0]] = n;
+            fix.push('cast')
+        }
+        if (fix.length) console.warn('c4StarsHeal', C4STAR[i][0], fix.join(','))
     })
+}
+/* ---- V571 punching an All-Star: all three come for Danny, tackle him one after another, then Grant tells him to keep his composure and the
+   All-Stars quest starts over */
+function c4StarHit(t, dmg)
+{
+    if (!t.c4star) return false;
+    if (!AM || AM.m.id !== 'c4stars') return true;
+    if (!C4.brawl)
+    {
+        C4.brawl = {
+            t: 0,
+            go: 0
+        };
+        big('YOU SWUNG AT THE ALL-STARS', 1800);
+        sfx('whistle');
+        const L = ['Oh, it\'s like THAT?', 'GET HIM!', 'Bro. BRO.'];
+        C4.st.forEach((n, i) =>
+        {
+            if (!c4Live(n)) return;
+            bubble(n, L[i], 2);
+            n.pup.v = 6.6;
+            n.pup.st = ''
+        })
+    }
+    dmgNum(t.x, 2.4, t.z, '-' + Math.max(1, Math.round(dmg || 1)), '#ffffff');
+    flinch(t.g, t.x - P.x, t.z - P.z);
+    sfx('hit');
+    if (t.pup) t.pup.lean = .18;
+    setTimeout(() =>
+    {
+        if (t.pup) t.pup.lean = 0
+    }, 160);
+    return true
+}
+
+function c4BrawlTick(dt)
+{
+    const B = C4.brawl;
+    if (!B || B.go || mode !== 'play') return;
+    B.t += dt;
+    let first = null;
+    for (const n of C4.st || [])
+    {
+        if (!c4Live(n)) continue;
+        const dx = P.x - n.x,
+            dz = P.z - n.z,
+            d = Math.hypot(dx, dz);
+        c4To(n, P.x - dx / (d || 1) * .55, P.z - dz / (d || 1) * .55);
+        n.pup.look = [P.x, P.z];
+        if (d < 1.05 && B.t > 1.4 && !first) first = n
+    }
+    if (first || B.t > 9)
+    {
+        B.go = 1;
+        c4BrawlCine(first || C4.st[1])
+    }
+}
+async function c4BrawlCine(first)
+{
+    const gm = C4.gm,
+        st = C4.st.filter(c4Live),
+        order = [first].concat(st.filter(n => n !== first));
+    c6Cine(async () =>
+    {
+        try
+        {
+            c4CamOn();
+            $('cineskip').hidden = true;
+            c4DanAt(P.x, P.z, P.face);
+            const D = C4.dan;
+            /* each tackle: he lunges in, Danny goes down, the crowd roars; Danny gets halfway up before the next one */
+            for (let k = 0; k < order.length; k++)
+            {
+                const n = order[k],
+                    side = [0, 2.2, -2.2][k],
+                    ang = Math.atan2(n.x - P.x, n.z - P.z) + side * .35;
+                /* raised three-quarter shots, so the brothers standing around never block the view */
+                if (k === 0) c4ShotF(...c4UV(P.x + Math.sin(ang + 1.6) * 4.6, P.z + Math.cos(ang + 1.6) * 4.6), 3.3, ...c4UV(P.x, P.z), .6, 0);
+                else
+                {
+                    const sx = P.x + Math.sin(ang) * 4.5,
+                        sz = P.z + Math.cos(ang) * 4.5;
+                    n.x = sx;
+                    n.z = sz;
+                    c4To(n, sx, sz);
+                    c4ShotF(...c4UV(P.x + Math.sin(ang + 1.4) * 4.8, P.z + Math.cos(ang + 1.4) * 4.8), 3.4, ...c4UV(P.x, P.z), .6, 1.2);
+                    bubble(n, ['', 'My turn.', 'Hold still!'][k], 1.4);
+                    await c4Wt(.55)
+                }
+                n.pup.v = 9;
+                n.pup.look = null;
+                c4To(n, P.x + Math.sin(ang) * .35, P.z + Math.cos(ang) * .35);
+                await c4Wt(k === 0 ? .15 : .4);
+                D.face = Math.atan2(n.x - P.x, n.z - P.z);
+                P.face = D.face;
+                D.lean = -1.45;
+                D.dy = .18;
+                n.pup.lie = .85;
+                sfx('hit');
+                noise(.14, .18, 260);
+                try
+                {
+                    feelHit('down')
+                }
+                catch (e)
+                {}
+                c4Roar(.08, 1.2);
+                big(['TACKLED', 'TACKLED AGAIN', 'AND AGAIN'][k], 900);
+                await c4Wt(1.1);
+                n.pup.lie = 0;
+                const [bx, bz] = [P.x + Math.sin(ang) * 1.6, P.z + Math.cos(ang) * 1.6];
+                c4To(n, bx, bz, 3);
+                if (k < order.length - 1)
+                {
+                    D.lean = -.6;
+                    D.dy = .06;
+                    c4DanSay(['Okay. Okay, I\'m fine.', 'Wait, wait, wait—', ''][k], 1);
+                    await c4Wt(.8)
+                }
+            }
+            await c4Wt(.8);
+            c1Say(order[0], 'Stay down, pledge.', 2);
+            await c4Wt(1.8);
+            c1Sub(null);
+            /* Grant stands over him */
+            await c4Fade(async () =>
+            {
+                D.lean = -1.5;
+                D.dy = .18;
+                const [gx, gz] = [P.x + 1.1, P.z + .6];
+                gm.grant.x = gx;
+                gm.grant.z = gz;
+                c4To(gm.grant, gx, gz);
+                c4Look(gm.grant, P.x, P.z);
+                c4ShotF(...c4UV(P.x - 2.4, P.z - 2.4), 3, ...c4UV(P.x + .5, P.z + .3), .7, 0)
+            });
+            await c4Wt(.4);
+            await c1Line(gm.grant, 'Composure, Danny. COMPOSURE. You do not swing at the starting backfield at Homecoming. Get up. We\'re starting this over, and this time you keep it together.', 'Composure. Got it.')
+        }
+        catch (e)
+        {
+            console.warn('c4BrawlCine', e)
+        }
+    }, () => c4BrawlReset(),
+    {
+        noskip: 1
+    })
+}
+/* back to the start of the All-Stars: the stars on their marks, everything met or done since is forgotten */
+async function c4BrawlReset()
+{
+    const s = c4S();
+    s.stars = {};
+    s.org = {};
+    s.fun = {};
+    s.stalk = s.stalk || [0, 0, 0];
+    C4.brawl = null;
+    if (C4.dan)
+    {
+        C4.dan.lean = 0;
+        C4.dan.dy = 0
+    }
+    await c4Fade(async () =>
+    {
+        (C4.st || []).forEach((n, i) =>
+        {
+            if (!c4Live(n)) return;
+            const [x, z] = c4F(-4 + i * 1.5, -6.2);
+            n.x = x;
+            n.z = z;
+            n.pup.v = 3.2;
+            n.pup.look = null;
+            n.pup.lie = 0;
+            c4To(n, x, z);
+            c4Face(n, c4A(0, -1))
+        });
+        const [dx, dz] = c4F(-2.5, -7.6);
+        P.x = dx;
+        P.z = dz;
+        P.y = terrH(dx, dz);
+        P.face = c4A(1, 0);
+        yaw = P.face + PI;
+        PM.rotation.set(0, P.face, 0);
+        PM.position.set(P.x, P.y, P.z);
+        c4DanFree();
+        const k = AM && AM.m.id === 'c4stars' ? AM.steps.findIndex(x => x.t === 'cond' && /Meet the three/.test(x.lab())) : -1;
+        if (k >= 0)
+        {
+            AM.i = k;
+            runStep()
+        }
+    });
+    toast('Keep your composure: meet the three stars again.', 3200);
+    updObj()
 }
 const C4ORG = [
     ['rope', 'Get the tug-of-war rope back from Delta Tau Omega'],
@@ -4956,7 +5314,7 @@ const C4M = [
                     for (let i = 0; i < 3; i++)
                     {
                         if (c4S().stars && c4S().stars[i]) continue;
-                        const n = C4.cast[C4STAR[i][0]];
+                        const n = c4StarN_(i);
                         if (c4Live(n)) return [n.x, n.z]
                     }
                     return null
@@ -5385,8 +5743,8 @@ function c4Prompts(add)
         {};
         C4STAR.forEach(([nm], i) =>
         {
-            const n = C4.cast[nm];
-            if (!s.stars[i] && c4Live(n) && st.t === 'cond' && /Meet the three/.test(st.lab())) add(n.x, n.z, 2.4, 'Talk to ' + nm, () => c4Star(i), 0)
+            const n = c4StarN_(i);
+            if (c4Live(n) && !C4.brawl && st.t === 'cond' && /Meet the three/.test(st.lab())) add(n.x, n.z, 2.4, (s.stars[i] ? 'Talk to ' + nm.split(' ')[0] + ' again' : 'Talk to ' + nm), () => c4Star(i), s.stars[i] ? 1 : 0)
         });
         if (st.t === 'cond' && /organized/.test(st.lab()))
         {
@@ -5571,6 +5929,15 @@ function c4Tick(dt)
     if (mode === 'title' || mode === 'loading') return;
     if (C4FB.on || C4.stand && C4.stand.home.g.visible || C4.props.games && C4.props.games.visible) c4FieldClear();
     c4PupUpd(dt);
+    try
+    {
+        c4BrawlTick(dt);
+        c4StarsHeal()
+    }
+    catch (e)
+    {
+        console.warn('c4Brawl', e)
+    }
     c4DanUpd(dt);
     c4FxUpd(dt);
     c4StandUpd(dt);
