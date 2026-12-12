@@ -30,7 +30,7 @@ os.makedirs(os.path.join(DEST, 'src', 'campus'), exist_ok=True)
 for f in ('campus-pre.js', 'campus.js', 'campus.css', 'template.html'):
     shutil.copyfile(os.path.join(HERE, f), os.path.join(DEST, 'src', 'campus', f))
 os.makedirs(os.path.join(DEST, 'vendor'), exist_ok=True)
-shutil.copyfile(os.path.join(ROOT, 'vendor', 'three-r187.min.js'), os.path.join(DEST, 'vendor', 'three-r187.min.js'))
+open(os.path.join(DEST, 'vendor', 'three-r187.min.js'), 'w', encoding='utf-8', newline='').write(rd(os.path.join(ROOT, 'vendor', 'three-r187.min.js')).replace(' for PLEDGE (V540, FSR 1 since V541)', ''))
 shutil.copyfile(os.path.join(HERE, 'site-build.py'), os.path.join(DEST, 'build.py'))
 shutil.copyfile(os.path.join(HERE, 'README.md'), os.path.join(DEST, 'README.md'))
 open(os.path.join(DEST, '.nojekyll'), 'w').close()
