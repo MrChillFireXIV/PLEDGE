@@ -1,6 +1,6 @@
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;background:#0a0e18;color:#f3ebd6;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
-canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+canvas#gl{position:fixed;left:0;top:0;display:block;outline:none}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Graduate',Georgia,serif;letter-spacing:.12em;font-size:22px;color:#e2b64c;background:#0a0e18;z-index:20}
 #start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:15;background:rgba(6,9,16,.45);cursor:pointer}
 #start .card{background:rgba(18,26,44,.94);border:2px solid #e2b64c;border-radius:12px;padding:22px 28px;max-width:min(520px,90vw);text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.5)}
@@ -22,3 +22,7 @@ body.touch #touchL,body.touch #touchR{display:block}
 #stick{position:fixed;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:2px solid rgba(226,182,76,.7);background:rgba(18,26,44,.3);z-index:5;display:none;pointer-events:none}
 #stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(226,182,76,.8)}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:30}
+
+/* the game's compass strip */
+#compass{position:fixed;z-index:6;pointer-events:none;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));width:clamp(200px,36vw,480px);height:34px;border-top:1.5px solid rgba(226,182,76,.8);border-bottom:1.5px solid rgba(226,182,76,.8);background:linear-gradient(180deg,rgba(18,26,44,.6),rgba(18,26,44,.22));-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+#compass canvas{display:block;width:100%;height:100%}
