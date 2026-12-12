@@ -4,7 +4,7 @@
 Usage:  python3 tools/campus/export.py [DEST] [--check]      (DEST defaults to tools/campus/out/site)
 Copies the game's world files (src/js from 01 up to 13-characters-rig-statues, the map and terrain data; the music, crowd and photo
 data are left out) plus this folder's first-person viewer into DEST in the campus repo's layout, then builds DEST/index.html.
-The campus repo (github.com/MrChillFireXIV/campus) is this folder's output: re-run the export there and commit to update it.
+The campus repo (github.com/MrChillFireXIV/Campus) is this folder's output: re-run the export there and commit to update it.
 """
 import os, sys, re, shutil, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))

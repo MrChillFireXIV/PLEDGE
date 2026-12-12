@@ -2,7 +2,7 @@
 
 Walk the campus from **PLEDGE** in first person. This is the map only: there's no story, no people and no gameplay.
 
-**Play it:** https://mrchillfirexiv.github.io/campus/
+**Play it:** https://mrchillfirexiv.github.io/Campus/
 
 ## Controls
 
