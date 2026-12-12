@@ -47,7 +47,7 @@ The campus is built by the game's own world code. The files in `src/js` and `src
 python3 build.py --check
 ```
 
-This writes `index.html`, one self-contained page with three.js, the styles and every script inlined, and `--check` syntax-checks the scripts with node. GitHub Pages serves `index.html` from the `main` branch.
+This writes `index.html`, one self-contained page with three.js, the styles and every script inlined, and `--check` syntax-checks the scripts with node. GitHub Pages serves `index.html` from the `gh-pages` branch, which is a copy of `main`.
 
 ## Updating from the game
 
@@ -57,4 +57,4 @@ This repo is generated. In the PLEDGE repo, run:
 python3 tools/campus/export.py ../campus --check
 ```
 
-This copies the current world files and the walkaround into this folder and rebuilds `index.html`. Then commit and push here.
+This copies the current world files and the walkaround into this folder and rebuilds `index.html`. Then commit here and push both branches with `git push origin main main:gh-pages`.
