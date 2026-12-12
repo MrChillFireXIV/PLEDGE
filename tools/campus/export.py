@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the PLEDGE campus walkaround (the map only: no story, people or gameplay) as a standalone site.
+"""Export UC Tour (the campus map only: no story, people or gameplay) as a standalone site.
 
 Usage:  python3 tools/campus/export.py [DEST] [--check]      (DEST defaults to tools/campus/out/site)
 Copies the game's world files (src/js from 01 up to 13-characters-rig-statues, the map and terrain data; the music, crowd and photo
@@ -38,5 +38,18 @@ order = ['# load order: the viewer\'s game-state stand-ins, the game\'s world fi
 open(os.path.join(DEST, 'src', 'order.txt'), 'w').write('\n'.join(order) + '\n')
 hv = re.findall(r'^- (V\d+)', rd(os.path.join(ROOT, 'docs', 'HISTORY.md')), re.M)
 open(os.path.join(DEST, 'src', 'VERSION'), 'w').write((hv[-1] if hv else '?') + '\n')
-print(f'exported {len(names)} game files to {DEST}')
+# the tour's own changes to the world files (each must still match, or the export stops)
+PATCHES = [
+    ('js/04-world-geometry.js', 'function bld(id, x0, z0, x1, z1, h, kind, o = {})\n{\n', 'function bld(id, x0, z0, x1, z1, h, kind, o = {})\n{\n    o = tourBld(id, o);\n'),
+    ('js/11-offcampus-trees-dressing.js', "const sg = signMesh('GREEK ROW', 6.4, 1.1, '#2b2620', '#e2c27a');", 'const sg = new THREE.Group();'),
+    ('js/11-offcampus-trees-dressing.js', 'function buildFratYards()\n{\n    for (const id in YDEF) frYard(id, YDEF[id])\n}', 'function buildFratYards()\n{}'),
+    ('js/10-world-build.js', '        g.position.set(127, 0, 70);\n        sc.add(g);\n        markR(125.6, 69.2, 128.4, 70.8, 1.1);\n', '        g.position.set(127, 0, 70);\n'),
+    ('js/10-world-build.js', '    box(59.5, .6, 24, 1.6, 1.2, 2.4, 0xb9ad92);\n    markC(59.5, 24, 1.3, 2.5);\n    ram = mkRam();\n    ram.position.set(59.5, 1.2, 24);\n    sc.add(ram);', '    ram = mkRam();\n    ram.position.set(59.5, 1.2, 24);'),
+]
+for f, a, b in PATCHES:
+    p = os.path.join(DEST, 'src', f)
+    s = rd(p)
+    if s.count(a) != 1: sys.exit(f'patch no longer matches in {f}: {a[:60]!r}')
+    open(p, 'w', encoding='utf-8', newline='').write(s.replace(a, b))
+print(f'exported {len(names)} game files to {DEST} ({len(PATCHES)} tour patches)')
 sys.exit(subprocess.run([sys.executable, os.path.join(DEST, 'build.py')] + (['--check'] if '--check' in sys.argv else [])).returncode)

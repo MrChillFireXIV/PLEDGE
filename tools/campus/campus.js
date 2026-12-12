@@ -1,5 +1,5 @@
-/* ================================================================ PLEDGE CAMPUS WALKAROUND
-   The campus of PLEDGE with nobody in it: the game's world files build the map exactly as in the game, and this file adds a first-person
+/* ================================================================ UC TOUR
+   The campus with nobody in it: the world files build the map, and this file adds a first-person
    walker (keyboard + mouse, or touch), the sky and the day/night lighting (copied from the game's 24-planner-save-lighting-main-boot.js,
    trimmed to the outdoors), a time-of-day slider and the main loop. No story, people or gameplay. */
 const _SUNO = new THREE.Color(0xff8c3a),
