@@ -1844,6 +1844,11 @@ function c4RelayTick(dt)
     const R = C4.relay;
     if (!R || mode !== 'play') return;
     const c = R.cfg;
+    if ((R.state === 'count' || R.state === 'run') && P.bike)
+    {
+        c4RelayFoul(R);
+        return
+    }
     if (R.state === 'count')
     {
         R.t -= dt;
@@ -1956,6 +1961,74 @@ function c4RelayTick(dt)
             R.state = 'done'
         }
     }
+}
+
+/* V568 riding a bike in a race is a foul: whistle, a warning, everyone stops, the teammate (or the rival) calls it out in the conversation box,
+   then a fade puts every runner and Danny back on the start line to run it again on foot */
+function c4RelayFoul(R)
+{
+    const c = R.cfg;
+    R.state = 'foul';
+    P.bike = 0;
+    c1Hud(null);
+    sfx('whistle');
+    big('WARNING: NO BIKES · RACE RESTARTS', 2400);
+    for (const n of c.opp.concat(c.anchor ? c.anchor.opps : []))
+        if (c4Live(n))
+        {
+            n.rl = null;
+            if (n.pup)
+            {
+                n.pup.lie = 0;
+                n.pup.st = ''
+            }
+            c4To(n, n.x, n.z)
+        }
+    /* the nearest runner calls it, so the conversation camera frames the two of them up close */
+    let w = null,
+        wd = 1e9;
+    for (const n of c.opp)
+        if (c4Live(n))
+        {
+            const d = Math.hypot(n.x - P.x, n.z - P.z);
+            if (d < wd)
+            {
+                wd = d;
+                w = n
+            }
+        }
+    if (w) bubble(w, 'A BIKE?!', 1.6);
+    setTimeout(() => c6Cine(async () =>
+    {
+        if (w)
+        {
+            /* a low side-on shot from the infield edge of the track, Danny and the runner who called it in frame */
+            const [du, dv] = c4UV(P.x, P.z), [wu, wv] = c4UV(w.x, w.z), mu = (du + wu) / 2, mv = (dv + wv) / 2;
+            c4DanAt(P.x, P.z, Math.atan2(w.x - P.x, w.z - P.z));
+            c4Face(w, Math.atan2(P.x - w.x, P.z - w.z));
+            c4ShotF(mu + 2.2, mv - 6.5, 1.9, mu, mv, 1.25, 0)
+        }
+        if (w) await c1Line(w, c.anchor ? 'A BIKE? Are you kidding me? The ref is calling it, everybody goes again. On FOOT this time, pledge.' : 'A bike? Nah, man. Back to the line. We run this one on our feet.', 'Got it. On foot.');
+        await c4Fade(async () =>
+        {
+            c4RelayReset();
+            const [x, z] = c4F(C4RU0 - 1.2, C4LANE[1]);
+            P.bike = 0;
+            P.x = x;
+            P.z = z;
+            P.y = terrH(x, z);
+            P.face = c4A(1, 0);
+            yaw = P.face + PI;
+            PM.position.set(P.x, P.y, P.z)
+        })
+    }, () =>
+    {
+        if (C4.relay === R && R.state === 'foul') c4RelayReset();
+        toast('Warning: no bikes in the race. Take your mark and run it on foot.', 3200)
+    },
+    {
+        noskip: 1
+    }), 900)
 }
 
 function c4RelayASp(i)
