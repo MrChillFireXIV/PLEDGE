@@ -445,6 +445,7 @@ function fpInput()
         FP.touch = 1;
         document.body.classList.add('touch');
         $('start').querySelector('.go').textContent = 'Tap to walk';
+        $('start').querySelector('.keys').innerHTML = '<span><kbd>Left side</kbd></span><span>Drag to walk (push far to run)</span><span><kbd>Right side</kbd></span><span>Drag to look around</span><span><kbd>Double-tap</kbd></span><span>Jump</span>';
         const L = $('touchL'),
             Rr = $('touchR'),
             stick = $('stick'),
