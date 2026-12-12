@@ -1704,6 +1704,7 @@ async function c4GamesDay(done)
     const so = c4Soro();
     try
     {
+        c4S().gw = null;
         await c4Fade(async () =>
         {
             c4Band(0);
@@ -1712,6 +1713,7 @@ async function c4GamesDay(done)
             c4StandsOn(1);
             c4Hype(.15);
             c4GamesSet(1);
+            c4Off('games'); /* V569 fresh line-up every time the Games start (a do-over too) */
             c4GamesScene();
             if (!C4.cam) c4CamOn();
             c4DanAt(...c4F(-2.5, -7.6), c4A(0, -1));
@@ -1753,7 +1755,7 @@ function c4RelayStep()
         lab: () =>
         {
             const R = C4.relay;
-            return R && R.state === 'foul' ? 'No bikes! The race restarts' : !R || R.state === 'wait' ? 'Line up in lane 2 at the start of the relay' : R.state === 'count' ? 'On your mark…' : 'Sprint to Madison at the far line (hold Shift)'
+            return R && R.state === 'foul' ? 'No bikes! The race restarts' : R && R.state === 'lostw' ? 'The relay is over' : !R || R.state === 'wait' ? 'Line up in lane 2 at the start of the relay' : R.state === 'count' ? 'On your mark…' : 'Sprint to Madison at the far line (hold Shift)'
         },
         ok: () => C4.relay && C4.relay.state === 'done',
         goal: () =>
@@ -1776,16 +1778,237 @@ function c4RelayStep()
                     opps: C4.gm.anc
                 },
                 win: 'ΑΣΡ × ' + so.L + ' WIN THE RELAY',
-                label: 'RELAY'
+                label: 'RELAY',
+                once: 1
             })
         },
         tick: dt => c4RelayTick(dt),
         done: () =>
         {
+            const R = C4.relay;
+            if (R)
+            {
+                const L = ['dto', 'ble', 'sdr'];
+                if (R.won) c4GRecord('relay', ['asr'].concat(c4GShuf(L)));
+                else
+                {
+                    const w = L[R.winI] || 'dto';
+                    c4GRecord('relay', [w, 'asr'].concat(c4GShuf(L.filter(k => k !== w))))
+                }
+            }
             C4.relay = null
         }
     }
 }
+/* V569 the Greek Games standings. Every event is played once and scores the houses (5, 3, 2, 1, 1 by place). A standings board comes up after
+   each event while the emcee reads it out. Alpha Sigma Rho and their sorority need two event wins: with fewer, the Games start over from the top. */
+const C4GPTS = [5, 3, 2, 1, 1];
+
+function c4GTeams()
+{
+    const so = c4Soro();
+    return [
+    {
+        k: 'asr',
+        L: 'ΑΣΡ × ' + so.L,
+        name: 'Alpha Sigma Rho × ' + so.name,
+        col: '#c8202e',
+        us: 1
+    }].concat(C4FR.map(r => (
+    {
+        k: r[1],
+        L: r[2],
+        name: r[3],
+        col: '#' + r[5].toString(16).padStart(6, '0')
+    })))
+}
+
+function c4GW()
+{
+    const s = c4S();
+    if (!s.gw)
+    {
+        s.gw = {
+            ev: [],
+            pts:
+            {},
+            wins:
+            {}
+        };
+        for (const t of c4GTeams())
+        {
+            s.gw.pts[t.k] = 0;
+            s.gw.wins[t.k] = 0
+        }
+    }
+    return s.gw
+}
+
+function c4GShuf(a)
+{
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--)
+    {
+        const j = Math.floor(rnd() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]]
+    }
+    return a
+}
+/* order: team keys from first place down (teams not in it score nothing) */
+function c4GRecord(ev, order)
+{
+    const g = c4GW();
+    if (g.ev.some(e => e.ev === ev)) return g;
+    const add = {};
+    order.forEach((k, i) =>
+    {
+        add[k] = C4GPTS[i] || 0;
+        g.pts[k] += add[k]
+    });
+    g.wins[order[0]]++;
+    g.ev.push(
+    {
+        ev,
+        win: order[0],
+        add
+    });
+    return g
+}
+
+function c4GRank(pts, wins)
+{
+    return c4GTeams().map((t, i) => [t, i]).sort((a, b) => (pts[b[0].k] - pts[a[0].k]) || (wins[b[0].k] - wins[a[0].k]) || (a[1] - b[1])).map(a => a[0])
+}
+const C4GEV = {
+    relay: 'The Relay',
+    tug: 'Tug-of-War',
+    egg: 'The Egg Toss'
+};
+/* the board: rows start in the order before this event, then slide to the new order while the points count up */
+function c4GBoard(on)
+{
+    let e = $('c4board');
+    if (!on)
+    {
+        if (e)
+        {
+            e.classList.remove('on');
+            setTimeout(() =>
+            {
+                if (e.parentNode && !e.classList.contains('on')) e.remove()
+            }, 400)
+        }
+        return
+    }
+    const g = c4GW(),
+        last = g.ev[g.ev.length - 1],
+        n = g.ev.length,
+        prev = {
+            pts: Object.assign(
+            {}, g.pts),
+            wins: Object.assign(
+            {}, g.wins)
+        };
+    if (last)
+    {
+        for (const k in last.add) prev.pts[k] -= last.add[k];
+        prev.wins[last.win]--
+    }
+    if (!e)
+    {
+        e = document.createElement('div');
+        e.id = 'c4board';
+        document.body.appendChild(e)
+    }
+    const rh = Math.round(Math.max(26, Math.min(46, innerHeight * .058))),
+        T = c4GTeams(),
+        w = g.wins.asr,
+        left = 3 - n;
+    let html = '<div class="bh">GREEK GAMES · STANDINGS</div><div class="bs">' + (last ? 'After event ' + n + ' of 3 · ' + C4GEV[last.ev] : 'Three events') + '</div><div class="hd"><span>House</span><span>' + (last ? 'Event' : '') + '</span><span>Wins</span><span>Pts</span></div><div class="bl" style="height:' + (T.length * (rh + 4)) + 'px">';
+    for (const t of T)
+        html += '<div class="br' + (t.us ? ' us' : '') + '" data-k="' + t.k + '" style="height:' + rh + 'px;font-size:' + Math.round(rh * .4) + 'px"><span class="rk"></span><span class="sw" style="background:' + t.col + '"></span><span class="tm"><b>' + t.L + '</b><i>' + t.name + '</i></span><span class="ad">' + (last && last.add[t.k] ? '+' + last.add[t.k] : '') + '</span><span class="wn"></span><span class="pt"></span></div>';
+    html += '</div><div class="bf' + (w + left < 2 ? ' bad' : '') + '">ΑΣΡ need 2 event wins to advance' + [0, 1].map(i => '<span class="pp' + (i < w ? ' on' : '') + '"></span>').join('') + (w >= 2 ? ' · QUALIFIED' : w + left < 2 ? ' · OUT' : '') + '</div>';
+    e.innerHTML = html;
+    const put = (pts, wins) =>
+    {
+        c4GRank(pts, wins).forEach((t, i) =>
+        {
+            const r = e.querySelector('[data-k="' + t.k + '"]');
+            r.style.top = (i * (rh + 4)) + 'px';
+            r.querySelector('.rk').textContent = i + 1;
+            r.querySelector('.wn').textContent = wins[t.k];
+            r.querySelector('.pt').textContent = pts[t.k]
+        })
+    };
+    put(prev.pts, prev.wins);
+    setTimeout(() => e.classList.add('on'), 30);
+    if (last) setTimeout(() =>
+    {
+        if (!e.parentNode) return;
+        put(g.pts, g.wins);
+        e.querySelectorAll('.ad').forEach(a => a.classList.add('on'));
+        sfx('ok')
+    }, 900)
+}
+/* the emcee reads the board out over it */
+async function c4BoardCine(lines)
+{
+    const gm = C4.gm;
+    try
+    {
+        if (!C4.cam) c4CamOn();
+        c4ShotF(1, -5.5, 2.3, -1, -12.4, 2.4, 1.2);
+        await c4Wt(.4);
+        $('cineskip').hidden = true;
+        c4GBoard(1);
+        await c4Sl(1300);
+        for (const [n, t] of lines)
+            if (n) await c1Line(n, t)
+    }
+    catch (e)
+    {
+        console.warn('c4BoardCine', e)
+    }
+    c4GBoard(0)
+}
+
+function c4GPlace(k)
+{
+    const g = c4GW(),
+        r = c4GRank(g.pts, g.wins).findIndex(t => t.k === k) + 1;
+    return ['first', 'second', 'third', 'fourth', 'fifth'][r - 1] || ''
+}
+/* fewer than two wins: the emcee calls it, Grant takes it badly, and the Games go back to the start of event one */
+async function c4GamesFail()
+{
+    const so = c4Soro(),
+        gm = C4.gm,
+        w = c4GW().wins.asr;
+    try
+    {
+        if (!C4.cam) c4CamOn();
+        c4ShotF(1, -5.5, 2.3, -1, -12.4, 2.4, 1.2);
+        await c4Wt(.4);
+        $('cineskip').hidden = true;
+        await c1Line(gm.em, `Alpha Sigma Rho and ${so.name}… ${w ? 'one win' : 'no wins'}. The rules say two event wins to stay in the Cup race. So it's a DO-OVER! The Greek Games start again from the top!`);
+        c4ShotF(-2.5, -11, 2.4, -1.2, -8.6, 1.5, 1.4);
+        await c4Wt(.5);
+        await c1Line(gm.grant, 'Two wins. That is ALL I asked for. Everybody back to the start line. We run the whole thing again, and this time we win it.', 'From the top.')
+    }
+    catch (e)
+    {
+        console.warn('c4GamesFail', e)
+    }
+    c4S().gw = null;
+    c4CamOff();
+    const k = AM && AM.steps.findIndex(s => s.run === c4GamesDay);
+    if (k >= 0)
+    {
+        AM.i = k;
+        runStep()
+    }
+}
+
 async function c4TugCine(done)
 {
     const so = c4Soro(),
@@ -1800,6 +2023,21 @@ async function c4TugCine(done)
             c4ShotF(1, -5.5, 2.3, -1, -12.4, 2.4, 0)
         });
         $('cineskip').hidden = true;
+        /* V569 the relay's standings first */
+        {
+            const g = c4GW(),
+                r = g.ev.find(e => e.ev === 'relay'),
+                T = c4GTeams().find(t => r && t.k === r.win);
+            if (r) await c4BoardCine(r.win === 'asr' ? [
+                [em, `Event one goes to Alpha Sigma Rho and ${so.name}! Five points and the first win of the day!`],
+                [gm.grant, 'One down. Two wins gets us through. Let\'s not make it interesting.']
+            ] : [
+                [em, `${T.name} take the relay! Alpha Sigma Rho and ${so.name} finish second for three points!`],
+                [gm.grant, 'Fine. FINE. We need two wins now, and there are two events left. Nobody loses again. Nobody.']
+            ])
+        }
+        c4ShotF(1, -5.5, 2.3, -1, -12.4, 2.4, .8);
+        await c4Wt(.4);
         await c1Line(em, `Event two! Tug-of-war! Alpha Sigma Rho and ${so.name}… against Delta Tau Omega!`);
         const ours = [DANNY, gm.tank, gm.mem[0], gm.mem[1], gm.grant],
             theirs = gm.dto;
@@ -1808,32 +2046,48 @@ async function c4TugCine(done)
         c1Say(gm.dto[0], 'We took your old rival\'s house. Now we take your Cup.', 2.6);
         await c4Wt(2.2);
         c1Sub(null);
-        let won = false,
-            n = 0;
-        while (!won && n++ < 6)
+        /* one pull counts: no rematches in the Games */
+        const won = await c4Tug(
         {
-            won = await c4Tug(
-            {
-                ours,
-                theirs,
-                title: 'ΑΣΡ × ' + so.L + ' vs ΔΤΩ',
-                col: '#2a6a8a',
-                base: .95,
-                surge: 1.45,
-                taunts: ['ΔΤΩ! HEAVE!', 'PULL, BOYS!', 'They\'re soft!'],
-                win: 'TUG-OF-WAR WON'
-            });
-            if (!won)
-            {
-                c4ShotF(0, 12, 2.4, -2, 7.5, 1.4, 1.5);
-                await c4Wt(.6);
-                await c1Line(gm.grant, 'AGAIN! Their anchor had his foot past the line. The ref says rematch. Pull like they owe you money.')
-            }
+            ours,
+            theirs,
+            title: 'ΑΣΡ × ' + so.L + ' vs ΔΤΩ',
+            col: '#2a6a8a',
+            base: .95,
+            surge: 1.45,
+            taunts: ['ΔΤΩ! HEAVE!', 'PULL, BOYS!', 'They\'re soft!'],
+            win: 'TUG-OF-WAR WON'
+        });
+        const oth = c4GShuf(['ble', 'sdr', 'gge']);
+        c4GRecord('tug', won ? ['asr', 'dto'].concat(oth) : ['dto', 'asr'].concat(oth));
+        if (won)
+        {
+            c1Say(gm.tank, 'THAT\'S WHAT I\'M TALKING ABOUT!', 2);
+            for (const q of [gm.tank, gm.mem[0], gm.mem[1], gm.grant]) q.pup.st = 'wave';
+            await c4Wt(2.2);
+            for (const q of [gm.tank, gm.mem[0], gm.mem[1], gm.grant]) q.pup.st = ''
         }
-        c1Say(gm.tank, 'THAT\'S WHAT I\'M TALKING ABOUT!', 2);
-        for (const q of [gm.tank, gm.mem[0], gm.mem[1], gm.grant]) q.pup.st = 'wave';
-        await c4Wt(2.2);
-        for (const q of [gm.tank, gm.mem[0], gm.mem[1], gm.grant]) q.pup.st = ''
+        else
+        {
+            sfx('bad');
+            big('ΔΤΩ TAKE THE TUG-OF-WAR', 2200);
+            c1Say(gm.dto[0], 'Cup\'s coming to OUR house, boys!', 2.4);
+            for (const q of gm.dto) q.pup.st = 'wave';
+            c4ShotF(0, 12, 2.4, -2, 7.5, 1.4, 1.5);
+            await c4Wt(2.4);
+            for (const q of gm.dto) q.pup.st = ''
+        }
+        const g = c4GW(),
+            w = g.wins.asr;
+        await c4BoardCine([
+            [em, won ? `Alpha Sigma Rho and ${so.name} win the tug-of-war! That puts them in ${c4GPlace('asr')} place!` : `Delta Tau Omega win the tug-of-war! Five points to Delta Tau Omega!`],
+            [gm.grant, w >= 2 ? 'Two wins. We\'re through. Now let\'s take the egg toss too and make it a sweep.' : w === 1 ? 'One win. The egg toss decides it. Win it, or we start this whole thing over.' : 'Zero wins. Zero. There\'s no way to get two with one event left.']
+        ]);
+        if (w === 0)
+        {
+            await c4GamesFail();
+            return
+        }
     }
     catch (e)
     {
@@ -1846,6 +2100,7 @@ async function c4EggCine(done)
     const so = c4Soro(),
         gm = C4.gm,
         m = gm.mem[0];
+    let fail = 0;
     try
     {
         if (!C4.cam) c4CamOn();
@@ -1854,40 +2109,57 @@ async function c4EggCine(done)
         $('cineskip').hidden = true;
         await c1Line(gm.em, 'Event three: the partner challenge! The egg toss! One brother, one sister, one egg! Every catch, take a step back!');
         await c1Line(m, 'Soft hands. Let it land and give with it. Watch the egg, not my face.');
-        let won = false,
-            n = 0;
-        while (!won && n++ < 6)
+        /* one go counts */
+        const won = await c4Egg(
         {
-            won = await c4Egg(
+            thrower: m,
+            rounds: 5,
+            d0: 3,
+            dd: 1.5,
+            title: 'PARTNER EGG TOSS · ' + m.name,
+            miss: pick(['Danny. DANNY.', 'It\'s an egg, not a grenade!', 'That was our egg toss.']),
+            win: 'PERFECT TOSS'
+        });
+        const oth = c4GShuf(['dto', 'ble', 'sdr', 'gge']);
+        if (won) c4GRecord('egg', ['asr'].concat(oth));
+        else c4GRecord('egg', [oth[0], oth[1], 'asr', oth[2], oth[3]]);
+        const g = c4GW(),
+            w = g.wins.asr,
+            T = c4GTeams(),
+            eg = g.ev.find(e => e.ev === 'egg'),
+            ew = T.find(t => t.k === eg.win);
+        if (!won)
+        {
+            sfx('bad');
+            big(ew.L + ' WIN THE EGG TOSS', 2200);
+            await c4Wt(1.6)
+        }
+        const top = c4GRank(g.pts, g.wins)[0];
+        await c4BoardCine([
+            [gm.em, won ? `A perfect egg toss! Alpha Sigma Rho and ${so.name} take event three!` : `${ew.name} win the egg toss!`],
+            [gm.em, w >= 3 ? `Three events, three wins! Alpha Sigma Rho and ${so.name} lead the Greek Games! The Cup goes out at the end of the day!` : w >= 2 ? `Two wins out of three for Alpha Sigma Rho and ${so.name}! They're in ${c4GPlace('asr')} place${top.k === 'asr' ? ' and they lead the Greek Games' : ''}! The Cup goes out at the end of the day!` : `That's all three events!`]
+        ]);
+        if (w < 2) fail = 1;
+        else
+        {
+            c4Roar(.1, 1.8);
+            c4Hype(.6);
             {
-                thrower: m,
-                rounds: 5,
-                d0: 3,
-                dd: 1.5,
-                title: 'PARTNER EGG TOSS · ' + m.name,
-                miss: pick(['Danny. DANNY.', 'It\'s an egg, not a grenade!', 'Again. From the top.']),
-                win: 'PERFECT TOSS'
-            });
-            if (!won)
-            {
-                await c4Wt(.4)
+                const [x, z] = c4F(1, -8);
+                c4Confetti(x, c4FY(), z, 260, 6)
             }
+            await c4Wt(1.6);
+            c4Hype(.15)
         }
-        c4ShotF(1, -5.5, 2.3, -1, -12.4, 2.4, 1.4);
-        await c4Wt(.6);
-        await c1Line(gm.em, `Three events, three wins! Alpha Sigma Rho and ${so.name} lead the Greek Games! The Cup goes out at the end of the day!`);
-        c4Roar(.1, 1.8);
-        c4Hype(.6);
-        {
-            const [x, z] = c4F(1, -8);
-            c4Confetti(x, c4FY(), z, 260, 6)
-        }
-        await c4Wt(1.6);
-        c4Hype(.15)
     }
     catch (e)
     {
         console.warn('c4EggCine', e)
+    }
+    if (fail)
+    {
+        await c4GamesFail();
+        return
     }
     c4CamOff();
     done()
@@ -1985,7 +2257,9 @@ function c4Star(i)
     const s = c4S();
     s.stars = s.stars ||
     {};
-    const [nm, ti, line] = C4STAR[i], n = C4.cast[nm];
+    const [nm, ti, line0] = C4STAR[i], n = C4.cast[nm],
+        gw = c4S().gw,
+        line = i === 2 && gw && !gw.ev.some(e => e.ev === 'relay' && e.win === 'asr') ? '"Deion. I heard somebody in a propeller hat pulled Delta Tau Omega off their feet in the tug-of-war. That you? Respect."' : line0;
     if (!c4Live(n)) return;
     card(
     {
