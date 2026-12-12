@@ -52,7 +52,7 @@ PATCHES = [
     ('js/04-world-geometry.js', 'function bld(id, x0, z0, x1, z1, h, kind, o = {})\n{\n', 'function bld(id, x0, z0, x1, z1, h, kind, o = {})\n{\n    o = tourBld(id, o);\n'),
     ('js/11-offcampus-trees-dressing.js', "const sg = signMesh('GREEK ROW', 6.4, 1.1, '#2b2620', '#e2c27a');", 'const sg = new THREE.Group();'),
     ('js/11-offcampus-trees-dressing.js', 'function buildFratYards()\n{\n    for (const id in YDEF) frYard(id, YDEF[id])\n}', 'function buildFratYards()\n{}'),
-    ('js/11b-hughes.js', "signMesh('HUGHES DETENTION CENTER'", "signMesh('HUGHES HALL'"),
+    ('js/11b-hughes.js', "signMesh('HUGHES DETENTION CENTER'", "signMesh('HUGHES HIGH SCHOOL'"),
     ('js/10-world-build.js', '        g.position.set(127, 0, 70);\n        sc.add(g);\n        markR(125.6, 69.2, 128.4, 70.8, 1.1);\n', '        g.position.set(127, 0, 70);\n'),
     ('js/10-world-build.js', '    box(59.5, .6, 24, 1.6, 1.2, 2.4, 0xb9ad92);\n    markC(59.5, 24, 1.3, 2.5);\n    ram = mkRam();\n    ram.position.set(59.5, 1.2, 24);\n    sc.add(ram);', '    ram = mkRam();\n    ram.position.set(59.5, 1.2, 24);'),
 ]

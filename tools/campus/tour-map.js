@@ -22,7 +22,7 @@ const tmEsc = s => String(s).replace(/[&<>"]/g, c => (
 const TM_GREEK = /Fraternit|Sorority|Theta|Kappa|Sigma|Alpha|Delta|Omega|Phi|Chi|Triangle|Beta|Gamma|Lambda|Upsilon|Zeta|Tau|Psi|Rho|Epsilon|Mu$/;
 /* the tour's own notes, over the game's */
 const TM_INFO = {
-    'Hughes Correctional Institute': ['Hughes Hall', 'Landmark', 'A 1910 Tudor Gothic landmark: dark red-brown brick, cream terracotta trim and a 145-foot tower with four domed turrets and gargoyles.'],
+    'Hughes Correctional Institute': ['Hughes STEM High School', 'High School · Cincinnati Public Schools', 'Hughes STEM High School, a Cincinnati public high school beside campus on Clifton Avenue, in a 1910 Tudor Gothic building: dark red-brown brick, cream terracotta trim and a 145-foot tower with domed turrets and gargoyles.'],
     'Boathouse': [null, 'Boathouse', 'The boathouse down by the lake.'],
     'Campus Recreation Center': [null, 'Recreation & Gym', 'The CRC: gym, pools, climbing wall and dining.'],
     'Tangeman University Center': [null, 'Student Union', 'TUC: food court, bookstore and student offices under the clock tower.'],
