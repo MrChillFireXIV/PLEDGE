@@ -189,7 +189,7 @@ function c5HouseCast()
     };
     C5.h = {
         tank: mk('tank', 53, 24, 'asr_top', 0),
-        reese: mk('reese', 30, 25, 'asr_up', PI),
+        reese: mk('reese', 25.5, 24, 'asr_up', PI / 2) /* V581 off the stairwell (he stood over the opening, floating) */ ,
         brett: mk('brett', 40, 8, 'asr_up', PI / 2,
         {
             pup: 1
@@ -203,7 +203,7 @@ function c5HouseCast()
 }
 const C5IN = [
     ['tank', 'Get Tank off the bench press on the third floor', () => c5AP(53, 24, 'asr_top'), '"Hughes? Like, the Hughes? I\'m coming. Let me rack this."'],
-    ['reese', 'Find Reese upstairs', () => c5AP(30, 25, 'asr_up'), '"I saw it on my phone. The whole front of the building is on fire. Where\'s Grant?"'],
+    ['reese', 'Find Reese upstairs', () => c5AP(25.5, 24, 'asr_up'), '"I saw it on my phone. The whole front of the building is on fire. Where\'s Grant?"'],
     ['brett', 'Wake Brett up', () => c5AP(40, 8, 'asr_up'), 'He\'s asleep with headphones on. You pull one off.\n\n"…Is it Saturday again?"'],
     ['owen', 'Get Owen out of the kitchen', () => c5AP(56, 24, 'asr'), '"I\'m making sandwiches. Everybody\'s going to be up all night. Somebody has to make sandwiches."']
 ];
@@ -2160,6 +2160,14 @@ function c5Tick(dt)
     if (mode === 'title' || mode === 'loading') return;
     c5FireUpd(dt);
     c5LightUpd();
+    try
+    {
+        c5SkTick(dt)
+    }
+    catch (e)
+    {
+        console.warn('c5Sk', e)
+    }
     c5GunUpd(dt);
     if (C5.anims) C5.anims = C5.anims.filter(f =>
     {
