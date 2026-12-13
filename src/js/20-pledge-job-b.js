@@ -1312,6 +1312,14 @@ function prTick(dt)
     catch (e)
     {}
     if ((PM.userData.prk || '') !== (k ? k + prStage() : '')) prApply();
+    try
+    {
+        heldTick(dt)
+    }
+    catch (e)
+    {
+        console.warn('heldTick', e)
+    }
     // party guests show up at night
     if ((prTick.pt = (prTick.pt || 0) - dt) <= 0)
     {

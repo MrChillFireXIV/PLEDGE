@@ -94,6 +94,8 @@ const KITIC = [
     [/champagne|flute|bottle|wine|beer|keg/i, '🍾'],
     [/tray|plate|snack|food|cake/i, '🍽'],
     [/towel|robe|cloth|shirt|tux|jersey/i, '🧺'],
+    [/rope|cord/i, '🪢'],
+    [/egg/i, '🥚'],
     [/ice/i, '🧊'],
     [/key/i, '🔑'],
     [/letter|note|envelope|card|invite|map|list|ledger|book|file|folder|paper|report|photo|picture/i, '📄'],
@@ -129,7 +131,7 @@ function storyGrab(label)
     if (/^(take over|take a (seat|look|break|shower|nap|picture|photo|selfie)|get (in|out|up|on|off|some|back|ready|dressed)|take (it|him|her|them) |get to |carry on)/i.test(String(label).trim())) return;
     const m = /^(?:grab|pick up|take|collect|get|lift|steal|swipe|pocket|carry|snag|retrieve|fetch)\s+(?:the |a |an |your |his |her |their |some |one )?(.+?)(?:\s+(?:from|off|out of|out|at|in|on|into|for|to|and|before)\b.*)?(?:\s*\(.*\))?$/i.exec(String(label).trim());
     if (!m) return;
-    let n = m[1].replace(/^painting /, 'Painting ').replace(/[.!?:,]+$/, '').trim();
+    let n = m[1].replace(/^painting /, 'Painting ').replace(/[.!?:,]+$/, '').replace(/\s+back$/i, '').trim(); /* V575 'Take the rope back' is the Rope, not 'Rope back' */
     if (!n || n.length > 40) return;
     n = n[0].toUpperCase() + n.slice(1);
     if (KIT.grab.some(g => g.n === n && g.m === AM.m.id)) return;
@@ -140,7 +142,8 @@ function storyGrab(label)
         m: AM.m.id
     });
     if (KIT.grab.length > 8) KIT.grab.shift();
-    kitRender(1)
+    kitRender(1);
+    heldTake(n)
 }
 /* V285 putting a grabbed item down (or handing it over) takes it out of the item slot straight away */
 function storyDrop(label)
