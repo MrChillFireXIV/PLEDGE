@@ -1231,6 +1231,10 @@ function openWheel(o)
     mode = 'wheel';
     unlock();
     const n = o.focus;
+    if (o.story && n && !n.isP) SAYTO = {
+        n,
+        t: Date.now()
+    };
     if (n.isP) SCENE = null;
     else if (!(SCENE && SCENE.n === n)) SCENE = {
         n
@@ -1333,7 +1337,7 @@ function wheelRender()
             {
                 if (ghost(e)) return;
                 prSpoke(l);
-                wheelPick(f)
+                wheelPick(f, l)
             }
         }
         box.appendChild(b);
@@ -1349,7 +1353,7 @@ function wheelRender()
         {
             if (ghost(e)) return;
             prSpoke(WH.o.story ? WH.leave[0] : '"Catch you later."');
-            wheelPick(WH.leave[1])
+            wheelPick(WH.leave[1], WH.o.story ? WH.leave[0] : null)
         };
         box.appendChild(lb);
         setTimeout(() => lb.classList.add('in'), 25);
@@ -1366,18 +1370,87 @@ function wheelRender()
     }, 40)
 }
 
-function wheelPick(f)
+function wheelPick(f, l)
 {
     if (!WH) return;
     sfx('ui');
+    const sr = WH.o.story ? sayRelPre(WH, l) : null;
     closeWheel();
     mode = 'play';
     f && f();
+    if (sr) sayRelPost(sr);
     if (mode === 'play')
     {
         endScene();
         if (cardQ.length) card(cardQ.shift())
     }
+}
+
+/* V574 everything Danny says in a story conversation moves the listener's opinion of him, from −10 (an insult) to +10 (real praise). The reply's
+   words are read for compliments, thanks and warmth or for insults and attitude; each reply gets its own value (a small per-line spread so no two
+   answers in a set land the same). Replies whose handler already changes that person's relationship are left alone, so hand-set effects win.
+   The listener is the person speaking (or, for Danny's own lines, whoever spoke to him last in the last 30 s). The change floats over them (+N ♥). */
+let SAYTO = null;
+const SAYLEX = [
+    [/\b(thank you|thanks so much|appreciate (it|you|that|this)|i appreciate|respect|proud of you|you'?re (the best|amazing|awesome|incredible|a legend|a genius|brilliant|a good (man|guy|friend|brother))|legend|honou?red|i love (it|this|that|you)|incredible|brilliant|genius|my hero|means a lot|you saved|i'?m (so )?sorry|forgive me|i owe you|couldn'?t have done (it|this) without)\b/g, 6],
+    [/\b(thanks|great|awesome|amazing|beautiful|cool|nice|good|best|love|sorry|my bad|apologi[sz]e|congrats|congratulations|welcome|happy|glad|deal|count me in|let'?s go|let'?s do (it|this)|of course|absolutely|sure thing|i got you|got your back|fair enough|you got it|impressive|smart|funny|well played|hell yeah|no problem|anytime|we got this|you can do (it|this)|believe in you|trust (me|you)|please|sir|ma'?am|pleasure|nice to meet|you'?re right|agreed|perfect|exactly|wow|proud|brother|friend|fun|help|safe|okay\. thanks)\b/g, 2.2],
+    [/\b(shut up|shut it|idiot|moron|stupid|dumbass|dumb|loser|pathetic|you'?re ugly|ugly (face|mug)|freak|screw (you|off|this|that)|go to hell|hate you|i hate|jerk|clown|coward|trash|garbage|piece of (work|crap|garbage)|creep|psycho|bite me|make me|get lost|kiss my|punk|wimp|sucks?|the worst|disgusting|useless|worthless|fat|nerd|go away|back off|bring it|you'?re (nothing|a joke|done|dead)|nobody asked|mind your own|out of my way|move it)\b/g, -6],
+    [/(^"?whatever[.!,]|\bwhatever you say\b|\bwhatever\."|\b(boring|lame|weird|gross|don'?t care|who cares|not my problem|ugh|annoying|cheap|lazy|weak|a joke|rich kid|nice try|calm down|cry about it|big deal|yeah right|old man|try harder|meh|no thanks|leave me alone|not now|hurry up|i'?m busy|fine\. fine|no way in hell|forget it|never mind|stop it|bad person|you'?re wrong|dead wrong)\b)/g, -2.5]
+];
+
+function sayTone(l)
+{
+    const raw = String(l).replace(/[‘’]/g, "'"),
+        t = raw.toLowerCase();
+    let v = 0,
+        hit = 0;
+    for (const [re, w] of SAYLEX)
+    {
+        const m = t.match(re);
+        if (m)
+        {
+            v += w * Math.min(2, m.length);
+            hit = 1
+        }
+    }
+    /* shouting (a word in capitals) and a bare "No." read as attitude; an exclamation makes either side stronger */
+    if (/\b(FINE|FINALLY|NOW|STOP|WHAT|NO|SHUT|MOVE|LEAVE|BACK|DEAD|ENOUGH|SERIOUSLY|NOT|NEVER|OUT)\b/.test(raw) && v <= 0)
+    {
+        v -= 2;
+        hit = 1
+    }
+    if (/^"\s*no[.!]/.test(t))
+    {
+        v -= 2;
+        hit = 1
+    }
+    if (hit && /!/.test(t)) v += Math.sign(v) * 1.5;
+    let h = 0;
+    for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+    h = Math.abs(h);
+    /* the spread: a plain answer lands between −1 and +2 (a bit flat or a bit friendly); a toned one moves by up to 2 either way */
+    v += hit ? (h % 5) - 2 : (h % 4) - 1;
+    return clamp(Math.round(v), -10, 10)
+}
+
+function sayRelPre(W, l)
+{
+    if (typeof l !== 'string' || !/^\s*"/.test(l)) return null;
+    let n = W.n;
+    if (!n || n.isP) n = SAYTO && Date.now() - SAYTO.t < 30000 ? SAYTO.n : null;
+    if (!n || n.isP || !NP.includes(n) || n.stone || n.prop) return null;
+    return {
+        n,
+        l,
+        v0: relPeek(n)
+    }
+}
+
+function sayRelPost(r)
+{
+    if (relPeek(r.n) !== r.v0) return;
+    const d = sayTone(r.l);
+    if (d) relAdd(r.n, d)
 }
 
 function closeWheel()
