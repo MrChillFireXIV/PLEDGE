@@ -46,6 +46,7 @@ def cut(f, a, b):
     return s[i:j]
 mg = '/* cut from the game files 22-events-minigames-maps.js and 23-campus-map.js by export.py */\n' + cut('22-events-minigames-maps.js', 'const MAPLBL = [', '    return c\n}\n') + '\n' + cut('23-campus-map.js', 'const HBTYP = {', '\n};\n') + cut('23-campus-map.js', 'const BLDINFO = {', '\n};\n')
 mg = mg.replace("    ['GREEK ROW', 70, 6],\n", '')
+mg = '\n'.join(l for l in mg.split('\n') if "'Hughes Correctional Institute'" not in l)
 open(os.path.join(DEST, 'src', 'campus', 'map-game.js'), 'w', encoding='utf-8', newline='').write(mg)
 # the tour's own changes to the world files (each must still match, or the export stops)
 PATCHES = [
@@ -53,6 +54,9 @@ PATCHES = [
     ('js/11-offcampus-trees-dressing.js', "const sg = signMesh('GREEK ROW', 6.4, 1.1, '#2b2620', '#e2c27a');", 'const sg = new THREE.Group();'),
     ('js/11-offcampus-trees-dressing.js', 'function buildFratYards()\n{\n    for (const id in YDEF) frYard(id, YDEF[id])\n}', 'function buildFratYards()\n{}'),
     ('js/11b-hughes.js', "signMesh('HUGHES DETENTION CENTER'", "signMesh('HUGHES HIGH SCHOOL'"),
+    ('js/11b-hughes.js', "q.fillText('Hughes Correctional Institute', w / 2 + 2, h / 2 + 3, w - 60);", "q.fillText('Hughes High School', w / 2 + 2, h / 2 + 3, w - 60);"),
+    ('js/11b-hughes.js', "q.fillText('Hughes Correctional Institute', w / 2, h / 2, w - 60)", "q.fillText('Hughes High School', w / 2, h / 2, w - 60)"),
+    ('js/11b-hughes.js', "        name: 'Hughes Correctional Institute',", "        name: 'Hughes High School',"),
     ('js/10-world-build.js', '        g.position.set(127, 0, 70);\n        sc.add(g);\n        markR(125.6, 69.2, 128.4, 70.8, 1.1);\n', '        g.position.set(127, 0, 70);\n'),
     ('js/10-world-build.js', '    box(59.5, .6, 24, 1.6, 1.2, 2.4, 0xb9ad92);\n    markC(59.5, 24, 1.3, 2.5);\n    ram = mkRam();\n    ram.position.set(59.5, 1.2, 24);\n    sc.add(ram);', '    ram = mkRam();\n    ram.position.set(59.5, 1.2, 24);'),
 ]

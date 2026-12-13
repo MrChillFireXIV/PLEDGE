@@ -22,7 +22,7 @@ const tmEsc = s => String(s).replace(/[&<>"]/g, c => (
 const TM_GREEK = /Fraternit|Sorority|Theta|Kappa|Sigma|Alpha|Delta|Omega|Phi|Chi|Triangle|Beta|Gamma|Lambda|Upsilon|Zeta|Tau|Psi|Rho|Epsilon|Mu$/;
 /* the tour's own notes, over the game's */
 const TM_INFO = {
-    'Hughes Correctional Institute': ['Hughes STEM High School', 'High School · Cincinnati Public Schools', 'Hughes STEM High School, a Cincinnati public high school beside campus on Clifton Avenue, in a 1910 Tudor Gothic building: dark red-brown brick, cream terracotta trim and a 145-foot tower with domed turrets and gargoyles.'],
+    'Hughes High School': ['Hughes STEM High School', 'High School · Cincinnati Public Schools', 'Hughes STEM High School, a Cincinnati public high school beside campus on Clifton Avenue, in a 1910 Tudor Gothic building: dark red-brown brick, cream terracotta trim and a 145-foot tower with domed turrets and gargoyles.'],
     'Boathouse': [null, 'Boathouse', 'The boathouse down by the lake.'],
     'Campus Recreation Center': [null, 'Recreation & Gym', 'The CRC: gym, pools, climbing wall and dining.'],
     'Tangeman University Center': [null, 'Student Union', 'TUC: food court, bookstore and student offices under the clock tower.'],
@@ -145,16 +145,25 @@ const tmX = x => (x - TMV.ox) * TMV.k,
     tmWX = px => px / TMV.k + TMV.ox,
     tmWZ = py => py / TMV.k + TMV.oz;
 
+/* the whole map fits the screen at the smallest zoom; you can drag a little past each edge (Hughes and the south blocks sit right on it) */
+const TM_PAD = 60;
+
+function tmFitK()
+{
+    const c = TMV.cv;
+    return Math.min(c.clientWidth / (WW + 20), c.clientHeight / (OD + 20))
+}
+
 function tmClampView()
 {
     const c = TMV.cv,
         w = c.clientWidth,
         h = c.clientHeight;
-    TMV.k = clamp(TMV.k, Math.min(w / WW, h / OD) * .9, 14);
+    TMV.k = clamp(TMV.k, tmFitK(), 14);
     const vw = w / TMV.k,
         vh = h / TMV.k;
-    TMV.ox = vw >= WW ? (WW - vw) / 2 : clamp(TMV.ox, 0, WW - vw);
-    TMV.oz = vh >= OD ? (OD - vh) / 2 : clamp(TMV.oz, 0, OD - vh)
+    TMV.ox = vw >= WW + 2 * TM_PAD ? (WW - vw) / 2 : clamp(TMV.ox, -TM_PAD, WW + TM_PAD - vw);
+    TMV.oz = vh >= OD + 2 * TM_PAD ? (OD - vh) / 2 : clamp(TMV.oz, -TM_PAD, OD + TM_PAD - vh)
 }
 
 function tmDraw()
@@ -372,9 +381,10 @@ function tmToggle(on)
         const c = TMV.cv,
             w = c.clientWidth,
             h = c.clientHeight;
-        TMV.k = clamp(Math.min(w / 420, h / 330), .5, 14);
-        TMV.ox = P.x - w / 2 / TMV.k;
-        TMV.oz = P.z - h / 2 / TMV.k;
+        /* opens on the whole campus; scroll, pinch or double-click to zoom in */
+        TMV.k = tmFitK();
+        TMV.ox = (WW - w / TMV.k) / 2;
+        TMV.oz = (OD - h / TMV.k) / 2;
         tmCard(null)
     }
     else
@@ -467,6 +477,7 @@ function tmInit()
     };
     c.addEventListener('pointerup', up);
     c.addEventListener('pointercancel', up);
+    c.addEventListener('dblclick', e => zoomAt(e.offsetX, e.offsetY, 2));
     c.addEventListener('wheel', e =>
     {
         e.preventDefault();
