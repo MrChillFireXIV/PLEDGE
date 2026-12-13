@@ -1334,6 +1334,11 @@ function update(dt)
             PM.visible = true
         }
     } // V166 safety: a card/cutscene took over mid-grab, so drop him instead of leaving a black screen
+    if (PM && PM.userData.camHid && (mode !== 'play' || CINE || GRAB.on))
+    {
+        PM.userData.camHid = 0;
+        PM.visible = true
+    }
     if (mode === 'cine' || CINE) cineTick(dt);
     if (mode === 'cine' || ((mode === 'card' || mode === 'wheel') && CINE && CINE.ride) || (TRS && mode === 'mg'))
     {
@@ -1374,18 +1379,38 @@ function update(dt)
         if (P.inside) t = Math.min(t, 3.6);
         if (P.inside && dy > .02 && (Math.abs(gy) < .3 || daisAt())) t = Math.min(t, Math.max(1.2, (5.3 - ty) / dy)); /* V407 on the stadium stands the rows behind him don't pull the camera in: it keeps its normal distance and rises to stay above the seats instead */
         const onSt = !P.inside && P.dk != null && DECKS[P.dk] && DECKS[P.dk].k === 'stand';
-        for (let q = .6; q <= t; q += .25)
+        /* V578 the camera never ends up inside a wall: it tests a small box around each point back along the boom (thin facades, columns and
+           glass sit right at a building's edge) and, with a wall right behind Danny, comes in as close as it needs to (it used to stop at 1.2 m,
+           inside the wall) */
+        const cb = .32,
+            hitC = (x, z, y) => !onSt && (camTop(x, z) > y - .3 || camTop(x + cb, z) > y - .3 || camTop(x - cb, z) > y - .3 || camTop(x, z + cb) > y - .3 || camTop(x, z - cb) > y - .3);
+        for (let q = .35; q <= t; q += .2)
         {
             const x = P.x + dx * q,
                 z = P.z + dz * q,
                 y = ty + dy * q;
-            if ((!onSt && camTop(x, z) > y - .3) || CAMBLK && CAMBLK(x, y, z))
+            if (hitC(x, z, y) || CAMBLK && CAMBLK(x, y, z))
             {
-                t = Math.max(1.2, q - .4);
+                t = Math.max(.3, q - .45);
                 break
             }
         }
         camT += (t - camT) * Math.min(1, (t < camT ? 20 : 4) * dt);
+        /* pulled right in against a wall the camera is at his head: hide Danny so the view isn't the inside of his face */
+        if (PM)
+        {
+            const nh = camT < .8;
+            if (nh && PM.visible && !PM.userData.camHid)
+            {
+                PM.userData.camHid = 1;
+                PM.visible = false
+            }
+            else if (!nh && PM.userData.camHid)
+            {
+                PM.userData.camHid = 0;
+                PM.visible = true
+            }
+        }
         cam.position.set(P.x + dx * camT, P.inside ? ty + dy * camT : Math.max(.6 + terrH(P.x + dx * camT, P.z + dz * camT), ty + dy * camT), P.z + dz * camT);
         if (onSt)
         {

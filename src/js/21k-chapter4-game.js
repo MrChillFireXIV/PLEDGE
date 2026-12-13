@@ -117,21 +117,89 @@ const C4RCV = [
     ['r3', 'Cole Brandt']
 ];
 
+/* V578 a real football helmet with the face showing: a glossy shell open at the front (crown, sides, back and jaw guards), a white centre
+   stripe, ear holes, a team logo disc on each side, a grey cage of two bars and a centre bar in front of the face, and a chin strap */
 function c4Helmet(g, col)
 {
     const h = g && g.P && g.P.head;
     if (!h || g.userData.c4helm) return;
-    const m = new THREE.Group();
-    const s = new THREE.Mesh(GC.c4helm || (GC.c4helm = new THREE.SphereGeometry(.205, 14, 10)), mt(col, .22, .25));
-    s.scale.set(1.1, 1.02, 1.2);
-    s.position.set(0, .21, -.02);
-    m.add(s);
-    const mask = new THREE.Mesh(GC.c4mask || (GC.c4mask = new THREE.TorusGeometry(.13, .016, 4, 12, PI)), mt(0xdedede, .4, .6));
-    mask.position.set(0, .1, .2);
-    mask.scale.setScalar(1.1);
-    mask.rotation.set(0, 0, PI);
-    m.add(mask);
-    m.traverse(o => o.userData.noMerge = 1);
+    const m = new THREE.Group(),
+        sh = SM(
+        {
+            color: col,
+            roughness: .18,
+            metalness: .25,
+            side: THREE.DoubleSide
+        }),
+        cage = mt(0xc8ccd2, .35, .55),
+        R = .205,
+        open = .98;
+    m.position.set(0, .21, -.02);
+    m.scale.set(1.08, 1.04, 1.12);
+    /* the crown, all round, down to the brow */
+    m.add(new THREE.Mesh(GC.c4hCrown || (GC.c4hCrown = new THREE.SphereGeometry(R, 22, 10, 0, TAU, 0, PI * .4)), sh));
+    /* sides and back down past the ears, with the face left open */
+    m.add(new THREE.Mesh(GC.c4hSide || (GC.c4hSide = new THREE.SphereGeometry(R, 22, 10, PI / 2 + open, TAU - 2 * open, PI * .4, PI * .4)), sh));
+    /* a rolled rim along the opening and the neck edge */
+    {
+        const rim = new THREE.Mesh(GC.c4hRim || (GC.c4hRim = new THREE.TorusGeometry(R * Math.sin(PI * .8), .012, 5, 22)), mt(0x1d1d22, .6));
+        rim.rotation.x = PI / 2;
+        rim.position.y = R * Math.cos(PI * .8);
+        m.add(rim)
+    }
+    /* centre stripe over the top */
+    {
+        const st = new THREE.Mesh(GC.c4hStripe || (GC.c4hStripe = new THREE.TorusGeometry(R + .002, .016, 4, 18, PI * .78)), mt(0xf4f1ea, .3));
+        st.rotation.set(0, PI / 2, PI * .5 - .05);
+        st.scale.set(1, 1, .5);
+        m.add(st)
+    }
+    /* ear holes and logo discs */
+    for (const sx of [-1, 1])
+    {
+        const e = new THREE.Mesh(GC.c4hEar || (GC.c4hEar = new THREE.CylinderGeometry(.022, .022, .01, 10)), mt(0x141418, .8));
+        e.rotation.z = PI / 2;
+        e.position.set(sx * (R + .002), -.07, 0);
+        m.add(e);
+        const lg = new THREE.Mesh(GC.c4hLogo || (GC.c4hLogo = new THREE.CircleGeometry(.05, 16)), mt(0xf4f1ea, .4));
+        lg.rotation.y = sx * PI / 2;
+        lg.position.set(sx * (R + .004), .03, -.02);
+        m.add(lg);
+        const lc = new THREE.Mesh(GC.c4hLogoC || (GC.c4hLogoC = new THREE.CircleGeometry(.032, 14)), mt(col, .3));
+        lc.rotation.y = sx * PI / 2;
+        lc.position.set(sx * (R + .006), .03, -.02);
+        m.add(lc)
+    }
+    /* the cage: two curved bars and a centre bar, held off the face */
+    for (const y of [-.11, -.05])
+    {
+        const b = new THREE.Mesh(GC.c4hBar || (GC.c4hBar = new THREE.TorusGeometry(R + .03, .009, 5, 16, PI * .62)), cage);
+        b.rotation.set(PI / 2, 0, PI * .19);
+        b.position.y = y;
+        m.add(b)
+    }
+    {
+        const v = new THREE.Mesh(GC.c4hVb || (GC.c4hVb = new THREE.CylinderGeometry(.008, .008, .12, 6)), cage);
+        v.position.set(0, -.08, R + .03);
+        m.add(v)
+    }
+    /* chin strap and cup */
+    {
+        const cs = new THREE.Mesh(GC.c4hChin || (GC.c4hChin = new THREE.TorusGeometry(.1, .008, 4, 14, PI)), mt(0x1d1d22, .6));
+        cs.rotation.set(0, 0, PI);
+        cs.position.set(0, -.17, .06);
+        cs.scale.set(1, .8, 1);
+        m.add(cs);
+        const cup = new THREE.Mesh(GC.c4hCup || (GC.c4hCup = new THREE.SphereGeometry(.032, 10, 6)), mt(0xf4f1ea, .5));
+        cup.scale.set(1.2, .7, .8);
+        cup.position.set(0, -.25, .12);
+        m.add(cup)
+    }
+    m.traverse(o =>
+    {
+        o.userData.noMerge = 1;
+        if (o.isMesh) o.castShadow = true
+    });
     h.add(m);
     g.userData.c4helm = m
 }
@@ -231,8 +299,14 @@ function c4Roster(def)
             scale: sc,
             lvl: 7,
             v: 5,
-            pants: house === 'wolves' ? 0x1f5a3a : 0xf2f2ee
+            pants: house === 'wolves' ? 0x1f5a3a : 0xf2f2ee,
+            look:
+            {
+                mus: Math.min(1.5, .95 + (sc - 1) * 2.6)
+            }
         });
+        /* V578 players are built: muscle by position (linemen most), and their size is set here (spawn ignores o.scale) */
+        if (n.g) n.g.scale.set(sc * 1.07, sc, sc * 1.05);
         c4Helmet(n.g, hc[house]);
         n.fbk = k;
         n.fb = {
