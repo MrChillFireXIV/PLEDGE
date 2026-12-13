@@ -13,7 +13,7 @@ Walk the campus in first person. There are no people, no story and no buildings 
 | Mouse | Look around |
 | Shift | Run |
 | Space | Jump (hold it while flying to go up) |
-| F | Fly on or off (noclip). C goes down while flying |
+| F | Fly on or off (walls still stop you: rise above a roof to cross it). C goes down while flying |
 | M | Open or close the campus map |
 | Esc | Release the mouse (or close the map) |
 

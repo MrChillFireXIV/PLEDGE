@@ -259,11 +259,14 @@ function fpMove(dt)
         tz = (fz * iz + rz * ix) * sp;
     if (FP.fly)
     {
-        const cp = Math.cos(pitch);
-        P.x += (fx * iz * cp + rx * ix) * sp * dt;
-        P.z += (fz * iz * cp + rz * ix) * sp * dt;
+        /* flying is no longer noclip: walls stop you until you're above the roof, and you can land on roofs */
+        const cp = Math.cos(pitch),
+            nx = P.x + (fx * iz * cp + rx * ix) * sp * dt,
+            nz = P.z + (fz * iz * cp + rz * ix) * sp * dt;
         P.y += (Math.sin(pitch) * iz * sp + ((K.Space ? 1 : 0) - (K.KeyC || K.ControlLeft ? 1 : 0)) * sp) * dt;
-        P.y = Math.max(P.y, terrH(P.x, P.z) + .3);
+        if (flyOK(nx, P.z)) P.x = nx;
+        if (flyOK(P.x, nz)) P.z = nz;
+        P.y = Math.max(P.y, flyFloor(P.x, P.z) + .3);
         P.dk = null;
         return
     }
@@ -371,6 +374,33 @@ function fpMove(dt)
 }
 FP.bob = 0;
 FP.ey = null;
+
+/* what's under a point while flying: the ground, or the top of whatever stands there (buildings, walls, the stadium) */
+function flyFloor(x, z)
+{
+    let top = 0;
+    for (const [dx, dz] of [
+            [0, 0],
+            [-.4, -.4],
+            [.4, -.4],
+            [-.4, .4],
+            [.4, .4]
+        ])
+    {
+        const k = cidx(x + dx, z + dz);
+        if (k < 0) return 999;
+        if (WG[k] === 1 && HG[k] > top) top = HG[k]
+    }
+    return terrH(x, z) + top
+}
+
+function flyOK(x, z)
+{
+    if (x < 1 || z < 1 || x > WW - 1 || z > OD - 1) return false;
+    if (P.y < flyFloor(x, z) + .1) return false;
+    /* tree trunks, posts and lamps only matter down low */
+    return P.y - terrH(x, z) > 3 || CIRC_OFF || !circHit(x, z, .3)
+}
 
 function fpCam(dt)
 {
