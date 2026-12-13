@@ -814,8 +814,8 @@ body:has(#title:not([hidden])) #c9cand{display:none}
 #lookui .lkic .lkchip.on{background:#f2b04a;border-color:#fff;color:#1a1408;box-shadow:0 0 0 2px var(--gold)}
 #lookui .lkic .lkchip svg{display:block;--iris:#5a3a22}
 /* V569 Greek Games standings board (c4Board) */
-#c4board{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);width:min(560px,92vw);z-index:9;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;background:linear-gradient(180deg,rgba(18,26,44,.95),rgba(12,17,30,.95));border:2px solid var(--gold);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:10px 14px 12px;color:var(--cream);font-family:var(--fb)}
-#c4board.on{opacity:1;transform:translate(-50%,-46%) scale(1)}
+#c4board{position:fixed;left:0;top:0;transform-origin:0 0;width:min(560px,92vw);z-index:6;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(180deg,rgba(18,26,44,.95),rgba(12,17,30,.95));border:2px solid var(--gold);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:10px 14px 12px;color:var(--cream);font-family:var(--fb)}
+#c4board.on{opacity:1}
 #c4board .bh{font-family:var(--fd);color:var(--gold);letter-spacing:.1em;font-size:clamp(14px,2.6vh,20px);text-align:center}
 #c4board .bs{text-align:center;font-size:clamp(10px,1.7vh,13px);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:2px 0 8px}
 #c4board .bl{position:relative}
@@ -835,4 +835,4 @@ body:has(#title:not([hidden])) #c9cand{display:none}
 #c4board .bf .pp.on{background:var(--gold)}
 #c4board .bf.bad{color:#ff9a8a}
 #c4board .hd{display:flex;gap:10px;padding:0 10px 3px;font-size:clamp(9px,1.4vh,11px);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
-#c4board .hd span:nth-child(1){flex:1;padding-left:calc(1.4em + 20px)}#c4board .hd span:nth-child(2){width:3em;text-align:right}#c4board .hd span:nth-child(3){width:3.2em;text-align:center}#c4board .hd span:nth-child(4){width:2.4em;text-align:right}
+#c4board .hd span:nth-child(1){flex:1}#c4board .hd span:nth-child(2){text-align:right}#c4board .hd span:nth-child(3){text-align:center}#c4board .hd span:nth-child(4){text-align:right}
