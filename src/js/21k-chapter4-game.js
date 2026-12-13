@@ -3875,7 +3875,7 @@ async function c4Discover(done)
     done()
 }
 
-// ---- quest e: CPR, the carry, the ambulance
+// ---- quest e: CPR, the carry, the Narcan (V577: no ambulance; it stays in the house)
 async function c4CprCine(done)
 {
     const
@@ -4063,6 +4063,16 @@ async function c4Ambulance(done)
                     }
                 };
             const T = W(34.4, 30.6);
+            if (P.inside !== 'asr') goIn('asr', 33.6, 29.2); /* V577 the scene is downstairs, whatever floor the step started on */
+            try
+            {
+                c4CarryQB(0)
+            }
+            catch (e)
+            {}
+            if (c4Live(t) && t.pup) t.pup.carried = 0;
+            for (const n of [t, m, d])
+                if (c4Live(n)) n.int = 'asr';
             if (c4Live(t))
             {
                 put(t, T, 0);
@@ -4076,136 +4086,118 @@ async function c4Ambulance(done)
         });
         $('cineskip').hidden = true;
         await c1Line(m, 'TREY! No no no no. Trey, wake up, man. WAKE UP.');
-        c1Sub('Deion Carter', '…Yes. Alpha Sigma Rho house, Greek Row. He\'s breathing but he won\'t wake up. Please hurry.');
+        c1Sub('Deion Carter', 'Hello? Yeah, I need… hold on. Hold on.');
         bubble(d, '911? Yeah…', 2.6);
         await c4Wt(3);
         c1Sub(null);
-        const g = c4Dup('grant', ...c3Free(I.x0 + 28.5, I.z0 + 31), 0,
+        /* V577 no ambulance. Deion has Narcan: Trey comes round on the floor, Grant keeps the whole thing inside the house, nobody says a word
+           about what was upstairs, and Trey (out for the game) asks Danny to start at quarterback in his place */
+        const T = [I.x0 + 34.4, I.z0 + 30.6],
+            side = (n, k) => c4Beside(n, k || 1.5, 1.5);
+        await c1Line(d, 'Wait. WAIT. Hang up. I got Narcan. My cousin… I always carry it. Always.');
+        c1Sub(null);
+        if (c4Live(d) && d.pup)
+        {
+            c4To(d, T[0] + .55, T[1] - .35, 2.6);
+            await c4Wt(.8);
+            c4Look(d, T[0], T[1]);
+            d.pup.lean = .55
+        }
+        let spray = null;
+        if (d && d.g && d.g.P && d.g.P.hR)
+        {
+            spray = new THREE.Group();
+            const a = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .09, 10), mt(0xf4f4f0, .4)),
+                b = new THREE.Mesh(new THREE.CylinderGeometry(.008, .012, .04, 8), mt(0xf4f4f0, .4)),
+                l = new THREE.Mesh(bgeo(.046, .03, .012), mt(0xd8333f, .5));
+            b.position.y = .065;
+            l.position.set(0, .01, .022);
+            spray.add(a, b, l);
+            spray.position.set(0, -.08, .05);
+            d.g.P.hR.add(spray)
+        }
+        c4Shot([T[0] + 1.5, 1.45, T[1] - 1.3], [T[0] + .1, .25, T[1] + .1], 1.2);
+        c1Sub('Deion Carter', 'Tip in the nose… push. Come on, Trey. Come on.');
+        await c4Wt(2.2);
+        sfx('ok');
+        await c4Wt(1.6);
+        c1Sub(null);
+        if (spray && spray.parent) spray.parent.remove(spray);
+        if (c4Live(d) && d.pup)
+        {
+            d.pup.lean = 0;
+            c4To(d, I.x0 + 35.4, I.z0 + 32.6, 2.4)
+        }
+        /* he gasps and comes up onto his elbows */
+        if (c4Live(t) && t.pup) t.pup.lie = .55;
+        noise(.35, .08, 700);
+        bubble(t, '*GASP*', 1.6);
+        await c4Wt(1.4);
+        await c1Line(t, 'Wh… what… why is everybody looking at me like that?');
+        await c1Line(m, 'You stopped breathing, man. You STOPPED BREATHING. Kowalski kept you going upstairs, and D brought you back.');
+        const g = c4Dup('grant', ...c3Free(I.x0 + 31.5, I.z0 + 29.5), 0,
             {
+                pup: 1,
                 tag: 'party',
                 int: 'asr'
             }),
-            tk = c4Dup('tank', ...c3Free(I.x0 + 26.8, I.z0 + 31.4), 0,
+            tk = c4Dup('tank', ...c3Free(I.x0 + 30.2, I.z0 + 30.4), 0,
             {
+                pup: 1,
                 tag: 'party',
                 int: 'asr'
             });
         if (g)
         {
+            side(g);
+            await c4Wt(.3);
             await c1Line(g, 'What happened? What is— Tank. Upstairs bedroom. Lock it. Right now. Nobody goes in there.');
-            bubble(tk, 'On it.', 1.6);
             if (tk)
             {
-                tk.mode = 'wander';
+                bubble(tk, 'On it.', 1.6);
+                c4To(tk, I.x0 + 26, I.z0 + 22, 3.6);
                 setTimeout(() =>
                 {
                     if (c4Live(tk)) despawn(tk)
-                }, 1800)
+                }, 2400)
             }
+            await c1Line(g, 'Is he awake? He\'s awake. He\'s breathing. Okay. Then nobody calls anybody. No ambulance, no cops, no Coach. This stays in this house. All of it.');
+            await c1Card(g, 'Grant Ashby', 'ΑΣΡ President', '"Danny. Are we clear?"', [
+                ['"He needs a doctor, Grant."', async () => await c1Line(g, 'He needs to not have his name on a police report the night before Homecoming. He\'ll see a doctor. Quietly. Tomorrow.')],
+                ['"…We\'re clear. It stays here."', async () => await c1Line(g, 'Good man.')]
+            ]);
+            await c1Line(m, 'Coach can never know about this. Never. Not one word, from anybody.');
         }
-        // outside: the ambulance
-        await c4Fade(async () =>
+        c4Shot([I.x0 + 33.9, 2.5, I.z0 + 26.2], [I.x0 + 34.8, .8, I.z0 + 31.4], 1.4);
+        await c4Wt(.5);
+        await c1Line(d, 'Trey. Look at me. You\'re not playing tomorrow. Look at your hands. You can\'t even make a fist.');
+        await c1Line(t, '…Yeah. Yeah, I know. And our backup\'s got mono.');
+        /* Trey turns to Danny */
+        if (c4Live(t))
         {
-            goOut(81, 76.5);
-            c4DanAt(80.5, 77.8, -PI / 2);
-            const A = c4AmbMesh();
-            A.visible = true;
-            A.position.set(71.2, terrH(71.2, 40), 40);
-            A.rotation.y = 0;
-            C4.amb = {
-                g: A,
-                z0: 40,
-                z1: 74.5,
-                t: 0,
-                dur: 4
-            };
-            c4Shot([63, 3.2, 86], [72, 1.4, 72], 0)
-        });
-        sfx('bad');
-        await c4Wt(4.4);
-        const [p1, p2] = [c4Person('studentgov', 72.8, 72.4, PI / 2,
-        {
-            tag: 'party',
-            int: null,
-            name: 'Paramedic Ruiz',
-            title: 'Harrowgate EMS',
-            shirt: 0xf2f2ee,
-            sleeve: 0xf2f2ee,
-            pants: 0x1d2440
-        }), c4Person('studentgov', 72.8, 74.8, PI / 2,
-        {
-            tag: 'party',
-            int: null,
-            name: 'Paramedic Hale',
-            title: 'Harrowgate EMS',
-            shirt: 0xf2f2ee,
-            sleeve: 0xf2f2ee,
-            pants: 0x1d2440
-        })];
-        const tr = c4Pup('athletes', 82.4, 75.8, PI / 2,
-        {
-            tag: 'party',
-            int: null,
-            name: 'Trey Lawson',
-            title: 'Quarterback · #12',
-            house: 'hawks',
-            scale: 1.06,
-            lvl: 9
-        });
-        tr.pup.lie = 1;
-        const st = c4M(bgeo(.62, .12, 2), mt(0xe8e8ec, .5), 0, 0, 0);
-        tr.g.add(st);
-        st.position.set(0, -.08, .9);
-        st.rotation.x = PI / 2;
-        const m2 = c4Pup('athletes', 83.6, 77.6, -PI / 2,
+            if (t.pup) t.pup.look = [P.x, P.z];
+            if (C4.dan)
             {
-                tag: 'party',
-                int: null,
-                name: 'Marcus Booker',
-                title: 'Running Back · #22',
-                house: 'hawks',
-                scale: 1.14,
-                lvl: 9
-            }),
-            d2 = c4Pup('athletes', 83.8, 74.4, -PI / 2,
-            {
-                tag: 'party',
-                int: null,
-                name: 'Deion Carter',
-                title: 'Wide Receiver · #1',
-                house: 'hawks',
-                lvl: 9
-            });
-        c4Shot([64.5, 2.6, 80], [74, 1.2, 74.5], 1.4);
-        await c4Wt(.6);
-        tr.pup.y = terrH(82.4, 75.8) + .6;
-        c4To(tr, 73.2, 73.6, 1.6);
-        for (const p of [p1, p2])
-        {
-            p.mode = 'idle';
-            p.hx = 74.6;
-            p.hz = 73.6 + (p === p1 ? -.8 : .8)
+                C4.dan.look = [t.x, t.z];
+                C4.dan.face = Math.atan2(t.x - P.x, t.z - P.z)
+            }
+            /* the raised wide shot by the front door: Trey on the floor, Danny, Marcus and Deion around him */
+            c4Shot([I.x0 + 33.9, 2.5, I.z0 + 26.2], [I.x0 + 34.8, .8, I.z0 + 31.4], 1.2)
         }
-        await c4Wt(4.2);
-        tr.g.visible = false;
-        c1Say(p1, 'Pulse is weak but steady. Let\'s go, let\'s go.', 2.6);
-        await c4Wt(1.8);
-        C4.amb.z0 = 74.5;
-        C4.amb.z1 = 150;
-        C4.amb.t = 0;
-        C4.amb.dur = 5;
-        C4.amb.ease = 'in';
-        for (const p of [p1, p2]) despawn(p);
-        await c4Wt(1.4);
-        c4Shot([79.6, 2.1, 79.8], [83.6, 1.5, 76.2], 1.2);
-        await c4Wt(.6);
-        await c1Line(d2, 'They said he\'s gonna make it. Because of you, Kowalski.');
-        await c1Line(m2, 'He\'s gonna be fine. …Man. The game\'s tomorrow. Trey\'s the whole offense, and our backup\'s got mono.');
-        await c1Line(d2, '…You threw that ball forty yards today. On a rope. In sneakers.');
-        await c1Line(m2, 'No. No way. He\'s a pledge, D.');
-        await c1Line(d2, 'You got a better idea?');
-        c4Shot([81.2, 1.9, 79.6], [80.5, 1.55, 77.8], 1.4);
-        await c4Wt(1.6);
+        await c4Wt(.4);
+        await c1Line(t, 'Kowalski. You threw that ball forty yards today. On a rope. In sneakers.');
+        await c1Line(t, 'And you carried your whole house through the Greek Games. I watched you. Everybody watched you.');
+        await c1Card(t, 'Trey Lawson', 'Quarterback · #12', '"Sub in for me tomorrow. Start at quarterback. I\'ll tell Coach I\'m sick, and that you\'re the guy."', [
+            ['"Me? Start a college football game?"', async () => await c1Line(t, 'You. Tomorrow. I wouldn\'t ask if there was anybody else.')],
+            ['"I\'m a pledge, Trey. I\'ve never taken a snap."', async () =>
+            {
+                await c1Line(m, 'He\'s a pledge, Trey.');
+                await c1Line(t, 'He\'s a pledge with an arm. Kowalski. Please.')
+            }],
+            ['"…Yeah. I\'ll do it."', null]
+        ]);
+        await c1Line(t, 'Thank you. …Seriously. Thank you. For all of it.');
+        await c1Line(d, 'Armory Fieldhouse. Eight AM. Bring cleats if you own cleats.');
         await c4Fade(async () =>
         {
             c4AmbMesh().visible = false;
@@ -4221,7 +4213,7 @@ async function c4Ambulance(done)
             P.face = 0;
             yaw = PI
         });
-        await c4Phone('Coach Hal Brennan', 'Kowalski. Armory Fieldhouse. 8 AM. Booker and Carter told me what you did last night. Both things. Bring cleats if you own cleats.', 5200)
+        await c4Phone('Coach Hal Brennan', 'Kowalski. Lawson called me. Says he\'s sick and you\'re the guy. Booker and Carter back him up. Armory Fieldhouse, 8 AM.', 5200)
     }
     catch (e)
     {
@@ -4336,7 +4328,7 @@ async function c4CoachMeet(done)
         await c4Wt(.6);
         $('cineskip').hidden = true;
         await c1Line(co, 'So you\'re the pledge. Kowalski. You know how many snaps you\'ve taken in a college game? I looked it up. Zero.');
-        await c1Line(co, 'Trey Lawson is at University Hospital and he is going to be fine. No thanks to whoever owns that bedroom. The doctors say a kid who knew CPR kept him alive till the ambulance got there.');
+        await c1Line(co, 'Trey Lawson calls me at midnight and says he\'s sick. Sick. The night before Homecoming. And he gives me your name. Nobody will tell me anything else, and I\'ve stopped asking.');
         await c1Line(co, 'My backup has mono. My third string is a kicker. And these two clowns say you throw a forty-yard spiral in sneakers.');
         await c1Line(mb, 'He does, Coach.');
         await c1Line(dc, 'On a rope.');
@@ -5181,7 +5173,7 @@ async function c4AfterParty(done)
         };
         await say(h, 'Upstairs. Our room, Grant. Our stash. A quarterback nearly died on our floor.', 3.2);
         await say(g, 'Keep your voice down.', 1.8);
-        await say(h, 'Half the team was in this house. The hospital ran a tox screen. The cops are going to ask whose cocaine that was.', 3.6);
+        await say(h, 'Half the team was in this house. If one of those players ever talks, the cops are going to ask whose cocaine that was.', 3.6);
         await say(g, 'Then we make sure they ask somebody else. Delta Tau Omega has been open for a week and they already have a reputation.', 3.6);
         await say(h, 'You can\'t frame your way out of everything.', 2.4);
         await say(g, 'Watch me.', 1.8);

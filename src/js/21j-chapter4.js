@@ -5,7 +5,7 @@
 //  c4games   Greek Games            the kickoff at Nippert, the relay, the tug-of-war, the partner egg toss
 //  c4stars   The All-Stars          meet the three stars, keep the games organized, keep the stars happy, face one of them
 //  c4party   Homecoming Party       help Grant run the party, find someone to spend the party with, find Brett, the disturbance upstairs (last)
-//  c4qb      Quarterback Crack      CPR on Trey Lawson, carry him down to Marcus and Deion, the ambulance
+//  c4qb      Quarterback Crack      CPR on Trey Lawson, carry him down to Marcus and Deion, Deion's Narcan, Trey asks Danny to start
 //  c4game    The Unexpected Starter the practice facility, Coach Brennan, three plays, the opening drive, the last-second touchdown
 // This file: renumbering, the new houses, shared helpers, effects and the small games. The football engine and the quests are in 21k.
 const C4 = {
@@ -2594,7 +2594,7 @@ async function c4CPR(cfg)
         ok = false;
     $('cineskip').hidden = true;
     const e = c4Ui('');
-    e.innerHTML = `<div style="margin-bottom:6px">CPR · press <b>Space</b> on every beat · 30 compressions, then 2 breaths</div><div style="display:flex;align-items:center;justify-content:center;gap:14px"><div id="c4cb" style="width:54px;height:54px;border-radius:50%;background:#c8202e;box-shadow:0 0 0 0 #c8202e88;transition:transform .08s"></div><div style="text-align:left;min-width:170px"><div id="c4cn" style="font-size:22px">0 / 30</div><div id="c4cq" style="font-size:13px;color:#cfc6b0"></div></div></div>`;
+    e.innerHTML = `<div style="margin-bottom:6px">CPR · press <b>Space</b> on every beat · 30 compressions, then 2 breaths</div><div style="display:flex;align-items:center;justify-content:center;gap:14px"><div id="c4cb" style="width:54px;height:54px;border-radius:50%;background:#e8e0cc;box-shadow:0 0 0 3px #c8202e;transition:transform .08s,background .12s"></div><div style="text-align:left;min-width:170px"><div id="c4cn" style="font-size:22px">0 / 30</div><div id="c4cq" style="font-size:13px;color:#cfc6b0"></div></div></div><div id="c4cp" style="display:flex;gap:3px;justify-content:center;margin-top:8px;flex-wrap:wrap"></div>`;
     let hit = null;
     const press = () =>
     {
@@ -2607,11 +2607,24 @@ async function c4CPR(cfg)
     };
     const cb = $('c4cb'),
         cn = $('c4cn'),
-        cq = $('c4cq');
+        cq = $('c4cq'),
+        cp = $('c4cp');
+    /* V577 every beat shows whether it landed: the circle flashes green (on the beat) or red (missed), and a pip per beat keeps the score */
+    let fl = 0;
+    const mark = g =>
+    {
+        cb.style.background = g ? '#3fbf5a' : '#d8333f';
+        clearTimeout(fl);
+        fl = setTimeout(() => cb.style.background = '#e8e0cc', 220);
+        const d = document.createElement('i');
+        d.style.cssText = 'width:9px;height:9px;border-radius:50%;display:inline-block;background:' + (g ? '#3fbf5a' : '#d8333f');
+        cp.appendChild(d)
+    };
     while (!ok && cyc < 4)
     {
         cyc++;
         good = 0;
+        cp.innerHTML = '';
         let n = 0;
         const t0 = TT + .8;
         cq.textContent = cyc > 1 ? 'Again. Keep the rhythm.' : 'Hands in the middle of his chest. Push hard and fast.';
@@ -2635,6 +2648,7 @@ async function c4CPR(cfg)
             });
             n++;
             const g = hit !== null && Math.abs(hit - tb) < .17;
+            mark(g);
             if (g)
             {
                 good++;
@@ -2671,6 +2685,7 @@ async function c4CPR(cfg)
                     }
                 }
             });
+            mark(hit !== null);
             noise(.5, .04, 500);
             await c1Wait(.4)
         }
