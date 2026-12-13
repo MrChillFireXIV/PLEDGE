@@ -345,6 +345,7 @@ function tmGo(e)
     P.sup = 0;
     P.jy = 0;
     FP.fly = 0;
+    P.roof = 0;
     P.y = fpGround();
     FP.ey = null;
     yaw = Math.atan2(-(e.c[0] - P.x), -(e.c[1] - P.z));

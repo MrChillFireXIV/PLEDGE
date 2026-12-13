@@ -270,6 +270,11 @@ function fpMove(dt)
         P.dk = null;
         return
     }
+    if (P.roof)
+    {
+        roofMove(dt, tx, tz);
+        return
+    }
     const k = Math.min(1, 12 * dt);
     P.vx += (tx - P.vx) * k;
     P.vz += (tz - P.vz) * k;
@@ -375,6 +380,53 @@ function fpMove(dt)
 FP.bob = 0;
 FP.ey = null;
 
+/* walking on a roof: you can step up a little (ledges, parapets under 0.6 m), walk off an edge and fall to whatever is below, and jump;
+   once you're back down at street level the normal walker takes over */
+function roofMove(dt, tx, tz)
+{
+    const k = Math.min(1, 12 * dt);
+    P.vx += (tx - P.vx) * k;
+    P.vz += (tz - P.vz) * k;
+    const nx = P.x + P.vx * dt,
+        nz = P.z + P.vz * dt,
+        ok = (x, z) => x > 1 && z > 1 && x < WW - 1 && z < OD - 1 && flyFloor(x, z) <= P.y + .6;
+    if (ok(nx, P.z)) P.x = nx;
+    else P.vx = 0;
+    if (ok(P.x, nz)) P.z = nz;
+    else P.vz = 0;
+    const gy = flyFloor(P.x, P.z);
+    if (FP.jump && P.y <= gy + .02)
+    {
+        P.jv = 6.2;
+        P.y = gy + .01
+    }
+    FP.jump = 0;
+    if (P.y > gy + .02 || P.jv > 0)
+    {
+        P.jv -= 19 * dt;
+        P.y += P.jv * dt;
+        if (P.y <= gy)
+        {
+            P.y = gy;
+            P.jv = 0
+        }
+    }
+    else
+    {
+        P.y = gy;
+        P.jv = 0
+    }
+    const spd = Math.hypot(P.vx, P.vz);
+    if (spd > .5 && P.y <= gy + .02) FP.bob += dt * spd * 1.9;
+    /* back at street level and standing somewhere open */
+    if (gy - terrH(P.x, P.z) < .5 && P.y <= gy + .02 && mvOK(P.x, P.z, .32))
+    {
+        P.roof = 0;
+        P.jy = 0;
+        P.sup = 0;
+        P.y = fpGround()
+    }
+}
 /* what's under a point while flying: the ground, or the top of whatever stands there (buildings, walls, the stadium) */
 function flyFloor(x, z)
 {
@@ -430,7 +482,24 @@ function fpInput()
         {
             FP.fly = !FP.fly;
             FP.ey = null;
-            if (!FP.fly) P.y = fpGround()
+            if (!FP.fly)
+            {
+                /* landing while over a building keeps you on its roof */
+                const top = flyFloor(P.x, P.z);
+                if (top - terrH(P.x, P.z) > 1.2)
+                {
+                    P.roof = 1;
+                    P.jy = 0;
+                    P.jv = 0;
+                    P.vx = P.vz = 0
+                }
+                else
+                {
+                    P.roof = 0;
+                    P.y = fpGround()
+                }
+            }
+            else P.roof = 0
         }
     });
     addEventListener('keyup', e =>
