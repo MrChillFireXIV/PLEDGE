@@ -546,6 +546,8 @@ async function c4Snap(st, cfg)
     F.hold = 'qb';
     F.thrown = 0;
     F.scram = 0;
+    F.qBroke = 0;
+    F.q.vu = F.q.vv = 0;
     c4Tags(!F.play.run);
     c4Follow((tp, tl) =>
     {
@@ -560,7 +562,7 @@ async function c4Snap(st, cfg)
     }, 2.6);
     if (!F.play.run)
     {
-        const ui = c4Ui('<div style="margin-bottom:2px">' + (cfg.tip || 'Throw to an open man: <b>1</b> <b>2</b> <b>3</b> · move with <b>WASD</b>') + '</div>');
+        const ui = c4Ui('<div style="margin-bottom:2px">' + (cfg.tip || 'Throw to an open man: <b>1</b> <b>2</b> <b>3</b> · move with <b>WASD</b> (<b>Shift</b> sprints) · run past the line to scramble') + '</div>');
         if (!cfg.noThrow) C4RCV.forEach(([k, nm], i) => ui.appendChild(c4Btn((i + 1) + ' · ' + nm.split(' ')[0], () => c4Throw(i))))
     }
     C4.keys = (code, dn, ev) =>
@@ -586,6 +588,11 @@ function c4Throw(i)
 {
     const F = C4FB;
     if (F.phase !== 'play' || F.hold !== 'qb' || F.t < .45) return;
+    if (F.q.u > F.u0 + .05)
+    {
+        c1Sub('Danny', 'Past the line. Can\'t throw it now, RUN.');
+        return
+    }
     if (F.cover || F.cfg && F.cfg.noThrow)
     {
         c1Sub('Danny', pick(['Covered…', 'Nobody\'s open!', 'Come on, come on…']));
@@ -681,8 +688,9 @@ function c4FbUpd(dt0)
         const t = F.t,
             cfg = F.cfg ||
             {};
-        // quarterback (Danny): drop back, then move with WASD
-        const qsp = cfg.qsp || 3.1;
+        // quarterback (Danny): drop back, then move with WASD (Shift sprints); V579 past the line of scrimmage with the ball he is a runner
+        const scr = F.hold === 'qb' && F.q.u > u0 + .05,
+            qsp = (cfg.qsp || 3.1) * (F.k.ShiftLeft || F.k.ShiftRight ? 1.45 : 1) * (scr ? 1.25 : 1);
         if (t < .6 && !pl.run)
         {
             F.q.u = lerp(F.q.u, u0 - 4.3, Math.min(1, dt * 5))
@@ -699,9 +707,14 @@ function c4FbUpd(dt0)
             if (cfg.flipLR) mv = -mv;
             if (mu || mv)
             {
-                const l = Math.hypot(mu, mv);
-                F.q.u = clamp(F.q.u + mu / l * qsp * dt, u0 - 9, u0 - .6);
-                F.q.v = clamp(F.q.v + mv / l * qsp * dt, -hw + .6, hw - .6);
+                const l = Math.hypot(mu, mv),
+                    pu = F.q.u,
+                    pv = F.q.v;
+                /* V579 Madden rules: Danny can tuck it and run past the line while he still has the ball */
+                F.q.u = clamp(F.q.u + mu / l * qsp * dt, u0 - 9, F.hold === 'qb' && !cfg.noScramble ? STAD.hl : u0 - .6);
+                F.q.v = clamp(F.q.v + mv / l * qsp * dt, -hw + .4, hw - .4);
+                F.q.vu = (F.q.u - pu) / Math.max(dt, 1e-4);
+                F.q.vv = (F.q.v - pv) / Math.max(dt, 1e-4);
                 F.qm = (F.qm || 0) + dt;
                 if (F.onMove) F.onMove(mv)
             }
@@ -758,7 +771,13 @@ function c4FbUpd(dt0)
             if (!lost) c4Mv(ol, d.fb.u + (F.q.u - d.fb.u) / dq * .72, d.fb.v + (F.q.v - d.fb.v) / dq * .72, 4, dt);
             else c4Mv(ol, ol.fb.u, ol.fb.v, 0, dt)
         });
-        // defenders
+        // defenders (V579 once Danny runs past the line with the ball, everyone comes for him)
+        if (F.hold === 'qb' && F.q.u > u0 + .05 && F.carrier !== DANNY)
+        {
+            F.carrier = DANNY;
+            c1Sub('Danny', pick(['Going!', 'Tuck it, GO!', 'I\'m taking it!']));
+            setTimeout(() => c1Sub(null), 1200)
+        }
         const car = F.carrier;
         for (const d of F.d)
         {
@@ -842,12 +861,33 @@ function c4FbUpd(dt0)
         {
             const [x, z] = c4F(F.q.u + .25, F.q.v + .2);
             ball.position.set(x, c4FY() + 1.25, z);
-            for (const d of DL)
-                if (Math.hypot(d.fb.u - F.q.u, d.fb.v - F.q.v) < .75)
+            /* V579 any defender who gets to Danny while he has the ball brings him down: a sack behind the line, a tackle past it.
+               A runner with speed up has a small chance to shake the first one (Madden's break-tackle) */
+            if (F.q.u >= c4GL() - .05) c4Dead('td', 100 - F.los, 'TOUCHDOWN!');
+            else
+                for (const d of F.d)
                 {
+                    if (d.fb.down || (d.fb.slip || 0) > 0) continue;
+                    if (Math.hypot(d.fb.u - F.q.u, d.fb.v - F.q.v) >= .78) continue;
+                    const run = F.q.u > u0 + .05,
+                        spd = Math.hypot(F.q.vu || 0, F.q.vv || 0);
+                    if (run && !F.qBroke && spd > 3 && rnd() < .18)
+                    {
+                        F.qBroke = 1;
+                        d.fb.slip = .9;
+                        d.pup.lie = .7;
+                        setTimeout(() =>
+                        {
+                            if (d.pup) d.pup.lie = 0
+                        }, 900);
+                        big('BROKE A TACKLE', 800);
+                        break
+                    }
                     F.hold = 'qbdown';
                     c4Tackle(DANNY, d);
-                    c4Dead('sack', c4UY(F.q.u) - F.los, 'SACKED');
+                    const g = c4UY(F.q.u) - F.los;
+                    if (g < 0) c4Dead('sack', g, 'SACKED');
+                    else c4Dead('run', g, '+' + Math.round(g) + ' YARDS');
                     break
                 }
         }
@@ -872,6 +912,7 @@ function c4FbUpd(dt0)
                 {
                     F.carrier = r;
                     F.hold = 'rcv';
+                    r.fb.caught = F.t;
                     sfx('ok');
                     if (A.td) r.pup.lean = -.35
                 }
@@ -921,9 +962,11 @@ function c4FbUpd(dt0)
             {
                 c4Dead('oob', c4UY(cf.u) - F.los, 'OUT OF BOUNDS')
             }
-            else if (near && nd < .72)
+            else if (near && nd < .78)
             {
-                if (!c.fb.broke && rnd() < .2 && !cfg.noBreak)
+                /* V579 a defender touching the ball carrier tackles him; a carrier already at speed (not the moment of the catch) can shake one */
+                const csp = Math.hypot(cf.vu || 0, cf.vv || 0);
+                if (!c.fb.broke && csp > 3.5 && (F.t - (cf.caught || 0)) > .35 && rnd() < .14 && !cfg.noBreak)
                 {
                     c.fb.broke = 1;
                     near.fb.slip = .9;
@@ -5156,6 +5199,57 @@ async function c4Interview()
     lt.remove()
 }
 // the after-party: and Grant, by the back door, with a senior brother
+/* V579 Danny walks a real route through the building (the grid the NPCs path on), waypoint by waypoint, instead of a straight line through walls */
+async function c4DanPath(x, z, v, maxT)
+{
+    let pts = [
+        [x, z]
+    ];
+    try
+    {
+        const B = navBFS(P.x, P.z, x, z, null);
+        if (B.found >= 0) pts = navPath(B, B.found, P.x, P.z).concat([
+            [x, z]
+        ])
+    }
+    catch (e)
+    {}
+    const t0 = TT;
+    for (const [px, pz] of pts)
+    {
+        c4DanTo(px, pz, v);
+        while (Math.hypot(P.x - px, P.z - pz) > .2 && TT - t0 < (maxT || 12)) await c4Wt(.05)
+    }
+}
+/* a walkable spot Danny can reach that sees (x,z) in a straight line, between dmin and dmax away from it, nearest to him */
+function c4SeeSpot(x, z, dmin, dmax)
+{
+    try
+    {
+        const B = navBFS(P.x, P.z, null, null, null, 6000);
+        let best = null,
+            bd = 1e9;
+        for (const c of B.vis)
+        {
+            const cx = B.ox + c % NW + .5,
+                cz = B.oz + ((c / NW) | 0) + .5,
+                d = Math.hypot(cx - x, cz - z);
+            if (d < dmin || d > dmax || !freeAt(cx, cz, .4) || !losPW([cx, cz], [x, z])) continue;
+            const k = Math.hypot(cx - P.x, cz - P.z) + d * .5;
+            if (k < bd)
+            {
+                bd = k;
+                best = [cx, cz]
+            }
+        }
+        return best
+    }
+    catch (e)
+    {
+        return null
+    }
+}
+
 async function c4AfterParty(done)
 {
     const I = INT.asr;
@@ -5224,21 +5318,34 @@ async function c4AfterParty(done)
         C4.af.ow.pup.st = '';
         await c1Line(C4.af.ow, 'They put the Cup on the mantel, Danny. Right where the Old Guard used to be. You did that.');
         // Danny drifts toward the kitchen and sees them through the doorway
-        c4DanTo(I.x0 + 38.5, I.z0 + 12, 2.4);
-        c4Follow((tp, tl) =>
+        /* V579 he walks the house's real floor plan (he used to go straight through a wall) to a spot in the open that can see them */
         {
-            tp.set(P.x + 1.6, 2.4, P.z + 3);
-            tl.set(P.x - .4, 1.5, P.z - 3)
-        }, 2);
-        await c4Wt(4.6);
-        c4Follow(null);
+            const g = C4.af.g,
+                h = C4.af.h,
+                spot = c4SeeSpot((g.x + h.x) / 2, (g.z + h.z) / 2, 2.6, 5.5) || [I.x0 + 38.5, I.z0 + 12];
+            c4Follow((tp, tl) =>
+            {
+                tp.set(P.x + 1.6, 2.4, P.z + 3);
+                tl.set(P.x - .4, 1.5, P.z - 3)
+            }, 2);
+            await c4DanPath(spot[0], spot[1], 2.4, 9);
+            c4Follow(null)
+        }
         c4Song(0);
         C4.dan.look = [C4.af.g.x, C4.af.g.z];
         const g = C4.af.g,
             h = C4.af.h;
         c4Look(g, h.x, h.z);
         c4Look(h, g.x, g.z);
-        c4Shot([P.x + .4, 1.75, P.z + .6], [(g.x + h.x) / 2, 1.5, (g.z + h.z) / 2], 1.4);
+        {
+            /* over Danny's shoulder, on his side of the doorway, at the two of them */
+            const mx = (g.x + h.x) / 2,
+                mz = (g.z + h.z) / 2,
+                dx = mx - P.x,
+                dz = mz - P.z,
+                L = Math.hypot(dx, dz) || 1;
+            c4Shot([P.x - dx / L * 1.3 + dz / L * .5, 1.8, P.z - dz / L * 1.3 - dx / L * .5], [mx, 1.45, mz], 1.4)
+        }
         await c4Wt(1.4);
         const say = async (n, t, s) =>
         {
