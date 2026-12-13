@@ -513,6 +513,7 @@ function c5World(on)
             })
         }
         for (const [x, z, a] of C5COPS) c5Cop(x, z, a);
+        c5WarZone(1); /* V580 the war zone around Hughes */
         // the house across from Hughes (ΦΔΘ) is burning too
         {
             const b = B.find(b => b.id === 'pdt');
@@ -550,6 +551,7 @@ function c5World(on)
             const F = C5.fires[i];
             if (F.tag === 'wm' || F.tag === 'pile' || F.tag === 'pdt') c5FireOff(F)
         }
+        c5WarZone(0);
         for (const o of C5.objs) sc.remove(o);
         C5.objs = [];
         C5.lights = [];

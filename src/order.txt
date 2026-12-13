@@ -47,6 +47,7 @@ js/21i3-asr-exterior.js
 js/21j-chapter4.js
 js/21k-chapter4-game.js
 js/21l-chapter5.js
+js/21l2-c5-warzone.js
 js/21m-chapter5-quests.js
 js/21o-chapter6.js
 js/21p-chapter6-quests.js
