@@ -1490,30 +1490,16 @@ function renderInv()
             const nm = v && (v.s || v.n);
             e.querySelector('small').textContent = v ? (nm.length > 12 ? nm.slice(0, 11) + '…' : nm) : k ? ITM[k].n : ''
         }
-    })
-}
-
-function useSlot(i)
-{
-    if (i >= invSize()) return;
-    let V = [];
+    });
     try
     {
-        V = kitOverlay()
+        heldMark()
     }
     catch (e)
     {}
-    if (V[i])
-    {
-        sfx('ui');
-        toast(V[i].ic + ' ' + V[i].n + (V[i].q ? ' x' + V[i].q : ''), 2000);
-        return
-    }
-    const k = S.inv[i];
-    if (!k) return;
-    useInv(k)
 }
 
+/* useSlot(i): 16c-held-items.js (V575 highlighting a slot puts that item in Danny's hand) */
 function useInv(k, silent)
 {
     const i = S.inv.indexOf(k);

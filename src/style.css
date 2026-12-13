@@ -45,6 +45,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .slot{width:60px;height:60px;padding:0;background:rgba(18,26,44,.9);border:2px solid var(--gold);border-radius:12px;position:relative;font-size:26px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
 .slot i{position:absolute;left:6px;top:2px;font:11px var(--fd);color:var(--gold);font-style:normal}
 .slot .kimg{max-width:36px;max-height:36px;margin-bottom:9px;border-radius:5px;display:block}.slot .kq{position:absolute;right:4px;top:2px;font:800 12px var(--fd);color:#ffd060;text-shadow:0 1px 2px #000}body.mob .slot .kimg{max-width:26px;max-height:26px;margin-bottom:8px}
+.slot.sel{border-color:#fff2b8;box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(255,214,90,.75);background:rgba(58,48,20,.92);transform:translateY(-4px)}
 .slot small{position:absolute;bottom:2px;left:0;right:0;font-size:9px;text-align:center;opacity:.8}
 #prompt{position:absolute;left:50%;bottom:calc(20% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:9px 18px;font-size:16px;font-weight:600;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 #prompt kbd{font-family:var(--fd);background:var(--gold);color:var(--navy);border-radius:5px;padding:1px 8px;margin-right:8px;font-size:14px}
