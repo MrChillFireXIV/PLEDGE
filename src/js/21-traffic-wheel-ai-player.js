@@ -1715,7 +1715,7 @@ function drawTag(n)
     rrect(q, x0, 4, W, 46, 10);
     q.fillStyle = CL[n.cl].c;
     q.fillRect(x0 + 10, 14, 8, 26);
-    q.fillStyle = '#fff';
+    q.fillStyle = n.cl === 'police' ? '#8fd8ff' : '#fff'; /* V576 campus police: light blue names */
     q.textBaseline = 'middle';
     q.fillText(n.name, x0 + 26, 28, 210);
     const lv = n.lvl;
@@ -1783,6 +1783,19 @@ function npcEject(n)
         }
 }
 
+function asrLotIn(x, z)
+{
+    try
+    {
+        const r = roamPool().rect;
+        return x > r[0] && x < r[2] && z > r[1] && z < r[3]
+    }
+    catch (e)
+    {
+        return false
+    }
+}
+
 function moveTo(n, tx, tz, spd, dt)
 {
     const dx = tx - n.x,
@@ -1804,6 +1817,14 @@ function moveTo(n, tx, tz, spd, dt)
         nz = n.z + dz / d * v,
         r = .34;
     if (n.fb && fbForeign(n, nx, nz))
+    {
+        n.path = null;
+        n.sp = 0;
+        if (!(n.wait > 0)) n.wait = 1 + rnd() * 2;
+        return false
+    }
+    /* V576 campus police never step onto the ΑΣΡ lot (Danny's house: front lawn, side paths, back yard); one already on it may walk off */
+    if (n.cl === 'police' && !n.int && asrLotIn(nx, nz) && !asrLotIn(n.x, n.z))
     {
         n.path = null;
         n.sp = 0;
@@ -2345,7 +2366,8 @@ function folSlot(n)
 function hitNPC(t, dmg, src)
 {
     if (t.kid || t.mute) return;
-    if (t.c4star && c4StarHit(t, dmg)) return; /* V571 they don't go down: they come for Danny */ /* V423 a training dummy takes the hit and nothing else happens */
+    if (t.c4star && c4StarHit(t, dmg)) return; /* V571 they don't go down: they come for Danny */
+    if ((src === 'P' || src === P) && sbHit(t, dmg)) return; /* V576 a story character: their group comes for Danny and the task starts over */ /* V423 a training dummy takes the hit and nothing else happens */
     if (t.dummy)
     {
         dmg = Math.max(1, Math.round(dmg));
@@ -3059,6 +3081,8 @@ function npcUpd(n, dt)
             }
         }
         else n.lastSeen += dt;
+        /* V576 home is safe: the police stop at the edge of the ΑΣΡ lot and give up once Danny is inside the house */
+        if (n.chase && n.cl === 'police' && /^asr/.test(P.inside || '')) n.chase = 0;
         if (n.chase)
         {
             CHASED = 1;
@@ -4220,7 +4244,7 @@ function punch()
         fz = Math.cos(P.face);
     for (const n of NP)
     {
-        if (n.down || n.ally || n.follow || (n.actor && !n.c4star) || n.hidden || n.kid || n.mute || !n.g.visible || (n.int || null) !== (P.inside || null)) continue; /* V571 the All-Stars can be swung at */
+        if (n.down || n.ally || n.follow || (n.actor && !n.c4star && !sbMine(n) && !(SBR.on && SBR.on.g.some(k => k.n === n))) || n.hidden || n.kid || n.mute || !n.g.visible || (n.int || null) !== (P.inside || null)) continue; /* V571 the All-Stars can be swung at */
         if (P.dk != null && Math.abs(P.y - terrH(n.x, n.z)) > 1.4) continue;
         const dx = n.x - P.x,
             dz = n.z - P.z,

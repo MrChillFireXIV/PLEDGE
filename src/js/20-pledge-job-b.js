@@ -1314,6 +1314,14 @@ function prTick(dt)
     if ((PM.userData.prk || '') !== (k ? k + prStage() : '')) prApply();
     try
     {
+        sbTick(dt)
+    }
+    catch (e)
+    {
+        console.warn('sbTick', e)
+    }
+    try
+    {
         heldTick(dt)
     }
     catch (e)
