@@ -25,6 +25,7 @@ js/15-state-ui-story.js
 js/16-missions-systems.js
 js/16b-loot-story-items.js
 js/16c-held-items.js
+js/16d-story-brawl.js
 js/17-interiors.js
 js/17b-interiors-decor.js
 js/17c-dungeon.js

@@ -1800,6 +1800,29 @@ function drawMini()
         Z = z => cy + (z - P.z) * k;
     miniLabels(q, X, Z, cx, cy);
     mapMarkers(q, X, Z, k, false);
+    /* V576 campus police on the minimap: light blue dots with a dark rim (a pulsing ring when one is chasing Danny) */
+    for (const n of NP)
+    {
+        if (n.cl !== 'police' || n.down || n.hidden || (n.int || null) !== (P.inside || null)) continue;
+        const x = X(n.x),
+            y = Z(n.z);
+        if (Math.hypot(x - cx, y - cy) > 116) continue;
+        if (n.chase)
+        {
+            q.strokeStyle = 'rgba(143,216,255,' + (.5 + .5 * Math.sin(TT * 8)).toFixed(2) + ')';
+            q.lineWidth = 2;
+            q.beginPath();
+            q.arc(x, y, 8.5, 0, TAU);
+            q.stroke()
+        }
+        q.fillStyle = '#8fd8ff';
+        q.strokeStyle = '#0c2a44';
+        q.lineWidth = 1.6;
+        q.beginPath();
+        q.arc(x, y, 4.6, 0, TAU);
+        q.fill();
+        q.stroke()
+    }
     const st = curStep();
     if (st && st.x != null && st.t !== 'card')
     {
