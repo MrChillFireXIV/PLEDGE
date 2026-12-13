@@ -2706,8 +2706,10 @@ function buildBody_(o, lod, k)
 {
     const G = GB(),
         fem = !!o.fem,
-        BP = bonePos0(fem); /* V466 muscle, 0..1: broader chest, shoulders and back, rounder pecs, thicker neck, bigger delts, biceps, forearms, quads and calves */
-    const MU = clamp(+o.mus || 0, 0, 1),
+        BP = bonePos0(fem);
+    /* V466 muscle, 0..1: broader chest, shoulders and back, rounder pecs, thicker neck, bigger delts, biceps, forearms, quads and calves
+                                   (V573 up to 1.5 for the bodybuilt: the Chapter 4 All-Stars) */
+    const MU = clamp(+o.mus || 0, 0, 1.5),
         Gm = (v, c, w) => Math.exp(-Math.pow((v - c) / w, 2));
     G.fem = fem;
     G.warp = 1;

@@ -2236,11 +2236,25 @@ function c4StarsScene()
         name: nm,
         title: ti,
         house: 'hawks',
-        scale: [1.06, 1.14, 1.02][i],
         lvl: 9,
-        v: 3.2
+        v: 3.2,
+        look:
+        {
+            mus: [1.35, 1.5, 1.25][i],
+            cl2: 'tank'
+        }
     }));
-    C4.st.forEach(n => n.c4star = 1)
+    /* V573 the All-Stars are jacked: a bodybuilder's muscle on each (past Danny's level-10 build) in tank tops that show the arms, and they stand bigger than everyone else on the field
+       (spawn() has long ignored o.scale, so the size is set here) */
+    C4.st.forEach((n, i) =>
+    {
+        n.c4star = 1;
+        if (n.g)
+        {
+            const k = [1.08, 1.14, 1.05][i];
+            n.g.scale.set(k * 1.1, k, k * 1.08)
+        }
+    })
 }
 async function c4StarsArrive(done)
 {
