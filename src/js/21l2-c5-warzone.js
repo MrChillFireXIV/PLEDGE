@@ -271,3 +271,137 @@ function c5WarZone(on)
         tag: 'wz'
     }))
 }
+
+/* V581 during the first quest of Chapter 5 (The Hughes Incident) the inmates are already in the streets fighting the fraternity houses
+   nearest Hughes: in front of each of four houses, three inmates against three brothers in their letters. They fight each other (real NPC
+   fights), each fighter picks the nearest enemy of the other side, and when one side of a fight is all down a fresh group comes in a few
+   seconds later, so the street never goes quiet. They leave Danny alone unless he joins in. All of it goes away when the quest ends. */
+const C5SK = {
+    on: 0,
+    g: [],
+    t: 0
+};
+const C5SKH = ['dtd', 'btp', 'pdt', 'atht'];
+
+function c5SkSpawn(G, side)
+{
+    const b = G.b,
+        [cx, cz] = G.at,
+        L = [];
+    for (let i = 0; i < 3; i++)
+    {
+        const off = (i - 1) * 1.8,
+            sgn = side === 'in' ? 1 : -1,
+            [x, z] = c3Free(cx + G.nx * sgn * 2.4 + G.tx * off, cz + G.nz * sgn * 2.4 + G.tz * off),
+            a = Math.atan2(-G.nx * sgn, -G.nz * sgn),
+            n = side === 'in' ? c5Inmate(x, z, a,
+            {
+                tag: 'c5sk',
+                lvl: 5
+            }) : c5Greek(x, z, a, b.id,
+            {
+                tag: 'c5sk',
+                lvl: 5,
+                armor: rnd() < .5
+            });
+        n.c5sk = side;
+        n.mode = 'idle';
+        n.hp = n.mhp = 60;
+        L.push(n)
+    }
+    G[side] = L;
+    G.dead[side] = 0
+}
+
+function c5Skirmish(on)
+{
+    on = !!on;
+    if (on === !!C5SK.on) return;
+    C5SK.on = on ? 1 : 0;
+    if (!on)
+    {
+        c4Off('c5sk');
+        C5SK.g = [];
+        return
+    }
+    for (const id of C5SKH)
+    {
+        const b = B.find(q => q.id === id);
+        if (!b || b.face == null) continue;
+        const [fx, fz] = FACE[b.face],
+            mid = fx ? (b.z0 + b.z1) / 2 : (b.x0 + b.x1) / 2,
+            at = fpos(b, b.face, mid, 7),
+            G = {
+                b,
+                at,
+                nx: fx,
+                nz: fz,
+                tx: fz ? 1 : 0,
+                tz: fx ? 1 : 0,
+                dead:
+                {}
+            };
+        c5SkSpawn(G, 'in');
+        c5SkSpawn(G, 'gr');
+        C5SK.g.push(G)
+    }
+}
+
+function c5SkTick(dt)
+{
+    const want = !!(AM && AM.m && AM.m.id === 'c5incident' && C5.world);
+    if (want !== !!C5SK.on) c5Skirmish(want);
+    if (!C5SK.on || (C5SK.t -= dt) > 0) return;
+    C5SK.t = .4;
+    const up = n => c4Live(n) && !n.down && !n.c5gone;
+    for (const G of C5SK.g)
+    {
+        for (const [side, foe] of [
+                ['in', 'gr'],
+                ['gr', 'in']
+            ])
+        {
+            const mine = G[side] || [],
+                them = (G[foe] || []).filter(up);
+            for (const n of mine)
+            {
+                if (!up(n)) continue;
+                /* Danny hit him: that one fights Danny; otherwise he keeps on the other side */
+                if (n.tgt === 'P') continue;
+                if (!them.length)
+                {
+                    n.aggro = 0;
+                    n.tgt = null;
+                    continue
+                }
+                if (!n.tgt || n.tgt === 'P' || !up(n.tgt))
+                {
+                    let best = them[0],
+                        bd = 1e9;
+                    for (const m of them)
+                    {
+                        const d = Math.hypot(m.x - n.x, m.z - n.z);
+                        if (d < bd)
+                        {
+                            bd = d;
+                            best = m
+                        }
+                    }
+                    n.tgt = best
+                }
+                n.aggro = 1
+            }
+            /* a side that is all down is replaced (the downed are cleared) a few seconds later */
+            if (mine.length && !mine.some(up))
+            {
+                G.dead[side] = (G.dead[side] || 0) + .4;
+                if (G.dead[side] > 6)
+                {
+                    for (const n of mine)
+                        if (c4Live(n)) despawn(n);
+                    c5SkSpawn(G, side)
+                }
+            }
+        }
+    }
+}
