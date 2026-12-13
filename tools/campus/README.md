@@ -1,6 +1,8 @@
 # UC Tour
 
-Walk the campus in first person. There are no people, no story and no buildings to go inside: just the grounds, the streets and the buildings' outsides.
+Walk the campus in first person, at real size. There are no people, no story and no buildings to go inside: just the grounds, the streets and the buildings' outsides.
+
+The model is checked against the 2021 USGS LiDAR scan of campus: it is drawn life-size (the source map is 68% scale, so the tour redraws it 1.46x wider), the ground carries the real campus-wide slope, buildings use their measured roof heights, and 55 real buildings the source map lacked are added from the scan.
 
 **Take the tour:** https://mrchillfirexiv.github.io/Campus/
 
@@ -33,6 +35,7 @@ The **Time** slider (top left) sets the time of day, from sunrise and noon throu
 
 - `src/js` and `src/data` are the world files: the renderer, terrain, roads, campus buildings, the stadium, trees and street dressing, and the statues. They're exported with a few tour changes applied (see `PATCHES` in the exporter).
 - `src/campus/map-game.js` is the map drawing and the building notes, cut from the source project's map files.
+- `src/campus/tour-terrain.js` is the campus-wide slope from the LiDAR, and the export writes the measured heights and the added buildings into `src/data/ucd.js`.
 - `src/campus` is the tour itself: the first-person walker, the sky and day/night lighting, the time slider, the compass, the campus map (`tour-map.js`) and the main loop.
 
 ## Build
