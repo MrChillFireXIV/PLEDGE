@@ -1921,12 +1921,13 @@ function c4GBoard(on)
         document.body.appendChild(e)
     }
     const rh = Math.round(Math.max(26, Math.min(46, innerHeight * .058))),
+        fs = Math.round(rh * .4),
         T = c4GTeams(),
         w = g.wins.asr,
         left = 3 - n;
-    let html = '<div class="bh">GREEK GAMES · STANDINGS</div><div class="bs">' + (last ? 'After event ' + n + ' of 3 · ' + C4GEV[last.ev] : 'Three events') + '</div><div class="hd"><span>House</span><span>' + (last ? 'Event' : '') + '</span><span>Wins</span><span>Pts</span></div><div class="bl" style="height:' + (T.length * (rh + 4)) + 'px">';
+    let html = '<div class="bh">GREEK GAMES · STANDINGS</div><div class="bs">' + (last ? 'After event ' + n + ' of 3 · ' + C4GEV[last.ev] : 'Three events') + '</div><div class="hd"><span style="padding-left:' + Math.round(fs * 1.4 + 30) + 'px">House</span><span style="width:' + Math.round(fs * 3) + 'px">' + (last ? 'Event' : '') + '</span><span style="width:' + Math.round(fs * 3.2) + 'px">Wins</span><span style="width:' + Math.round(fs * 2.4) + 'px">Pts</span></div><div class="bl" style="height:' + (T.length * (rh + 4)) + 'px">';
     for (const t of T)
-        html += '<div class="br' + (t.us ? ' us' : '') + '" data-k="' + t.k + '" style="height:' + rh + 'px;font-size:' + Math.round(rh * .4) + 'px"><span class="rk"></span><span class="sw" style="background:' + t.col + '"></span><span class="tm"><b>' + t.L + '</b><i>' + t.name + '</i></span><span class="ad">' + (last && last.add[t.k] ? '+' + last.add[t.k] : '') + '</span><span class="wn"></span><span class="pt"></span></div>';
+        html += '<div class="br' + (t.us ? ' us' : '') + '" data-k="' + t.k + '" style="height:' + rh + 'px;font-size:' + fs + 'px"><span class="rk"></span><span class="sw" style="background:' + t.col + '"></span><span class="tm"><b>' + t.L + '</b><i>' + t.name + '</i></span><span class="ad">' + (last && last.add[t.k] ? '+' + last.add[t.k] : '') + '</span><span class="wn"></span><span class="pt"></span></div>';
     html += '</div><div class="bf' + (w + left < 2 ? ' bad' : '') + '">ΑΣΡ need 2 event wins to advance' + [0, 1].map(i => '<span class="pp' + (i < w ? ' on' : '') + '"></span>').join('') + (w >= 2 ? ' · QUALIFIED' : w + left < 2 ? ' · OUT' : '') + '</div>';
     e.innerHTML = html;
     const put = (pts, wins) =>
@@ -1941,6 +1942,7 @@ function c4GBoard(on)
         })
     };
     put(prev.pts, prev.wins);
+    c4GBoardFit(e);
     setTimeout(() => e.classList.add('on'), 30);
     if (last) setTimeout(() =>
     {
@@ -1949,6 +1951,58 @@ function c4GBoard(on)
         e.querySelectorAll('.ad').forEach(a => a.classList.add('on'));
         sfx('ok')
     }, 900)
+}
+/* V572 the board never covers the conversation box or Danny's replies: every frame it takes the free space under the balloon, on the side away
+   from the reply buttons, and shrinks to fit when that space is small */
+function c4GBoardFit(e)
+{
+    if (!e.parentNode) return;
+    requestAnimationFrame(() => c4GBoardFit(e));
+    const W = innerWidth,
+        H = innerHeight,
+        bw = e.offsetWidth,
+        bh = e.offsetHeight,
+        m = 12,
+        wh = $('wheel'),
+        open = wh && !wh.hidden;
+    let top = m,
+        bot = H - m,
+        x0 = m,
+        x1 = W - m;
+    if (open)
+    {
+        const b = $('wbal').getBoundingClientRect();
+        if (b.height) top = Math.max(top, b.bottom + m);
+        let p0 = W,
+            p1 = 0,
+            pt = H;
+        for (const p of $('wpills').children)
+        {
+            const r = p.getBoundingClientRect();
+            if (!r.width || r.bottom < top) continue;
+            p0 = Math.min(p0, r.left);
+            p1 = Math.max(p1, r.right);
+            pt = Math.min(pt, r.top)
+        }
+        if (p1 > p0)
+        {
+            const lw = p0 - 2 * m,
+                rw = W - p1 - 2 * m;
+            if (Math.max(lw, rw) >= Math.min(bw, 300))
+            {
+                if (lw >= rw) x1 = p0 - m;
+                else x0 = p1 + m
+            }
+            else if (pt > top + 120) bot = pt - m
+        }
+    }
+    const aw = x1 - x0,
+        ah = bot - top,
+        k = Math.max(.35, Math.min(1, aw / bw, ah / bh)),
+        x = Math.round(x0 + (aw - bw * k) / 2),
+        y = Math.round(top + Math.max(0, (ah - bh * k) / 2)),
+        t = 'translate(' + x + 'px,' + y + 'px) scale(' + k.toFixed(3) + ')';
+    if (e.style.transform !== t) e.style.transform = t
 }
 /* the emcee reads the board out over it */
 async function c4BoardCine(lines)

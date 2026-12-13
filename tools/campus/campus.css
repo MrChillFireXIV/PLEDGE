@@ -26,3 +26,24 @@ body.touch #touchL,body.touch #touchR{display:block}
 /* the game's compass strip */
 #compass{position:fixed;z-index:6;pointer-events:none;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));width:clamp(200px,36vw,480px);height:34px;border-top:1.5px solid rgba(226,182,76,.8);border-bottom:1.5px solid rgba(226,182,76,.8);background:linear-gradient(180deg,rgba(18,26,44,.6),rgba(18,26,44,.22));-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
 #compass canvas{display:block;width:100%;height:100%}
+
+/* the campus map and its building cards (styled after the game's map card) */
+#mapbtn{margin-top:6px;width:100%;background:#7d1f2c;color:#fff;border:1.5px solid #e2b64c;border-radius:6px;padding:5px 8px;font:700 13px Archivo,Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+#mapbtn kbd{font-family:'Graduate',Georgia,serif;background:#e2b64c;color:#121a2c;border-radius:3px;padding:0 5px;font-size:11px}
+body.touch #mapbtn kbd,body.touch #tmx kbd{display:none}
+#tmap{position:fixed;inset:0;z-index:12;background:#14182a}
+#tmc{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#tmbar{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(18,26,44,.9);border:1.5px solid #e2b64c;border-radius:8px;padding:6px 8px 6px 12px;max-width:calc(100vw - 24px);box-sizing:border-box}
+#tmbar b{font-family:'Graduate',Georgia,serif;color:#e2b64c;letter-spacing:.1em;font-weight:400;white-space:nowrap}
+#tmbar span{font-size:12px;opacity:.8}
+#tmx{background:#7d1f2c;color:#fff;border:1.5px solid #e2b64c;border-radius:6px;padding:4px 10px;font:700 12px Archivo,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+#tmx kbd{font-family:'Graduate',Georgia,serif;background:#e2b64c;color:#121a2c;border-radius:3px;padding:0 4px;font-size:10px;margin-left:4px}
+@media (max-width:640px){#tmbar span{display:none}}
+#tmcard{position:fixed;z-index:13;width:min(330px,calc(100vw - 16px));box-sizing:border-box;background:rgba(251,247,238,.97);border:2.2px solid #7d1f2c;border-radius:9px;box-shadow:0 5px 16px rgba(0,0,0,.5);padding:14px;color:#26221c;font-family:Archivo,Arial,sans-serif}
+#tmcard .mcx{position:absolute;right:6px;top:6px;border:0;background:none;color:#7d1f2c;font:800 16px Archivo,Arial;cursor:pointer;width:26px;height:26px}
+#tmcard .mck{color:#7d1f2c;font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+#tmcard .mcn{font-weight:800;font-size:19px;line-height:1.2;padding-right:20px}
+#tmcard .mcs{color:#6b6358;font-size:11px;margin-top:2px}
+#tmcard .mca{font-size:12.5px;line-height:1.35;margin:8px 0 10px}
+#tmcard .mcb{text-align:center}
+#tmcard .mcgo{background:#1e3c78;color:#fff;border:0;border-radius:6px;padding:8px 14px;font:800 12.5px Archivo,Arial;cursor:pointer}

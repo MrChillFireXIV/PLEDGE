@@ -1,6 +1,21 @@
-/* PLEDGE campus walkaround: the bits of game state the world files read while they build and draw the campus.
+/* UC Tour: the bits of state the world files read while they build and draw the campus.
    (In the game these live in 15-state-ui-story.js and later files, which this build leaves out.) */
 const CAMPUS = 1;
+/* the tour's changes to the world (applied by export.py where the world files call these):
+   houses with Greek letters become plain houses (no letters, columns or house names) */
+function tourBld(id, o)
+{
+    if (!o || !o.letters) return o;
+    const r = Object.assign(
+    {}, o);
+    delete r.letters;
+    delete r.lb;
+    delete r.portico;
+    delete r.menu;
+    delete r.mc;
+    r.name = '';
+    return r
+}
 /* WebGL unless the address asks for ?webgpu (the game's own renderer setting lives on the same site and is not followed here) */
 try
 {
@@ -82,11 +97,6 @@ function buildInteriors()
 
 function buildPW()
 {}
-
-function prerenderMap()
-{
-    return null
-}
 
 function rcDay()
 {
