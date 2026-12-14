@@ -8,7 +8,7 @@ const SBR = {
 
 function sbMine(t)
 {
-    if (!AM || !t || t.dummy || t.kid || t.mute || t.ally || t.follow || t.c4star || t.foe || t.boss || t.aggro || t.down || t.isP) return false;
+    if (!AM || !t || t.c5hd || t.dummy || t.kid || t.mute || t.ally || t.follow || t.c4star || t.foe || t.boss || t.aggro || t.down || t.isP) return false;
     const st = curStep();
     if (st && st.t === 'fight') return false;
     return !!(t.actor || t.pup || AM.temps.includes(t))
