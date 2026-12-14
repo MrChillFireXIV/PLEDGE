@@ -2162,7 +2162,8 @@ function c5Tick(dt)
     c5LightUpd();
     try
     {
-        c5SkTick(dt)
+        c5SkTick(dt);
+        c5HdTick(dt)
     }
     catch (e)
     {
