@@ -1067,6 +1067,9 @@ function c5VanCine(fin)
             });
         for (const n of [NN.owen, NN.brett])
             if (n && n.g && !n.int) n.g.visible = false;
+        /* the street behind the van is cleared for the shot (people standing in it hid the loading) */
+        C5.vanHid = NP.filter(n => n.g && n.g.visible && !n.int && n.c4tag !== 'c5van' && Math.hypot(n.x - vx, n.z - (vz + 4)) < 7);
+        for (const n of C5.vanHid) n.g.visible = false;
         /* the van's back doors swing open */
         const doors = [-1, 1].map(s =>
         {
@@ -1144,6 +1147,9 @@ function c5VanCine(fin)
         c4Off('c5van');
         for (const n of [NN.owen, NN.brett])
             if (n && n.g && !n.int) n.g.visible = true;
+        for (const n of C5.vanHid || [])
+            if (n.g && NP.includes(n)) n.g.visible = true;
+        C5.vanHid = null;
         c5Van(0);
         fin()
     })
