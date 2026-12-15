@@ -195,7 +195,14 @@ function heldMesh(n, par)
         add(bgeo(.05, .22, .012), 0x141416, 0, -.1, 0, 0, 0, .12, .95);
         g.position.set(0, -.06, .05)
     }
-    else if (/8 ball|^bags?$|baggie|stash|cocaine/.test(s))
+    else if (/8 ball|paper bag/.test(s))
+    {
+        /* the five 8 balls ride in the brown paper bag Grant handed over (the buyers talk about "that bag") */
+        add(bgeo(.13, .17, .08), 0xb08a5a, 0, 0, 0, 0, 0, 0, .95);
+        add(bgeo(.13, .04, .05), 0xa07a4a, 0, .1, 0, -.3, 0, 0, .95);
+        g.position.set(0, -.15, .06)
+    }
+    else if (/^bags?$|baggie|stash|cocaine/.test(s))
     {
         /* V583 a small zip bag of white powder (the ring's bags in chapter 3), not a football */
         add(bgeo(.07, .1, .02), new THREE.MeshStandardMaterial(
