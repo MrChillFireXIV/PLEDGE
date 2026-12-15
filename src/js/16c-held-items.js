@@ -189,6 +189,20 @@ function heldMesh(n, par)
         g.position.set(0, -.12, .08);
         g.rotation.x = -PI / 2.6
     }
+    else if (/8 ball|^bags?$|baggie|stash|cocaine/.test(s))
+    {
+        /* V583 a small zip bag of white powder (the ring's bags in chapter 3), not a football */
+        add(bgeo(.07, .1, .02), new THREE.MeshStandardMaterial(
+        {
+            color: 0xe8eef2,
+            roughness: .2,
+            transparent: true,
+            opacity: .55
+        }), 0, 0, 0);
+        add(bgeo(.055, .065, .014), 0xf4f4f2, 0, -.012, 0, 0, 0, 0, .95);
+        add(bgeo(.072, .008, .022), 0x3a6ac0, 0, .046, 0, 0, 0, 0, .5);
+        g.position.set(0, -.09, .05)
+    }
     else if (/ball/.test(s))
     {
         add(new THREE.SphereGeometry(.11, 12, 9), 0x7a3a1e, 0, 0, 0);
