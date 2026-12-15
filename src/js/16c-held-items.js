@@ -149,6 +149,49 @@ function heldMesh(n, par)
         g.position.set(0, -.08, .02);
         g.rotation.set(0, 0, PI / 2)
     }
+    else if (/trash|garbage/.test(s))
+    {
+        /* a tied black bin bag hanging from his fist */
+        const b = add(new THREE.IcosahedronGeometry(.24, 1), 0x161618, 0, -.36, .04, 0, 0, 0, .35);
+        b.scale.set(1, 1.2, .85);
+        add(new THREE.ConeGeometry(.06, .14, 6), 0x161618, 0, -.08, .02, PI, 0, 0, .35);
+        g.position.set(0, -.04, .02)
+    }
+    else if (/backpack|laptop bag/.test(s))
+    {
+        /* a backpack hanging by its top strap */
+        add(bgeo(.3, .38, .14), /laptop/.test(s) ? 0x2a2a2e : 0x2a4a8a, 0, -.26, .04, 0, 0, 0, .8);
+        add(bgeo(.24, .14, .05), /laptop/.test(s) ? 0x3a3a40 : 0x3a5a9a, 0, -.32, .12, 0, 0, 0, .8);
+        add(new THREE.TorusGeometry(.05, .012, 5, 10, PI), 0x1a1a1c, 0, -.06, .04, 0, 0, 0, .7);
+        g.position.set(0, -.02, .02)
+    }
+    else if (/hoodie|sweatshirt|shirt/.test(s))
+    {
+        add(bgeo(.3, .06, .24), /lucky/.test(s) ? 0x2a7a3a : 0x7d1f2c, 0, 0, 0, 0, 0, 0, .95);
+        g.position.set(0, -.12, .1)
+    }
+    else if (/keys?\b/.test(s))
+    {
+        add(new THREE.TorusGeometry(.03, .006, 5, 12), 0xc0c0c0, 0, 0, 0, 0, 0, 0, .3);
+        for (let j = 0; j < 3; j++) add(bgeo(.015, .07, .004), 0xd8c070, -.02 + j * .02, -.05, 0, 0, 0, (j - 1) * .3, .3);
+        g.position.set(0, -.08, .05)
+    }
+    else if (/calculator/.test(s))
+    {
+        add(bgeo(.09, .17, .02), 0x2a2a30, 0, 0, 0, 0, 0, 0, .5);
+        add(bgeo(.07, .04, .004), 0x9ab08a, 0, .05, .012, 0, 0, 0, .3);
+        g.position.set(0, -.1, .05)
+    }
+    else if (/retainer/.test(s))
+    {
+        add(bgeo(.09, .04, .07), 0x3a8ad6, 0, 0, 0, 0, 0, 0, .4);
+        g.position.set(0, -.08, .05)
+    }
+    else if (/helmet/.test(s))
+    {
+        add(new THREE.SphereGeometry(.15, 12, 8, 0, TAU, 0, PI * .6), 0x2a5aa8, 0, 0, 0, -.3, 0, 0, .4);
+        g.position.set(0, -.16, .08)
+    }
     else if (/egg/.test(s))
     {
         add(bgeo(.34, .1, .24), 0xc8a874, 0, 0, 0);
@@ -183,7 +226,7 @@ function heldMesh(n, par)
         add(bgeo(.13, .01, .06), 0x5a8a4a, 0, 0, 0);
         g.position.set(0, -.09, .06)
     }
-    else if (/letter|note|paper|card|map|list|book|file|folder|photo|envelope|ledger|invite|report/.test(s))
+    else if (/letter|note|paper|card|map|list|book|file|folder|photo|envelope|ledger|invite|report|flyer/.test(s))
     {
         add(bgeo(.2, .01, .26), 0xf4f1e8, 0, 0, 0, 0, 0, 0, .9);
         g.position.set(0, -.12, .08);
@@ -291,7 +334,13 @@ function heldTick(dt)
         HELD.key = want
     }
     if (!want) HELD.key = '';
-    if (HELD.g) HELD.g.visible = !(PM.HOLD && PM.HOLD !== HELD.hold0) && PM.visible !== false;
+    /* V583 a story prop already in his right hand (the Haze Room paddle, a Hell Week candle, the Lantern Walk lantern) or the wizard's staff
+       wins: no second thing drawn through it */
+    if (HELD.g)
+    {
+        const busy = p.hR.children.some(c => c !== HELD.g && !c.isBone && c.visible) || !!PM.userData.c7staff;
+        HELD.g.visible = !(PM.HOLD && PM.HOLD !== HELD.hold0) && PM.visible !== false && !busy
+    }
     heldBros(dt, h, parts.length > 0);
     heldNpcTick()
 }
