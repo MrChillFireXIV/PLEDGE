@@ -370,7 +370,13 @@ function heldNpcTick()
                     ['rope', sp.rope],
                     ['eggs', sp.eggs]
                 ])
-                if (n && !Array.isArray(n) && !(s.org && s.org[k]) && c4Live(n)) want.push([n, k === 'rope' ? 'Rope' : 'Egg crate'])
+                if (n && !Array.isArray(n) && !(s.org && s.org[k]) && s.oh !== k && c4Live(n)) want.push([n, k === 'rope' ? 'Rope' : 'Egg crate']);
+            /* V583 what Danny brought the stars stays in their hands */
+            for (const [k, w, nm] of [
+                    ['gator', 'Gatorade', 'Trey Lawson'],
+                    ['wings', 'Plate of wings', 'Marcus Booker']
+                ])
+                if (s.fun && s.fun[k] === 2 && c4Live(C4.cast[nm])) want.push([C4.cast[nm], w])
         }
     }
     catch (e)

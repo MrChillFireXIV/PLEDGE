@@ -2785,6 +2785,7 @@ async function c4BrawlReset()
     const s = c4S();
     s.stars = {};
     s.org = {};
+    s.oh = null;
     s.fun = {};
     s.stalk = s.stalk || [0, 0, 0];
     C4.brawl = null;
@@ -2837,13 +2838,254 @@ const C4FUN = [
     ['music', 'Fix the music at the speaker for Deion', 'Deion Carter']
 ];
 
+/* V583 where each task is now: the person or pile that has the thing, or (while Danny carries it) the place it goes back to */
 function c4OrgSpots()
 {
+    const oh = (c4S().oh) || null;
     return {
-        rope: C4.gm.dto[1],
-        cones: c4F(C4RU1, C4LANE[3] - 1.4),
-        eggs: C4.gm.other[2][0]
+        rope: oh === 'rope' ? c4F(0, C4TUGV - 1.2) : C4.gm.dto[1],
+        cones: oh === 'cones' ? c4F(C4RU1 - .9, 0) : c4F(C4PILE[0], C4PILE[1]),
+        eggs: oh === 'eggs' ? c4F(C4CRATE[0], C4CRATE[1] - 1) : C4.gm.other[2][0]
     }
+}
+const C4ORGN = {
+    rope: ['Tug-of-war rope', '🪢'],
+    cones: ['Relay cones', '🚧'],
+    eggs: ['Egg crate', '🥚']
+};
+/* V583 the Games' props follow the story: until Danny fixes it, the far line has no cones (they sit in a pile in the end zone), the egg crate is
+   gone from the egg toss and the rope from the tug-of-war line (Gamma Gamma Eta and Delta Tau Omega hold them). Driven by the saved task flags */
+function c4OrgVis()
+{
+    const g = C4.props.games;
+    if (!g || !g.visible || !g.userData.far) return;
+    const s = c4S(),
+        o = s.org ||
+        {},
+        on = AM && AM.m.id === 'c4stars',
+        out = k => on && !o[k],
+        A = C4.orgA,
+        u = g.userData;
+    u.far.forEach((m, i) => m.visible = A === 'cones' ? i < (C4.orgN || 0) : !out('cones'));
+    u.pile.visible = out('cones') && s.oh !== 'cones' && A !== 'cones';
+    u.crate.visible = A === 'eggs' ? !!C4.orgN : !out('eggs');
+    u.rope.visible = A === 'rope' || !out('rope') && !C4.tugUpd
+}
+/* what Danny carries in both arms (tray hold), in front of his chest */
+function c4OrgCarry()
+{
+    const s = S.c4,
+        want = s && s.oh && AM && AM.m.id === 'c4stars' && !P.inside && PM && PM.P && PM.P.chest ? s.oh : null;
+    if (C4.ohK !== want)
+    {
+        if (C4.ohM && C4.ohM.parent) C4.ohM.parent.remove(C4.ohM);
+        C4.ohM = null;
+        if (PM && PM.HOLD === 'tray') PM.HOLD = C4.ohPrev || null;
+        C4.ohK = want;
+        if (want)
+        {
+            C4.ohPrev = PM.HOLD === 'tray' ? null : PM.HOLD;
+            const g = new THREE.Group();
+            if (want === 'eggs')
+            {
+                const c = c4CrateMesh(g);
+                c.position.set(0, -.2, .02)
+            }
+            else if (want === 'cones')
+                for (let i = 0; i < 4; i++)
+                {
+                    const c = c4M(new THREE.ConeGeometry(.16, .42, 10), mt(0xf07a1a, .6), 0, -.05 + i * .075, .02, g);
+                    c.name = 'c' + i
+                }
+            else
+            {
+                for (let j = 0; j < 4; j++)
+                {
+                    const t = c4M(new THREE.TorusGeometry(.2 - j * .01, .035, 6, 20), mt(0xc8a46a, .8), 0, -.12 + j * .055, .02, g);
+                    t.rotation.x = PI / 2
+                }
+                const tail = c4M(GC.c4rope || (GC.c4rope = new THREE.CylinderGeometry(.035, .035, 1, 6)), mt(0xc8a46a, .8), .16, -.45, .05, g);
+                tail.scale.y = .55
+            }
+            g.position.set(0, -.135, .3);
+            PM.P.chest.add(g);
+            C4.ohM = g
+        }
+    }
+    if (C4.ohM)
+    {
+        PM.HOLD = 'tray';
+        C4.ohM.visible = PM.visible !== false
+    }
+}
+/* Danny takes the thing back: from the brother who has it (he holds it out, it changes hands) or off the pile */
+function c4OrgTake(k)
+{
+    const s = c4S(),
+        sp = c4OrgSpots(),
+        p = sp[k],
+        n = Array.isArray(p) ? null : p;
+    if (s.oh || C4.orgA) return;
+    c6Cine(async () =>
+    {
+        const x = n ? n.x : p[0],
+            z = n ? n.z : p[1],
+            a = Math.atan2(x - P.x, z - P.z),
+            d = Math.hypot(x - P.x, z - P.z),
+            sx = x - Math.sin(a) * Math.min(d, n ? 1.15 : .9),
+            sz = z - Math.cos(a) * Math.min(d, n ? 1.15 : .9);
+        c4DanAt(sx, sz, a);
+        const D = C4.dan,
+            c = a + 1.25;
+        c4Shot([sx + Math.sin(c) * 3.2 - Math.sin(a) * 1.2, P.y + 1.9, sz + Math.cos(c) * 3.2 - Math.cos(a) * 1.2], [(sx + x) / 2, P.y + 1, (sz + z) / 2], 0);
+        if (n)
+        {
+            c4Look(n, sx, sz);
+            n.pup.look = [sx, sz];
+            bubble(n, k === 'rope' ? 'Fine! FINE. Take your rope.' : 'We were using that…', 2.2);
+            await c4Wt(.5);
+            n.pup.arms = -1.15;
+            D.arms = -1.15;
+            await c4Wt(.55);
+            s.oh = k;
+            sfx('ok');
+            n.pup.arms = null;
+            D.arms = null;
+            await c4Wt(.8)
+        }
+        else
+        {
+            D.lean = .5;
+            D.arms = -1.3;
+            await c4Wt(.5);
+            s.oh = k;
+            sfx('ok');
+            D.lean = 0;
+            D.arms = null;
+            await c4Wt(.6)
+        }
+    }, () =>
+    {
+        if (!s.oh) s.oh = k;
+        if (n && n.pup) n.pup.arms = null;
+        try
+        {
+            heldTake(C4ORGN[k][0])
+        }
+        catch (e)
+        {}
+        toast(C4ORGN[k][1] + ' ' + (k === 'cones' ? 'Take the cones to the far line of the relay lanes.' : k === 'rope' ? 'Lay the rope back out on the tug-of-war line.' : 'Take the crate back to the egg toss.'), 3000);
+        updObj()
+    },
+    {
+        noskip: 1
+    })
+}
+/* ...and puts it back where it belongs, seen: the cones go down one lane at a time, the rope is walked out along its line, the crate is set down */
+function c4OrgDrop(k)
+{
+    const s = c4S();
+    if (s.oh !== k || C4.orgA) return;
+    const fin = () =>
+    {
+        s.oh = null;
+        s.org[k] = 1;
+        C4.orgA = null;
+        C4.orgN = 0;
+        const r = C4.props.games && C4.props.games.userData.rope;
+        if (r)
+        {
+            r.userData.run.scale.x = 10;
+            r.userData.coil.visible = true
+        }
+    };
+    C4.orgA = k;
+    C4.orgN = 0;
+    c6Cine(async () =>
+    {
+        const D0 = () => C4.dan;
+        if (k === 'cones')
+        {
+            const [x0, z0] = c4F(C4RU1 - .75, C4LANE[0] - 1.4);
+            c4DanAt(x0, z0, c4A(1, 0));
+            c4ShotF(C4RU1 - 6.5, -9, 2.6, C4RU1, -.6, .5, 0);
+            for (let i = 0; i < 4; i++)
+            {
+                const [tx, tz] = c4F(C4RU1 - .75, C4LANE[i] - 1.4);
+                c4DanTo(tx, tz, 3.4);
+                await c4Wt(i ? .9 : .15);
+                const D = D0();
+                D.face = c4A(1, 0);
+                D.look = null;
+                D.lean = .55;
+                await c4Wt(.35);
+                C4.orgN = i + 1;
+                const st = C4.ohM && C4.ohM.getObjectByName('c' + (3 - i));
+                if (st) st.visible = false;
+                sfx('ui');
+                await c4Wt(.25);
+                D.lean = 0
+            }
+            await c4Wt(.4)
+        }
+        else if (k === 'rope')
+        {
+            const r = C4.props.games.userData.rope,
+                [x0, z0] = c4F(-5.4, C4TUGV - .45),
+                [x1, z1] = c4F(4.8, C4TUGV - .45);
+            r.userData.run.scale.x = .01;
+            r.userData.coil.visible = false;
+            c4DanAt(x0, z0, c4A(1, 0));
+            c4ShotF(-1, C4TUGV - 7.5, 3, 0, C4TUGV, .3, 0);
+            const D = D0();
+            D.lean = .3;
+            c4DanTo(x1, z1, 3.2);
+            const t0 = TT;
+            for (let q = 0; q < 60; q++)
+            {
+                const [u] = c4UV(P.x, P.z);
+                r.userData.run.scale.x = clamp(u + 5, .01, 10);
+                if (Math.hypot(P.x - x1, P.z - z1) < .1) break;
+                await c4Wt(.05);
+                if (!CINE || CINE.skipped || TT - t0 > 6) break
+            }
+            r.userData.run.scale.x = 10;
+            r.userData.coil.visible = true;
+            D.lean = .55;
+            s.oh = null;
+            sfx('ui');
+            await c4Wt(.4);
+            D.lean = 0;
+            await c4Wt(.3)
+        }
+        else
+        {
+            const [x, z] = c4F(C4CRATE[0], C4CRATE[1] - .75);
+            c4DanAt(x, z, c4A(0, 1));
+            c4ShotF(C4CRATE[0] + 2.6, C4CRATE[1] - 2.8, 1.9, C4CRATE[0], C4CRATE[1], .3, 0);
+            const D = D0();
+            await c4Wt(.3);
+            D.lean = .6;
+            await c4Wt(.4);
+            s.oh = null;
+            C4.orgN = 1;
+            sfx('ui');
+            await c4Wt(.3);
+            D.lean = 0;
+            await c4Wt(.4)
+        }
+        fin();
+        updObj();
+        if (k === 'cones') bubble(C4.gm.grant, 'Cones! Thank you!', 2);
+        else if (k === 'eggs') bubble(C4.gm.em, 'The eggs are back! Nobody touch the eggs.', 2.4)
+    }, () =>
+    {
+        if (C4.orgA) fin();
+        updObj()
+    },
+    {
+        noskip: 1
+    })
 }
 
 function c4FunSpots()
@@ -5571,12 +5813,17 @@ const C4M = [
             ]),
             {
                 t: 'cond',
-                lab: () => '\nKeep the Games organized\n' + C4ORG.map(([k, l]) => (c4S().org[k] ? '✓ ' : '○ ') + l).join('\n'),
+                lab: () => '\nKeep the Games organized\n' + C4ORG.map(([k, l]) => (c4S().org[k] ? '✓ ' : c4S().oh === k ? '◐ ' : '○ ') + l).join('\n'),
                 ok: () => C4ORG.every(([k]) => c4S().org[k]),
                 goal: () =>
                 {
                     const s = c4S(),
                         sp = c4OrgSpots();
+                    if (s.oh && sp[s.oh])
+                    {
+                        const p = sp[s.oh];
+                        return Array.isArray(p) ? p : [p.x, p.z]
+                    }
                     for (const [k] of C4ORG)
                     {
                         if (s.org[k]) continue;
@@ -5625,11 +5872,8 @@ const C4M = [
         ],
         fin: () =>
         {
-            c4Off('games');
-            c4Off('stars');
-            c4StandsOn(0);
-            c4GamesSet(0);
-            c4KickSet(0);
+            /* V583 the Games' field (props, stands, people) stays as it is until Danny leaves the stadium, so nothing vanishes in front of him */
+            C4.gEnd = TT;
             c4Next('c4party')
         }
     },
@@ -5987,32 +6231,27 @@ function c4Prompts(add)
             const n = c4StarN_(i);
             if (c4Live(n) && !C4.brawl && st.t === 'cond' && /Meet the three/.test(st.lab())) add(n.x, n.z, 2.4, (s.stars[i] ? 'Talk to ' + nm.split(' ')[0] + ' again' : 'Talk to ' + nm), () => c4Star(i), s.stars[i] ? 1 : 0)
         });
-        if (st.t === 'cond' && /organized/.test(st.lab()))
+        if (st.t === 'cond' && /organized/.test(st.lab()) && !C4.orgA)
         {
             const sp = c4OrgSpots();
-            for (const [k, l] of C4ORG)
+            for (const [k] of C4ORG)
             {
-                if (s.org[k]) continue;
+                if (s.org[k] || s.oh && s.oh !== k) continue;
                 const p = sp[k],
                     x = Array.isArray(p) ? p[0] : p.x,
                     z = Array.isArray(p) ? p[1] : p.z;
-                add(x, z, 2.4,
+                if (s.oh === k) add(x, z, k === 'cones' ? 4.6 : 2.8,
+                {
+                    rope: 'Lay the rope out on the tug-of-war line',
+                    cones: 'Set the cones out on the far line',
+                    eggs: 'Put the egg crate back'
+                } [k], () => c4OrgDrop(k), 0);
+                else add(x, z, 2.4,
                 {
                     rope: 'Take the rope back',
-                    cones: 'Reset the cones',
+                    cones: 'Pick up the cones',
                     eggs: 'Take the egg crate back'
-                } [k], () =>
-                {
-                    s.org[k] = 1;
-                    sfx('ok');
-                    if (!Array.isArray(p)) bubble(p,
-                    {
-                        rope: 'Fine! FINE. Take your rope.',
-                        eggs: 'We were using that…'
-                    } [k] || 'Okay okay.', 2.2);
-                    else toast('Cones back on the line.', 2000);
-                    updObj()
-                }, 0)
+                } [k], () => c4OrgTake(k), 0)
             }
         }
         if (st.t === 'cond' && /good time/.test(st.lab()))
@@ -6023,6 +6262,12 @@ function c4Prompts(add)
                 s.hold = 'gator';
                 s.fun.gator = 1;
                 sfx('coin');
+                try
+                {
+                    heldTake('Blue Gatorade')
+                }
+                catch (e)
+                {}
                 updObj()
             }, 0);
             if (!s.hold && s.fun.wings !== 2) add(sp.grill[0], sp.grill[1], 2, 'Grab a plate of wings', () =>
@@ -6030,6 +6275,12 @@ function c4Prompts(add)
                 s.hold = 'wings';
                 s.fun.wings = 1;
                 sfx('coin');
+                try
+                {
+                    heldTake('Plate of wings')
+                }
+                catch (e)
+                {}
                 updObj()
             }, 0);
             if (s.fun.music !== 2) add(sp.speaker[0], sp.speaker[1], 2, 'Change the playlist', () =>
@@ -6186,6 +6437,24 @@ function c4Tick(dt)
     c4SongUpd(dt);
     c4AmbUpd(dt);
     c4BubUpd(dt);
+    try
+    {
+        c4OrgVis();
+        c4OrgCarry()
+    }
+    catch (e)
+    {
+        console.warn('c4Org', e)
+    }
+    if (C4.gEnd && (P.inside || Math.hypot(P.x - STAD.cx, P.z - STAD.cz) > 80 || AM && AM.m.id !== 'c4party' || TT - C4.gEnd > 900))
+    {
+        C4.gEnd = 0;
+        c4Off('games');
+        c4Off('stars');
+        c4StandsOn(0);
+        c4GamesSet(0);
+        c4KickSet(0)
+    }
     if (C4.tugUpd) C4.tugUpd(dt);
     if (C4.eggUpd) C4.eggUpd(dt);
     if (C4.cprUpd) C4.cprUpd(dt);
@@ -6223,6 +6492,7 @@ function c4Migrate(d)
         for (const id of C4IDS) S.done[id] = 1;
     const s = c4S();
     s.hold = null;
+    s.oh = null;
     setTimeout(() =>
     {
         try

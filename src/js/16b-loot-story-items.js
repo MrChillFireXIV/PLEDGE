@@ -169,6 +169,26 @@ function kitLive()
     const L = [];
     try
     {
+        /* V583 Chapter 4 All-Stars: the Games prop Danny carries back, and the drink / plate he brings the stars */
+        if (typeof C4ORGN !== 'undefined' && AM && AM.m.id === 'c4stars' && S.c4)
+        {
+            const s = S.c4;
+            if (s.oh && C4ORGN[s.oh]) L.push(
+            {
+                n: C4ORGN[s.oh][0],
+                ic: C4ORGN[s.oh][1]
+            });
+            if (s.hold === 'gator') L.push(
+            {
+                n: 'Blue Gatorade',
+                ic: '🥤'
+            });
+            if (s.hold === 'wings') L.push(
+            {
+                n: 'Plate of wings',
+                ic: '🍗'
+            })
+        }
         if (typeof C3 !== 'undefined' && C3.carryM && typeof c3S === 'function')
         {
             const k = c3S().carry,
