@@ -1019,17 +1019,38 @@ function c5AsrProps()
         cg.visible = !chOff;
         if (chOff && !C5.chMark)
         {
-            const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.05), new THREE.MeshBasicMaterial(
+            /* a clean rectangle on the paint where it hung: a faint grey dust line round a slightly brighter patch */
+            const m = new THREE.Group(),
+                dust = new THREE.MeshBasicMaterial(
+                {
+                    color: 0x6a6258,
+                    transparent: true,
+                    opacity: .32,
+                    depthWrite: false
+                });
+            for (const [w, h, x, y] of [
+                    [1.66, .035, 0, 1.03],
+                    [1.66, .035, 0, -1.03],
+                    [.035, 2.1, .83, 0],
+                    [.035, 2.1, -.83, 0]
+                ])
+            {
+                const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), dust);
+                q.position.set(x, y, 0);
+                m.add(q)
+            }
+            const pa = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 2.02), new THREE.MeshBasicMaterial(
             {
                 color: 0xffffff,
                 transparent: true,
-                opacity: .13,
+                opacity: .18,
                 depthWrite: false
             }));
+            m.add(pa);
             m.position.copy(cg.position);
             m.quaternion.copy(cg.quaternion);
             m.translateZ(.012);
-            m.userData.noMerge = 1;
+            m.traverse(o => o.userData.noMerge = 1);
             I.g.add(m);
             C5.chMark = m
         }
