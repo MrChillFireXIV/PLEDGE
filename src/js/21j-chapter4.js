@@ -1619,7 +1619,47 @@ function c4KickSet(on)
 // the Greek Games: four relay lanes, the tug-of-war rope, egg crates, the snack sideline
 const C4LANE = [-4.2, -1.4, 1.4, 4.2],
     C4RU0 = -25,
-    C4RU1 = 21;
+    C4RU1 = 21,
+    C4PILE = [33, 6],
+    C4CRATE = [-15.5, 8],
+    C4TUGV = 7.5;
+/* V583 an egg crate with its eggs (on the field, and in Danny's arms when he carries it back) */
+function c4CrateMesh(par)
+{
+    const g = new THREE.Group(),
+        egg = mt(0xf4efe2, .5);
+    c4M(bgeo(.6, .2, .4), 0xc8a874, 0, .1, 0, g);
+    for (let a = 0; a < 5; a++)
+        for (let b = 0; b < 3; b++) c4M(GC.c4egg || (GC.c4egg = new THREE.SphereGeometry(.045, 8, 6)), egg, -.22 + a * .11, .22, -.12 + b * .12, g);
+    par.add(g);
+    return g
+}
+/* the tug-of-war rope lying on its line: a straight run along the field (line, scaled in x from its start) with a coil at the far end */
+function c4RopeMesh(par, y)
+{
+    const g = new THREE.Group(),
+        col = mt(0xc8a46a, .8),
+        [x, z] = c4F(-5, C4TUGV);
+    g.position.set(x, y + .035, z);
+    g.rotation.y = c4A(1, 0) - PI / 2;
+    const run = new THREE.Group(),
+        m = c4M(GC.c4rope || (GC.c4rope = new THREE.CylinderGeometry(.035, .035, 1, 6)), col, .5, 0, 0, run);
+    m.rotation.z = PI / 2;
+    run.scale.x = 10;
+    g.add(run);
+    const coil = new THREE.Group();
+    for (let j = 0; j < 3; j++)
+    {
+        const t = c4M(new THREE.TorusGeometry(.3 - j * .04, .035, 6, 20), col, 0, j * .06, 0, coil);
+        t.rotation.x = PI / 2
+    }
+    coil.position.set(10.3, 0, 0);
+    g.add(coil);
+    g.userData.run = run;
+    g.userData.coil = coil;
+    par.add(g);
+    return g
+}
 
 function c4GamesSet(on)
 {
@@ -1628,12 +1668,28 @@ function c4GamesSet(on)
         const y = c4FY() + .03,
             cone = mt(0xf07a1a, .6),
             white = bm(0xf6f6f0);
+        const far = [];
         for (const v of C4LANE)
             for (const u of [C4RU0, C4RU1])
             {
-                const [x, z] = c4F(u, v - 1.4);
-                c4M(new THREE.ConeGeometry(.16, .42, 10), cone, x, y + .21, z, g)
+                const [x, z] = c4F(u, v - 1.4),
+                    m = c4M(new THREE.ConeGeometry(.16, .42, 10), cone, x, y + .21, z, g);
+                if (u === C4RU1) far.push(m)
             }
+        /* V583 the far line's cones (Danny sets them back out in the All-Stars), the pile Delta Tau Omega left them in, the tug-of-war rope laid out on its line */
+        g.userData.far = far;
+        {
+            const [px, pz] = c4F(C4PILE[0], C4PILE[1]),
+                pile = new THREE.Group();
+            pile.position.set(px, y, pz);
+            pile.rotation.y = .5;
+            for (let i = 0; i < 4; i++) c4M(new THREE.ConeGeometry(.16, .42, 10), cone, 0, .21 + i * .075, 0, pile);
+            const lay = c4M(new THREE.ConeGeometry(.16, .42, 10), cone, .42, .15, .2, pile);
+            lay.rotation.set(0, 0, PI / 2 - .2);
+            g.add(pile);
+            g.userData.pile = pile
+        }
+        g.userData.rope = c4RopeMesh(g, y);
         for (const u of [C4RU0, C4RU1])
         {
             const [x, z] = c4F(u, 0), l = new THREE.Mesh(bgeo(.12, .02, 11.4), white);
@@ -1671,8 +1727,11 @@ function c4GamesSet(on)
         sp.rotation.y = c4A(0, 1);
         c4M(new THREE.CylinderGeometry(.18, .18, .03, 14), 0x3a3a40, sx + STAD.vx * .26, y + .75, sz + STAD.vz * .26, g).rotation.x = PI / 2;
         // an egg crate by the egg toss
-        const [ex, ez] = c4F(-15.5, 8);
-        c4M(bgeo(.6, .2, .4), 0xd8c8a0, ex, y + .1, ez, g)
+        const [ex, ez] = c4F(C4CRATE[0], C4CRATE[1]),
+            cr = c4CrateMesh(g);
+        cr.position.set(ex, y, ez);
+        cr.rotation.y = c4A(1, 0);
+        g.userData.crate = cr
     })
 }
 

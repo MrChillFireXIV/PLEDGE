@@ -1053,6 +1053,14 @@ function c6Tick(dt)
     c6LeashUpd();
     c6HutUpd(dt);
     for (const C of C6.crowds) c1CrowdUpd(C, TT);
+    if (P.inside === 'asr_up') try
+    {
+        c6VinRoom()
+    }
+    catch (e)
+    {
+        console.warn('c6VinRoom', e)
+    }
     if ((C6.T -= dt) > 0) return;
     C6.T = 1.5;
     if (S.ch >= 6) c6BanApply();

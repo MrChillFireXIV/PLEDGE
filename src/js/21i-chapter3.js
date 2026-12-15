@@ -1869,34 +1869,124 @@ function c3ClueProps(on)
     for (const [k] of C3CLUES)
     {
         const p = c3ClueP(k);
+        /* V583 Wes's bike stays chained outside the Union for the whole search; only the note taped to it goes when Danny takes it */
+        if (k === 'note') C3.clueM.push(c3Bike(p, !s.clue.note));
         if (s.clue[k]) continue;
         const y = terrH(p[0], p[1]);
         let m;
         if (k === 'phone') m = c3M(bgeo(.09, .015, .17), 0x101014, p[0], y + .02, p[1]);
         else if (k === 'button') m = c3M(bgeo(.3, .012, .11), mt(0x111114, .95), p[0], y + .02, p[1]);
-        else
-        {
-            m = new THREE.Group();
-            m.position.set(p[0], y, p[1]);
-            const fr = new THREE.Mesh(new THREE.TorusGeometry(.33, .03, 6, 16), mt(0x2a5a9a, .5));
-            fr.position.y = .35;
-            m.add(fr);
-            const n = new THREE.Mesh(new THREE.PlaneGeometry(.22, .16), new THREE.MeshBasicMaterial(
-            {
-                color: 0xf4f0e0,
-                side: THREE.DoubleSide
-            }));
-            n.position.set(0, .75, 0);
-            m.add(n);
-            sc.add(m)
-        }
         const glint = c3M(GC.c3gl || (GC.c3gl = new THREE.OctahedronGeometry(.12, 0)), new THREE.MeshBasicMaterial(
         {
             color: 0xffe27a
         }), p[0], y + 1.1, p[1]);
         glint.userData.spin = 1;
-        C3.clueM.push(m, glint)
+        if (m) C3.clueM.push(m);
+        C3.clueM.push(glint)
     }
+}
+
+/* Wes's bike on its kickstand: two wheels, a frame, bars and a seat, with the kidnappers' note taped to the top tube */
+function c3Bike(p, note)
+{
+    const g = new THREE.Group(),
+        y = terrH(p[0], p[1]),
+        add = (geo, col, x, yy, z, rx = 0, rz = 0, r = .5, m = 0) =>
+        {
+            const o = new THREE.Mesh(geo, mt(col, r, m));
+            o.position.set(x, yy, z);
+            o.rotation.set(rx, 0, rz);
+            o.castShadow = true;
+            g.add(o);
+            return o
+        },
+        blue = 0x2a5a9a,
+        tube = (x0, y0, x1, y1) =>
+        {
+            const L = Math.hypot(x1 - x0, y1 - y0);
+            add(new THREE.CylinderGeometry(.02, .02, L, 6), blue, (x0 + x1) / 2, (y0 + y1) / 2, 0, 0, Math.atan2(x0 - x1, y1 - y0), .4, .3)
+        };
+    for (const x of [-.52, .52])
+    {
+        add(GC.c3bkW || (GC.c3bkW = new THREE.TorusGeometry(.33, .03, 6, 20)), 0x1a1a1c, x, .34, 0, 0, 0, .9);
+        add(GC.c3bkH || (GC.c3bkH = new THREE.CylinderGeometry(.03, .03, .06, 8)), 0x888888, x, .34, 0, PI / 2, 0, .4, .6)
+    }
+    tube(-.52, .34, -.05, .36);
+    tube(-.05, .36, .42, .78);
+    tube(-.52, .34, -.12, .78);
+    tube(-.12, .78, .42, .78);
+    tube(-.05, .36, -.14, .86);
+    tube(.52, .34, .42, .78);
+    tube(.42, .78, .46, .98);
+    add(new THREE.CylinderGeometry(.018, .018, .5, 6), 0x222222, .46, .98, 0, PI / 2, 0, .5);
+    add(bgeo(.24, .05, .1), 0x1a1a1c, -.16, .9, 0, 0, 0, .8);
+    add(new THREE.CylinderGeometry(.012, .012, .3, 5), 0x666666, -.05, .2, .1, .5, 0, .4, .5); /* kickstand */
+    if (note)
+    {
+        const n = new THREE.Mesh(new THREE.PlaneGeometry(.24, .17), new THREE.MeshBasicMaterial(
+        {
+            color: 0xf4f0e0,
+            side: THREE.DoubleSide
+        }));
+        n.position.set(.15, .71, .025);
+        n.rotation.z = -.06;
+        g.add(n);
+        add(bgeo(.08, .03, .005), 0xd8d0b0, .15, .8, .03, 0, 0, .9)
+    }
+    g.position.set(p[0], y, p[1]);
+    g.rotation.set(0, .4, -.07);
+    g.traverse(o => o.userData.noMerge = 1);
+    sc.add(g);
+    return g
+}
+
+/* V583 what Danny picked up rides in his item slots for the rest of the search: the phone, the strip of hood, the note (in his hand when
+   he finds it). Grant pockets the note when Danny shows it to him. Rebuilt from S.c3.clue, so a reload keeps them. */
+const C3CLUEKIT = {
+    phone: ["Wes's phone", '📱'],
+    button: ['Strip of black hood', '🎭'],
+    note: ['The note', '📝']
+};
+
+function c3ClueKit(k, take)
+{
+    if (!AM || AM.m.id !== 'c3missing' || typeof KIT === 'undefined') return;
+    const [n, ic] = C3CLUEKIT[k];
+    if (KIT.grab.some(g => g.n === n && g.m === 'c3missing')) return;
+    KIT.grab.push(
+    {
+        n,
+        ic,
+        m: 'c3missing'
+    });
+    try
+    {
+        kitRender(1)
+    }
+    catch (e)
+    {}
+    if (take) heldTake(n)
+}
+
+function c3ClueKitSync()
+{
+    if (!AM || AM.m.id !== 'c3missing') return;
+    const s = c3S(),
+        shown = AM.i > AM.steps.findIndex(st => st.act === 'Show Grant the note');
+    for (const k in C3CLUEKIT)
+        if (s.clue[k] && !(k === 'note' && shown)) c3ClueKit(k)
+}
+
+function c3ClueNoteGone()
+{
+    if (typeof KIT === 'undefined') return;
+    KIT.grab = KIT.grab.filter(g => g.n !== C3CLUEKIT.note[0]);
+    try
+    {
+        kitRender(1)
+    }
+    catch (e)
+    {}
 }
 
 function c3ClueLab()
@@ -1926,6 +2016,7 @@ function c3CluePrompts(add)
             s.clue[k] = 1;
             sfx('ok');
             c3ClueProps(1);
+            c3ClueKit(k, 1);
             card(
             {
                 title: 'A Clue',
@@ -3876,7 +3967,8 @@ const C3M = [
                 done: () =>
                 {
                     const g = NN.grant;
-                    if (g && g.g && !g.hidden && (g.int || null) === (P.inside || null)) g.g.visible = true
+                    if (g && g.g && !g.hidden && (g.int || null) === (P.inside || null)) g.g.visible = true;
+                    c3ClueNoteGone()
                 }
             }),
             C_('Disappearance', 'Grant Ashby · Chapter president', 'He reads the note twice. Then he turns it over, like the back might have a signature on it.\n\n"No name. No letters. \'Bring the books.\'" He folds it into his pocket. "Somebody on this campus knows exactly what my treasurer carries around."', [
@@ -4386,6 +4478,20 @@ function c3Tick(dt)
     }
     if ((C3T -= dt) > 0) return;
     C3T = 2;
+    try
+    {
+        c3ClueKitSync()
+    }
+    catch (e)
+    {}
+    try
+    {
+        c3RenoSync()
+    }
+    catch (e)
+    {
+        console.warn('c3RenoSync', e)
+    }
     if (S.c3 && S.c3.shut)
         for (const id in S.c3.shut) c3HideHouse(id);
     if (S.ch >= 3) c3StairsOn();
@@ -4403,6 +4509,141 @@ function c3Tick(dt)
     {
         const n = NN[k];
         if (n && n.coked && rnd() < .25) bubble(n, pick(['WHO WANTS SOME?!', 'I could run a marathon!', 'Is it hot in here?!', 'I LOVE YOU GUYS!']), 1.8)
+    }
+}
+/* V583 the renovation the chapter card promises: "a dumpster on the front lawn, a contractor's van in the driveway". Both stand on
+   the south half of the ΑΣΡ front lawn from the start of chapter 3 until the new floor is finished (S.done.c3house), then they are
+   gone for good. The dumpster fills up as the build jobs are done (S.c3.b). */
+const C3RENO = {
+    g: null,
+    fill: [],
+    n: -1
+};
+const C3RENO_AT = {
+    dump: [81.2, 85.2],
+    van: [85.4, 92.4]
+};
+
+function c3RenoBuild()
+{
+    const g = new THREE.Group(),
+        add = (geo, col, x, y, z, par = g, r = .7, m = 0) =>
+        {
+            const o = new THREE.Mesh(geo, mt(col, r, m));
+            o.position.set(x, y, z);
+            o.castShadow = true;
+            o.receiveShadow = true;
+            par.add(o);
+            return o
+        };
+    /* the roll-off dumpster: open-top steel box, ribs, rails */
+    const [dx, dz] = C3RENO_AT.dump,
+        D = new THREE.Group();
+    D.position.set(dx, terrH(dx, dz), dz);
+    g.add(D);
+    const grn = 0x2f5a3a;
+    add(bgeo(3.6, .12, 1.8), grn, 0, .14, 0, D);
+    add(bgeo(3.6, 1.3, .08), grn, 0, .8, .88, D);
+    add(bgeo(3.6, 1.3, .08), grn, 0, .8, -.88, D);
+    add(bgeo(.08, 1.3, 1.8), grn, 1.78, .8, 0, D);
+    add(bgeo(.08, 1.3, 1.8), grn, -1.78, .8, 0, D);
+    for (const x of [-1.2, -.4, .4, 1.2])
+        for (const z of [-.93, .93]) add(bgeo(.1, 1.3, .06), 0x274d31, x, .8, z, D);
+    add(bgeo(3.8, .08, .1), 0x223f2a, 0, 1.47, .9, D);
+    add(bgeo(3.8, .08, .1), 0x223f2a, 0, 1.47, -.9, D);
+    for (const x of [-1.6, 1.6]) add(bgeo(.12, .1, 2), 0x333333, x, .05, 0, D, .8);
+    const sgn = signMesh('BRISTOW BUILD · ROLL-OFF', 2.2, .34, '#f2efe6', '#2f5a3a', 'Archivo');
+    sgn.position.set(0, .95, .93);
+    D.add(sgn);
+    /* the debris pile inside: grows with every finished build job */
+    const deb = [
+        [bgeo(1.6, .06, .3), 0xc9a26a, -.7, .5, .2, .2],
+        [bgeo(1.2, .12, .9), 0xe8e4da, .6, .45, -.2, -.1],
+        [new THREE.CylinderGeometry(.18, .18, 1.5, 10).rotateZ(PI / 2), 0x8a6a5a, -.4, .62, -.4, .3],
+        [bgeo(.6, .5, .5), 0xb08a5a, 1.1, .6, .4, .4],
+        [bgeo(1.8, .05, .25), 0xb8925a, .1, .78, .3, -.5],
+        [bgeo(.9, .14, .7), 0xdcd6c8, -1, .82, -.1, .9],
+        [bgeo(1.4, .05, .2), 0xa8824a, .5, .95, -.3, 1.2],
+        [bgeo(.5, .4, .4), 0x6a6a6a, -.3, 1.0, .35, .2],
+        [bgeo(1.1, .1, .8), 0xe8e4da, .9, 1.1, .1, .5],
+        [bgeo(1.6, .05, .22), 0xc9a26a, -.6, 1.2, -.2, -.8]
+    ];
+    C3RENO.fill = deb.map(([geo, col, x, y, z, ry]) =>
+    {
+        const o = add(geo, col, x, y + (y > .7 ? .4 : .1), z, D, .85);
+        o.rotation.y = ry;
+        o.rotation.z = (ry * 7 % 1 - .5) * .3;
+        return o
+    });
+    D.rotation.y = .05;
+    /* the contractor's van, nose toward the street, ladder on the roof */
+    const [vx, vz] = C3RENO_AT.van,
+        V = new THREE.Group();
+    V.position.set(vx, terrH(vx, vz), vz);
+    V.rotation.y = -PI / 2;
+    g.add(V);
+    add(bgeo(1.9, 1.75, 3.6), 0xf2f2ee, 0, 1.25, -.35, V, .5);
+    add(bgeo(1.9, 1.05, 1.1), 0xf2f2ee, 0, .9, 1.95, V, .5);
+    add(bgeo(1.82, .55, .06), 0x1a2a3a, 0, 1.45, 1.42, V, .2, .3);
+    add(bgeo(1.92, .45, .9), 0x1a2a3a, 0, 1.6, .95, V, .2, .3);
+    add(bgeo(1.92, .22, .1), 0x777777, 0, .5, 2.5, V, .5, .4);
+    for (const [a, b] of [
+            [-.9, 1.6],
+            [.9, 1.6],
+            [-.9, -1.4],
+            [.9, -1.4]
+        ])
+    {
+        const w = add(GC.c3renoW || (GC.c3renoW = new THREE.CylinderGeometry(.36, .36, .26, 14).rotateZ(PI / 2)), 0x18181a, a, .36, b, V, .8);
+        w.castShadow = false
+    }
+    for (const sd of [-1, 1])
+    {
+        const lab = signMesh('BRISTOW & SONS · BUILD + REMODEL', 3, .42, '#f2f2ee', '#1f3f6a', 'Archivo');
+        lab.position.set(sd * .96, 1.45, -.45);
+        lab.rotation.y = sd * PI / 2;
+        V.add(lab)
+    }
+    for (const x of [-.25, .25]) add(bgeo(.06, .06, 3.4), 0xb8b8b0, x, 2.2, -.4, V, .4, .6);
+    for (let k = 0; k < 9; k++) add(bgeo(.56, .04, .04), 0xb8b8b0, 0, 2.2, -2 + k * .4, V, .4, .6);
+    g.traverse(o => o.userData.noMerge = 1);
+    sc.add(g);
+    markR(dx - 1.85, dz - .95, dx + 1.85, dz + .95, 1.5);
+    markR(vx - 2.6, vz - 1, vx + 2.2, vz + 1, 2.4);
+    return g
+}
+
+function c3RenoUnmark()
+{
+    for (const [x0, z0, x1, z1] of [
+            [C3RENO_AT.dump[0] - 1.85, C3RENO_AT.dump[1] - .95, C3RENO_AT.dump[0] + 1.85, C3RENO_AT.dump[1] + .95],
+            [C3RENO_AT.van[0] - 2.6, C3RENO_AT.van[1] - 1, C3RENO_AT.van[0] + 2.2, C3RENO_AT.van[1] + 1]
+        ]) cells(x0, z0, x1, z1, k =>
+    {
+        WG[k] = 0;
+        HG[k] = 0;
+        SH[k] = 0
+    })
+}
+
+function c3RenoSync()
+{
+    const on = S.ch === 3 && !S.done.c3house;
+    if (on && !C3RENO.g) C3RENO.g = c3RenoBuild();
+    else if (!on && C3RENO.g)
+    {
+        sc.remove(C3RENO.g);
+        C3RENO.g = null;
+        C3RENO.n = -1;
+        c3RenoUnmark()
+    }
+    if (!C3RENO.g) return;
+    const n = Object.keys(c3S().b ||
+    {}).length;
+    if (n !== C3RENO.n)
+    {
+        C3RENO.n = n;
+        C3RENO.fill.forEach((o, i) => o.visible = i < 3 + n * 1.4)
     }
 }
 // loading a save / jumping in from chapter select: rebuild what the story would have built by now
