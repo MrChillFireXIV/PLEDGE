@@ -261,7 +261,9 @@ function npcCyc(n, k, L)
     }
     const ix = c.o[c.i++];
     c.last = ix;
-    return L[ix]
+    /* V586 clique lines can carry {house}/{name}-style slots ("Turf war with {house}?"): fill them, never show the braces */
+    const t = L[ix];
+    return typeof t === 'string' && t.indexOf('{') >= 0 && typeof dlgFill === 'function' ? dlgFill(t) : t
 }
 
 const MN = "Chase Tyler Logan Dylan Cody Hunter Wyatt Derek Colton Preston Landon Brett Tanner Reid Miles Ryan Owen Gavin Cole Troy Kofi Sanjay Felix Theo Earl Dwayne Ricky Vince Buck Jimmy Mateo Andre Hiro Malik".split(' '),
