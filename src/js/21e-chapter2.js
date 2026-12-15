@@ -3794,6 +3794,8 @@ function c2End(done)
         goIn('asr', 10.6, 27);
         P.face = 0;
         yaw = PI;
+        S.c2heapDay = S.day;
+        c2MornBill(1);
         $('fade').style.opacity = 0;
         card(
         {
@@ -3804,6 +3806,7 @@ function c2End(done)
             ch: [
                 ['Peel it off', () =>
                 {
+                    c2MornBill(0);
                     money(100);
                     sfx('coin');
                     done()
@@ -3839,7 +3842,9 @@ function c2Tick(dt)
     {}
     try
     {
-        c2CarryTick()
+        c2CarryTick();
+        bbTick();
+        c2MornTick()
     }
     catch (e)
     {
@@ -4475,4 +4480,378 @@ function chapterIntro2Plain()
         sp: '',
         text: CHT[2]
     })
+}
+/* V583 Big Brother side quests (bb1 / bb2) made visible.
+   Reese, Garden Party: a white tent, round tables, a drinks table and trustees standing on the ΚΘΩ south lawn while the quest runs.
+   Reese, Favors: the sealed envelope is in Danny's hand from the moment Reese gives it to him until he drops it in the mailbox on a post
+   by the Lodge gatehouse; the mailbox's red flag stays up afterwards (S.bbMail). */
+const BBV = {
+    party: null,
+    guests: [],
+    mail: null,
+    flag: null
+};
+const BBV_TENT = [57.4, 47.6]; /* south of the string-light poles */
+
+/* a tent-sized patch of open lawn near BBV_TENT (the lawn has lamp posts and string-light poles) */
+function bbTentSpot()
+{
+    if (BBV.at2) return BBV.at2;
+    const ok = (x, z) =>
+    {
+        for (let i = -3; i <= 3; i++)
+            for (let j = -2.5; j <= 2.5; j += 1.25)
+                if (!freeAt(x + i, z + j, .3) || (typeof inLane === 'function' && inLane(x + i, z + j))) return false;
+        return true
+    };
+    for (let r = 0; r < 8; r += .5)
+        for (let a = 0; a < 16; a++)
+        {
+            const x = BBV_TENT[0] + Math.cos(a / 16 * TAU) * r,
+                z = BBV_TENT[1] + Math.sin(a / 16 * TAU) * r;
+            if (ok(x, z)) return BBV.at2 = [x, z];
+            if (!r) break
+        }
+    return BBV.at2 = BBV_TENT
+}
+
+function bbPartySet()
+{
+    const g = new THREE.Group(),
+        [cx, cz] = bbTentSpot(),
+        y0 = terrH(cx, cz),
+        add = (geo, col, x, y, z, r = .7) =>
+        {
+            const m = new THREE.Mesh(geo, mt(col, r));
+            m.position.set(cx + x, y0 + y, cz + z);
+            m.castShadow = true;
+            m.receiveShadow = true;
+            g.add(m);
+            return m
+        };
+    /* the tent: four poles, a peaked white roof, a scalloped valance */
+    for (const [x, z] of [
+            [-2.6, -2],
+            [2.6, -2],
+            [-2.6, 2],
+            [2.6, 2]
+        ]) add(GC.bbPole || (GC.bbPole = new THREE.CylinderGeometry(.05, .05, 2.5, 6)), 0xe8e8e2, x, 1.25, z, .5);
+    const roof = add(new THREE.ConeGeometry(3.9, 1.5, 4, 1, true), 0xf6f4ee, 0, 3.25, 0, .9);
+    roof.rotation.y = PI / 4;
+    roof.scale.set(1, 1, .78);
+    roof.material = roof.material.clone();
+    roof.material.side = THREE.DoubleSide;
+    for (const [w, d, x, z] of [
+            [5.4, .04, 0, -2.04],
+            [5.4, .04, 0, 2.04],
+            [.04, 4.1, -2.64, 0],
+            [.04, 4.1, 2.64, 0]
+        ]) add(bgeo(w, .3, d), 0xf6f4ee, x, 2.38, z, .9);
+    /* round tables with white cloths and centrepieces */
+    for (const [x, z] of [
+            [-1.3, -.7],
+            [1.3, .8]
+        ])
+    {
+        add(GC.bbCloth || (GC.bbCloth = new THREE.CylinderGeometry(.62, .7, .74, 16)), 0xfbfaf6, x, .37, z, .9);
+        add(GC.bbVase || (GC.bbVase = new THREE.CylinderGeometry(.06, .05, .2, 8)), 0xd8e4ec, x, .84, z, .2);
+        add(GC.bbFl || (GC.bbFl = new THREE.SphereGeometry(.11, 8, 6)), 0xe86a8a, x, 1.0, z, .8)
+    }
+    /* drinks table along the back with glasses and a punch bowl */
+    add(bgeo(2.2, .05, .7), 0xfbfaf6, 0, .76, -1.55, .9);
+    add(bgeo(2.2, .72, .02), 0xfbfaf6, 0, .38, -1.22, .9);
+    add(GC.bbBowl || (GC.bbBowl = new THREE.SphereGeometry(.22, 12, 8, 0, TAU, PI / 2, PI / 2)), 0xd8e8f0, -.5, .98, -1.55, .15);
+    for (let k = 0; k < 6; k++) add(GC.bbGl || (GC.bbGl = new THREE.CylinderGeometry(.03, .02, .12, 8)), 0xe8f0f4, .1 + (k % 3) * .2, .85, -1.65 + (k > 2 ? .2 : 0), .15);
+    g.traverse(o => o.userData.noMerge = 1);
+    sc.add(g);
+    return g
+}
+
+function bbGuests()
+{
+    const L = [
+        ['Augusta Vanderhall', 54.2, 40.1, 1, 0xe8d8e8],
+        ['Trustee Whitcomb', 55.4, 39.3, 0, 0x2a3a5a],
+        ['Trustee Kellerman', 58.4, 42.6, 0, 0xd8d2b8],
+        ['Eleanor Ashcroft', 57.6, 43.4, 1, 0xa8c8e0],
+        ['Preston Vanderhall', 59.8, 40.2, 0, 0x1f2f5a]
+    ];
+    const [tx, tz] = bbTentSpot();
+    for (const [nm, x0, z0, fem, col] of L)
+    {
+        const [x, z] = nearFree(x0 - 56.4 + tx, z0 - 41.2 + tz, .4),
+            n = spawn('legacies', 'greek',
+            {
+                x,
+                z,
+                a: Math.atan2(tx - x, tz - z),
+                mode: 'idle',
+                temp: 1,
+                actor: 1,
+                fem: !!fem,
+                house: nm === 'Preston Vanderhall' ? 'kto' : undefined,
+                name: nm,
+                title: /Trustee/.test(nm) ? 'Board of Trustees' : 'Garden Party',
+                shirt: col,
+                sleeve: col,
+                lvl: 6,
+                greet: pick(['"Lovely afternoon for it."', '"And which family are you with?"', '"The shrimp is from Maine. Obviously."'])
+            });
+        if (!n) continue;
+        n.bbg = 1;
+        if (AM) AM.temps.push(n);
+        BBV.guests.push(n)
+    }
+}
+
+function bbMailBuild()
+{
+    const [x, z] = bbMailSpot(),
+        y = terrH(x, z),
+        g = new THREE.Group();
+    g.position.set(x, y, z);
+    const add = (geo, col, px, py, pz, par = g, r = .6, m = 0) =>
+    {
+        const o = new THREE.Mesh(geo, mt(col, r, m));
+        o.position.set(px, py, pz);
+        o.castShadow = true;
+        par.add(o);
+        return o
+    };
+    add(bgeo(.1, 1.1, .1), 0x6a4a2a, 0, .55, 0, g, .8);
+    add(bgeo(.24, .22, .46), 0x2a2e34, 0, 1.2, 0, g, .4, .5);
+    add(new THREE.CylinderGeometry(.12, .12, .46, 12, 1, false, 0, PI).rotateX(PI / 2).rotateZ(PI / 2), 0x2a2e34, 0, 1.31, 0, g, .4, .5);
+    const fl = new THREE.Group();
+    fl.position.set(.13, 1.18, .1);
+    add(bgeo(.02, .26, .03), 0xc0302a, 0, .1, 0, fl, .5);
+    add(bgeo(.02, .08, .12), 0xc0302a, 0, .2, .06, fl, .5);
+    g.add(fl);
+    g.rotation.y = -PI / 2;
+    g.traverse(o => o.userData.noMerge = 1);
+    sc.add(g);
+    BBV.flag = fl;
+    return g
+}
+
+/* the mailbox stands at the roadside nearest the gate spot: free ground, out of the traffic lanes */
+function bbMailSpot()
+{
+    if (BBV.at) return BBV.at;
+    const [gx, gz] = SPOT.GATE;
+    let best = null;
+    for (let r = 1.5; r < 14 && !best; r += .5)
+        for (let a = 0; a < 24; a++)
+        {
+            const x = gx + Math.cos(a / 24 * TAU) * r,
+                z = gz + Math.sin(a / 24 * TAU) * r;
+            if (freeAt(x, z, .6) && !(typeof inLane === 'function' && inLane(x, z)) && !(typeof inLane === 'function' && inLane(x, z + 1.2) && inLane(x, z - 1.2)))
+            {
+                best = [x, z];
+                break
+            }
+        }
+    return BBV.at = best || [gx + 1.8, gz - .6]
+}
+
+/* the envelope is in the mailbox: flag up, with a little clunk */
+function bbMailDrop()
+{
+    S.bbMail = 1;
+    sfx('ui');
+    if (typeof KIT !== 'undefined')
+    {
+        KIT.grab = KIT.grab.filter(g => g.n !== 'Sealed envelope');
+        try
+        {
+            kitRender(1)
+        }
+        catch (e)
+        {}
+    }
+}
+
+function bbTick()
+{
+    const id = AM && AM.m && AM.m.id;
+    /* the garden party */
+    const party = id === 'bb1' && S.bb === 'reese';
+    if (party && !BBV.party) BBV.party = bbPartySet();
+    if (BBV.party) BBV.party.visible = party;
+    if (party && !BBV.guests.some(n => NP.includes(n)))
+    {
+        BBV.guests = [];
+        bbGuests()
+    }
+    if (!party && BBV.guests.length)
+    {
+        for (const n of BBV.guests)
+            if (NP.includes(n)) despawn(n);
+        BBV.guests = []
+    }
+    if (party)
+        for (const n of BBV.guests)
+            if (n.g && !n.down)
+            {
+                n.vx = n.vz = 0;
+                n.g.rotation.y = n.a
+            }
+    if (!BBARC.g && INT.lib) BBARC.g = bbArchive();
+    /* the gatehouse mailbox (always there once chapter 2 has begun) and its flag */
+    if (!BBV.mail && S.ch >= 2 && typeof SPOT !== 'undefined' && SPOT.GATE) BBV.mail = bbMailBuild();
+    if (BBV.flag) BBV.flag.rotation.x += ((S.bbMail ? -PI / 2 : 0) - BBV.flag.rotation.x) * .15;
+    /* the sealed envelope rides in Danny's hand until it is in the mailbox */
+    if (id === 'bb2' && S.bb === 'reese' && has('envelope') && !S.bbMail && typeof KIT !== 'undefined' && !KIT.grab.some(g => g.n === 'Sealed envelope'))
+    {
+        KIT.grab.push(
+        {
+            n: 'Sealed envelope',
+            ic: '✉️',
+            m: 'bb2'
+        });
+        try
+        {
+            kitRender(1)
+        }
+        catch (e)
+        {}
+        heldTake('Sealed envelope')
+    }
+}
+/* V583 Owen's Missing Year: the library archive wall Danny searches. Pledge-class composites hang on the west wall of the Langsam
+   Library reading room, one frame per year; the 2019 frame is empty except for its brass nameplate. Always there (the photo never
+   comes back), and the quest step now sends Danny to that wall instead of the library's front door. */
+const BBARC = {
+    g: null,
+    at: [1.5, 19]
+};
+
+function bbArchive()
+{
+    const I = INT.lib;
+    if (!I || !I.g) return null;
+    const g = new THREE.Group(),
+        add = (geo, mat, x, y, z) =>
+        {
+            const m = new THREE.Mesh(geo, typeof mat === 'number' ? mt(mat, .6) : mat);
+            m.position.set(x, y, z);
+            g.add(m);
+            return m
+        },
+        yrs = [2014, 2015, 2016, 2017, 2018, 2019];
+    yrs.forEach((yr, i) =>
+    {
+        const z = -3.4 + i * 1.36,
+            y = 1.75;
+        add(GC.bbArF || (GC.bbArF = bgeo(.06, .9, 1.16)), 0x7a5a2a, 0, y, z);
+        if (yr < 2019)
+        {
+            const c = document.createElement('canvas');
+            c.width = 128;
+            c.height = 96;
+            const q = c.getContext('2d');
+            q.fillStyle = '#1c1a18';
+            q.fillRect(0, 0, 128, 96);
+            for (let r = 0; r < 4; r++)
+                for (let k = 0; k < 7; k++)
+                {
+                    q.fillStyle = ['#e8c8a8', '#c89878', '#a87858', '#f0d8c0', '#8a5a3a'][(r * 7 + k + yr) % 5];
+                    q.beginPath();
+                    q.arc(12 + k * 17, 14 + r * 20, 6, 0, TAU);
+                    q.fill()
+                }
+            q.fillStyle = '#e2b64c';
+            q.font = 'bold 9px Archivo,Arial';
+            q.fillText('ΑΣΡ ' + yr, 44, 93);
+            const tx = new THREE.CanvasTexture(c),
+                ph = add(new THREE.PlaneGeometry(1.02, .76), new THREE.MeshStandardMaterial(
+                {
+                    map: tx,
+                    roughness: .5
+                }), .04, y, z);
+            ph.rotation.y = PI / 2
+        }
+        else
+        {
+            /* the empty one: bare backing board, a pale rectangle where the photo used to be */
+            const b = add(new THREE.PlaneGeometry(1.02, .76), 0xcfc4a8, .035, y, z);
+            b.rotation.y = PI / 2;
+            const p = add(new THREE.PlaneGeometry(.9, .64), 0xe6dcc4, .037, y, z);
+            p.rotation.y = PI / 2
+        }
+        const np = signMesh('ΑΣΡ PLEDGE CLASS · FALL ' + yr, .7, .09, '#b8923a', '#2a1c0a');
+        np.position.set(.05, y - .58, z);
+        np.rotation.y = PI / 2;
+        g.add(np)
+    });
+    g.traverse(o => o.userData.noMerge = 1);
+    g.position.set(I.x0 + .12, 0, I.z0 + BBARC.at[1]);
+    I.g.add(g);
+    return g
+}
+
+function bbArchiveSpot()
+{
+    const I = INT.lib;
+    return I ? [I.x0 + BBARC.at[0], I.z0 + BBARC.at[1] + 3.4] : SPOT.LIB
+}
+
+/* V583 The Morning After, as the card tells it: the tux lies in a heap on the living-room floor by the couch with one shoe beside it
+   (the other is missing) for the rest of that day (S.c2heapDay), and the hundred-dollar bill is really taped to the propeller hat
+   until Danny peels it off */
+const C2MORN = {
+    heap: null,
+    bill: null
+};
+
+function c2MornBill(on)
+{
+    const pr = PM && PM.P && PM.P.prop;
+    if (C2MORN.bill && C2MORN.bill.parent) C2MORN.bill.parent.remove(C2MORN.bill);
+    C2MORN.bill = null;
+    if (!on || !pr || !pr.parent) return;
+    const g = new THREE.Group(),
+        b = new THREE.Mesh(bgeo(.15, .004, .065), mt(0x7aa86a, .8));
+    g.add(b);
+    const t = new THREE.Mesh(bgeo(.035, .006, .07), mt(0xe8e4d8, .6));
+    g.add(t);
+    g.position.copy(pr.position);
+    g.position.y -= .01;
+    g.position.z += .05;
+    g.rotation.set(-.5, .3, 0);
+    pr.parent.add(g);
+    C2MORN.bill = g
+}
+
+function c2MornTick()
+{
+    const on = S.c2heapDay != null && S.c2heapDay === S.day && S.ch >= 2 && !!INT.asr;
+    if (on && !C2MORN.heap)
+    {
+        const I = INT.asr,
+            g = new THREE.Group(),
+            blk = mt(0x15161a, .75),
+            add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) =>
+            {
+                const m = new THREE.Mesh(geo, mat);
+                m.position.set(x, y, z);
+                m.rotation.set(rx, ry, rz);
+                m.castShadow = true;
+                g.add(m);
+                return m
+            };
+        /* jacket and trousers crumpled together, a white shirt cuff and the bow tie on top, one patent shoe */
+        const lump = new THREE.SphereGeometry(.32, 10, 7);
+        lump.scale(1.3, .32, 1);
+        add(lump, blk, 0, .08, 0);
+        add(bgeo(.5, .05, .16), blk, .38, .04, .2, 0, .6, .1);
+        add(bgeo(.45, .05, .15), blk, -.3, .04, .3, 0, -.4, -.08);
+        add(bgeo(.3, .04, .2), mt(0xf2f0ea, .7), .1, .15, -.1, 0, .9, .1);
+        add(bgeo(.12, .04, .05), mt(0x0e0e10, .4), -.05, .19, .02, 0, .3, 0);
+        add(bgeo(.12, .09, .28), mt(0x0a0a0c, .2, .3), .7, .05, -.35, 0, .8, 0);
+        g.traverse(o => o.userData.noMerge = 1);
+        g.position.set(I.x0 + 11.6, 0, I.z0 + 25.4);
+        I.g.add(g);
+        C2MORN.heap = g
+    }
+    if (C2MORN.heap) C2MORN.heap.visible = on
 }
