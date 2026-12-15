@@ -672,6 +672,74 @@ function c2SupplyBuild(kind, lx, lz)
     }
     return G
 }
+/* V583 Pledge Labor: the champagne from Hank's and the catering from Ruby's are carried home in Danny's arms (a crate of bottles,
+   a stack of foil trays on top of it) until he unloads them in the kitchen, where c2SupplyBuild sets the same things down */
+const C2CAR = {
+    g: null,
+    key: '',
+    on: 0
+};
+
+function c2CarryTick()
+{
+    const p = PM && PM.P,
+        ch = has('c2champ'),
+        ca = has('c2cater'),
+        key = (ch ? 'c' : '') + (ca ? 't' : '');
+    if (!p || !p.chest) return;
+    if (C2CAR.g && C2CAR.key !== key)
+    {
+        C2CAR.g.parent && C2CAR.g.parent.remove(C2CAR.g);
+        C2CAR.g = null
+    }
+    if (key && !C2CAR.g)
+    {
+        const g = new THREE.Group();
+        let y = 0;
+        if (ch)
+        {
+            g.add(c2M(GC.c2carC || (GC.c2carC = bgeo(.46, .2, .32)), 0x6a4a2a, 0, 0, 0));
+            const bo = GC.c2carB || (GC.c2carB = new THREE.CylinderGeometry(.035, .042, .26, 8)),
+                tp = GC.c2carT || (GC.c2carT = new THREE.CylinderGeometry(.038, .038, .06, 8)),
+                gl = mt(0x1f4d2a, .25, .1),
+                foil = mt(0xe2b64c, .3, .6);
+            for (let i = 0; i < 3; i++)
+                for (let j = 0; j < 2; j++)
+                {
+                    const bx = -.14 + i * .14,
+                        bz = -.07 + j * .14;
+                    g.add(c2M(bo, gl, bx, .16, bz));
+                    g.add(c2M(tp, foil, bx, .31, bz))
+                }
+            y = ca ? .33 : 0
+        }
+        if (ca)
+        {
+            const tr = mt(0xc8c8d0, .35, .6);
+            for (let i = 0; i < 3; i++) g.add(c2M(GC.c2carF || (GC.c2carF = bgeo(.5, .05, .32)), tr, ch ? .02 : 0, y + (ch ? 0 : -.07) + i * .052, 0))
+        }
+        g.traverse(o =>
+        {
+            o.userData.noMerge = 1;
+            o.castShadow = true
+        });
+        g.position.set(0, ch ? -.09 : -.03, .3);
+        p.chest.add(g);
+        C2CAR.g = g;
+        C2CAR.key = key
+    }
+    if (key)
+    {
+        C2CAR.g.visible = PM.visible !== false;
+        if (!PM.HOLD) PM.HOLD = 'tray';
+        C2CAR.on = 1
+    }
+    else if (C2CAR.on)
+    {
+        C2CAR.on = 0;
+        if (PM.HOLD === 'tray') PM.HOLD = null
+    }
+}
 const c2Cnt = o => Object.values(o).filter(d => d.done).length;
 
 function c2PrepLab()
@@ -3769,6 +3837,14 @@ function c2Tick(dt)
     }
     catch (e)
     {}
+    try
+    {
+        c2CarryTick()
+    }
+    catch (e)
+    {
+        console.warn('c2CarryTick', e)
+    }
     if (!AM)
     {
         if (mode === 'play' && S.ch === 2 && S.done.c2after && !S.done.c2koth && P.inside === 'asr_bsmt')
