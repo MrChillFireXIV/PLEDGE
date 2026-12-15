@@ -386,17 +386,151 @@ const C6COOK = [
     ['ck_spk', 'Plug in the speaker', [124, 80.5], 'The speaker comes on mid-song. Vincent\'s playlist is called "BROTHERHOOD (NO SKIPS)".']
 ];
 
+/* V583 the cookout set follows the tasks (saved in c5S().d): folded tables lean on the fence until Danny sets them up (pushed together into one),
+   the ice bags sit by closed coolers until he ices them down, the grill is cold until he lights it, the speaker is dark until he plugs it in */
 function c6CookSet()
 {
-    c4Group('c6cook', 1, g =>
+    const g = c4Group('c6cook', 1, g =>
     {
-        const y = terrH(121, 72);
-        for (let i = 0; i < 3; i++) c4M(bgeo(1.8, .06, .7), mt(0xe8e2d6, .7), 119 + i * 1.9, y + .75, 70.5, g);
+        const y = terrH(121, 72),
+            U = g.userData,
+            wh = mt(0xe8e2d6, .7),
+            leg = mt(0x8a8d90, .5);
+        U.up = new THREE.Group();
+        for (let i = 0; i < 3; i++)
+        {
+            c4M(bgeo(1.8, .06, .7), wh, 119.1 + i * 1.8, y + .75, 70.5, U.up);
+            for (const q of [-.8, .8]) c4M(bgeo(.05, .72, .6), leg, 119.1 + i * 1.8 + q, y + .37, 70.5, U.up)
+        }
+        g.add(U.up);
+        U.fold = new THREE.Group();
+        for (let i = 0; i < 3; i++)
+        {
+            const t = c4M(bgeo(1.8, .7, .08), wh, 120.5, y + .36, 72.3 + i * .1, U.fold);
+            t.rotation.x = -.18
+        }
+        g.add(U.fold);
         for (const [x, z, c] of [
                 [133.5, 74.4, 0x2a6aa8],
                 [133.5, 75.6, 0xb8332e]
             ]) c4M(bgeo(.9, .5, .55), mt(c, .6), x, y + .25, z, g);
-        c4M(bgeo(.6, 1, .5), mt(0x111111, .5), 124, y + .5, 80.5, g)
+        U.ice = new THREE.Group();
+        for (const z of [74.4, 75.6]) c4M(bgeo(.8, .04, .45), mt(0xe8f4ff, .2), 133.5, y + .52, z, U.ice);
+        g.add(U.ice);
+        U.bags = new THREE.Group();
+        for (const z of [74.2, 75.4]) c4M(bgeo(.4, .22, .3), mt(0xd8ecff, .3), 132.4, y + .11, z, U.bags);
+        g.add(U.bags);
+        c4M(bgeo(.6, 1, .5), mt(0x111111, .5), 124, y + .5, 80.5, g);
+        U.led = c4M(bgeo(.08, .08, .02), bm(0x3aff6a), 124, y + .85, 80.24, g);
+        /* a kettle grill */
+        c4M(new THREE.CylinderGeometry(.34, .26, .3, 14), mt(0x1a1a1c, .5), 130, y + .8, 82.6, g);
+        for (let i = 0; i < 3; i++)
+        {
+            const a = i / 3 * TAU;
+            c4M(bgeo(.04, .7, .04), leg, 130 + Math.cos(a) * .22, y + .35, 82.6 + Math.sin(a) * .22, g)
+        }
+        U.coals = new THREE.Group();
+        for (let i = 0; i < 6; i++) c4M(new THREE.ConeGeometry(.07, .22, 6), bm(i % 2 ? 0xffb030 : 0xff6a1a), 130 + Math.cos(i) * .16, y + 1.03, 82.6 + Math.sin(i) * .16, U.coals);
+        g.add(U.coals)
+    });
+    c6CookVis();
+    return g
+}
+
+function c6CookVis()
+{
+    const g = C4.props.c6cook;
+    if (!g || !g.userData.up) return;
+    const d = c5S().d,
+        U = g.userData;
+    U.up.visible = !!d.ck_tables;
+    U.fold.visible = !d.ck_tables;
+    U.ice.visible = !!d.ck_ice;
+    U.bags.visible = !d.ck_ice;
+    U.coals.visible = !!d.ck_grill;
+    U.led.visible = !!d.ck_spk
+}
+/* Danny steps up to a spot and does the job with his hands (a short held shot), then the set shows it done */
+function c6DoAt(x, z, k, fin)
+{
+    c6Cine(async () =>
+    {
+        const a = Math.atan2(x - P.x, z - P.z),
+            dx = x - Math.sin(a) * 1,
+            dz = z - Math.cos(a) * 1;
+        c4DanAt(dx, dz, a);
+        const c = a + 2.3;
+        c4Shot([dx + Math.sin(c) * 2.8, P.y + 2, dz + Math.cos(c) * 2.8], [x, P.y + .7, z], 0);
+        const D = C4.dan;
+        await c4Wt(.3);
+        D.lean = .45;
+        D.arms = -1.25;
+        await c4Wt(.6);
+        c5S().d[k] = 1;
+        c6CookVis();
+        sfx('ui');
+        await c4Wt(.5);
+        D.lean = 0;
+        D.arms = null;
+        await c4Wt(.4)
+    }, () =>
+    {
+        c6CookVis();
+        fin()
+    },
+    {
+        noskip: 1
+    })
+}
+/* the cookout itself: brothers from all three houses round the one long table, the grill smoking, Vincent working the crowd */
+async function c6CookoutCine(done)
+{
+    await c6Cine(async () =>
+    {
+        c4At(Math.max(S.gt, 16.5));
+        const sp = [];
+        for (let i = 0; i < 14; i++)
+        {
+            const x = 118.6 + (i % 7) * .85,
+                z = i < 7 ? 69.4 : 71.6;
+            if (freeAt(x, z, .3)) sp.push([x, z, i < 7 ? 0 : PI])
+        }
+        for (const [x, z, a] of [
+                [129.2, 81.4, .6],
+                [131, 81.6, -.6],
+                [132.4, 76.6, PI / 2],
+                [125, 79.4, 2.6]
+            ])
+            if (freeAt(x, z, .3)) sp.push([x, z, a]);
+        c6Crowd(1, sp, 'c6cookc');
+        const v = C4.cast['Vincent Cross'];
+        if (c4Live(v))
+        {
+            v.x = 121;
+            v.z = 72.6;
+            c4To(v, 121, 72.6);
+            c4Face(v, PI)
+        }
+        c4DanAt(126.5, 73.5, -PI / 2);
+        c4Shot([127.5, terrH(124, 72) + 3.4, 75.5], [121, terrH(121, 71) + .8, 70.6], 0);
+        await c4Wt(.5);
+        c4Shot([126, terrH(124, 72) + 2.6, 74.2], [121, terrH(121, 71) + 1.2, 70.6], .25);
+        if (c4Live(v)) c1Say(v, 'One table. Three houses. Eat!', 2.4);
+        await c4Wt(2.6);
+        c1Sub(null);
+        c1Sub(null, 'The cookout goes off without a hitch. Somebody from every house tells you it was the best one yet.');
+        await c4Wt(3.2);
+        c1Sub(null)
+    }, () =>
+    {
+        c6Crowd(0);
+        c4Off('c6cook');
+        c4Group('c6cook', 0);
+        done()
+    },
+    {
+        fade: async () =>
+        {}
     })
 }
 const C6INTRO = [
@@ -1591,7 +1725,8 @@ const C6M = [
                 start: () =>
                 {
                     c4At(11);
-                    c6ShirtCast()
+                    c6ShirtCast();
+                    setTimeout(() => heldTake('ΔΓΡ gear'), 50)
                 }
             }),
             c5List('Replace the old banners at all three founding houses', C6HOUSES.map(([id, name]) => (
@@ -1608,7 +1743,11 @@ const C6M = [
                 }
             })),
             {
-                start: () => c4Off('c6sh')
+                start: () =>
+                {
+                    c4Off('c6sh');
+                    setTimeout(() => heldTake('ΔΓΡ banners'), 50)
+                }
             }),
             go(C6FIRE, 'Attend the first official Delta Gamma Rho brotherhood gathering in the ΑΣΡ backyard',
             {
@@ -1652,7 +1791,7 @@ const C6M = [
                 l,
                 at: () => p,
                 act: l,
-                run: fin =>
+                run: fin => c6DoAt(p[0], p[1], k, () =>
                 {
                     card(
                     {
@@ -1664,7 +1803,7 @@ const C6M = [
                         ]
                     });
                     fin()
-                }
+                })
             })),
             {
                 start: () =>
@@ -1677,13 +1816,8 @@ const C6M = [
                 }
             }),
             {
-                t: 'fx',
-                f: () =>
-                {
-                    c4Off('c6cook');
-                    c4Group('c6cook', 0);
-                    toast('The cookout goes off without a hitch. Somebody from every house tells you it was the best one yet.', 4000)
-                }
+                t: 'cine',
+                run: c6CookoutCine
             },
             c5List('Introduce Vincent to members from all three founding houses', C6INTRO.map(([k, id, nm, , line]) => (
             {

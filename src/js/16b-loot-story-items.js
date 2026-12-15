@@ -189,6 +189,39 @@ function kitLive()
                 ic: '🍗'
             })
         }
+        /* V583 Chapter 5 evacuation: the charter and the Cup Danny carries out to the van */
+        if (AM && AM.m.id === 'c5streets' && S.c5 && S.c5.d && !S.c5.d.e_van)
+        {
+            if (S.c5.d.e_chart) L.push(
+            {
+                n: 'Chapter charter',
+                ic: '📜'
+            });
+            if (S.c5.d.e_cup) L.push(
+            {
+                n: 'Homecoming Cup',
+                ic: '🏆'
+            })
+        }
+        /* V583 Chapter 6 Three Houses: the stack of ΔΓΡ gear and the rolled banners Danny hands out / hangs */
+        if (AM && AM.m.id === 'c6three' && S.c5 && S.c5.d)
+        {
+            const st = curStep(),
+                its = st && st.c5items,
+                q = its ? its.filter(i => !S.c5.d[i.k]).length : 0;
+            if (q && /gear/.test(its[0].l)) L.push(
+            {
+                n: 'ΔΓΡ gear',
+                ic: '👕',
+                q
+            });
+            else if (q && /banner/.test(its[0].l)) L.push(
+            {
+                n: 'ΔΓΡ banners',
+                ic: '🚩',
+                q
+            })
+        }
         if (typeof C3 !== 'undefined' && C3.carryM && typeof c3S === 'function')
         {
             const k = c3S().carry,
