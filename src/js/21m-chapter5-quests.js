@@ -1008,11 +1008,15 @@ function c5AsrProps()
         c4M(bgeo(.62, .1, .62), mt(0xd8b048, .3, .8), 0, 1.37, 0, g);
         C5.pedCup = c4Cup(g, 0, 1.42, 0);
         C5.pedCup.scale.setScalar(.85);
+        /* the party hat somebody put on it at the Homecoming party */
+        C5.pedHat = c4M(new THREE.ConeGeometry(.13, .32, 12), mt(0x2a8ad8, .6), .03, 2.27, 0, g);
+        C5.pedHat.rotation.z = -.25;
         g.position.set(x, 0, z);
         I.g.add(g);
         C5.ped = g
     }
     if (C5.pedCup) C5.pedCup.visible = cupOn;
+    if (C5.pedHat) C5.pedHat.visible = cupOn && S.ch === 4 && !!AM && AM.m.id === 'c4party';
     const cg = I.charterG;
     if (cg)
     {
