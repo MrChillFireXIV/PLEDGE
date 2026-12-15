@@ -345,7 +345,7 @@ const PRITEM = {
     popstar: ['Microphone', '🎤'],
     stats: ['Clipboard', '📋'],
     skate: ['Skateboard', '🛹'],
-    fruit: [() => ['Lemon', 'Orange', 'Grapefruit', 'Watermelon'][Math.min(3, prStage ? prStage() : 0)] || 'Fruit', '🍉'],
+    fruit: [() => ['Grape', 'Orange', 'Pineapple', 'Watermelon'][Math.min(3, prStage ? prStage() : 0)] || 'Fruit', '🍉'],
     ouija: ['Ouija board', '🔮'],
     caveman: ['Club', '🦴'],
     weather: ['Umbrella', '☂️'],
