@@ -468,6 +468,7 @@ function c6DoAt(x, z, k, fin)
         await c4Wt(.6);
         c5S().d[k] = 1;
         c6CookVis();
+        c6PartyVis();
         sfx('ui');
         await c4Wt(.5);
         D.lean = 0;
@@ -476,6 +477,7 @@ function c6DoAt(x, z, k, fin)
     }, () =>
     {
         c6CookVis();
+        c6PartyVis();
         fin()
     },
     {
@@ -794,6 +796,29 @@ const C6FAIRT = [
     ['fr_banner', 'Hang the ΔΓΡ banner', () => [C6FAIR[0] + 1.4, C6FAIR[1] - 1], 'Gold letters, navy vinyl. It looks expensive. Vincent paid for it. Nobody knows where he got the money.'],
     ['fr_sheet', 'Put out the sign-up sheet', () => [C6FAIR[0] - 1.2, C6FAIR[1]], 'By noon it has ninety names. By one, the brothers working the booth have started telling freshmen what\'s wrong with the presidents.']
 ];
+/* V583 each Activities Fair task adds its piece: the table, then the banner over it, then the sign-up sheet on it */
+function c6FairPiece(k)
+{
+    if (k === 'fr_table') c6Table('c6fair', C6FAIR[0], C6FAIR[1], PI);
+    else if (k === 'fr_banner') c4Group('c6fairb', 1, g =>
+    {
+        const [x, z] = C6FAIR,
+        y = terrH(x, z),
+            sg = signMesh('DELTA GAMMA RHO · ΔΓΡ', 2.4, .6, '#1b2e57', '#e2b64c');
+        sg.position.set(x, y + 1.8, z + .5);
+        sg.rotation.y = PI;
+        g.add(sg);
+        for (const q of [-1.1, 1.1]) c4M(bgeo(.05, 1.8, .05), 0xcfcfcf, x - q, y + .9, z + .5, g)
+    });
+    else if (k === 'fr_sheet') c4Group('c6fairs', 1, g =>
+    {
+        const [x, z] = C6FAIR,
+        y = terrH(x, z);
+        c4M(bgeo(.24, .02, .32), mt(0x8a6a3a, .7), x - .5, y + .82, z - .1, g);
+        c4M(bgeo(.2, .01, .27), mt(0xf4f1e8, .9), x - .5, y + .835, z - .1, g);
+        c4M(new THREE.CylinderGeometry(.008, .008, .14, 5), mt(0x1a3a8a, .5), x - .3, y + .82, z - .1, g).rotation.z = PI / 2
+    });
+}
 async function c6FairCine(done)
 {
     await c6Cine(async () =>
@@ -2054,7 +2079,7 @@ const C6M = [
                 l,
                 at: () => p,
                 act: l.split(' ').slice(0, 3).join(' '),
-                run: fin =>
+                run: fin => c6DoAt(p[0], p[1], k, () =>
                 {
                     card(
                     {
@@ -2066,7 +2091,7 @@ const C6M = [
                         ]
                     });
                     fin()
-                }
+                })
             })),
             {
                 start: () =>
@@ -2099,7 +2124,7 @@ const C6M = [
                 act: l.split(' ').slice(0, 3).join(' '),
                 run: fin =>
                 {
-                    if (k === 'fr_table') c6Table('c6fair', C6FAIR[0], C6FAIR[1], PI, 'DELTA GAMMA RHO · ΔΓΡ');
+                    c6FairPiece(k);
                     card(
                     {
                         title: 'Establishing the Brotherhood',
@@ -2111,7 +2136,14 @@ const C6M = [
                     });
                     fin()
                 }
-            }))),
+            })),
+            {
+                start: () =>
+                {
+                    for (const [k] of C6FAIRT)
+                        if (c5S().d[k]) c6FairPiece(k)
+                }
+            }),
             {
                 t: 'cine',
                 run: c6FairCine
@@ -2121,6 +2153,8 @@ const C6M = [
                 f: () =>
                 {
                     c4Group('c6fair', 0);
+                    c4Group('c6fairb', 0);
+                    c4Group('c6fairs', 0);
                     c4At(19)
                 }
             },
