@@ -1401,12 +1401,30 @@ function chunkStatic()
 }
 const TREECH = [];
 // pick a foliage detail level per 64 m chunk from the camera distance, and skip chunks that are wholly inside the fog
+/* team-perf: the culling distances here are 95 m and more, so the pass only re-runs when the camera has moved 1.5 m (a cut moves it far
+   more), the fog distance changed or the lists grew, and at least every 20th frame. It used to loop every tile and tree cell every frame. */
+const TLODK = {
+    x: 1e9,
+    z: 0,
+    f: 0,
+    n: -1,
+    k: 0
+};
+
 function treeLod()
 {
     if (P && P.inside) return;
     const cx = cam.position.x,
         cz = cam.position.z,
-        ff = (sc.fog && sc.fog.far) || 220;
+        ff = (sc.fog && sc.fog.far) || 220,
+        K = TLODK,
+        nn = WCH.length * 4096 + TREECH.length;
+    if (++K.k < 20 && (cx - K.x) ** 2 + (cz - K.z) ** 2 < 2.25 && ff === K.f && nn === K.n) return;
+    K.k = 0;
+    K.x = cx;
+    K.z = cz;
+    K.f = ff;
+    K.n = nn;
     for (const c of WCH) c.m.visible = Math.hypot(c.x - cx, c.z - cz) - c.r < Math.min(ff + 12, c.cd);
     for (const c of TREECH)
     {
