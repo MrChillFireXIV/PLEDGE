@@ -4386,6 +4386,14 @@ function c3Tick(dt)
     }
     if ((C3T -= dt) > 0) return;
     C3T = 2;
+    try
+    {
+        c3RenoSync()
+    }
+    catch (e)
+    {
+        console.warn('c3RenoSync', e)
+    }
     if (S.c3 && S.c3.shut)
         for (const id in S.c3.shut) c3HideHouse(id);
     if (S.ch >= 3) c3StairsOn();
@@ -4403,6 +4411,141 @@ function c3Tick(dt)
     {
         const n = NN[k];
         if (n && n.coked && rnd() < .25) bubble(n, pick(['WHO WANTS SOME?!', 'I could run a marathon!', 'Is it hot in here?!', 'I LOVE YOU GUYS!']), 1.8)
+    }
+}
+/* V583 the renovation the chapter card promises: "a dumpster on the front lawn, a contractor's van in the driveway". Both stand on
+   the south half of the ΑΣΡ front lawn from the start of chapter 3 until the new floor is finished (S.done.c3house), then they are
+   gone for good. The dumpster fills up as the build jobs are done (S.c3.b). */
+const C3RENO = {
+    g: null,
+    fill: [],
+    n: -1
+};
+const C3RENO_AT = {
+    dump: [81.2, 85.2],
+    van: [85.4, 92.4]
+};
+
+function c3RenoBuild()
+{
+    const g = new THREE.Group(),
+        add = (geo, col, x, y, z, par = g, r = .7, m = 0) =>
+        {
+            const o = new THREE.Mesh(geo, mt(col, r, m));
+            o.position.set(x, y, z);
+            o.castShadow = true;
+            o.receiveShadow = true;
+            par.add(o);
+            return o
+        };
+    /* the roll-off dumpster: open-top steel box, ribs, rails */
+    const [dx, dz] = C3RENO_AT.dump,
+        D = new THREE.Group();
+    D.position.set(dx, terrH(dx, dz), dz);
+    g.add(D);
+    const grn = 0x2f5a3a;
+    add(bgeo(3.6, .12, 1.8), grn, 0, .14, 0, D);
+    add(bgeo(3.6, 1.3, .08), grn, 0, .8, .88, D);
+    add(bgeo(3.6, 1.3, .08), grn, 0, .8, -.88, D);
+    add(bgeo(.08, 1.3, 1.8), grn, 1.78, .8, 0, D);
+    add(bgeo(.08, 1.3, 1.8), grn, -1.78, .8, 0, D);
+    for (const x of [-1.2, -.4, .4, 1.2])
+        for (const z of [-.93, .93]) add(bgeo(.1, 1.3, .06), 0x274d31, x, .8, z, D);
+    add(bgeo(3.8, .08, .1), 0x223f2a, 0, 1.47, .9, D);
+    add(bgeo(3.8, .08, .1), 0x223f2a, 0, 1.47, -.9, D);
+    for (const x of [-1.6, 1.6]) add(bgeo(.12, .1, 2), 0x333333, x, .05, 0, D, .8);
+    const sgn = signMesh('BRISTOW BUILD · ROLL-OFF', 2.2, .34, '#f2efe6', '#2f5a3a', 'Archivo');
+    sgn.position.set(0, .95, .93);
+    D.add(sgn);
+    /* the debris pile inside: grows with every finished build job */
+    const deb = [
+        [bgeo(1.6, .06, .3), 0xc9a26a, -.7, .5, .2, .2],
+        [bgeo(1.2, .12, .9), 0xe8e4da, .6, .45, -.2, -.1],
+        [new THREE.CylinderGeometry(.18, .18, 1.5, 10).rotateZ(PI / 2), 0x8a6a5a, -.4, .62, -.4, .3],
+        [bgeo(.6, .5, .5), 0xb08a5a, 1.1, .6, .4, .4],
+        [bgeo(1.8, .05, .25), 0xb8925a, .1, .78, .3, -.5],
+        [bgeo(.9, .14, .7), 0xdcd6c8, -1, .82, -.1, .9],
+        [bgeo(1.4, .05, .2), 0xa8824a, .5, .95, -.3, 1.2],
+        [bgeo(.5, .4, .4), 0x6a6a6a, -.3, 1.0, .35, .2],
+        [bgeo(1.1, .1, .8), 0xe8e4da, .9, 1.1, .1, .5],
+        [bgeo(1.6, .05, .22), 0xc9a26a, -.6, 1.2, -.2, -.8]
+    ];
+    C3RENO.fill = deb.map(([geo, col, x, y, z, ry]) =>
+    {
+        const o = add(geo, col, x, y + (y > .7 ? .4 : .1), z, D, .85);
+        o.rotation.y = ry;
+        o.rotation.z = (ry * 7 % 1 - .5) * .3;
+        return o
+    });
+    D.rotation.y = .05;
+    /* the contractor's van, nose toward the street, ladder on the roof */
+    const [vx, vz] = C3RENO_AT.van,
+        V = new THREE.Group();
+    V.position.set(vx, terrH(vx, vz), vz);
+    V.rotation.y = -PI / 2;
+    g.add(V);
+    add(bgeo(1.9, 1.75, 3.6), 0xf2f2ee, 0, 1.25, -.35, V, .5);
+    add(bgeo(1.9, 1.05, 1.1), 0xf2f2ee, 0, .9, 1.95, V, .5);
+    add(bgeo(1.82, .55, .06), 0x1a2a3a, 0, 1.45, 1.42, V, .2, .3);
+    add(bgeo(1.92, .45, .9), 0x1a2a3a, 0, 1.6, .95, V, .2, .3);
+    add(bgeo(1.92, .22, .1), 0x777777, 0, .5, 2.5, V, .5, .4);
+    for (const [a, b] of [
+            [-.9, 1.6],
+            [.9, 1.6],
+            [-.9, -1.4],
+            [.9, -1.4]
+        ])
+    {
+        const w = add(GC.c3renoW || (GC.c3renoW = new THREE.CylinderGeometry(.36, .36, .26, 14).rotateZ(PI / 2)), 0x18181a, a, .36, b, V, .8);
+        w.castShadow = false
+    }
+    for (const sd of [-1, 1])
+    {
+        const lab = signMesh('BRISTOW & SONS · BUILD + REMODEL', 3, .42, '#f2f2ee', '#1f3f6a', 'Archivo');
+        lab.position.set(sd * .96, 1.45, -.45);
+        lab.rotation.y = sd * PI / 2;
+        V.add(lab)
+    }
+    for (const x of [-.25, .25]) add(bgeo(.06, .06, 3.4), 0xb8b8b0, x, 2.2, -.4, V, .4, .6);
+    for (let k = 0; k < 9; k++) add(bgeo(.56, .04, .04), 0xb8b8b0, 0, 2.2, -2 + k * .4, V, .4, .6);
+    g.traverse(o => o.userData.noMerge = 1);
+    sc.add(g);
+    markR(dx - 1.85, dz - .95, dx + 1.85, dz + .95, 1.5);
+    markR(vx - 2.6, vz - 1, vx + 2.2, vz + 1, 2.4);
+    return g
+}
+
+function c3RenoUnmark()
+{
+    for (const [x0, z0, x1, z1] of [
+            [C3RENO_AT.dump[0] - 1.85, C3RENO_AT.dump[1] - .95, C3RENO_AT.dump[0] + 1.85, C3RENO_AT.dump[1] + .95],
+            [C3RENO_AT.van[0] - 2.6, C3RENO_AT.van[1] - 1, C3RENO_AT.van[0] + 2.2, C3RENO_AT.van[1] + 1]
+        ]) cells(x0, z0, x1, z1, k =>
+    {
+        WG[k] = 0;
+        HG[k] = 0;
+        SH[k] = 0
+    })
+}
+
+function c3RenoSync()
+{
+    const on = S.ch === 3 && !S.done.c3house;
+    if (on && !C3RENO.g) C3RENO.g = c3RenoBuild();
+    else if (!on && C3RENO.g)
+    {
+        sc.remove(C3RENO.g);
+        C3RENO.g = null;
+        C3RENO.n = -1;
+        c3RenoUnmark()
+    }
+    if (!C3RENO.g) return;
+    const n = Object.keys(c3S().b ||
+    {}).length;
+    if (n !== C3RENO.n)
+    {
+        C3RENO.n = n;
+        C3RENO.fill.forEach((o, i) => o.visible = i < 3 + n * 1.4)
     }
 }
 // loading a save / jumping in from chapter select: rebuild what the story would have built by now
