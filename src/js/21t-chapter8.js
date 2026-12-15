@@ -377,7 +377,7 @@ function c8BuildHaze()
     {
         /* V583 the vent: a black duct opening in the wall, and the cover (with its slats) as one piece, so when Danny unscrews it the
            cover ends up lying on the floor beside the hole instead of vanishing (c8VentOff) */
-        add(new THREE.Mesh(bgeo(.05, .46, .74), mt(0x050505, .95))).position.set(X(26.13), .45, Z(31));
+        add(new THREE.Mesh(bgeo(.04, .46, .74), mt(0x050505, .95))).position.set(X(26.19), .45, Z(31));
         const v = add(new THREE.Group());
         v.position.set(X(26.2), .45, Z(31));
         v.add(new THREE.Mesh(bgeo(.08, .5, .8), mt(0x9a9a9a, .4, .7)));

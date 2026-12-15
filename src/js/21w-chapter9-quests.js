@@ -1248,11 +1248,12 @@ function c9D2Mess()
             else if (k === 'd2tv')
             {
                 /* the TV room: pizza boxes, cans and a scatter of remotes on the floor */
-                for (let i = 0; i < 2; i++) c9M(g, bgeo(.44, .05, .44), 0xc8a874, X(8.6 + i * 1.3), .03 + i * .05, Z(25.6 + i * 2.6), i * .7);
-                for (let i = 0; i < 9; i++) c9M(g, bgeo(.06, .025, .18), 0x1a1a1e, X(7.4 + (i % 3) * 1.4 + Math.sin(i) * .3), .015, Z(24.8 + Math.floor(i / 3) * 1.7 + Math.cos(i) * .3), i);
+                /* on the open floor between the couch and the TV (the couch itself stands around x 8-10) */
+                for (let i = 0; i < 2; i++) c9M(g, bgeo(.44, .05, .44), 0xc8a874, X(4.6 + i * 1.3), .03 + i * .05, Z(25.6 + i * 2.6), i * .7);
+                for (let i = 0; i < 9; i++) c9M(g, bgeo(.06, .025, .18), 0x1a1a1e, X(3.4 + (i % 3) * 1.2 + Math.sin(i) * .3), .015, Z(24.8 + Math.floor(i / 3) * 1.7 + Math.cos(i) * .3), i);
                 for (let i = 0; i < 5; i++)
                 {
-                    const c = c9M(g, new THREE.CylinderGeometry(.033, .033, .12, 8), i % 2 ? 0xc8902a : 0xc0302a, X(9.4 + Math.sin(i * 2.2) * 1.4), .035, Z(27.4 + Math.cos(i * 1.4) * 1.3));
+                    const c = c9M(g, new THREE.CylinderGeometry(.033, .033, .12, 8), i % 2 ? 0xc8902a : 0xc0302a, X(5.4 + Math.sin(i * 2.2) * 1.4), .035, Z(27.4 + Math.cos(i * 1.4) * 1.3));
                     c.rotation.z = PI / 2;
                     c.rotation.y = i
                 }
@@ -1294,8 +1295,8 @@ function c9BagsOut()
     {
         const x = bx + sx * (i % 2) * .45 - Math.sin(bp.face) * .3 * i,
             z = bz + sz * (i % 2) * .45 - Math.cos(bp.face) * .3 * i,
-            b = new THREE.Mesh(new THREE.IcosahedronGeometry(.27, 0), mt(0x161618, .35));
-        b.position.set(x, terrH(x, z) + .24, z);
+            b = new THREE.Mesh(new THREE.IcosahedronGeometry(.36, 1), mt(0x161618, .35));
+        b.position.set(x, terrH(x, z) + .3, z);
         b.scale.set(1, 1.05, .9);
         b.rotation.y = i * 1.7;
         b.castShadow = true;
@@ -2742,7 +2743,7 @@ const C9M = [
             l: 'Straighten up the TV room',
             at: () => c9A(10.6, 27),
             act: 'Straighten the TV room',
-            run: c9D2Do('q9b6', 9.4, 26.4, 1.8, 'Forty-one remotes. Two TVs.')
+            run: c9D2Do('q9b6', 5.4, 26.8, 1.8, 'Forty-one remotes. Two TVs.')
         }],
         {
             start: () => c9D2Mess()
