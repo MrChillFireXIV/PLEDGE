@@ -128,9 +128,15 @@ function storyGrab(label)
 {
     if (!AM || !label) return;
     if (/^(grab a tray of champagne|take a bottle of champagne|take a towel|take the ice bucket)/i.test(String(label).trim())) return; /* chapter 2 supplies are tracked live by kitLive, so they leave the Story slot the moment they are delivered or dropped */
-    if (/^(take over|take a (seat|look|break|shower|nap|picture|photo|selfie)|get (in|out|up|on|off|some|back|ready|dressed)|take (it|him|her|them) |get to |carry on)/i.test(String(label).trim())) return;
-    const m = /^(?:grab|pick up|take|collect|get|lift|steal|swipe|pocket|carry|snag|retrieve|fetch)\s+(?:the |a |an |your |his |her |their |some |one )?(.+?)(?:\s+(?:from|off|out of|out|at|in|on|into|for|to|and|before)\b.*)?(?:\s*\(.*\))?$/i.exec(String(label).trim());
+    if (/^(take over|take a (seat|look|break|shower|nap|picture|photo|selfie)|get (in|out|up|on|off|some|back|ready|dressed)|take (it|him|her|them) |get to |carry on|take the (quiz|stand|test|exam|oath|lead|stairs|floor|hit|shot))/i.test(String(label).trim())) return;
+    /* 'Take out the trash' / 'Take out the flag' are chores that finish on the press (the quest shows the bag or the flag itself), not an item called 'Out the trash' */
+    if (/^take out\s/i.test(String(label).trim())) return;
+    const lab0 = String(label).trim();
+    const m = /^(?:grab|pick up|take|collect|get|lift|steal|swipe|pocket|carry|snag|retrieve|fetch)\s+(?:the |a |an |your |his |her |their |some |one )?(.+?)(?:\s+(?:from|off|out of|out|at|in|on|into|for|to|and|before)\b.*)?(?:\s*\(.*\))?$/i.exec(lab0);
     if (!m) return;
+    /* a person or an animal is not an item in his hand: 'Grab Grant', 'Get Marcus and Deion', 'Get the dog' */
+    if (/^[A-Z][a-z]/.test(m[1]) && !/^(?:\S+\s+)(?:the|a|an|your|his|her|their|some|one)\s/i.test(lab0)) return;
+    if (/^(dog|puppy|cat|frog|goat|sheep|pig|guy|kid|man|woman|girl|boy)$/i.test(m[1].trim())) return;
     let n = m[1].replace(/^painting /, 'Painting ').replace(/[.!?:,]+$/, '').replace(/\s+back$/i, '').trim(); /* V575 'Take the rope back' is the Rope, not 'Rope back' */
     if (!n || n.length > 40) return;
     n = n[0].toUpperCase() + n.slice(1);
@@ -261,6 +267,22 @@ function kitLive()
         {
             n: 'Champagne tray',
             ic: '🍾'
+        });
+        /* V583 an odd job's item is in Danny's hand while he carries it (the found backpack, the love letter, the food order, the flyers, the coffee) */
+        if (typeof GIG !== 'undefined' && GIG.active)
+        {
+            const n = gigCarry(GIG.active);
+            if (n) L.push(
+            {
+                n,
+                ic: kitIcon(n)
+            })
+        }
+        /* V583 chapter 7: the red cup of Merlin's Purple Punch Danny filled at the party stays in his hand until the wizard's reversal uses it */
+        if (S.c7 && S.c7.punch && !S.c7.punchUsed && !(S.c7.restored) && AM && /^c7/.test(AM.m.id)) L.push(
+        {
+            n: 'Cup of purple punch',
+            ic: '🥤'
         });
         if (S.carry === 'ram') L.push(
         {

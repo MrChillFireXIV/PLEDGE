@@ -437,10 +437,52 @@ function c10Q1Find(k)
             }
             S10.mv[k] = 1;
             c10Q1Place(k);
+            {
+                const m = C10.ob && C10.ob[k];
+                if (m) c9Work(m.position.x, m.position.z, .9)
+            }
             toast('Got it: ' + C10Q1[k].name + '.', 2000);
             fin()
         }
     }
+}
+/* V583 a thing from home that Danny has picked up is in his arms (tucked in his left hand; the lantern is in his right) until he sets it
+   on the table: it is not left lying in the grass. Driven from the checklist (q10a…) and S.c10.on, so a reload shows the same. */
+function c10Carry()
+{
+    const p = PM && PM.P,
+        S10 = S.c10,
+        d = S.c5 && S.c5.d;
+    let want = [];
+    if (p && p.hL && S10 && d && AM && AM.m.id === 'c10boy' && C10.ob) want = Object.keys(C10Q1).filter(k => d['q10a' + k] && !(S10.on && S10.on[k] != null));
+    const key = want.join(',');
+    if (C10.carK === key && (!C10.carG || C10.carG.parent === (p && p.hL))) return;
+    C10.carK = key;
+    if (C10.carG)
+    {
+        C10.carG.parent && C10.carG.parent.remove(C10.carG);
+        C10.carG = null
+    }
+    for (const k in C10.ob ||
+        {})
+    {
+        const m = C10.ob[k];
+        if (m && !(S10 && S10.on && S10.on[k] != null)) m.visible = !want.includes(k)
+    }
+    if (!want.length || !p || !p.hL) return;
+    const g = new THREE.Group();
+    want.forEach((k, i) =>
+    {
+        const m = c10Q1Mesh(k);
+        if (m.userData.glow) m.remove(m.userData.glow);
+        m.scale.setScalar(.6);
+        m.position.set(0, -.12 - i * .07, .06);
+        m.rotation.set(k === 'letter' ? PI / 2.4 : 0, 0, 0);
+        g.add(m)
+    });
+    g.userData.noMerge = 1;
+    p.hL.add(g);
+    C10.carG = g
 }
 async function c10Q1Open(done)
 {
@@ -594,6 +636,14 @@ async function c10Q1Order(done)
             const m = C10.ob[k];
             if (m)
             {
+                /* it comes out of his arms onto the table */
+                if (!m.visible && PM.P && PM.P.hL)
+                {
+                    PM.P.hL.getWorldPosition(m.position);
+                    m.position.y -= .2;
+                    m.visible = true
+                }
+                c10Carry();
                 const [x, z] = c10X(-.8 + slot * .8, 0);
                 c10Tween(m, [x, terrH(x, z) + .9, z], .8)
             }

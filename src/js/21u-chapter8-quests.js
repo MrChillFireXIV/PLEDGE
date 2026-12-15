@@ -873,7 +873,13 @@ async function c8Crawl(done)
         }
         catch (x)
         {}
-        if (C8.vent) C8.vent.visible = false;
+        /* the cover comes off and goes down on the floor */
+        try
+        {
+            c8VentOff()
+        }
+        catch (x)
+        {}
         await c4Fade(async () =>
         {
             c4DanAt(...c8X(24.4, 31), -PI / 2);
@@ -2138,7 +2144,37 @@ const C8M = [
                 need: () => c5S().d.q8f1,
                 at: c8At(42.6, 7),
                 act: 'Get some water',
-                run: c8Note('The Dog\'s Last Test', 'You fill a red cup at the spigot. The dog drinks three cups. Its tail starts going again.')
+                run: fin =>
+                {
+                    /* he crouches at the spigot and comes up with a red cup of water in his hand; it goes down by the crate later */
+                    const p = c8P(42.6, 7);
+                    c9Work(p.x, p.z + .6, 1.3);
+                    try
+                    {
+                        noise(.9, .04, 1600)
+                    }
+                    catch (e)
+                    {}
+                    c9After(1.1, () =>
+                    {
+                        KIT.grab = KIT.grab.filter(g => g.n !== 'Red cup of water');
+                        KIT.grab.push(
+                        {
+                            n: 'Red cup of water',
+                            ic: '🥤',
+                            m: 'c8dog'
+                        });
+                        try
+                        {
+                            kitRender(1);
+                            heldTake('Red cup of water')
+                        }
+                        catch (e)
+                        {}
+                        c8Bark();
+                        c8Note('The Dog\'s Last Test', 'You fill a red cup at the spigot. The dog drinks three cups out of your hand. Its tail starts going again.')(fin)
+                    })
+                }
             },
             {
                 k: 'q8f3',
@@ -2158,6 +2194,20 @@ const C8M = [
                         D.crate = 1
                     }
                     c8S().dogCrate = 1;
+                    /* the cup goes down by the crate, full again, and stays there */
+                    c8S().dogWater = 1;
+                    KIT.grab = KIT.grab.filter(g => g.n !== 'Red cup of water');
+                    try
+                    {
+                        kitRender(1);
+                        c8CrateDress()
+                    }
+                    catch (e)
+                    {}
+                    {
+                        const p = c8P(39.05, 18.55);
+                        c9Work(p.x, p.z, 1)
+                    }
                     c8Note('The Dog\'s Last Test', 'The dog walks into the crate on its own and lies down. Nobody gets to it now without going through you.')(fin)
                 }
             }])
@@ -2183,7 +2233,25 @@ const C8M = [
                 l: 'Latch the crate and cover it with a blanket',
                 at: c8At(40, 19.2),
                 act: 'Latch the crate',
-                run: c8Note('The Masks Come Off', 'Latch. Blanket. A small, safe dark. The dog sighs once and goes quiet.')
+                run: fin =>
+                {
+                    /* the door swings shut, the latch drops and the blanket goes over the top: it stays like that */
+                    const p = c8P(40, 18);
+                    c9Work(p.x, p.z, 1.4);
+                    c9After(1, () =>
+                    {
+                        c8S().crateCover = 1;
+                        c8S().dogWater = 1;
+                        try
+                        {
+                            c8CrateDress();
+                            tone(900, .05, 'square', .03)
+                        }
+                        catch (e)
+                        {}
+                        c8Note('The Masks Come Off', 'Latch. Blanket. A small, safe dark. The dog sighs once and goes quiet.')(fin)
+                    })
+                }
             }]),
             {
                 t: 'cine',

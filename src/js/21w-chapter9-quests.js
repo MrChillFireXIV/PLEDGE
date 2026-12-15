@@ -1109,6 +1109,261 @@ async function c9D2Report(done)
     }, done)
 }
 
+// ---------------------------------------------------------------- Day 2 chores in the world (V583)
+/* Every chore on Carter's list has its mess in the house until Danny does it: an overflowing kitchen can, grime in the bathroom sink,
+   a heap of dirty laundry, cans and spilled cups on the pong table, the TV room littered with remotes and pizza boxes. Danny crouches
+   and works at each one, carries the tied trash bags out the back door (they sit by the back step for the rest of Hell Week), and
+   what he cleaned stays clean: the parts are rebuilt from the saved checklist (c5S().d), not from the cutscene. */
+function c9Work(x, z, secs)
+{
+    P.face = Math.atan2(x - P.x, z - P.z);
+    P.vx = P.vz = 0;
+    P.pick = secs || 1.1
+}
+
+function c9After(secs, f)
+{
+    let t = 0;
+    c5Anim(dt =>
+    {
+        t += dt;
+        if (t < secs) return false;
+        try
+        {
+            f()
+        }
+        catch (e)
+        {
+            console.warn('c9After', e)
+        }
+        return true
+    })
+}
+
+function c9PongAt()
+{
+    const o = INT.asr && INT.asr.objs.find(o => /beer pong/i.test(o.label || ''));
+    return o ? [o.x - INT.asr.x0, o.z - INT.asr.z0 - 1.6] : [41, 4.2]
+}
+
+function c9D2Mess()
+{
+    if (!INT.asr) return;
+    const d = c5S().d,
+        I = INT.asr,
+        X = x => I.x0 + x,
+        Z = z => I.z0 + z,
+        on = AM && AM.m.id === 'c9d2';
+    const want = {
+        d2trash: on && !d.q9b2,
+        d2sink: on && !d.q9b3,
+        d2wash: on && !d.q9b4,
+        d2fold: on && !!d.q9b4,
+        d2pong: on && !d.q9b5,
+        d2tv: on && !d.q9b6
+    };
+    for (const k in want)
+    {
+        /* the trash part changes shape once the bags are tied (q9b1): rebuild it when that flips */
+        const g = C9.g[k],
+            v = k === 'd2trash' ? (d.q9b1 ? 2 : 1) : 1;
+        if (!want[k])
+        {
+            if (g) c9Del(k);
+            continue
+        }
+        if (g && g.userData.v === v) continue;
+        c9Grp(k, g =>
+        {
+            g.userData.v = v;
+            const blob = (x, y, z, s, col) => c9M(g, new THREE.IcosahedronGeometry(s, 0), col, x, y, z, rnd() * 3);
+            if (k === 'd2trash')
+            {
+                /* the kitchen can, just south of the table */
+                const cx = X(54.2),
+                    cz = Z(23.4);
+                c9M(g, new THREE.CylinderGeometry(.3, .26, .78, 14), 0x5a6068, cx, .39, cz);
+                c9M(g, new THREE.CylinderGeometry(.31, .31, .03, 14), 0x2a2c30, cx, .79, cz);
+                if (v === 1)
+                {
+                    /* overflowing: a pizza box, cans and junk heaped over the rim, more on the floor */
+                    for (let i = 0; i < 7; i++) blob(cx + Math.sin(i * 2.1) * .18, .86 + (i % 3) * .07, cz + Math.cos(i * 1.7) * .16, .1 + (i % 2) * .03, [0x3a3a38, 0x8a6a3a, 0xd8d0b8][i % 3]);
+                    const pz = c9M(g, bgeo(.42, .05, .42), 0xc8a874, cx + .05, 1.02, cz - .05, .4);
+                    pz.rotation.z = .5;
+                    for (let i = 0; i < 4; i++)
+                    {
+                        const c = c9M(g, new THREE.CylinderGeometry(.033, .033, .12, 8), i % 2 ? 0xc0302a : 0x2f6fd0, cx + .5 + Math.sin(i * 2.6) * .3, .035, cz + .3 + Math.cos(i * 1.9) * .3);
+                        c.rotation.z = PI / 2;
+                        c.rotation.y = i
+                    }
+                }
+                else
+                {
+                    /* bagged: three tied black bags on the floor next to the can, waiting to go out */
+                    for (let i = 0; i < 3; i++)
+                    {
+                        const b = blob(cx + .55 + (i % 2) * .35, .24, cz + .1 + i * .32, .26, mt(0x161618, .35));
+                        b.scale.set(1, 1.05, .9);
+                        blob(b.position.x, .52, b.position.z, .06, mt(0x161618, .35))
+                    }
+                }
+            }
+            else if (k === 'd2sink')
+            {
+                /* brown-green grime in the bathroom sink basin and a crusted ring around the drain */
+                c9M(g, bgeo(.3, .012, .8), 0x4a4a2a, X(48.42), .95, Z(10.2));
+                for (let i = 0; i < 5; i++) blob(X(48.42) + Math.sin(i * 2) * .08, .96, Z(10.2) + (i - 2) * .14, .045, 0x3a4a22)
+            }
+            else if (k === 'd2wash')
+            {
+                /* a heap of dirty clothes in front of the washers */
+                const cols = [0x2a3a6a, 0xd8d8d0, 0x8a2a2a, 0x3a6a3a, 0x222226, 0xc8a060];
+                for (let i = 0; i < 12; i++)
+                {
+                    const m = c9M(g, bgeo(.5, .07, .4), cols[i % 6], X(59.4) + Math.sin(i * 2.3) * .45, .04 + (i % 4) * .06, Z(9.6) + Math.cos(i * 1.6) * .4, i * .9);
+                    m.rotation.z = Math.sin(i) * .2
+                }
+            }
+            else if (k === 'd2fold')
+            {
+                /* folded: two neat stacks on the folding table */
+                const cols = [0xf2f2ee, 0x2a3a6a, 0x8a2a2a, 0x3a6a3a];
+                for (let s = 0; s < 2; s++)
+                    for (let i = 0; i < 4; i++) c9M(g, bgeo(.42, .07, .34), cols[(i + s) % 4], X(59.4 + s * .9), .94 + i * .075, Z(11.4))
+            }
+            else if (k === 'd2pong')
+            {
+                /* knocked-over cups, empty cans and a sticky beer puddle on the pong table */
+                const [tx, tz] = c9PongAt();
+                const pd = c9M(g, new THREE.CircleGeometry(.4, 14), mt(0xb08a2a, .15), X(tx - .3), .955, Z(tz + .1));
+                pd.rotation.x = -PI / 2;
+                for (let i = 0; i < 6; i++)
+                {
+                    const c = c9M(g, GC.cup || (GC.cup = new THREE.CylinderGeometry(.06, .045, .14, 10)), mt(0xc0302a, .5), X(tx - .7 + i * .26), 1, Z(tz + (i % 2 ? .3 : -.25)));
+                    c.rotation.z = PI / 2;
+                    c.rotation.y = i * 1.3
+                }
+                for (let i = 0; i < 4; i++) c9M(g, new THREE.CylinderGeometry(.033, .033, .12, 8), 0xc8c8c8, X(tx + .2 + (i % 2) * .3), 1.02, Z(tz - .2 + (i >> 1) * .35))
+            }
+            else if (k === 'd2tv')
+            {
+                /* the TV room: pizza boxes, cans and a scatter of remotes on the floor */
+                /* on the open floor between the couch and the TV (the couch itself stands around x 8-10) */
+                for (let i = 0; i < 2; i++) c9M(g, bgeo(.44, .05, .44), 0xc8a874, X(4.6 + i * 1.3), .03 + i * .05, Z(25.6 + i * 2.6), i * .7);
+                for (let i = 0; i < 9; i++) c9M(g, bgeo(.06, .025, .18), 0x1a1a1e, X(3.4 + (i % 3) * 1.2 + Math.sin(i) * .3), .015, Z(24.8 + Math.floor(i / 3) * 1.7 + Math.cos(i) * .3), i);
+                for (let i = 0; i < 5; i++)
+                {
+                    const c = c9M(g, new THREE.CylinderGeometry(.033, .033, .12, 8), i % 2 ? 0xc8902a : 0xc0302a, X(5.4 + Math.sin(i * 2.2) * 1.4), .035, Z(27.4 + Math.cos(i * 1.4) * 1.3));
+                    c.rotation.z = PI / 2;
+                    c.rotation.y = i
+                }
+            }
+        })
+    }
+    c9BagsOut()
+}
+
+/* the tied bags by the back step outside, for the rest of Hell Week */
+function c9BagsOut()
+{
+    const want = S.ch === 9 && !!(S.c5 && S.c5.d && S.c5.d.q9b2);
+    if (!want)
+    {
+        if (C9.bags)
+        {
+            C9.bags.parent && C9.bags.parent.remove(C9.bags);
+            C9.bags = null
+        }
+        return
+    }
+    if (C9.bags) return;
+    let bp = null;
+    try
+    {
+        bp = backPt('asr')
+    }
+    catch (e)
+    {}
+    if (!bp) return;
+    const g = new THREE.Group(),
+        sx = Math.cos(bp.face),
+        sz = -Math.sin(bp.face),
+        bx = bp.x + sx * 1.6,
+        bz = bp.z + sz * 1.6;
+    g.userData.noMerge = 1;
+    for (let i = 0; i < 3; i++)
+    {
+        const x = bx + sx * (i % 2) * .45 - Math.sin(bp.face) * .3 * i,
+            z = bz + sz * (i % 2) * .45 - Math.cos(bp.face) * .3 * i,
+            b = new THREE.Mesh(new THREE.IcosahedronGeometry(.36, 1), mt(0x161618, .35));
+        b.position.set(x, terrH(x, z) + .3, z);
+        b.scale.set(1, 1.05, .9);
+        b.rotation.y = i * 1.7;
+        b.castShadow = true;
+        g.add(b)
+    }
+    sc.add(g);
+    C9.bags = g
+}
+
+/* the chore itself: Danny turns to it and works, the mess goes, then the checklist ticks */
+function c9D2Do(k, x, z, secs, msg)
+{
+    return fin =>
+    {
+        const [wx, wz] = c9AX(x, z);
+        c9Work(wx, wz, secs);
+        try
+        {
+            noise(.5, .05, k === 'q9b3' ? 2400 : 500)
+        }
+        catch (e)
+        {}
+        c9After(secs * .8, () =>
+        {
+            const d = c5S().d;
+            d[k] = 1;
+            if (k === 'q9b1')
+            {
+                /* tied: the bags come up into his hand */
+                KIT.grab = KIT.grab.filter(g => g.n !== 'Trash bags');
+                KIT.grab.push(
+                {
+                    n: 'Trash bags',
+                    ic: '🗑️',
+                    m: 'c9d2'
+                });
+                try
+                {
+                    kitRender(1);
+                    heldTake('Trash bags')
+                }
+                catch (e)
+                {}
+            }
+            if (k === 'q9b2')
+            {
+                KIT.grab = KIT.grab.filter(g => g.n !== 'Trash bags');
+                try
+                {
+                    kitRender(1)
+                }
+                catch (e)
+                {}
+                try
+                {
+                    maDoor()
+                }
+                catch (e)
+                {}
+            }
+            c9D2Mess();
+            toast(msg, 2200);
+            fin()
+        })
+    }
+}
+
 // ================================================================ NIGHT 2 · THE ENDLESS HOUSE
 async function c9N2Open(done)
 {
@@ -1130,6 +1385,8 @@ function c9N2Put(k, label)
     {
         const m = C9.obj && C9.obj[k],
             h = C9.home && C9.home[k];
+        /* he bends and picks it up, then it goes back to where it belongs */
+        if (m) c9Work(m.position.x, m.position.z, .7);
         if (m && h) c9Tween(m, h[0], h[1], 1);
         try
         {
@@ -1147,6 +1404,7 @@ function c9N2Chore(k, label)
     return fin =>
     {
         const m = C9.obj && C9.obj[k];
+        if (m) c9Work(m.position.x, m.position.z, 1.1);
         if (m)
         {
             let t = 0;
@@ -2449,11 +2707,7 @@ const C9M = [
             l: 'Bag the kitchen trash',
             at: () => c9A(56, 24.3),
             act: 'Bag the trash',
-            run: fin =>
-            {
-                toast('Three bags. Somebody put a whole pizza in here.', 2200);
-                fin()
-            }
+            run: c9D2Do('q9b1', 54.2, 23.4, 1.6, 'Three bags. Somebody put a whole pizza in here.')
         },
         {
             k: 'q9b2',
@@ -2461,74 +2715,39 @@ const C9M = [
             need: () => c5S().d.q9b1,
             at: () => c9A(46.5, 2.2),
             act: 'Take out the trash',
-            run: fin =>
-            {
-                try
-                {
-                    noise(.4, .08, 400)
-                }
-                catch (e)
-                {}
-                toast('Out. Lid on.', 1600);
-                fin()
-            }
+            run: c9D2Do('q9b2', 46.5, .3, .9, 'Out by the back step. Lid on.')
         },
         {
             k: 'q9b3',
             l: 'Scrub the sink',
             at: () => c9A(49.3, 10.2),
             act: 'Scrub the sink',
-            run: fin =>
-            {
-                try
-                {
-                    noise(.8, .05, 2400)
-                }
-                catch (e)
-                {}
-                toast('Something was living in the drain. Not anymore.', 2200);
-                fin()
-            }
+            run: c9D2Do('q9b3', 48.42, 10.2, 2, 'Something was living in the drain. Not anymore.')
         },
         {
             k: 'q9b4',
             l: 'Run the laundry',
             at: () => c9A(60, 10),
             act: 'Run the laundry',
-            run: fin =>
-            {
-                try
-                {
-                    noise(.6, .06, 300)
-                }
-                catch (e)
-                {}
-                toast('Whites and colors. Separately. Like a person.', 2200);
-                fin()
-            }
+            run: c9D2Do('q9b4', 59.4, 9.6, 1.8, 'Whites and colors. Separately. Like a person. Folded, even.')
         },
         {
             k: 'q9b5',
             l: 'Clean the beer pong table',
             at: () => c9A(41, 5.8),
             act: 'Clean the table',
-            run: fin =>
-            {
-                toast('Sticky. Then less sticky.', 1800);
-                fin()
-            }
+            run: c9D2Do('q9b5', c9PongAt()[0], c9PongAt()[1], 1.6, 'Sticky. Then less sticky.')
         },
         {
             k: 'q9b6',
             l: 'Straighten up the TV room',
             at: () => c9A(10.6, 27),
             act: 'Straighten the TV room',
-            run: fin =>
-            {
-                toast('Forty-one remotes. Two TVs.', 1800);
-                fin()
-            }
-        }]),
+            run: c9D2Do('q9b6', 5.4, 26.8, 1.8, 'Forty-one remotes. Two TVs.')
+        }],
+        {
+            start: () => c9D2Mess()
+        }),
         c5List('The mess nobody assigned', [
         {
             k: 'q9b7',
@@ -2544,6 +2763,10 @@ const C9M = [
                 {
                     if (/Clean/.test(c[0]))
                     {
+                        /* he gets down and cleans it: the spill is gone when he stands up */
+                        const [cx, cz] = c9AX(30, 16);
+                        c9Work(cx, cz, 1.5);
+                        c9After(1.2, () => c9Del('cereal'));
                         c9Award('d2mess', 5, 'Nobody asked');
                         toast('Grant saw that.', 2000)
                     }
