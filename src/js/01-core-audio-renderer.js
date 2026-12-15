@@ -98,6 +98,23 @@
     catch (e)
     {}
 })();
+/* team-perf: write a HUD text / inline style only when it changes. Setting textContent replaces the text node every time (style + layout
+   work for the page each HUD tick, every 0.1 s) even when the words are the same. */
+function domTx(e, v)
+{
+    if (e && e.textContent !== v) e.textContent = v
+}
+
+function domSt(e, k, v)
+{
+    if (!e) return;
+    const c = e._domSt || (e._domSt = {});
+    if (c[k] !== v)
+    {
+        c[k] = v;
+        e.style[k] = v
+    }
+}
 const $ = id => document.getElementById(id),
     PI = Math.PI,
     TAU = PI * 2,
