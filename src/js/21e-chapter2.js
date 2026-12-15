@@ -4491,7 +4491,7 @@ const BBV = {
     mail: null,
     flag: null
 };
-const BBV_TENT = [56.4, 41.2];
+const BBV_TENT = [57.4, 47.6]; /* south of the string-light poles */
 
 /* a tent-sized patch of open lawn near BBV_TENT (the lawn has lamp posts and string-light poles) */
 function bbTentSpot()
@@ -4579,7 +4579,7 @@ function bbGuests()
     const [tx, tz] = bbTentSpot();
     for (const [nm, x0, z0, fem, col] of L)
     {
-        const [x, z] = nearFree(x0 - BBV_TENT[0] + tx, z0 - BBV_TENT[1] + tz, .4),
+        const [x, z] = nearFree(x0 - 56.4 + tx, z0 - 41.2 + tz, .4),
             n = spawn('legacies', 'greek',
             {
                 x,
