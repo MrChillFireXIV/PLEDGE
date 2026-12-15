@@ -156,6 +156,34 @@ function heldMesh(n, par)
             for (let b = 0; b < 2; b++) add(new THREE.SphereGeometry(.035, 8, 6), 0xf4efe2, -.1 + a * .1, .06, -.055 + b * .11, 0, 0, 0, .5);
         g.position.set(0, -.16, .12)
     }
+    else if (/gear|shirt|hoodie/.test(s))
+    {
+        /* V583 a stack of folded shirts and hoodies */
+        for (let j = 0; j < 3; j++) add(bgeo(.26, .05, .2), [0x2a3a8a, 0xe8e2d4, 0x2a3a8a][j], 0, j * .05, 0, 0, .1 * j, 0, .95);
+        g.position.set(0, -.16, .12)
+    }
+    else if (/banner/.test(s))
+    {
+        /* V583 rolled-up banners */
+        for (let j = 0; j < 2; j++) add(new THREE.CylinderGeometry(.045, .045, .7, 10), j ? 0x2a3a8a : 0xe2b64c, 0, 0, j * .07, PI / 2, 0, 0, .9);
+        g.position.set(0, -.1, .06)
+    }
+    else if (/homecoming cup|trophy/.test(s))
+    {
+        /* V583 a small gold trophy cup */
+        add(new THREE.CylinderGeometry(.06, .08, .05, 12), 0xe2b64c, 0, -.05, 0, 0, 0, 0, .25);
+        add(new THREE.CylinderGeometry(.015, .025, .1, 8), 0xe2b64c, 0, .02, 0, 0, 0, 0, .25);
+        add(new THREE.CylinderGeometry(.09, .04, .13, 14), 0xe2b64c, 0, .12, 0, 0, 0, 0, .25);
+        g.position.set(0, -.1, .06)
+    }
+    else if (/charter|frame/.test(s))
+    {
+        /* V583 a framed document under the arm */
+        add(bgeo(.36, .46, .04), 0x2a1a10, 0, 0, 0, 0, 0, 0, .5);
+        add(bgeo(.3, .4, .01), 0xf2ead0, 0, 0, .022, 0, 0, 0, .9);
+        g.position.set(0, -.2, .1);
+        g.rotation.set(0, PI / 2, 0)
+    }
     else if (/gatorade|drink|soda|cup|coffee|bottle|beer|shake|water|can\b/.test(s))
     {
         add(new THREE.CylinderGeometry(.04, .036, .17, 12), /gatorade/.test(s) ? 0x2f7fe0 : /coffee/.test(s) ? 0xf0ece2 : /beer|genesee/.test(s) ? 0xc8902a : 0xc0302a, 0, 0, 0, 0, 0, 0, .35);
@@ -183,11 +211,31 @@ function heldMesh(n, par)
         add(bgeo(.13, .01, .06), 0x5a8a4a, 0, 0, 0);
         g.position.set(0, -.09, .06)
     }
-    else if (/letter|note|paper|card|map|list|book|file|folder|photo|envelope|ledger|invite|report/.test(s))
+    else if (/letter|note|paper|schedule|card|map|list|book|file|folder|photo|envelope|ledger|invite|report/.test(s))
     {
         add(bgeo(.2, .01, .26), 0xf4f1e8, 0, 0, 0, 0, 0, 0, .9);
         g.position.set(0, -.12, .08);
         g.rotation.x = -PI / 2.6
+    }
+    else if (/strip|cloth|rag\b|scarf/.test(s))
+    {
+        /* a torn strip of black cloth hanging from his fingers */
+        add(bgeo(.05, .22, .012), 0x141416, 0, -.1, 0, 0, 0, .12, .95);
+        g.position.set(0, -.06, .05)
+    }
+    else if (/8 ball|^bags?$|baggie|stash|cocaine/.test(s))
+    {
+        /* V583 a small zip bag of white powder (the ring's bags in chapter 3), not a football */
+        add(bgeo(.07, .1, .02), new THREE.MeshStandardMaterial(
+        {
+            color: 0xe8eef2,
+            roughness: .2,
+            transparent: true,
+            opacity: .55
+        }), 0, 0, 0);
+        add(bgeo(.055, .065, .014), 0xf4f4f2, 0, -.012, 0, 0, 0, 0, .95);
+        add(bgeo(.072, .008, .022), 0x3a6ac0, 0, .046, 0, 0, 0, 0, .5);
+        g.position.set(0, -.09, .05)
     }
     else if (/ball/.test(s))
     {
@@ -370,7 +418,13 @@ function heldNpcTick()
                     ['rope', sp.rope],
                     ['eggs', sp.eggs]
                 ])
-                if (n && !Array.isArray(n) && !(s.org && s.org[k]) && c4Live(n)) want.push([n, k === 'rope' ? 'Rope' : 'Egg crate'])
+                if (n && !Array.isArray(n) && !(s.org && s.org[k]) && s.oh !== k && c4Live(n)) want.push([n, k === 'rope' ? 'Rope' : 'Egg crate']);
+            /* V583 what Danny brought the stars stays in their hands */
+            for (const [k, w, nm] of [
+                    ['gator', 'Gatorade', 'Trey Lawson'],
+                    ['wings', 'Plate of wings', 'Marcus Booker']
+                ])
+                if (s.fun && s.fun[k] === 2 && c4Live(C4.cast[nm])) want.push([C4.cast[nm], w])
         }
     }
     catch (e)

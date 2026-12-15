@@ -986,6 +986,169 @@ async function c5ArmorCine(done)
     done()
 }
 
+/* V583 the ΑΣΡ house shows what happened to its treasures: the Homecoming Cup stands on a pedestal beside Grant's throne from the day ΑΣΡ won it
+   until Danny carries it out in the Chapter 5 evacuation (then the pedestal is empty); the charter is off the foyer wall (a clean rectangle on the
+   paint) from the evacuation through Chapter 6, when it is stolen. Driven by saved state, so a reload shows the same */
+function c5AsrProps()
+{
+    const I = INT.asr;
+    if (!I || !I.g) return;
+    const d = S.c5 && S.c5.d ||
+        {},
+        cupGone = S.ch >= 6 || S.ch === 5 && (d.e_cup || S.done.c5streets),
+        cupOn = !!S.done.c4stars && !cupGone,
+        chOff = S.ch === 6 || S.ch === 5 && (d.e_chart || S.done.c5streets);
+    if (!C5.ped && S.done.c4stars)
+    {
+        const g = new THREE.Group(),
+            x = I.x0 + 20.7,
+            z = I.z0 + 2;
+        c4M(bgeo(.62, .12, .62), mt(0xd8b048, .3, .8), 0, .36, 0, g);
+        c4M(bgeo(.46, .9, .46), mt(0x2a1a24, .9), 0, .87, 0, g);
+        c4M(bgeo(.62, .1, .62), mt(0xd8b048, .3, .8), 0, 1.37, 0, g);
+        C5.pedCup = c4Cup(g, 0, 1.42, 0);
+        C5.pedCup.scale.setScalar(.85);
+        g.position.set(x, 0, z);
+        I.g.add(g);
+        C5.ped = g
+    }
+    if (C5.pedCup) C5.pedCup.visible = cupOn;
+    const cg = I.charterG;
+    if (cg)
+    {
+        cg.visible = !chOff;
+        if (chOff && !C5.chMark)
+        {
+            const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.05), new THREE.MeshBasicMaterial(
+            {
+                color: 0xffffff,
+                transparent: true,
+                opacity: .13,
+                depthWrite: false
+            }));
+            m.position.copy(cg.position);
+            m.quaternion.copy(cg.quaternion);
+            m.translateZ(.012);
+            m.userData.noMerge = 1;
+            I.g.add(m);
+            C5.chMark = m
+        }
+        if (C5.chMark) C5.chMark.visible = chOff
+    }
+}
+/* V583 loading the van, seen: Danny puts the charter and the Cup in the back, Owen and Brett climb in, the doors shut and the van drives off toward Nippert */
+function c5VanCine(fin)
+{
+    const V = C5.van,
+        d = c5S().d;
+    if (!V)
+    {
+        fin();
+        return
+    }
+    const vx = V.position.x,
+        vz = V.position.z,
+        y0 = V.position.y;
+    c6Cine(async () =>
+    {
+        if (P.inside) goOut(vx + 1.5, vz + 5);
+        c4DanAt(vx + .2, vz + 5.6, PI);
+        const ow = c4Dup('owen', vx - 2.2, vz + 6.4, PI,
+            {
+                pup: 1,
+                tag: 'c5van',
+                int: null
+            }),
+            br = c4Dup('brett', vx + 2.4, vz + 6.8, PI,
+            {
+                pup: 1,
+                tag: 'c5van',
+                int: null
+            });
+        for (const n of [NN.owen, NN.brett])
+            if (n && n.g && !n.int) n.g.visible = false;
+        /* the van's back doors swing open */
+        const doors = [-1, 1].map(s =>
+        {
+            const h = new THREE.Group();
+            h.position.set(s * 1.02, 0, -2.52);
+            c4M(bgeo(1, 1.9, .06), mt(0xe8e8e4, .45), -s * .5, 1.45, 0, h);
+            V.add(h);
+            return h
+        });
+        c4Shot([vx + 4.2, y0 + 2.6, vz + 8.6], [vx, y0 + 1.3, vz + 2.6], 0);
+        for (let k = 0; k < 10; k++)
+        {
+            doors[0].rotation.y = -k * .15;
+            doors[1].rotation.y = k * .15;
+            await c4Wt(.03)
+        }
+        c4DanTo(vx, vz + 3.2, 2.6);
+        await c4Wt(1.1);
+        /* the charter and the Cup go in */
+        const D = C4.dan;
+        if (D)
+        {
+            D.lean = .35;
+            D.arms = -1.2
+        }
+        const ch = c4M(bgeo(1.2, 1.6, .1), mt(0x2a1a10, .5), .4, 1.05, -1.2, V);
+        ch.rotation.x = -.25;
+        if (d.e_chart) d.vanCh = 1;
+        await c4Wt(.5);
+        const cu = c4Cup(V, -.5, .55, -1.6);
+        cu.scale.setScalar(.85);
+        d.vanCup = 1;
+        sfx('ui');
+        await c4Wt(.4);
+        if (D)
+        {
+            D.lean = 0;
+            D.arms = null
+        }
+        c4DanTo(vx + 1.9, vz + 4.6, 2.6);
+        await c4Wt(.6);
+        c1Say(ow, 'I left the sandwiches. For the record.', 2);
+        /* Owen and Brett climb in */
+        for (const n of [ow, br])
+        {
+            if (!c4Live(n)) continue;
+            c4To(n, vx, vz + 3, 2.8);
+            await c4Wt(1.1);
+            c4To(n, vx, vz + 1.2, 2);
+            await c4Wt(.5);
+            if (n.g) n.g.visible = false
+        }
+        c1Say(DANNY, 'Go. GO.', 1.4);
+        for (let k = 10; k >= 0; k--)
+        {
+            doors[0].rotation.y = -k * .15;
+            doors[1].rotation.y = k * .15;
+            await c4Wt(.03)
+        }
+        sfx('ui');
+        await c4Wt(.4);
+        c4Shot([vx + 6, y0 + 2.4, vz + 6], [vx, y0 + 1, vz - 6], 1.2);
+        /* the van pulls away toward Nippert */
+        let v = 0;
+        for (let k = 0; k < 70; k++)
+        {
+            v = Math.min(14, v + .5);
+            V.position.z -= v * .05;
+            await c4Wt(.05);
+            if (!CINE || CINE.skipped) break
+        }
+        c1Sub(null)
+    }, () =>
+    {
+        c4Off('c5van');
+        for (const n of [NN.owen, NN.brett])
+            if (n && n.g && !n.int) n.g.visible = true;
+        c5Van(0);
+        fin()
+    })
+}
+
 function c5Van(on)
 {
     if (C5.van)
@@ -1014,7 +1177,7 @@ function c5Van(on)
 const C5EVAC = [
     ['e_owen', 'Get Owen out of the basement door', () => c5AP(3, 16), '"I\'m not leaving the sandwiches." He leaves the sandwiches.'],
     ['e_chart', 'Take the chapter charter off the wall', () => c5AP(18, 23), 'The ΑΣΡ charter, 1922, in a frame that weighs more than it should. You tuck it under your arm.'],
-    ['e_cup', 'Take the Homecoming Cup off the mantel', () => c5AP(24, 3.2), 'The Cup is still sticky. Somebody drank out of it Saturday. You take it anyway.'],
+    ['e_cup', 'Take the Homecoming Cup off its stand', () => c5AP(20.7, 3.4), 'The Cup is still sticky. Somebody drank out of it Saturday. You take it anyway.'],
     ['e_brett', 'Wake Brett up. Again.', () => c5AP(40, 8, 'asr_up'), '"…Is it Saturday again?" "BRETT."']
 ];
 async function c5RifleCine(done)
@@ -1857,7 +2020,14 @@ const C5M = [
                             ['Keep moving', null]
                         ]
                     });
-                    fin()
+                    fin();
+                    /* V583 what he takes is in his hands */
+                    if (k === 'e_chart' || k === 'e_cup') try
+                    {
+                        heldTake(k === 'e_chart' ? 'Chapter charter' : 'Homecoming Cup')
+                    }
+                    catch (e)
+                    {}
                 }
             })),
             {
@@ -1866,11 +2036,7 @@ const C5M = [
                 at: () => [78, 82],
                 act: 'Load the van',
                 need: () => C5EVAC.every(([k]) => c5S().d[k]),
-                run: fin =>
-                {
-                    toast('Charter, Cup, Owen and Brett: in the van. The van pulls away toward Nippert.', 3600);
-                    fin()
-                }
+                run: fin => c5VanCine(fin)
             }],
             {
                 start: () => c5Van(1)
@@ -2190,6 +2356,14 @@ function c5Tick(dt)
             g.mode = 'wander';
             bubble(g, pick(['Greek!', 'Get him!', 'Frat boy!']), 1.4)
         }
+    try
+    {
+        if (P.inside === 'asr' || P.inside === 'asr_up') c5AsrProps()
+    }
+    catch (e)
+    {
+        console.warn('c5AsrProps', e)
+    }
     if ((C5.T -= dt) > 0) return;
     C5.T = 1.5;
     if (S.ch === 5 && !C5.world) c5World(1);

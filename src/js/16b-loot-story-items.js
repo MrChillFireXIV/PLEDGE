@@ -169,6 +169,65 @@ function kitLive()
     const L = [];
     try
     {
+        /* V583 Chapter 4 All-Stars: the Games prop Danny carries back, and the drink / plate he brings the stars */
+        if (typeof C4ORGN !== 'undefined' && AM && AM.m.id === 'c4stars' && S.c4)
+        {
+            const s = S.c4;
+            if (s.oh && C4ORGN[s.oh]) L.push(
+            {
+                n: C4ORGN[s.oh][0],
+                ic: C4ORGN[s.oh][1]
+            });
+            if (s.hold === 'gator') L.push(
+            {
+                n: 'Blue Gatorade',
+                ic: '🥤'
+            });
+            if (s.hold === 'wings') L.push(
+            {
+                n: 'Plate of wings',
+                ic: '🍗'
+            })
+        }
+        /* V583 Chapter 5 evacuation: the charter and the Cup Danny carries out to the van */
+        if (AM && AM.m.id === 'c5streets' && S.c5 && S.c5.d && !S.c5.d.e_van)
+        {
+            if (S.c5.d.e_chart) L.push(
+            {
+                n: 'Chapter charter',
+                ic: '📜'
+            });
+            if (S.c5.d.e_cup) L.push(
+            {
+                n: 'Homecoming Cup',
+                ic: '🏆'
+            })
+        }
+        /* V583 Chapter 6 Three Houses: the stack of ΔΓΡ gear and the rolled banners Danny hands out / hangs */
+        if (AM && (AM.m.id === 'c6three' || AM.m.id === 'c6down') && S.c5 && S.c5.d)
+        {
+            const st = curStep(),
+                its = st && st.c5items,
+                q = its ? its.filter(i => !S.c5.d[i.k]).length : 0;
+            if (q && /gear/.test(its[0].l)) L.push(
+            {
+                n: 'ΔΓΡ gear',
+                ic: '👕',
+                q
+            });
+            else if (q && /schedule/.test(its[0].l)) L.push(
+            {
+                n: 'Chore schedules',
+                ic: '📋',
+                q
+            });
+            else if (q && /banner/.test(its[0].l)) L.push(
+            {
+                n: 'ΔΓΡ banners',
+                ic: '🚩',
+                q
+            })
+        }
         if (typeof C3 !== 'undefined' && C3.carryM && typeof c3S === 'function')
         {
             const k = c3S().carry,

@@ -2716,6 +2716,14 @@ function c1Tick(dt)
     mapHintTick();
     try
     {
+        c1SupTick(dt)
+    }
+    catch (e)
+    {
+        console.warn('c1SupTick', e)
+    }
+    try
+    {
         turfEnsure()
     }
     catch (e)
@@ -3238,7 +3246,8 @@ const C1M = [
         {
             press: 1,
             act: 'Drop off the supplies',
-            need: ['chips', 'soda', 'deco']
+            need: ['chips', 'soda', 'deco'],
+            done: () => c1SupDrop()
         })
     ],
     fin: () =>
@@ -3642,4 +3651,173 @@ function mapHintTick()
         $('tr').appendChild(e)
     }
     e.hidden = !on
+}
+/* V583 First Task: the rush-party supplies are real things. From the moment Danny has any of them (bought at Hank's, taken off the
+   Tangeman dock or handed over by Delta Lambda Phi) he carries them in a cardboard box held in both hands. Dropping them off sets the
+   box down on the ΑΣΡ front lawn, where it waits until the rush party; from then on the living room has the snack table with the
+   chips and the Genesee, and the streamers and RUSH banner stay up for the rest of chapter 1. All of it is driven from S.done.cater. */
+const C1SUP = {
+    hand: null,
+    yard: null,
+    room: null,
+    drop: 0
+};
+const C1SUP_YARD = [85.6, 73.9];
+
+function c1SupBox(withLid)
+{
+    const g = new THREE.Group(),
+        add = (geo, col, x, y, z, ry = 0, r = .75) =>
+        {
+            const m = new THREE.Mesh(geo, mt(col, r));
+            m.position.set(x, y, z);
+            m.rotation.y = ry;
+            m.castShadow = true;
+            g.add(m);
+            return m
+        };
+    /* the carton, its open flaps, and what sticks out of it */
+    add(GC.c1supC || (GC.c1supC = bgeo(.46, .26, .32)), 0xb08a5a, 0, 0, 0);
+    if (withLid)
+    {
+        const f1 = add(GC.c1supF || (GC.c1supF = bgeo(.46, .012, .15)), 0xa47e50, 0, .17, -.2);
+        f1.rotation.x = -.9;
+        const f2 = add(GC.c1supF, 0xa47e50, 0, .17, .2);
+        f2.rotation.x = .9
+    }
+    add(GC.c1supG || (GC.c1supG = bgeo(.26, .12, .17)), 0xc8302a, -.08, .17, -.04, .15, .6); /* case of Genesee */
+    add(GC.c1supGL || (GC.c1supGL = bgeo(.265, .03, .175)), 0xf2efe6, -.08, .2, -.04, .15, .6);
+    add(GC.c1supB || (GC.c1supB = bgeo(.17, .2, .06)), 0xf0c020, .12, .2, .06, -.3, .5); /* chip bags */
+    add(GC.c1supB, 0x3a7ad0, .16, .17, -.07, .4, .5);
+    const s1 = add(GC.c1supS || (GC.c1supS = new THREE.CylinderGeometry(.045, .045, .09, 12)), 0xff4fa0, -.15, .16, .1, 0, .9); /* streamer rolls */
+    s1.rotation.z = PI / 2;
+    const s2 = add(GC.c1supS, 0x46c8f0, -.04, .16, .12, 0, .9);
+    s2.rotation.z = PI / 2;
+    g.traverse(o => o.userData.noMerge = 1);
+    return g
+}
+
+/* the snack table, streamers and banner in the ΑΣΡ living room, against the west wall (built along x, then turned to face the room) */
+function c1SupRoom()
+{
+    const I = INT.asr;
+    if (!I || !I.g) return null;
+    const g = new THREE.Group(),
+        add = (geo, col, x, y, z, r = .7) =>
+        {
+            const m = new THREE.Mesh(geo, mt(col, r));
+            m.position.set(x, y, z);
+            m.castShadow = true;
+            g.add(m);
+            return m
+        };
+    /* the folding table with the supplies Danny brought */
+    add(bgeo(1.9, .05, .75), 0xf2efe6, 0, .76, 0, .8);
+    for (const [dx, dz] of [
+            [-.85, -.3],
+            [.85, -.3],
+            [-.85, .3],
+            [.85, .3]
+        ]) add(GC.c1supLeg || (GC.c1supLeg = new THREE.CylinderGeometry(.02, .02, .76, 6)), 0x555a60, dx, .38, dz, .4);
+    const bowl = GC.c1supBw || (GC.c1supBw = new THREE.CylinderGeometry(.2, .12, .1, 14));
+    for (const [dx, col] of [
+            [-.6, 0xf0c020],
+            [-.1, 0xd08a30]
+        ])
+    {
+        add(bowl, 0xe8e4da, dx, .84, 0, .5);
+        for (let k = 0; k < 5; k++) add(GC.c1supCh || (GC.c1supCh = bgeo(.07, .02, .07)), col, dx + Math.cos(k * 1.3) * .09, .9 + (k % 2) * .015, Math.sin(k * 1.3) * .09, .6)
+    }
+    /* the open Genesee case, with cans standing next to it */
+    add(GC.c1supG2 || (GC.c1supG2 = bgeo(.42, .16, .28)), 0xc8302a, .5, .87, -.12, .6);
+    const can = GC.c1supCan || (GC.c1supCan = new THREE.CylinderGeometry(.033, .033, .12, 10));
+    for (let k = 0; k < 5; k++) add(can, k % 2 ? 0xc8902a : 0xf2efe6, .3 + k * .1, .85, .22, .35);
+    /* streamers swagged along the wall behind it, and the banner */
+    const cols = [0xff4fa0, 0x46c8f0, 0xf0c020, 0x8a1c2c],
+        wz = -C1SUP_ROOM[2];
+    if (!GC.c1supSw)
+    {
+        const pts = [];
+        for (let k = 0; k <= 8; k++) pts.push(new THREE.Vector3(k / 8 * 1.6, -Math.sin(k / 8 * PI) * .35, 0));
+        GC.c1supSw = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, .025, 5, false)
+    }
+    for (let s = 0; s < 4; s++)
+    {
+        add(GC.c1supSw, cols[s], -3.2 + s * 1.6, 2.3, wz, .9);
+        add(GC.c1supSw, cols[(s + 2) % 4], -3.2 + s * 1.6, 2.27, wz + .03, .9)
+    }
+    const ban = signMesh('RUSH  ΑΣΡ', 2.6, .5, '#8a1c2c', '#f6efe0');
+    if (ban)
+    {
+        ban.position.set(0, 1.62, wz + .02);
+        g.add(ban)
+    }
+    g.traverse(o => o.userData.noMerge = 1);
+    g.position.set(I.x0 + C1SUP_ROOM[0], 0, I.z0 + C1SUP_ROOM[1]);
+    g.rotation.y = PI / 2;
+    I.g.add(g);
+    return g
+}
+/* [lx, lz] of the table's middle in INT.asr, and how far behind it the wall is */
+const C1SUP_ROOM = [.95, 32.2, .8];
+
+function c1SupTick(dt)
+{
+    const p = PM && PM.P;
+    if (!S || !S.done) return;
+    /* in his hands */
+    const carry = !!(AM && AM.m && AM.m.id === 'cater' && (has('chips') || has('soda') || has('deco')));
+    if (carry && p && p.chest)
+    {
+        if (!C1SUP.hand)
+        {
+            C1SUP.hand = c1SupBox(1);
+            C1SUP.hand.position.set(0, -.005, .3);
+            p.chest.add(C1SUP.hand)
+        }
+        C1SUP.hand.visible = true;
+        if (!PM.HOLD) PM.HOLD = 'tray';
+        C1SUP.held = 1
+    }
+    else if (C1SUP.held)
+    {
+        C1SUP.held = 0;
+        if (C1SUP.hand) C1SUP.hand.visible = false;
+        if (PM && PM.HOLD === 'tray') PM.HOLD = null
+    }
+    /* on the front lawn after the drop-off, until the rush party starts */
+    const onLawn = !!S.done.cater && !S.done.c1party && !C1.party && S.ch <= 1;
+    if (onLawn && !C1SUP.yard)
+    {
+        C1SUP.yard = c1SupBox(1);
+        const [x, z] = S.c1supXZ || C1SUP_YARD;
+        C1SUP.yard.position.set(x, terrH(x, z) + .13, z);
+        C1SUP.yard.rotation.y = .5;
+        sc.add(C1SUP.yard);
+        if (C1SUP.drop) C1SUP.yard.position.y += .9;
+        C1SUP.drop = 0
+    }
+    if (C1SUP.yard)
+    {
+        C1SUP.yard.visible = onLawn;
+        const gy = terrH(C1SUP.yard.position.x, C1SUP.yard.position.z) + .13;
+        if (C1SUP.yard.position.y > gy) C1SUP.yard.position.y = Math.max(gy, C1SUP.yard.position.y - dt * 2.4)
+    }
+    /* in the living room from the party on, for the rest of chapter 1 */
+    const inRoom = !!S.done.cater && (C1.party || S.done.c1party) && S.ch <= 1;
+    if (inRoom && !C1SUP.room) C1SUP.room = c1SupRoom();
+    if (C1SUP.room) C1SUP.room.visible = inRoom
+}
+
+/* the drop-off: the box leaves his hands and lands on the lawn in front of him */
+function c1SupDrop()
+{
+    C1SUP.drop = 1;
+    if (!P.inside)
+    {
+        const x = P.x + Math.sin(P.face) * .8,
+            z = P.z + Math.cos(P.face) * .8;
+        S.c1supXZ = freeAt(x, z, .3) ? [+x.toFixed(2), +z.toFixed(2)] : null
+    }
+    sfx('ui')
 }
