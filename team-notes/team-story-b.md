@@ -7,3 +7,4 @@
 - Ch5 van loading scene: people standing in the street behind the van are hidden for the scene (they blocked the loading). Verified headless: van scene runs to the end, the step advances, the van is gone; ASR Cup pedestal and charter on/off screenshots (shots/team-story-b/asrgrid.png); All-Stars cones carried and set out lane by lane, far line shows all 4 cones after (shots/team-story-b/orggrid.png).
 - Ch4 party: the Cup on its pedestal by the throne wears a party hat during the Homecoming party (Grant's card now says it is there instead of a coffee table that had no Cup).
 - Ch4: Grant's Homecoming corkboard now stands beside the throne (Cup magazine photo; the two schedules pinned once he pins them in Welcome to Homecoming), Chapters 4-5.
+- Ch5 Streets of Chaos: Grant fights with the hockey stick the card mentions (in his right hand).

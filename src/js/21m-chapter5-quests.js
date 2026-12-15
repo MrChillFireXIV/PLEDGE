@@ -2041,7 +2041,24 @@ const C5M = [
                     {
                         g.ally = 1;
                         g.hp = g.mhp = 300;
-                        C5.w.allies.push(g)
+                        C5.w.allies.push(g);
+                        /* V583 the hockey stick he is fighting with (the card mentions it) */
+                        try
+                        {
+                            if (g.g && g.g.userData.lazy) bodyBuild(g.g);
+                            const hr = g.g && g.g.P && g.g.P.hR;
+                            if (hr)
+                            {
+                                const st = new THREE.Group();
+                                c4M(new THREE.CylinderGeometry(.022, .022, 1.25, 6), mt(0x2a2a2e, .6), 0, -.45, .04, st);
+                                const bl = c4M(bgeo(.06, .07, .3), mt(0x2a2a2e, .6), 0, -1.06, .16, st);
+                                bl.rotation.x = .3;
+                                c4M(bgeo(.05, .12, .05), mt(0xe8e8e4, .7), 0, .12, .04, st);
+                                hr.add(st)
+                            }
+                        }
+                        catch (e)
+                        {}
                     }
                 }
             }),
