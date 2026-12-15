@@ -204,7 +204,7 @@ function kitLive()
             })
         }
         /* V583 Chapter 6 Three Houses: the stack of ΔΓΡ gear and the rolled banners Danny hands out / hangs */
-        if (AM && AM.m.id === 'c6three' && S.c5 && S.c5.d)
+        if (AM && (AM.m.id === 'c6three' || AM.m.id === 'c6down') && S.c5 && S.c5.d)
         {
             const st = curStep(),
                 its = st && st.c5items,
@@ -213,6 +213,12 @@ function kitLive()
             {
                 n: 'ΔΓΡ gear',
                 ic: '👕',
+                q
+            });
+            else if (q && /schedule/.test(its[0].l)) L.push(
+            {
+                n: 'Chore schedules',
+                ic: '📋',
                 q
             });
             else if (q && /banner/.test(its[0].l)) L.push(

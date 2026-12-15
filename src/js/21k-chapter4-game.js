@@ -4718,6 +4718,7 @@ async function c4PracticeCine(done)
             if (!C4.cam) c4CamOn();
             C4FB.on = 1;
             c4Form(30);
+            c4PracBoard(1);
             C4.coach = c4Pup('athletes', ...c4F(c4YU(30) - 5, -8), c4A(0, 1),
             {
                 tag: 'fb2',
@@ -4795,7 +4796,54 @@ async function c4PracticeCine(done)
     }
     C4FB.on = 0;
     c4Board(null);
+    c4PracBoard(0);
     done()
+}
+/* V583 the whiteboard the coach draws the plays on, standing on the sideline beside him */
+function c4PracBoard(on)
+{
+    return c4Group('pracboard', on, g =>
+    {
+        const [x, z] = c4F(c4YU(30) - 6.6, -8.6),
+            y = c4FY(),
+            b = new THREE.Group();
+        b.position.set(x, y, z);
+        b.rotation.y = c4A(.5, 1);
+        c4M(bgeo(1.5, 1, .04), new THREE.MeshLambertMaterial(
+        {
+            map: ctex(192, 128, (q, W, H) =>
+            {
+                q.fillStyle = '#f4f4f0';
+                q.fillRect(0, 0, W, H);
+                q.strokeStyle = '#1a3a8a';
+                q.lineWidth = 3;
+                q.font = 'bold 18px Arial';
+                q.fillStyle = '#1a3a8a';
+                for (const [cx, cy] of [
+                        [40, 100],
+                        [96, 100],
+                        [152, 100],
+                        [96, 116]
+                    ]) q.fillText('O', cx - 7, cy + 6);
+                q.fillStyle = '#b01a1a';
+                for (const [cx, cy] of [
+                        [50, 40],
+                        [100, 50],
+                        [150, 36]
+                    ]) q.fillText('X', cx - 6, cy + 6);
+                q.beginPath();
+                q.moveTo(40, 92);
+                q.lineTo(60, 60);
+                q.lineTo(90, 30);
+                q.moveTo(152, 92);
+                q.lineTo(152, 60);
+                q.lineTo(132, 52);
+                q.stroke()
+            })
+        }), 0, 1.45, 0, b);
+        for (const s of [-.62, .62]) c4M(bgeo(.05, 1.9, .05), 0x8a8d90, s, .95, -.05, b);
+        g.add(b)
+    })
 }
 // game day: the tunnel, the crowd, Grant in the student section
 function c4Section(on)

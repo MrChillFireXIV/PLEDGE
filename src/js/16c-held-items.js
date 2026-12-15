@@ -211,7 +211,7 @@ function heldMesh(n, par)
         add(bgeo(.13, .01, .06), 0x5a8a4a, 0, 0, 0);
         g.position.set(0, -.09, .06)
     }
-    else if (/letter|note|paper|card|map|list|book|file|folder|photo|envelope|ledger|invite|report/.test(s))
+    else if (/letter|note|paper|schedule|card|map|list|book|file|folder|photo|envelope|ledger|invite|report/.test(s))
     {
         add(bgeo(.2, .01, .26), 0xf4f1e8, 0, 0, 0, 0, 0, 0, .9);
         g.position.set(0, -.12, .08);

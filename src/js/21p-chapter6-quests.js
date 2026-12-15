@@ -1322,6 +1322,93 @@ const C6EVID = [
     ['ev_map', 'Check the map on the wall', () => c5AP(14, 3, 'asr_up'), 'A hand-drawn map of the Lake District. A path from the gate into the east woods, ending at a little drawing of a hut with smoke coming out of it. Next to it: "Tues. Midnight. Bring the three."']
 ];
 
+/* V583 Vincent's room shows what Danny finds there (Chapter 6, from the day Vincent moves in): the feather pen and the stack of cream paper on
+   the desk, the box under the bed (pulled out once Danny has looked), the hand-drawn Lake District map on the wall. Drawn from saved state */
+function c6TopY(I, x, z)
+{
+    const rc = new THREE.Raycaster(new THREE.Vector3(I.x0 + x, I.g.position.y + 3.2, I.z0 + z), new THREE.Vector3(0, -1, 0), 0, 4);
+    const h = rc.intersectObject(I.g, true).filter(h => h.object.visible && !(h.object.userData && h.object.userData.c6ev));
+    return h.length ? h[0].point.y - I.g.position.y : 0
+}
+
+function c6VinRoom()
+{
+    const I = INT.asr_up;
+    if (!I || !I.g) return;
+    const on = S.ch === 6 && !!S.done.c6perfect;
+    if (on && !C6.vr)
+    {
+        const g = new THREE.Group(),
+            mk = (geo, col, x, y, z, par) =>
+            {
+                const m = c4M(geo, col, x, y, z, par || g);
+                m.userData.c6ev = 1;
+                return m
+            };
+        g.userData.c6ev = 1;
+        I.g.updateMatrixWorld(true);
+        /* desk: paper stack and a feather pen */
+        const dy = c6TopY(I, 12, 9),
+            px = I.x0 + 12,
+            pz = I.z0 + 9;
+        mk(bgeo(.3, .06, .4), mt(0xf2ead0, .9), px, dy + .03, pz);
+        const q = mk(new THREE.ConeGeometry(.03, .34, 6), mt(0x6a3a8a, .6), px + .3, dy + .02, pz + .05);
+        q.rotation.set(PI / 2, .6, 0);
+        /* the box under the bed: half out once looked at */
+        const by = 0;
+        C6.vrBox = mk(bgeo(.6, .22, .45), mt(0x6a4a2a, .8), I.x0 + 9, by + .11, I.z0 + 4.6);
+        mk(bgeo(.5, .04, .35), mt(0x4a6a2a, .9), 0, .12, 0, C6.vrBox).userData.c6ev = 1;
+        /* the map on the wall (north wall above the spot) */
+        const mp = mk(new THREE.PlaneGeometry(1.1, .8), new THREE.MeshLambertMaterial(
+        {
+            map: c6MapTex(),
+            side: THREE.DoubleSide
+        }), I.x0 + 14, 1.7, I.z0 + .12);
+        C6.vrMap = mp;
+        I.g.add(g);
+        C6.vr = g
+    }
+    if (C6.vr)
+    {
+        C6.vr.visible = on;
+        const d = c5S().d;
+        if (C6.vrBox) C6.vrBox.position.z = I.z0 + (d.ev_bed ? 5.6 : 4.6)
+    }
+}
+
+function c6MapTex()
+{
+    return ctex(256, 186, (q, W, H) =>
+    {
+        q.fillStyle = '#efe4c8';
+        q.fillRect(0, 0, W, H);
+        q.strokeStyle = '#3a6a3a';
+        q.lineWidth = 2;
+        for (let i = 0; i < 14; i++)
+        {
+            const x = 20 + (i * 53) % 210,
+                y = 30 + (i * 37) % 120;
+            q.beginPath();
+            q.moveTo(x, y + 8);
+            q.lineTo(x + 6, y - 6);
+            q.lineTo(x + 12, y + 8);
+            q.stroke()
+        }
+        q.strokeStyle = '#7a1a1a';
+        q.setLineDash([5, 4]);
+        q.beginPath();
+        q.moveTo(18, 160);
+        q.quadraticCurveTo(110, 120, 205, 52);
+        q.stroke();
+        q.setLineDash([]);
+        q.fillStyle = '#5a3a1a';
+        q.fillRect(198, 40, 18, 14);
+        q.fillStyle = '#2a1a1a';
+        q.font = 'italic 15px Georgia,serif';
+        q.fillText('Tues. Midnight.', 120, 176)
+    })
+}
+
 // ---------------------------------------------------------------- quest g: the hideout
 async function c6HutArrive(done)
 {
@@ -2352,7 +2439,10 @@ const C6M = [
                     });
                     fin()
                 }
-            }))),
+            })),
+            {
+                start: () => setTimeout(() => heldTake('Chore schedules'), 50)
+            }),
             c5List('Investigate who is making the unofficial decisions', C6ORD.map(([k, l, at, t]) => (
             {
                 k,
