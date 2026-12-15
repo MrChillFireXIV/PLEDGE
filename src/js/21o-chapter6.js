@@ -1116,7 +1116,8 @@ function c6Tick(dt)
     c6LeashUpd();
     c6HutUpd(dt);
     for (const C of C6.crowds) c1CrowdUpd(C, TT);
-    if (P.inside === 'asr_up') try
+    /* V583 c6VinRoom (Vincent's room evidence) is switched off until its prop positions are checked in his room: the first try placed them out of sight */
+    if (P.inside === 'asr_up' && window.__c6vr) try
     {
         c6VinRoom()
     }
