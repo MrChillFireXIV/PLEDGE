@@ -1015,6 +1015,36 @@ function c5AsrProps()
         I.g.add(g);
         C5.ped = g
     }
+    /* Grant's Homecoming corkboard beside the throne (Chapter 4): a magazine photo of the Cup, and the two schedules he pins up in Welcome to Homecoming */
+    if (!C5.cork && S.ch >= 4)
+    {
+        const g = new THREE.Group();
+        g.position.set(I.x0 + 27.6, .3, I.z0 + 1.2);
+        g.rotation.y = -.35;
+        c4M(bgeo(1.3, .9, .05), mt(0xb08454, .95), 0, 1.55, 0, g);
+        c4M(bgeo(1.42, 1.02, .04), mt(0x3a2415, .6), 0, 1.55, -.02, g);
+        for (const q of [-.55, .55]) c4M(bgeo(.05, 1.6, .05), mt(0x3a2415, .6), q, .8, -.05, g);
+        c4M(bgeo(.34, .26, .01), mt(0xe2b64c, .4), -.38, 1.7, .03, g);
+        C5.corkP = new THREE.Group();
+        for (const [x, r] of [
+                [.08, .06],
+                [.4, -.08]
+            ])
+        {
+            const p = c4M(bgeo(.28, .38, .01), mt(0xf4f1e8, .9), x, 1.52, .03, C5.corkP);
+            p.rotation.z = r;
+            c4M(new THREE.SphereGeometry(.02, 6, 4), mt(0xc0302a, .5), x, 1.69, .045, C5.corkP)
+        }
+        g.add(C5.corkP);
+        g.traverse(o => o.userData.noMerge = 1);
+        I.g.add(g);
+        C5.cork = g
+    }
+    if (C5.cork)
+    {
+        C5.cork.visible = S.ch >= 4 && S.ch <= 5;
+        C5.corkP.visible = !!S.done.c4welcome || !!AM && AM.m.id === 'c4welcome' && AM.i > 6
+    }
     if (C5.pedCup) C5.pedCup.visible = cupOn;
     if (C5.pedHat) C5.pedHat.visible = cupOn && S.ch === 4 && !!AM && AM.m.id === 'c4party';
     const cg = I.charterG;
