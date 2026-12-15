@@ -8,3 +8,4 @@
 - Ch4 party: the Cup on its pedestal by the throne wears a party hat during the Homecoming party (Grant's card now says it is there instead of a coffee table that had no Cup).
 - Ch4: Grant's Homecoming corkboard now stands beside the throne (Cup magazine photo; the two schedules pinned once he pins them in Welcome to Homecoming), Chapters 4-5.
 - Ch5 Streets of Chaos: Grant fights with the hockey stick the card mentions (in his right hand).
+- Ch6 Establishing the Brotherhood party prep: the set follows the tasks (road cases until the DJ booth is set up, a box of lights until 200 bulbs are strung on poles round the backyard, six kegs that get their taps), each task seen in a short shot of Danny doing it.

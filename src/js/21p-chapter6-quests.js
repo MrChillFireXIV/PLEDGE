@@ -468,6 +468,7 @@ function c6DoAt(x, z, k, fin)
         await c4Wt(.6);
         c5S().d[k] = 1;
         c6CookVis();
+        c6PartyVis();
         sfx('ui');
         await c4Wt(.5);
         D.lean = 0;
@@ -476,6 +477,7 @@ function c6DoAt(x, z, k, fin)
     }, () =>
     {
         c6CookVis();
+        c6PartyVis();
         fin()
     },
     {
@@ -2054,7 +2056,7 @@ const C6M = [
                 l,
                 at: () => p,
                 act: l.split(' ').slice(0, 3).join(' '),
-                run: fin =>
+                run: fin => c6DoAt(p[0], p[1], k, () =>
                 {
                     card(
                     {
@@ -2066,7 +2068,7 @@ const C6M = [
                         ]
                     });
                     fin()
-                }
+                })
             })),
             {
                 start: () =>

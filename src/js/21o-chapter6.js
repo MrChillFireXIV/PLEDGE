@@ -871,6 +871,8 @@ function c6Stage(on)
     if (g) g.visible = true
 }
 
+/* V583 the joint party's set follows Danny's tasks (saved in c5S().d): road cases until the DJ booth is set up, a box of lights until two hundred
+   bulbs are strung over the yard, six kegs that get their taps */
 function c6Party(on)
 {
     if (!on)
@@ -882,15 +884,76 @@ function c6Party(on)
     {
         const x = 124,
             z = 80.5,
-            y = terrH(x, z);
-        c4M(bgeo(2, 1, .9), mt(0x1a1a1c, .4, .3), x, y + .5, z, g);
-        for (const s of [-1, 1]) c4M(bgeo(.5, 1.3, .5), mt(0x111111, .5), x + s * 1.4, y + .65, z, g);
+            y = terrH(x, z),
+            U = g.userData;
+        U.dj = new THREE.Group();
+        c4M(bgeo(2, 1, .9), mt(0x1a1a1c, .4, .3), x, y + .5, z, U.dj);
+        for (const s of [-1, 1]) c4M(bgeo(.5, 1.3, .5), mt(0x111111, .5), x + s * 1.4, y + .65, z, U.dj);
         const s = signMesh('ΔΓΡ', 1.6, .5, '#1b2e57', '#e2b64c');
         s.position.set(x, y + 1.4, z + .46);
-        g.add(s)
+        U.dj.add(s);
+        g.add(U.dj);
+        U.cases = new THREE.Group();
+        for (let i = 0; i < 3; i++) c4M(bgeo(.9, .5, .6), mt(0x1a1a1c, .5), x + 1.6, y + .25 + i * .5, z - .6 + (i % 2) * .08, U.cases);
+        g.add(U.cases);
+        /* the string lights: sagging runs between four corners of the yard */
+        U.lights = new THREE.Group();
+        const C = [
+                [121.5, 70.5],
+                [132.5, 70.5],
+                [132.5, 81.5],
+                [121.5, 81.5]
+            ],
+            bulb = bm(0xffe7a0),
+            wire = mt(0x222222, .6),
+            bg = GC.c6bulb || (GC.c6bulb = new THREE.SphereGeometry(.07, 6, 4));
+        for (let k = 0; k < 4; k++)
+        {
+            const [ax, az] = C[k], [bx, bz] = C[(k + 1) % 4];
+            for (let t = 0; t <= 1.001; t += .0625)
+            {
+                const px = ax + (bx - ax) * t,
+                    pz = az + (bz - az) * t,
+                    py = terrH(px, pz) + 3.2 - Math.sin(t * PI) * .7;
+                c4M(bg, bulb, px, py - .1, pz, U.lights);
+                if (t < 1) c4M(bgeo(.02, .02, .02), wire, px, py, pz, U.lights)
+            }
+        }
+        for (const [px, pz] of C) c4M(new THREE.CylinderGeometry(.05, .05, 3.3, 6), wire, px, terrH(px, pz) + 1.65, pz, U.lights);
+        g.add(U.lights);
+        U.lbox = c4M(bgeo(.5, .3, .4), mt(0xb89a62, .9), 126, terrH(126, 77) + .15, 77, g);
+        /* six kegs and their taps */
+        U.taps = new THREE.Group();
+        for (let i = 0; i < 6; i++)
+        {
+            const kx = 131.2 + (i % 3) * .62,
+                kz = 72.6 + Math.floor(i / 3) * .62,
+                ky = terrH(kx, kz);
+            c4M(GC.c6keg || (GC.c6keg = new THREE.CylinderGeometry(.24, .24, .62, 12)), mt(0xb8bcc2, .3, .8), kx, ky + .31, kz, g);
+            c4M(new THREE.CylinderGeometry(.04, .04, .12, 8), mt(0x2a2a2e, .4, .6), kx, ky + .68, kz, U.taps)
+        }
+        g.add(U.taps)
     });
     const g = C4.props.c6party;
-    if (g) g.visible = true
+    if (g)
+    {
+        g.visible = true;
+        c6PartyVis()
+    }
+}
+
+function c6PartyVis()
+{
+    const g = C4.props.c6party;
+    if (!g || !g.userData.dj) return;
+    const d = c5S().d,
+        U = g.userData,
+        all = !AM || AM.m.id !== 'c6establish' || !!d.pt_lights && !!d.pt_dj && !!d.pt_kegs;
+    U.dj.visible = all || !!d.pt_dj;
+    U.cases.visible = !U.dj.visible;
+    U.lights.visible = all || !!d.pt_lights;
+    U.lbox.visible = !U.lights.visible;
+    U.taps.visible = all || !!d.pt_kegs
 }
 
 // ---------------------------------------------------------------- the stealth tail: stay close enough not to lose him, far enough (and out of his eyes) when he stops and looks back
