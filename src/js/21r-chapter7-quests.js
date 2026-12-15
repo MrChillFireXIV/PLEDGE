@@ -453,8 +453,12 @@ function c7Memorial(on)
         lb.rotation.y = fry(b.face);
         lb.translateZ(.11);
         g.add(lb);
+        /* Silas's ring sits on the lid, as Mason says */
+        c4M(new THREE.TorusGeometry(.035, .01, 6, 14), mt(0xd8b048, .3, .85), jx, jy + 1.03, jz, g).rotation.x = PI / 2;
         const [px, pz] = c6Lawn('gwz', -2.4, 4);
-        c4M(bgeo(.08, .012, .15), mt(0x111114, .3, .4), px, terrH(px, pz) + .02, pz, g)
+        /* the phone on the steps; once Danny has picked it up it is in his hand, not on the ground */
+        C7.memPhone = c4M(bgeo(.08, .012, .15), mt(0x111114, .3, .4), px, terrH(px, pz) + .02, pz, g);
+        C7.memPhone.visible = !c5S().d.q7a6
     })
 }
 const C7GGE = [
@@ -1369,6 +1373,7 @@ async function c7DuelEnd(done)
             [w, 'Caster only, staff in hand. Yes, yes, I wrote the book.', 2.8]
         ]);
         // the staff back in his hand, the frog on the floor, a drop of his own punch
+        c7S().punchUsed = 1;
         c7StaffOnP(0);
         c7Staff(w);
         w.pup.st = '';
@@ -2237,6 +2242,11 @@ const C7M = [
                 act: 'Pick up the phone',
                 run: fin =>
                 {
+                    {
+                        const [px, pz] = c6Lawn('gwz', -2.4, 4);
+                        c9Work(px, pz, .8);
+                        if (C7.memPhone) C7.memPhone.visible = false
+                    }
                     card(
                     {
                         title: 'The Price of the Pact',
@@ -2760,7 +2770,7 @@ const C7M = [
                 l: 'Reach for the staff at the DJ booth',
                 need: () => c5S().d.q7c5,
                 at: () => [C7STAGE[0] + 1.6, C7STAGE[1] + 3.4],
-                act: 'Grab the staff',
+                act: 'Reach for the staff',
                 run: fin =>
                 {
                     const [sx, sz] = C7STAGE;
