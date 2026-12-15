@@ -21,4 +21,4 @@ git -c push.negotiate=true push -q origin next 2>&1 | grep -v "negotiation\|ackn
 tools/preview.sh 2>&1 | tail -1
 [ -n "$SKIP_CONSOLE" ] || tools/mergecons.sh "$V" 2>&1 | tail -3
 [ "$(git branch --show-current)" = next ] || git checkout -q next
-(cd .. && rm -f PLEDGE.zip && zip -qr PLEDGE.zip PLEDGE -x 'PLEDGE/dist/*' 'PLEDGE/.git/*' '*/node_modules/*' 'PLEDGE/shots/*' 'PLEDGE/tools/campus/out/*' && echo "zip: $(pwd)/PLEDGE.zip $(du -h PLEDGE.zip | cut -f1)")
+(cd .. && rm -f PLEDGE.zip && zip -qr PLEDGE.zip PLEDGE -x 'PLEDGE/dist/*' 'PLEDGE/.git/*' '*/node_modules/*' 'PLEDGE/shots/*' 'PLEDGE/tools/campus/out/*' 'PLEDGE/.claude/*' && echo "zip: $(pwd)/PLEDGE.zip $(du -h PLEDGE.zip | cut -f1)")
