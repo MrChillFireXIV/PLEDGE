@@ -2655,7 +2655,10 @@ function houseExtras(I, o, s, spots)
         const x = 16.2,
             z = 22.5;
         take(x, z);
-        frameAt(I, x, z, 'e', 2.75, 1.25, 1.65, charterTex(o), 0x2a1a10, .14);
+        /* V583 kept apart (not merged) so a story can take the charter off the wall (Chapter 5 evacuation, Chapter 6 theft) */
+        const cg = frameAt(I, x, z, 'e', 2.75, 1.25, 1.65, charterTex(o), 0x2a1a10, .14);
+        cg.traverse(m => m.userData.noMerge = 1);
+        I.charterG = cg;
         const g = wallGrp(I, x, z, 'e', 3.95);
         const lt = new THREE.Mesh(bgeo(.9, .07, .14), bm(0xfff0c0));
         lt.position.z = .2;
