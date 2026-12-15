@@ -2716,7 +2716,8 @@ function c1Tick(dt)
     mapHintTick();
     try
     {
-        c1SupTick(dt)
+        c1SupTick(dt);
+        c1HatTick(dt)
     }
     catch (e)
     {
@@ -3536,9 +3537,11 @@ const C1M = [
             sfx('lvl');
             throneMachine()
         }),
+        fx(() => c1HatToss()),
         C_('The Propeller Hat', 'Grant Ashby · Chapter president', T1.hat, [
             ['Put it on', () =>
             {
+                c1HatOn();
                 setHat(1);
                 sfx('lvl');
                 big('PLEDGE CLASS UNLOCKED', 2000);
@@ -3820,4 +3823,97 @@ function c1SupDrop()
         S.c1supXZ = freeAt(x, z, .3) ? [+x.toFixed(2), +z.toFixed(2)] : null
     }
     sfx('ui')
+}
+
+/* V583 the propeller hat is a real thing Grant throws: it arcs from his hand at the throne into Danny's right hand, spinning, and sits
+   there until Danny puts it on (then the hat on his head takes over) */
+const C1HAT = {
+    m: null,
+    t: 0,
+    a: null,
+    held: 0
+};
+
+function c1HatMesh()
+{
+    const g = new THREE.Group(),
+        cap = new THREE.Mesh(new THREE.SphereGeometry(.13, 14, 8, 0, TAU, 0, PI / 2), mt(0x8a1c2c, .85));
+    cap.castShadow = true;
+    g.add(cap);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .07, 6), mt(0xe2b64c, .4));
+    stem.position.y = .16;
+    g.add(stem);
+    const pr = new THREE.Group();
+    pr.position.y = .195;
+    for (const [c, r] of [
+            [0x2a6ad0, 0],
+            [0xe8c030, PI]
+        ])
+    {
+        const b = new THREE.Mesh(bgeo(.12, .006, .035), mt(c, .5));
+        b.position.x = Math.cos(r) * .065;
+        pr.add(b)
+    }
+    g.add(pr);
+    g.userData.pr = pr;
+    g.traverse(o => o.userData.noMerge = 1);
+    return g
+}
+
+function c1HatToss()
+{
+    const n = NN.grant;
+    if (!PM || !PM.P || !PM.P.hR) return;
+    if (C1HAT.m && C1HAT.m.parent) C1HAT.m.parent.remove(C1HAT.m);
+    C1HAT.m = c1HatMesh();
+    const from = n && n.g && (n.int || null) === (P.inside || null) ? new THREE.Vector3(n.x, (n.g.position.y || 0) + 1.3, n.z) : new THREE.Vector3(P.x + Math.sin(P.face) * 3, 1.5, P.z + Math.cos(P.face) * 3);
+    C1HAT.a = from;
+    C1HAT.t = 0;
+    C1HAT.held = 0;
+    C1HAT.m.position.copy(from);
+    sc.add(C1HAT.m);
+    sfx('ui')
+}
+
+function c1HatTick(dt)
+{
+    const m = C1HAT.m;
+    if (!m) return;
+    if (m.userData.pr) m.userData.pr.rotation.y += dt * (C1HAT.held ? 4 : 18);
+    if (!AM || AM.m.id !== 'c1decide')
+    {
+        c1HatOn();
+        return
+    }
+    if (C1HAT.held) return;
+    const hR = PM && PM.P && PM.P.hR;
+    if (!hR)
+    {
+        c1HatOn();
+        return
+    }
+    C1HAT.t = Math.min(1, C1HAT.t + dt / .75);
+    const k = C1HAT.t,
+        to = new THREE.Vector3();
+    hR.getWorldPosition(to);
+    m.position.lerpVectors(C1HAT.a, to, k);
+    m.position.y += Math.sin(k * PI) * 1.1;
+    m.rotation.set(k * 5, k * 3, 0);
+    if (k >= 1)
+    {
+        /* caught: it sits in his hand, crown down */
+        C1HAT.held = 1;
+        hR.add(m);
+        m.position.set(0, -.12, .06);
+        m.rotation.set(PI, 0, 0);
+        m.scale.setScalar(1 / Math.max(.01, hR.getWorldScale(new THREE.Vector3()).x));
+        sfx('hit')
+    }
+}
+
+function c1HatOn()
+{
+    if (C1HAT.m && C1HAT.m.parent) C1HAT.m.parent.remove(C1HAT.m);
+    C1HAT.m = null;
+    C1HAT.held = 0
 }

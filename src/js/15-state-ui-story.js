@@ -967,7 +967,7 @@ const BBM = {
                 return [C_('Garden Party', 'Reese Whitford', "The trustee says \"How… honest,\" and drifts toward the shrimp.\n\nReese sighs. \"Next time, lead with your dad.\"")]
             }]
         ]), C_('Garden Party', 'Reese Whitford', "Reese spends the rest of the party texting someone. You catch the name on his screen: C. ASHBY.")],
-        owen: () => [C_('The Missing Year', 'Owen Park', "\"Every pledge class since 1952 has a composite photo in the library archive. Every one except 2019. Help me find out why.\""), go(SPOT.LIB, 'Search the archive at the library',
+        owen: () => [C_('The Missing Year', 'Owen Park', "\"Every pledge class since 1952 has a composite photo in the library archive. Every one except 2019. Help me find out why.\""), go(bbArchiveSpot(), 'Search the pledge-class composites in the library archive (the reading room\'s west wall)',
         {
             press: 1,
             act: 'Search the archive',
@@ -1000,11 +1000,12 @@ const BBM = {
         reese: () => [C_('Favors', 'Reese Whitford', "Reese hands you a thick envelope with a wax seal.\n\n\"Take this to the Lodge gatehouse by the lake, after 8 PM. Leave it in the mailbox. Don't open it.\"", null,
         {
             fx: () => give('envelope')
-        }), go(SPOT.GATE, 'Deliver the envelope to the Lodge gatehouse at the lake district gate after 8 PM',
+        }), go(bbMailSpot(), 'Deliver the envelope to the mailbox by the lake district gate after 8 PM',
         {
             press: 1,
             act: 'Deliver the envelope',
-            when: [20, 3]
+            when: [20, 3],
+            done: () => bbMailDrop()
         }), C_('Favors', '', "The envelope is heavy. The seal would be easy to lift and press back down.", [
             ['Open it', () =>
             {
@@ -1347,7 +1348,11 @@ const M = [
     name: 'Big Brother',
     whoF: () => S.bb,
     steps: () => BBM[2][S.bb](),
-    reset: () => take('envelope')
+    reset: () =>
+    {
+        take('envelope');
+        S.bbMail = 0
+    }
 },
 {
     id: 'lodge',

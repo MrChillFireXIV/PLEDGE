@@ -1505,7 +1505,7 @@ function update(dt)
         }
         if (mv) drawMini()
     }
-    $('vig').style.opacity = Math.min(.9, (1 - S.hp / S.mhp) * .7 + P.hurt)
+    domSt($('vig'), 'opacity', String(Math.min(.9, (1 - S.hp / S.mhp) * .7 + P.hurt)))
 }
 
 function mainQuestText()
@@ -1610,26 +1610,28 @@ function remindTick()
     r.hidden = false
 }
 
+let HUDPIPS = -1;
+
 function hud()
 {
     remindTick();
     prHud();
     if (AM && !AM.m.auto && !AM.m.main)
     {
-        $('mql').textContent = '★ Side quest';
-        $('mqt').textContent = AM.m.name.replace(/^Side: /, '') + ': ' + ($('otext').textContent || '…')
+        domTx($('mql'), '★ Side quest');
+        domTx($('mqt'), AM.m.name.replace(/^Side: /, '') + ': ' + ($('otext').textContent || '…'))
     }
     else
     {
-        $('mql').textContent = '★ Main quest';
-        $('mqt').textContent = mainQuestText()
+        domTx($('mql'), '★ Main quest');
+        domTx($('mqt'), mainQuestText())
     }
-    $('chap').textContent = S.ch <= 10 ? `Chapter ${S.ch} · ${CHN[S.ch]}` + (() =>
+    domTx($('chap'), S.ch <= 10 ? `Chapter ${S.ch} · ${CHN[S.ch]}` + (() =>
     {
         const ms = M.filter(m => m.main && m.ch === S.ch && !m.noCount);
         return ms.length ? ` (${Math.min(ms.length,ms.filter(m=>S.done[m.id]).length+1)}/${ms.length})` : ''
-    })() : 'Epilogue · Free roam';
-    $('when').textContent = `${DAYN[(S.day-1)%7]} · ${fmtT(S.gt)}`;
+    })() : 'Epilogue · Free roam');
+    domTx($('when'), `${DAYN[(S.day-1)%7]} · ${fmtT(S.gt)}`);
     let sc_ = '';
     const wk = clsDay(S.day) && clsLive();
     if (wk)
@@ -1647,10 +1649,14 @@ function hud()
     }
     if (!sc_ && S.pledged && rcDay(S.day) && S.gt >= 16 && S.gt < 19 && S.rcDone !== S.day && !(typeof rcAway === 'function' && rcAway())) sc_ = S.gt >= 18 ? 'ROLL CALL NOW: ΑΣΡ front lawn' : 'Roll call at 6 PM: ΑΣΡ front lawn';
     if (!sc_) sc_ = S.gt >= 23 || S.gt < 6 ? 'Curfew: stay on Greek Row' : !tabOn('cls') ? 'Find your way around campus' : S.day < 2 || !clsLive() ? 'Classes start tomorrow at 9 AM' : 'No more classes today';
-    $('sched').textContent = sc_;
+    domTx($('sched'), sc_);
     const pips = Math.ceil(S.trouble / 25 - .001);
-    $('trouble').querySelectorAll('i').forEach((e, i) => e.classList.toggle('on', i < pips));
-    $('cash').textContent = 'Cash ' + money$(S.money) + (S.budget > 0 ? ' · Grant\'s ' + money$(S.budget) : '');
+    if (HUDPIPS !== pips)
+    {
+        HUDPIPS = pips;
+        $('trouble').querySelectorAll('i').forEach((e, i) => e.classList.toggle('on', i < pips))
+    }
+    domTx($('cash'), 'Cash ' + money$(S.money) + (S.budget > 0 ? ' · Grant\'s ' + money$(S.budget) : ''));
     {
         const t = (S.lvl < 10 ? Math.max(0, S.xp - xpT(S.lvl)) + '/' + XPC + ' XP' : 'MAX'),
             e = $('lv');
@@ -1668,9 +1674,9 @@ function hud()
             d.innerHTML = lvBadge(S.lvl, 'hud', lvColOf(PM))
         }
     }
-    $('xpb').style.width = (S.lvl >= 10 ? 100 : Math.min(100, Math.max(0, (S.xp - xpT(S.lvl)) / XPC * 100))) + '%';
-    $('hpb').style.width = (S.hp / S.mhp * 100) + '%';
-    $('stb').style.width = (S.sta / staMax() * 100) + '%';
+    domSt($('xpb'), 'width', (S.lvl >= 10 ? 100 : Math.min(100, Math.max(0, (S.xp - xpT(S.lvl)) / XPC * 100))) + '%');
+    domSt($('hpb'), 'width', (S.hp / S.mhp * 100) + '%');
+    domSt($('stb'), 'width', (S.sta / staMax() * 100) + '%');
     if (AM) updObj()
 }
 

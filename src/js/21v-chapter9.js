@@ -1276,6 +1276,13 @@ function c9Tick(dt)
     else if ($('c9dark')) c9Dark(0);
     if ((C9.T -= dt) > 0) return;
     C9.T = 1.2;
+    try
+    {
+        if (AM && AM.m.id === 'c9d2' || Object.keys(C9.g).some(k => /^d2/.test(k))) c9D2Mess();
+        c9BagsOut()
+    }
+    catch (e)
+    {}
     if (!CINE && mode === 'play' && !c9On() && TT - C4.chainT > 8 && (P.inside === 'c9pit' || Object.keys(C9.g).length || C4.mine.some(n => /^c9/.test(n.c4tag || '')))) c9CleanAll()
 }
 

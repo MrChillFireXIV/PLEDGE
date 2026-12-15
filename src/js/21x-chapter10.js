@@ -1021,6 +1021,12 @@ function c10Tick(dt)
         catch (e)
         {}
     }
+    try
+    {
+        c10Carry()
+    }
+    catch (e)
+    {}
     if ((C10.T -= dt) > 0) return;
     C10.T = 1.2;
     if (!CINE && mode === 'play' && !live && TT - C4.chainT > 8 && (Object.keys(C10.g).length || C10.tk > .02 || PM.userData.c10robe || C4.mine.some(n => /^c10/.test(n.c4tag || '')))) c10CleanAll()

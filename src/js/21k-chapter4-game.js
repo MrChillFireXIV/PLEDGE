@@ -5960,7 +5960,7 @@ const C4M = [
                     if (g) bubble(g, 'Danny! Throne room!', 2.4)
                 }
             },
-            C_('Homecoming Party', 'Grant Ashby · Chapter president', 'The house is shaking. Two hundred people, three football players, every sorority on the Row, and the Homecoming Cup on the coffee table wearing somebody\'s party hat.\n\n"One rule tonight: nothing happens in this house that ends up in the Herald. Now go make me look good."', [
+            C_('Homecoming Party', 'Grant Ashby · Chapter president', 'The house is shaking. Two hundred people, three football players, every sorority on the Row, and the Homecoming Cup on its new pedestal by the throne wearing somebody\'s party hat.\n\n"One rule tonight: nothing happens in this house that ends up in the Herald. Now go make me look good."', [
                 ['"Making you look good."', null]
             ]),
             {

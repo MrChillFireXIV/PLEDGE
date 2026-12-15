@@ -292,6 +292,32 @@ function curvedPlane(w, h, fem)
     return g
 }
 
+/* team-perf: rig bones rebuild their quaternion once per frame instead of on every rotation write. The animation code writes the same
+   bone's rotation many times a frame (head.rotation.x += … five or six times), and three.js turned each write into a quaternion
+   (6 sin/cos). Now a write only marks the bone, and updateMatrix (run before every draw, and by getWorldPosition / getWorldQuaternion)
+   makes the quaternion from the final rotation. Writing the quaternion directly (the ragdoll) still updates the rotation as before. */
+function boneRotDirty()
+{
+    this._b._rq = 1
+}
+
+function boneUpdM()
+{
+    if (this._rq)
+    {
+        this._rq = 0;
+        this.quaternion.setFromEuler(this.rotation, false)
+    }
+    THREE.Object3D.prototype.updateMatrix.call(this)
+}
+
+function boneLazy(b)
+{
+    b.rotation._b = b;
+    b.rotation._onChange(boneRotDirty);
+    b.updateMatrix = boneUpdM
+}
+
 function mkPersonX(o)
 {
     o = Object.assign(
@@ -304,6 +330,7 @@ function mkPersonX(o)
     for (const n of BN)
     {
         const b = new THREE.Bone();
+        boneLazy(b);
         b.name = n;
         B[n] = b
     }
@@ -452,10 +479,20 @@ const HPOSE = {
     tray: [.12, .2, .12]
 };
 
+/* team-perf: set a bone's rotation only when it changes (every Euler write also rebuilds the bone's quaternion: sin/cos x6).
+   Settled fingers (most people most of the time) now cost nothing. */
+function rotSet(o, x, y, z)
+{
+    const r = o.rotation;
+    if (r.x !== x || r.y !== y || r.z !== z) r.set(x, y, z)
+}
+
 function handPose(g, p, st, dt)
 {
     const F = p.fing;
     if (!F) return;
+    /* team-perf: finger curls are under a pixel past ~25 m from the camera; they settle again when he comes closer */
+    if (g.parent === sc && (g.position.x - cam.position.x) ** 2 + (g.position.z - cam.position.z) ** 2 > 625) return;
     const H = g.HOLD,
         hasR = p.hR && p.hR.children.some(c => !c.isBone),
         hasL = p.hL && p.hL.children.some(c => !c.isBone);
@@ -490,11 +527,11 @@ function handPose(g, p, st, dt)
         for (let i = 0; i < 4; i++)
         {
             const e = 1 + (i - 1) * .06;
-            h.a[i].rotation.set((i - 1.5) * (.035 + h.sp) * (1 - c * .7), 0, -s * c * e);
-            h.b[i].rotation.set(0, 0, -s * Math.min(1.7, c * 1.25 * e))
+            rotSet(h.a[i], (i - 1.5) * (.035 + h.sp) * (1 - c * .7), 0, -s * c * e);
+            rotSet(h.b[i], 0, 0, -s * Math.min(1.7, c * 1.25 * e))
         }
-        h.ta.rotation.set(.1 + .75 * h.cT, 0, -s * (.12 + .42 * h.cT));
-        h.tb.rotation.set(0, 0, -s * (.12 + .82 * h.cT))
+        rotSet(h.ta, .1 + .75 * h.cT, 0, -s * (.12 + .42 * h.cT));
+        rotSet(h.tb, 0, 0, -s * (.12 + .82 * h.cT))
     }
 }
 // ---------------------------------------------------------------- animation: knees, elbows, hips, spine, breathing, glances, eye contact, blinking, talking mouths,

@@ -375,14 +375,22 @@ function c8BuildHaze()
         gr.rotation.y = ry
     }
     {
-        const v = add(new THREE.Mesh(bgeo(.08, .5, .8), mt(0x9a9a9a, .4, .7)));
+        /* V583 the vent: a black duct opening in the wall, and the cover (with its slats) as one piece, so when Danny unscrews it the
+           cover ends up lying on the floor beside the hole instead of vanishing (c8VentOff) */
+        add(new THREE.Mesh(bgeo(.04, .46, .74), mt(0x050505, .95))).position.set(X(26.19), .45, Z(31));
+        const v = add(new THREE.Group());
         v.position.set(X(26.2), .45, Z(31));
-        C8.vent = v;
+        v.add(new THREE.Mesh(bgeo(.08, .5, .8), mt(0x9a9a9a, .4, .7)));
         for (let i = 0; i < 5; i++)
         {
-            const s = add(new THREE.Mesh(bgeo(.1, .04, .7), mt(0x5a5a5a, .4, .7)));
-            s.position.set(X(26.26), .27 + i * .09, Z(31))
+            const s = new THREE.Mesh(bgeo(.1, .04, .7), mt(0x5a5a5a, .4, .7));
+            s.position.set(.06, -.18 + i * .09, 0);
+            v.add(s)
         }
+        v.traverse(o => o.userData.noMerge = 1);
+        C8.vent = v;
+        C8.ventP = [X(26.2), Z(31)];
+        if (c8S().ventOff) c8VentOff()
     }
     for (const [x, name] of [
             [8, 'MARCUS'],
@@ -1351,6 +1359,63 @@ function c8Prompts(add)
     }
 }
 
+/* the vent cover off: lying flat on the floor next to the hole, slats up (c8S().ventOff keeps it that way) */
+function c8VentOff()
+{
+    const v = C8.vent,
+        p = C8.ventP;
+    if (!v || !p) return;
+    c8S().ventOff = 1;
+    v.visible = true;
+    v.position.set(p[0] + .45, .04, p[1] + .75);
+    v.rotation.set(0, .3, PI / 2)
+}
+
+/* V583 the dog's things stay where Danny left them: the red cup of water by the crate once the dog has drunk (c8S().dogWater),
+   the crate door latched and a blanket over the top once he covers it (c8S().crateCover). Driven from the save, not the scene. */
+function c8CrateDress()
+{
+    const c = C8.crate;
+    if (!c) return;
+    const s8 = c8S();
+    if (!c.userData.dress)
+    {
+        const cup = new THREE.Group(),
+            cov = new THREE.Group(),
+            add = (par, geo, col, x, y, z, r = .9) =>
+            {
+                const m = new THREE.Mesh(geo, mt(col, r));
+                m.position.set(x, y, z);
+                m.castShadow = true;
+                m.userData.noMerge = 1;
+                par.add(m);
+                return m
+            };
+        /* the red cup of water by the open end */
+        add(cup, new THREE.CylinderGeometry(.06, .045, .14, 12), 0xc0302a, -.95, .07, .55, .5);
+        add(cup, new THREE.CircleGeometry(.052, 12), 0x8ab0c8, -.95, .135, .55, .1).rotation.x = -PI / 2;
+        /* the blanket over the top and three sides */
+        add(cov, bgeo(1.34, .05, .94), 0x3a5a8a, 0, .95, 0);
+        for (const z of [-.46, .46]) add(cov, bgeo(1.34, .62, .03), 0x3a5a8a, 0, .65, z);
+        add(cov, bgeo(.03, .62, .94), 0x3a5a8a, .66, .65, 0);
+        /* the door on the open end, shut and latched */
+        for (let i = 0; i < 5; i++) add(cov, bgeo(.02, .9, .02), 0x8a8a8a, -.6, .45, -.4 + i * .2, .4);
+        add(cov, bgeo(.05, .08, .05), 0xc9a046, -.62, .5, .38, .3);
+        for (const g of [cup, cov])
+        {
+            g.userData.noMerge = 1;
+            c.add(g)
+        }
+        c.userData.dress = {
+            cup,
+            cov
+        }
+    }
+    const D = c.userData.dress;
+    D.cup.visible = !!s8.dogWater;
+    D.cov.visible = !!s8.crateCover
+}
+
 function c8CleanAll()
 {
     for (const t of ['c8k', 'c8a', 'c8v', 'c8f', 'c8x', 'c8g']) c4Off(t);
@@ -1414,6 +1479,23 @@ function c8Tick(dt)
     }
     if ((C8.T -= dt) > 0) return;
     C8.T = 1.2;
+    try
+    {
+        c8CrateDress();
+        /* the vent cover follows the save too (a reload or another slot) */
+        const v = C8.vent;
+        if (v && C8.ventP && !!c8S().ventOff !== (v.rotation.z !== 0))
+        {
+            if (c8S().ventOff) c8VentOff();
+            else
+            {
+                v.position.set(C8.ventP[0], .45, C8.ventP[1]);
+                v.rotation.set(0, 0, 0)
+            }
+        }
+    }
+    catch (e)
+    {}
     if (!CINE && mode === 'play' && (!AM || !C8IDS.includes(AM.m.id)) && TT - C4.chainT > 8 && (C8.dog || C8.lock || C8.fight || P.inside === 'c8haze' || c8S().strip)) c8CleanAll()
 }
 

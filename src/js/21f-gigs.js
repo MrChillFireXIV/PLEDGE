@@ -887,6 +887,48 @@ function gigPrompts(add)
     if (T.prompt) T.prompt(g, add)
 }
 
+/* V583 what Danny is carrying for the odd job right now ('' = nothing): it shows in his hand through the item slots (kitLive) */
+function gigCarry(g)
+{
+    if (!g || g.paid && g.k !== 'delivery' && g.k !== 'flyers') return '';
+    const up = t => t.charAt(0).toUpperCase() + t.slice(1);
+    if (g.k === 'lost' && g.stage === 'return') return up(g.item);
+    if (g.k === 'letter' && g.stage === 'give') return 'Love letter';
+    if (g.k === 'delivery' && g.stage === 'give') return 'Takeout food';
+    if (g.k === 'flyers' && g.stage === 'do') return 'Flyers';
+    if (g.k === 'coffee' && g.stage === 'return') return 'Large coffee';
+    return ''
+}
+
+/* the lost item lies where the student left it until Danny picks it up */
+function gigLostProp(g)
+{
+    const want = g && g.k === 'lost' && g.stage === 'get' && g.p && !P.inside ? g : null;
+    if (GIG.lostM && GIG.lostM.userData.g !== want)
+    {
+        GIG.lostM.parent && GIG.lostM.parent.remove(GIG.lostM);
+        GIG.lostM = null
+    }
+    if (!want || GIG.lostM) return;
+    const m = new THREE.Group();
+    heldMesh(want.item, m);
+    const c = m.children[0];
+    if (c)
+    {
+        c.position.set(0, 0, 0);
+        c.rotation.set(0, 0, 0)
+    }
+    m.scale.setScalar(1.5);
+    /* resting on the ground: lift it by however far the model hangs below its hand point */
+    const bb = new THREE.Box3().setFromObject(m);
+    m.position.set(want.p[0], terrH(want.p[0], want.p[1]) - (isFinite(bb.min.y) ? bb.min.y : 0) + .005, want.p[1]);
+    m.rotation.y = rnd() * TAU;
+    m.userData.g = want;
+    m.userData.noMerge = 1;
+    sc.add(m);
+    GIG.lostM = m
+}
+
 function gigTick(dt)
 {
     if (mode === 'title' || mode === 'loading') return;
@@ -940,6 +982,19 @@ function gigTick(dt)
             }
         }
     }
+    try
+    {
+        gigLostProp(g);
+        /* a newly carried thing comes straight out into his hand */
+        const ck = g ? gigCarry(g) : '';
+        if (ck !== (GIG.carK || ''))
+        {
+            GIG.carK = ck;
+            if (ck) heldTake(ck)
+        }
+    }
+    catch (e)
+    {}
     // green cones over the job's targets (closest three), hidden indoors
     const pts = g && !P.inside ? GIGT[g.k].pts(g).filter(p => p && Math.hypot(p[0] - P.x, p[1] - P.z) < 90).slice(0, 3) : [];
     while (GIG.mk.length < pts.length)

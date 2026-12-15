@@ -585,13 +585,13 @@ function updObj()
         o.hidden = !AM;
         if (AM)
         {
-            $('mname').textContent = '★ ' + AM.m.name;
-            $('otext').textContent = '…'
+            domTx($('mname'), '★ ' + AM.m.name);
+            domTx($('otext'), '…')
         }
         return
     }
     o.hidden = false;
-    $('mname').textContent = '★ ' + AM.m.name;
+    domTx($('mname'), '★ ' + AM.m.name);
     let t = st.lab ? st.lab() : st.label || '';
     if (st.t === 'fight') t = st.label;
     if (st.t === 'items')
@@ -600,7 +600,7 @@ function updObj()
         if (S.budget) t += ` (budget left: ${money$(S.budget)})`
     }
     if (P.inside && st.x != null && st.z < INTZ) t = 'Leave the building, then: ' + t;
-    $('otext').textContent = t
+    domTx($('otext'), t)
 }
 
 // ram helpers

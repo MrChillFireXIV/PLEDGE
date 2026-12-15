@@ -472,6 +472,40 @@ async function c5Vigil(done)
     done()
 }
 
+/* V583 after the vigil the memorial stays by the ram (Chapters 5-6): the three photos on their easels, the flowers, burnt-down candles */
+function c5Memorial()
+{
+    const on = !!S.done.c5lost && S.ch >= 5 && S.ch <= 6 && !C5.vig;
+    if (on && !C5.memo)
+    {
+        const cx = 56.5,
+            cz = 30.4,
+            g = new THREE.Group();
+        g.userData.noMerge = 1;
+        [
+            ['Kyle Bennett', 'ΔΤΩ'],
+            ['Austin Reyes', 'ΔΤΩ'],
+            ['Tyler Ng', 'ΣΔΡ']
+        ].forEach(([nm, L], i) =>
+        {
+            const x = cx - 1.6 + i * 1.6,
+                z = cz - 3.6,
+                yy = terrH(x, z);
+            c4M(new THREE.PlaneGeometry(.75, 1), SM(
+            {
+                map: c5Photo(nm, L),
+                roughness: .8
+            }), x, yy + 1.3, z, g);
+            for (const q of [-.3, .3]) c4M(bgeo(.04, 1.3, .04), mt(0x5a3a22, .8), x + q, yy + .65, z - .05, g);
+            for (let f = 0; f < 7; f++) c4M(GC.c5fl || (GC.c5fl = new THREE.SphereGeometry(.07, 6, 4)), mt([0xf2f2ee, 0xd84a5a, 0xffd84a][f % 3], .6), x + (f / 6 - .5) * .7, yy + .07, z + .25 + (f % 2) * .15, g);
+            for (let c = 0; c < 3; c++) c4M(GC.c5stub || (GC.c5stub = new THREE.CylinderGeometry(.03, .03, .06, 8)), mt(0xf4efe2, .7), x - .2 + c * .2, yy + .03, z + .62, g)
+        });
+        sc.add(g);
+        C5.memo = g
+    }
+    if (C5.memo) C5.memo.visible = on
+}
+
 function c5VigilSet(on)
 {
     if (C5.vig)
@@ -1008,28 +1042,83 @@ function c5AsrProps()
         c4M(bgeo(.62, .1, .62), mt(0xd8b048, .3, .8), 0, 1.37, 0, g);
         C5.pedCup = c4Cup(g, 0, 1.42, 0);
         C5.pedCup.scale.setScalar(.85);
+        /* the party hat somebody put on it at the Homecoming party */
+        C5.pedHat = c4M(new THREE.ConeGeometry(.13, .32, 12), mt(0x2a8ad8, .6), .03, 2.27, 0, g);
+        C5.pedHat.rotation.z = -.25;
         g.position.set(x, 0, z);
         I.g.add(g);
         C5.ped = g
     }
+    /* Grant's Homecoming corkboard beside the throne (Chapter 4): a magazine photo of the Cup, and the two schedules he pins up in Welcome to Homecoming */
+    if (!C5.cork && S.ch >= 4)
+    {
+        const g = new THREE.Group();
+        g.position.set(I.x0 + 27.6, .3, I.z0 + 1.2);
+        g.rotation.y = -.35;
+        c4M(bgeo(1.3, .9, .05), mt(0xb08454, .95), 0, 1.55, 0, g);
+        c4M(bgeo(1.42, 1.02, .04), mt(0x3a2415, .6), 0, 1.55, -.02, g);
+        for (const q of [-.55, .55]) c4M(bgeo(.05, 1.6, .05), mt(0x3a2415, .6), q, .8, -.05, g);
+        c4M(bgeo(.34, .26, .01), mt(0xe2b64c, .4), -.38, 1.7, .03, g);
+        C5.corkP = new THREE.Group();
+        for (const [x, r] of [
+                [.08, .06],
+                [.4, -.08]
+            ])
+        {
+            const p = c4M(bgeo(.28, .38, .01), mt(0xf4f1e8, .9), x, 1.52, .03, C5.corkP);
+            p.rotation.z = r;
+            c4M(new THREE.SphereGeometry(.02, 6, 4), mt(0xc0302a, .5), x, 1.69, .045, C5.corkP)
+        }
+        g.add(C5.corkP);
+        g.traverse(o => o.userData.noMerge = 1);
+        I.g.add(g);
+        C5.cork = g
+    }
+    if (C5.cork)
+    {
+        C5.cork.visible = S.ch >= 4 && S.ch <= 5;
+        C5.corkP.visible = !!S.done.c4welcome || !!AM && AM.m.id === 'c4welcome' && AM.i > 6
+    }
     if (C5.pedCup) C5.pedCup.visible = cupOn;
+    if (C5.pedHat) C5.pedHat.visible = cupOn && S.ch === 4 && !!AM && AM.m.id === 'c4party';
     const cg = I.charterG;
     if (cg)
     {
         cg.visible = !chOff;
         if (chOff && !C5.chMark)
         {
-            const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.05), new THREE.MeshBasicMaterial(
+            /* a clean rectangle on the paint where it hung: a faint grey dust line round a slightly brighter patch */
+            const m = new THREE.Group(),
+                dust = new THREE.MeshBasicMaterial(
+                {
+                    color: 0x6a6258,
+                    transparent: true,
+                    opacity: .32,
+                    depthWrite: false
+                });
+            for (const [w, h, x, y] of [
+                    [1.66, .035, 0, 1.03],
+                    [1.66, .035, 0, -1.03],
+                    [.035, 2.1, .83, 0],
+                    [.035, 2.1, -.83, 0]
+                ])
+            {
+                const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), dust);
+                q.position.set(x, y, 0);
+                m.add(q)
+            }
+            const pa = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 2.02), new THREE.MeshBasicMaterial(
             {
                 color: 0xffffff,
                 transparent: true,
-                opacity: .13,
+                opacity: .18,
                 depthWrite: false
             }));
+            m.add(pa);
             m.position.copy(cg.position);
             m.quaternion.copy(cg.quaternion);
             m.translateZ(.012);
-            m.userData.noMerge = 1;
+            m.traverse(o => o.userData.noMerge = 1);
             I.g.add(m);
             C5.chMark = m
         }
@@ -1067,6 +1156,9 @@ function c5VanCine(fin)
             });
         for (const n of [NN.owen, NN.brett])
             if (n && n.g && !n.int) n.g.visible = false;
+        /* the street behind the van is cleared for the shot (people standing in it hid the loading) */
+        C5.vanHid = NP.filter(n => n.g && n.g.visible && !n.int && n.c4tag !== 'c5van' && Math.hypot(n.x - vx, n.z - (vz + 4)) < 7);
+        for (const n of C5.vanHid) n.g.visible = false;
         /* the van's back doors swing open */
         const doors = [-1, 1].map(s =>
         {
@@ -1144,6 +1236,9 @@ function c5VanCine(fin)
         c4Off('c5van');
         for (const n of [NN.owen, NN.brett])
             if (n && n.g && !n.int) n.g.visible = true;
+        for (const n of C5.vanHid || [])
+            if (n.g && NP.includes(n)) n.g.visible = true;
+        C5.vanHid = null;
         c5Van(0);
         fin()
     })
@@ -1980,7 +2075,24 @@ const C5M = [
                     {
                         g.ally = 1;
                         g.hp = g.mhp = 300;
-                        C5.w.allies.push(g)
+                        C5.w.allies.push(g);
+                        /* V583 the hockey stick he is fighting with (the card mentions it) */
+                        try
+                        {
+                            if (g.g && g.g.userData.lazy) bodyBuild(g.g);
+                            const hr = g.g && g.g.P && g.g.P.hR;
+                            if (hr)
+                            {
+                                const st = new THREE.Group();
+                                c4M(new THREE.CylinderGeometry(.022, .022, 1.25, 6), mt(0x2a2a2e, .6), 0, -.45, .04, st);
+                                const bl = c4M(bgeo(.06, .07, .3), mt(0x2a2a2e, .6), 0, -1.06, .16, st);
+                                bl.rotation.x = .3;
+                                c4M(bgeo(.05, .12, .05), mt(0xe8e8e4, .7), 0, .12, .04, st);
+                                hr.add(st)
+                            }
+                        }
+                        catch (e)
+                        {}
                     }
                 }
             }),
@@ -2366,6 +2478,14 @@ function c5Tick(dt)
     }
     if ((C5.T -= dt) > 0) return;
     C5.T = 1.5;
+    try
+    {
+        c5Memorial()
+    }
+    catch (e)
+    {
+        console.warn('c5Memorial', e)
+    }
     if (S.ch === 5 && !C5.world) c5World(1);
     else if (S.ch !== 5 && C5.world) c5World(0);
     if (S.ch >= 5 && !C5.ban && S.done.c5lost && !c6Ban('asr') && S.ch < 7) c5Banner(1);
