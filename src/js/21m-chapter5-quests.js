@@ -472,6 +472,40 @@ async function c5Vigil(done)
     done()
 }
 
+/* V583 after the vigil the memorial stays by the ram (Chapters 5-6): the three photos on their easels, the flowers, burnt-down candles */
+function c5Memorial()
+{
+    const on = !!S.done.c5lost && S.ch >= 5 && S.ch <= 6 && !C5.vig;
+    if (on && !C5.memo)
+    {
+        const cx = 56.5,
+            cz = 30.4,
+            g = new THREE.Group();
+        g.userData.noMerge = 1;
+        [
+            ['Kyle Bennett', 'ΔΤΩ'],
+            ['Austin Reyes', 'ΔΤΩ'],
+            ['Tyler Ng', 'ΣΔΡ']
+        ].forEach(([nm, L], i) =>
+        {
+            const x = cx - 1.6 + i * 1.6,
+                z = cz - 3.6,
+                yy = terrH(x, z);
+            c4M(new THREE.PlaneGeometry(.75, 1), SM(
+            {
+                map: c5Photo(nm, L),
+                roughness: .8
+            }), x, yy + 1.3, z, g);
+            for (const q of [-.3, .3]) c4M(bgeo(.04, 1.3, .04), mt(0x5a3a22, .8), x + q, yy + .65, z - .05, g);
+            for (let f = 0; f < 7; f++) c4M(GC.c5fl || (GC.c5fl = new THREE.SphereGeometry(.07, 6, 4)), mt([0xf2f2ee, 0xd84a5a, 0xffd84a][f % 3], .6), x + (f / 6 - .5) * .7, yy + .07, z + .25 + (f % 2) * .15, g);
+            for (let c = 0; c < 3; c++) c4M(GC.c5stub || (GC.c5stub = new THREE.CylinderGeometry(.03, .03, .06, 8)), mt(0xf4efe2, .7), x - .2 + c * .2, yy + .03, z + .62, g)
+        });
+        sc.add(g);
+        C5.memo = g
+    }
+    if (C5.memo) C5.memo.visible = on
+}
+
 function c5VigilSet(on)
 {
     if (C5.vig)
@@ -2444,6 +2478,14 @@ function c5Tick(dt)
     }
     if ((C5.T -= dt) > 0) return;
     C5.T = 1.5;
+    try
+    {
+        c5Memorial()
+    }
+    catch (e)
+    {
+        console.warn('c5Memorial', e)
+    }
     if (S.ch === 5 && !C5.world) c5World(1);
     else if (S.ch !== 5 && C5.world) c5World(0);
     if (S.ch >= 5 && !C5.ban && S.done.c5lost && !c6Ban('asr') && S.ch < 7) c5Banner(1);

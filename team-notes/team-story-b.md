@@ -10,3 +10,4 @@
 - Ch5 Streets of Chaos: Grant fights with the hockey stick the card mentions (in his right hand).
 - Ch6 Establishing the Brotherhood party prep: the set follows the tasks (road cases until the DJ booth is set up, a box of lights until 200 bulbs are strung on poles round the backyard, six kegs that get their taps), each task seen in a short shot of Danny doing it.
 - Ch6 Activities Fair: the booth is built up by the tasks in order (table, then the banner over it, then the sign-up sheet and pen on it) instead of the banner arriving with the table; rebuilt from saved flags if the quest restarts.
+- Ch5: after the vigil (Brothers Lost) the memorial stays by the ram through Chapter 6: the three photos on their easels, flowers, burnt-down candle stubs.
