@@ -189,6 +189,12 @@ function heldMesh(n, par)
         g.position.set(0, -.12, .08);
         g.rotation.x = -PI / 2.6
     }
+    else if (/strip|cloth|rag\b|scarf/.test(s))
+    {
+        /* a torn strip of black cloth hanging from his fingers */
+        add(bgeo(.05, .22, .012), 0x141416, 0, -.1, 0, 0, 0, .12, .95);
+        g.position.set(0, -.06, .05)
+    }
     else if (/8 ball|^bags?$|baggie|stash|cocaine/.test(s))
     {
         /* V583 a small zip bag of white powder (the ring's bags in chapter 3), not a football */

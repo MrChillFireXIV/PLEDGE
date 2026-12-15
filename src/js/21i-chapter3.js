@@ -1869,34 +1869,124 @@ function c3ClueProps(on)
     for (const [k] of C3CLUES)
     {
         const p = c3ClueP(k);
+        /* V583 Wes's bike stays chained outside the Union for the whole search; only the note taped to it goes when Danny takes it */
+        if (k === 'note') C3.clueM.push(c3Bike(p, !s.clue.note));
         if (s.clue[k]) continue;
         const y = terrH(p[0], p[1]);
         let m;
         if (k === 'phone') m = c3M(bgeo(.09, .015, .17), 0x101014, p[0], y + .02, p[1]);
         else if (k === 'button') m = c3M(bgeo(.3, .012, .11), mt(0x111114, .95), p[0], y + .02, p[1]);
-        else
-        {
-            m = new THREE.Group();
-            m.position.set(p[0], y, p[1]);
-            const fr = new THREE.Mesh(new THREE.TorusGeometry(.33, .03, 6, 16), mt(0x2a5a9a, .5));
-            fr.position.y = .35;
-            m.add(fr);
-            const n = new THREE.Mesh(new THREE.PlaneGeometry(.22, .16), new THREE.MeshBasicMaterial(
-            {
-                color: 0xf4f0e0,
-                side: THREE.DoubleSide
-            }));
-            n.position.set(0, .75, 0);
-            m.add(n);
-            sc.add(m)
-        }
         const glint = c3M(GC.c3gl || (GC.c3gl = new THREE.OctahedronGeometry(.12, 0)), new THREE.MeshBasicMaterial(
         {
             color: 0xffe27a
         }), p[0], y + 1.1, p[1]);
         glint.userData.spin = 1;
-        C3.clueM.push(m, glint)
+        if (m) C3.clueM.push(m);
+        C3.clueM.push(glint)
     }
+}
+
+/* Wes's bike on its kickstand: two wheels, a frame, bars and a seat, with the kidnappers' note taped to the top tube */
+function c3Bike(p, note)
+{
+    const g = new THREE.Group(),
+        y = terrH(p[0], p[1]),
+        add = (geo, col, x, yy, z, rx = 0, rz = 0, r = .5, m = 0) =>
+        {
+            const o = new THREE.Mesh(geo, mt(col, r, m));
+            o.position.set(x, yy, z);
+            o.rotation.set(rx, 0, rz);
+            o.castShadow = true;
+            g.add(o);
+            return o
+        },
+        blue = 0x2a5a9a,
+        tube = (x0, y0, x1, y1) =>
+        {
+            const L = Math.hypot(x1 - x0, y1 - y0);
+            add(new THREE.CylinderGeometry(.02, .02, L, 6), blue, (x0 + x1) / 2, (y0 + y1) / 2, 0, 0, Math.atan2(x0 - x1, y1 - y0), .4, .3)
+        };
+    for (const x of [-.52, .52])
+    {
+        add(GC.c3bkW || (GC.c3bkW = new THREE.TorusGeometry(.33, .03, 6, 20)), 0x1a1a1c, x, .34, 0, 0, 0, .9);
+        add(GC.c3bkH || (GC.c3bkH = new THREE.CylinderGeometry(.03, .03, .06, 8)), 0x888888, x, .34, 0, PI / 2, 0, .4, .6)
+    }
+    tube(-.52, .34, -.05, .36);
+    tube(-.05, .36, .42, .78);
+    tube(-.52, .34, -.12, .78);
+    tube(-.12, .78, .42, .78);
+    tube(-.05, .36, -.14, .86);
+    tube(.52, .34, .42, .78);
+    tube(.42, .78, .46, .98);
+    add(new THREE.CylinderGeometry(.018, .018, .5, 6), 0x222222, .46, .98, 0, PI / 2, 0, .5);
+    add(bgeo(.24, .05, .1), 0x1a1a1c, -.16, .9, 0, 0, 0, .8);
+    add(new THREE.CylinderGeometry(.012, .012, .3, 5), 0x666666, -.05, .2, .1, .5, 0, .4, .5); /* kickstand */
+    if (note)
+    {
+        const n = new THREE.Mesh(new THREE.PlaneGeometry(.24, .17), new THREE.MeshBasicMaterial(
+        {
+            color: 0xf4f0e0,
+            side: THREE.DoubleSide
+        }));
+        n.position.set(.15, .71, .025);
+        n.rotation.z = -.06;
+        g.add(n);
+        add(bgeo(.08, .03, .005), 0xd8d0b0, .15, .8, .03, 0, 0, .9)
+    }
+    g.position.set(p[0], y, p[1]);
+    g.rotation.set(0, .4, -.07);
+    g.traverse(o => o.userData.noMerge = 1);
+    sc.add(g);
+    return g
+}
+
+/* V583 what Danny picked up rides in his item slots for the rest of the search: the phone, the strip of hood, the note (in his hand when
+   he finds it). Grant pockets the note when Danny shows it to him. Rebuilt from S.c3.clue, so a reload keeps them. */
+const C3CLUEKIT = {
+    phone: ["Wes's phone", '📱'],
+    button: ['Strip of black hood', '🎭'],
+    note: ['The note', '📝']
+};
+
+function c3ClueKit(k, take)
+{
+    if (!AM || AM.m.id !== 'c3missing' || typeof KIT === 'undefined') return;
+    const [n, ic] = C3CLUEKIT[k];
+    if (KIT.grab.some(g => g.n === n && g.m === 'c3missing')) return;
+    KIT.grab.push(
+    {
+        n,
+        ic,
+        m: 'c3missing'
+    });
+    try
+    {
+        kitRender(1)
+    }
+    catch (e)
+    {}
+    if (take) heldTake(n)
+}
+
+function c3ClueKitSync()
+{
+    if (!AM || AM.m.id !== 'c3missing') return;
+    const s = c3S(),
+        shown = AM.i > AM.steps.findIndex(st => st.act === 'Show Grant the note');
+    for (const k in C3CLUEKIT)
+        if (s.clue[k] && !(k === 'note' && shown)) c3ClueKit(k)
+}
+
+function c3ClueNoteGone()
+{
+    if (typeof KIT === 'undefined') return;
+    KIT.grab = KIT.grab.filter(g => g.n !== C3CLUEKIT.note[0]);
+    try
+    {
+        kitRender(1)
+    }
+    catch (e)
+    {}
 }
 
 function c3ClueLab()
@@ -1926,6 +2016,7 @@ function c3CluePrompts(add)
             s.clue[k] = 1;
             sfx('ok');
             c3ClueProps(1);
+            c3ClueKit(k, 1);
             card(
             {
                 title: 'A Clue',
@@ -3876,7 +3967,8 @@ const C3M = [
                 done: () =>
                 {
                     const g = NN.grant;
-                    if (g && g.g && !g.hidden && (g.int || null) === (P.inside || null)) g.g.visible = true
+                    if (g && g.g && !g.hidden && (g.int || null) === (P.inside || null)) g.g.visible = true;
+                    c3ClueNoteGone()
                 }
             }),
             C_('Disappearance', 'Grant Ashby · Chapter president', 'He reads the note twice. Then he turns it over, like the back might have a signature on it.\n\n"No name. No letters. \'Bring the books.\'" He folds it into his pocket. "Somebody on this campus knows exactly what my treasurer carries around."', [
@@ -4386,6 +4478,12 @@ function c3Tick(dt)
     }
     if ((C3T -= dt) > 0) return;
     C3T = 2;
+    try
+    {
+        c3ClueKitSync()
+    }
+    catch (e)
+    {}
     try
     {
         c3RenoSync()
