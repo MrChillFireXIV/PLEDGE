@@ -4171,6 +4171,7 @@ function c4TreyDown()
     {
         trey
     } = c4Stash();
+    if (C4.carry) c4CarryQB(0); /* V589 a restart (story brawl) left him parented to Danny, so the reset put him out of sight and the next carry was skipped */
     let t = C4.pt && C4.pt.trey;
     if (t && t.c4tag === 'party' && t.int !== 'asr_up')
     {
@@ -4235,8 +4236,26 @@ async function c4Discover(done)
 }
 
 // ---- quest e: CPR, the carry, the Narcan (V577: no ambulance; it stays in the house)
+/* V589 only one Tessa Moore: drop the one from an earlier try (a restart), and with all=1 the one who ran downstairs too */
+function c4TessaOff(all)
+{
+    const pt = C4.pt ||
+    {};
+    for (const k of all ? ['tessa', 'girl'] : ['tessa'])
+    {
+        const o = pt[k];
+        if (o && NP.includes(o))
+        {
+            despawn(o);
+            const i = C4.mine.indexOf(o);
+            if (i >= 0) C4.mine.splice(i, 1)
+        }
+        pt[k] = null
+    }
+}
 async function c4CprCine(done)
 {
+    c4TessaOff(0);
     const
     {
         U,
@@ -4285,17 +4304,25 @@ async function c4CprCine(done)
         C4.dan.arms = null;
         C4.dan.dy = 0;
         C4.dan.lean = 0;
-        const [gx, gz] = c3Free(U.x0 + 9.4, U.z0 + 14.4), gl = c4Person('sororities', gx, gz, PI,
-        {
-            tag: 'party',
-            int: 'asr_up',
-            name: 'Tessa Moore',
-            title: 'Party guest',
-            fem: true,
-            lvl: 3
-        });
-        c4Shot([U.x0 + 8, 2, U.z0 + 11], [gx, 1.4, gz], 1.6);
-        await c4Wt(.6);
+        /* V589 one Tessa: the girl who ran downstairs comes back up, in through the bedroom door (a restart used to add a second one by the dresser) */
+        c4TessaOff(1);
+        const gx = U.x0 + 6,
+            gz = U.z0 + 14.4,
+            gl = c4Pup('sororities', U.x0 + 6, U.z0 + 16.4, PI,
+            {
+                tag: 'party',
+                int: 'asr_up',
+                name: 'Tessa Moore',
+                title: 'Party guest',
+                fem: true,
+                lvl: 3
+            });
+        C4.pt.tessa = gl;
+        C4.pt.girl = null;
+        c4Shot([U.x0 + 9.8, 2, U.z0 + 9.4], [U.x0 + 6, 1.2, U.z0 + 15.2], 1.2);
+        c4To(gl, gx, gz);
+        await c4Wt(1.4);
+        c4Look(gl, trey[0], trey[1]);
         await c1Line(gl, 'Is he… is he okay? He was fine. He came up here with somebody and then he was on the floor and he was SHAKING.');
         await c1Line(gl, 'Marcus and Deion are downstairs on the dance floor. He came with them. Get him to them!')
     }
@@ -4322,7 +4349,7 @@ function c4CarryQB(on)
             const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, -1, 0));
             t.g.quaternion.setFromRotationMatrix(m);
             const L = 1.8 * (t.g.scale.y || 1);
-            t.g.position.set(L / 2, 1.6, -.36)
+            t.g.position.set(L / 2, 1.82, -.3) /* V589 up on top of the shoulders, so Danny's raised arms no longer pass through him */
         }
         C4.carry = {
             t,
@@ -4369,10 +4396,10 @@ function c4CarryUpd(dt)
             const p = PM.P;
             if (p && p.aL && p.aR)
             {
-                p.aL.rotation.set(-2.7, 0, -.55);
-                p.aR.rotation.set(-2.7, 0, .55);
-                if (p.eL) p.eL.rotation.set(-1.3, 0, 0);
-                if (p.eR) p.eR.rotation.set(-1.3, 0, 0)
+                p.aL.rotation.set(-2.95, 0, -.62);
+                p.aR.rotation.set(-2.95, 0, .62);
+                if (p.eL) p.eL.rotation.set(-.9, 0, 0);
+                if (p.eR) p.eR.rotation.set(-.9, 0, 0)
             }
         }
         catch (e)
