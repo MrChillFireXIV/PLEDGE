@@ -698,6 +698,7 @@ function mapOverlay()
         lake
     } = FMT, q = c.getContext('2d');
     q.drawImage(c.__base, 0, 0);
+    let nameTag = null;
     if (MAPHOV && MAPHOV.e)
     {
         const e = MAPHOV.e,
@@ -724,6 +725,8 @@ function mapOverlay()
         q.strokeStyle = '#ffd34a';
         q.stroke();
         q.restore();
+        /* V588 the hovered building's name tag is drawn last (below), on top of the job markers, money signs and photo spots */
+        nameTag = () =>
         {
             const nm = e.name,
                 fs = Math.round(FMT.lake ? 20 : 16),
@@ -780,6 +783,7 @@ function mapOverlay()
             sub: sb.length > 64 ? sb.slice(0, 62) + '…' : sb
         })
     } /* V298 names for the icons across campus */
+    if (nameTag) nameTag();
     if (MAPSEL) mapCardDraw(q, c);
     if (lake && S.ch < 3)
     {
