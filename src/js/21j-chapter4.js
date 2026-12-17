@@ -2653,7 +2653,7 @@ async function c4CPR(cfg)
         ok = false;
     $('cineskip').hidden = true;
     const e = c4Ui('');
-    e.innerHTML = `<div style="margin-bottom:6px">CPR · press <b>Space</b> on every beat · 30 compressions, then 2 breaths</div><div style="display:flex;align-items:center;justify-content:center;gap:14px"><div id="c4cb" style="width:54px;height:54px;border-radius:50%;background:#e8e0cc;box-shadow:0 0 0 3px #c8202e;transition:transform .08s,background .12s"></div><div style="text-align:left;min-width:170px"><div id="c4cn" style="font-size:22px">0 / 30</div><div id="c4cq" style="font-size:13px;color:#cfc6b0"></div></div></div><div id="c4cp" style="display:flex;gap:3px;justify-content:center;margin-top:8px;flex-wrap:wrap"></div>`;
+    e.innerHTML = `<div style="margin-bottom:6px">CPR · press <b>Space</b> when the circle is smallest · 30 compressions, then 2 breaths</div><div style="display:flex;align-items:center;justify-content:center;gap:14px"><div id="c4cb" style="width:54px;height:54px;border-radius:50%;background:#e8e0cc;box-shadow:0 0 0 3px #c8202e;transition:transform .08s,background .12s"></div><div style="text-align:left;min-width:170px"><div id="c4cn" style="font-size:22px">0 / 30</div><div id="c4cq" style="font-size:13px;color:#cfc6b0"></div></div></div><div id="c4cp" style="display:flex;gap:3px;justify-content:center;margin-top:8px;flex-wrap:wrap"></div>`;
     let hit = null;
     const press = () =>
     {
@@ -2697,7 +2697,7 @@ async function c4CPR(cfg)
                 {
                     if (C4.auto && hit === null && Math.abs(TT - tb) < .05) hit = TT;
                     const k = 1 - clamp(Math.abs(TT - tb) / (beat / 2), 0, 1);
-                    cb.style.transform = `scale(${1+k*.35})`;
+                    cb.style.transform = 'scale(' + (1.3 - k * .65) + ')'; /* V589 the circle is smallest ON the beat: press when it shrinks down */
                     if (TT > tb + beat * .45)
                     {
                         C4.cprUpd = null;
@@ -2736,7 +2736,7 @@ async function c4CPR(cfg)
                 C4.cprUpd = () =>
                 {
                     if (C4.auto && hit === null && TT > tb - .3) hit = TT;
-                    cb.style.transform = `scale(${1+clamp(1-Math.abs(TT-tb),0,1)*.25})`;
+                    cb.style.transform = 'scale(' + (1.3 - clamp(1 - Math.abs(TT - tb), 0, 1) * .65) + ')';
                     if (hit !== null || TT > tb + 1)
                     {
                         C4.cprUpd = null;
