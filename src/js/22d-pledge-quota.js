@@ -853,6 +853,13 @@ function pqSpecial(i)
     const D = PQ[q.k],
         a = D.sp[i];
     q.sp[i] = 1;
+    /* V587 acted out as a short scene (22g); the old line-and-toast only where a scene can't play */
+    if (pqSpScene(q.k, i, a[2], () =>
+        {
+            sfx('ok');
+            gainXP(6);
+            pqBump('Special case ' + Object.keys(q.sp).length + ' of 5 done.')
+        })) return;
     prSay(a[2], 3.2);
     sfx('ok');
     tone(660, .1, 'triangle', .07);
