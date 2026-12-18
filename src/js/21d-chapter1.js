@@ -206,7 +206,7 @@ const c1Esc = s => String(s).replace(/[&<>]/g, c => (
 
 /* V590 (user rule) no dark subtitle bar anywhere: a named line goes in the cream speech balloon over the speaker's head
    (nm can be the speaker himself, a name, 'Danny', or someone off screen like a TV anchor or a phone call, who gets the same balloon
-   docked at the bottom); narration with no speaker uses the same cream box at the bottom, in italics. d = seconds (default: until cleared). */
+   docked at the bottom); narration with no speaker shows nothing (V591): the scene shows it. d = seconds (default: until cleared). */
 function c1Speaker(nm)
 {
     if (nm && typeof nm === 'object') return nm.isP ? DANNY : nm;
@@ -245,8 +245,8 @@ function c1Sub(nm, t, d)
         c1Bal(n, t, d || 999);
         return
     }
-    e.hidden = !t;
-    if (t) e.textContent = t
+    /* V591 (user rule) narration is never shown as text: each scene shows it instead (21z-narrvis.js); the pause stays */
+    e.hidden = true
 }
 /* V368 lines said during scenes without stopping (the Greek Games' relay, tug-of-war and egg toss, cutscene asides) use the same cream speech balloon
    as conversations, over the speaker's head, instead of a small sprite bubble plus a dark subtitle bar. Narration (no speaker) keeps the subtitle bar. */
@@ -1531,16 +1531,26 @@ function c1PartyOn()
         c1Obj('asr', lx + 1.2, lz - .6, 'Check on the guy passed out on the floor', () =>
         {
             C1.sleepSeen = 1;
-            card(
+            c6Cine(async () =>
             {
-                title: 'Passed Out',
-                sp: '',
-                alert: 1,
-                text: 'He\'s breathing, but he won\'t wake up when you shake him. His lips are pale and his hand is cold.\n\nThis is way above a rushee\'s pay grade. Find Grant. Now.',
-                ch: [
-                    ['Find Grant', null]
-                ]
-            })
+                /* breathing, but he won't wake up when Danny shakes him */
+                c4DanAt(P.x, P.z, Math.atan2(s.x - P.x, s.z - P.z));
+                nvPose(DANNY, 'crouch');
+                c4Shot([s.x + 1.3, .9, s.z + 1], [s.x, .25, s.z], 0);
+                for (let i = 0; i < 3; i++)
+                {
+                    s.g.rotation.z = .12;
+                    await c4Wt(.15);
+                    s.g.rotation.z = -.08;
+                    await c4Wt(.15);
+                    s.g.rotation.z = 0;
+                    await c4Wt(.35)
+                }
+                await c4DanSay('Hey. Hey, man. …Come on.', 1.8);
+                c4Shot([P.x + 1.4, P.y + 1.4, P.z + 1.2], [P.x, P.y + 1.1, P.z], .6);
+                nvPose(DANNY, null);
+                await c4DanSay('Okay. Grant. I need Grant.', 1.8)
+            }, null)
         }, 1.6)
     }
     c1Hud(null)
@@ -2400,15 +2410,30 @@ async function c1NightEnd(done)
     yaw = PI;
     camT = 3;
     $('fade').style.opacity = 0;
-    card(
+    nvWakeScene(
     {
-        title: 'The Morning After',
-        sp: '',
-        alert: 1,
-        text: 'The party rages until three in the morning. You fall asleep on the living-room couch with a party hat stuck to your face.\n\nAt nine, someone starts pounding on the front door like they own the place.',
-        ch: [
-            ['Get up', () => done()]
-        ]
+        fall: 0,
+        from: 3,
+        h: 9,
+        inside: 1,
+        place: 'ΑΣΡ living room · the morning after',
+        dy: .5,
+        wake: async () =>
+        {
+            /* someone pounding on the front door like he owns the place */
+            for (let r = 0; r < 2; r++)
+            {
+                for (let i = 0; i < 3; i++)
+                {
+                    noise(.1, .32, 140);
+                    await c4Wt(.22)
+                }
+                await c4Wt(.5)
+            }
+        }
+    }, () =>
+    {
+        done()
     })
 }
 
@@ -2661,16 +2686,25 @@ function c1Talk(n, ch, reply)
                 C1.pong = 1;
                 S.uDie = 1;
                 stand(2);
-                card(
+                c6Cine(async () =>
                 {
-                    title: 'Beer Pong',
-                    sp: '',
-                    alert: 1,
-                    text: `You sink the last cup and the room goes nuts. ${n.name.split(' ')[0]} buries his face in his hands.\n\nThe brothers drag the old beer die table out of the shed: the backyard game table is open for business.`,
-                    ch: [
-                        ['Nice', null]
-                    ]
-                })
+                    /* the room goes nuts; he buries his face in his hands */
+                    c4DanAt(P.x, P.z, P.face);
+                    c4Look(n, P.x, P.z);
+                    c4Shot([n.x + (P.x - n.x) * .35 + 1.2, (n.y || 0) + 1.8, n.z + (P.z - n.z) * .35 + 1.2], [n.x, (n.y || 0) + 1.5, n.z], 0);
+                    nvPose(DANNY, 'cheer');
+                    try
+                    {
+                        c4Roar(.12, 2)
+                    }
+                    catch (e)
+                    {}
+                    if (n.pup) nvPose(n, 'cover');
+                    else bubble(n, 'NOOO…', 2);
+                    await c4Wt(2.2);
+                    nvPose(DANNY, null);
+                    if (n.pup) nvPose(n, null)
+                }, () => toast('New: the beer die table is out in the backyard.', 3600))
             }
             else toast(n.name.split(' ')[0] + ' wins this one. Talk to a pledge for a rematch.', 3500)
         }), '', 'task'])

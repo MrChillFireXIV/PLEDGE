@@ -861,7 +861,8 @@ async function dojoIntro(done)
         c4Shot([cx + 7.5, cy + 2.6, cz + 6.5], [cx, cy + 1, cz - .5]);
         c4Shot([cx + 6, cy + 2.2, cz + 5.2], [cx, cy + 1.1, cz - .5], .3);
         await c8Lines([
-            [null, 'Six in the morning. On the brick plaza by the Rec Center, under a wooden trail sign nobody has ever read, a small old man in a white uniform and a wide straw hat is waiting like he has been waiting a while. His grey mustache hangs down past his chin.', 4.4]
+            () => nvSign('6:00 AM', 'Brick plaza · Rec Center'),
+            3
         ]);
         c4Shot([cx + 4.4, cy + 1.7, cz + 5.4], [cx - .4, cy + 1.3, cz + 1.6]); /* V515 a two-shot in front of the trail sign, so its posts and board stay behind them */
         await c8Lines([
@@ -902,7 +903,7 @@ async function dojoIntro(done)
             c4Shot([x + 95, 30, z + 120], [x, -12, z]);
             c4Shot([x + 70, 22, z + 92], [x, -6, z], .12)
         });
-        c1Sub('', 'Two hours north, past the end of the last bus line, the road gives out at the foot of a stone stair. He does not say how many steps there are. He does not have to.');
+        nvSign('Two hours north', 'The mountain stair', 4.6);
         await c4Wt(5.2);
         c1Sub(null);
         /* up the last of the stairs, the camera out over the drop */
@@ -924,7 +925,8 @@ async function dojoIntro(done)
         dojoStop(s);
         c4Shot([x + 3.6, 1.9, z + 6.2], [x + .6, 1.3, z + 2.4], 1.6);
         await c8Lines([
-            [null, 'A flat stone courtyard at the top of the world. A wooden deck, a rack of staffs, a pavilion, and nothing in any direction but stone and cloud.', 3.6],
+            () => nvSign('', 'The summit'),
+            3,
             [DANNY, '…Okay. This is better than the plaza.'],
             [s, 'Everything is better than the plaza. Stand there.']
         ])
@@ -1385,7 +1387,7 @@ async function dojoMontage(done)
                 c4Shot(cam[0], cam[1]);
                 c4Shot(cam[2], cam[1], .2)
             });
-            c1Sub('', sub);
+            nvSign(nvHM(gt), sub, 3.4);
             for (const m of mv)
             {
                 await Promise.all([dojoMove(s, m), dojoMove('D', m)]);
@@ -1398,7 +1400,7 @@ async function dojoMontage(done)
             [x + 1, y + 1.5, z + 6.2],
             [x + 1, y + 1.15, z],
             [x + 1, y + 1.7, z + 5.2]
-        ], ['palmD', 'chop', 'palmD'], 'Every morning at six. The open hand, two hundred times.');
+        ], ['palmD', 'chop', 'palmD'], 'Every morning · the open hand');
         /* 2. blindfolded, the stick */
         await c4Fade(async () =>
         {
@@ -1423,7 +1425,7 @@ async function dojoMontage(done)
             c4Shot([x + .9, y + 1.5, z + 3.6], [x + .85, y + 1.2, z + .4]);
             c4Shot([x + .9, y + 1.4, z + 3.2], [x + .85, y + 1.2, z + .4], .15)
         });
-        c1Sub('', 'Blindfolded. He only says "listen."');
+        c1Sub(s, 'Listen.', 2);
         for (let r = 0; r < 5; r++)
         {
             const side = r % 3 === 2 ? 0 : (r % 2 ? 1 : -1);
@@ -1561,7 +1563,6 @@ async function dojoMontage(done)
             c4Shot([RX + 5.2, y + 1.2, RZ + 3.6], [RX, top - .6, RZ]);
             c4Shot([RX + 4.6, y + 1.4, RZ + 3.2], [RX, top - .3, RZ], .12)
         });
-        c1Sub('', 'On one foot, on top of a bamboo pole. The sensei holds the bottom. Some days.');
         await c4Wt(4.2);
         c1Sub(null);
         await dojoSay(s, 'Breathe from the belly.', 2.4);
@@ -1642,7 +1643,6 @@ async function dojoMontage(done)
             c4Shot([x + .6, y + 1.5, z + 3.4], [x + .41, y + 1.25, z]);
             c4Shot([x + .5, y + 1.45, z + 2.8], [x + .41, y + 1.25, z], .12)
         });
-        c1Sub('', 'Then he starts hitting back.');
         const block = g =>
         {
             const q = g.P;
@@ -1842,7 +1842,8 @@ async function dojoBeltCine(done)
         ]);
         /* the belt */
         c4Shot([x + 1.6, y + 1.25, z + 1.9], [x + .35, y + 1, z]);
-        c1Sub('', 'He ties a black belt round his waist, twice, and pulls the knot hard enough to hurt.');
+        nvPose(DANNY, 'tie');
+        setTimeout(() => nvPose(DANNY, null), 2600);
         S.belt = 1;
         dojoBelt();
         sfx('lvl');
@@ -1921,7 +1922,7 @@ async function dojoBeltCine(done)
         dojoPup(0);
         C4.dan.look = null;
         c4Shot([x - 2.2, y + 1.6, z + 3], [x + 2, y + 3, z - 2], .8);
-        c1Sub('', 'Then nothing up there but the wind.');
+        noise(2.4, .05, 260);
         await c4Wt(2.6);
         c1Sub(null);
         /* back down to the plaza where it started */
@@ -1944,7 +1945,8 @@ async function dojoBeltCine(done)
         await c8Lines([
             [DANNY, 'Right here. This is where he found me.'],
             [DANNY, 'Black belt. Somewhere a guy named Ren is hunting his classmates. And I have a nine a.m.'],
-            [null, 'Danny keeps the headband in his pocket.', 3]
+            () => nvPose(DANNY, 'pockets'),
+            2.4
         ])
     }, done,
     {

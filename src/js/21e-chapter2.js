@@ -1082,15 +1082,13 @@ function c2GalaIntro(done)
             big('THE ALUMNI GALA', 2400);
             await c4Wt(1.4);
             // the tables, the runner, the tower
-            c1Sub('', 'By eight, the house is unrecognizable.');
+            nvSign('8:00 PM', 'Alumni Gala · ΑΣΡ house');
             c4Shot(W(37.6, 3.2, 33.4), W(43, 1, 26), .5);
             await c4Wt(3.4);
-            c1Sub('', 'White tablecloths. A gold runner the whole length of the hall.');
             c4Shot(W(18.6, 1.4, 16.5), W(42, .3, 16.5), 0);
             await c4Wt(.2);
             c4Shot(W(27, 1.15, 16.5), W(44, .3, 16.5), .35);
             await c4Wt(3.2);
-            c1Sub('', 'A champagne tower, glowing like it cost more than the house.');
             c4Shot(W(46.8, 1.9, 33.6), W(50, 1.1, 31), 0);
             for (let i = 0; i < 5; i++)
             {
@@ -1116,7 +1114,6 @@ function c2GalaIntro(done)
                 if (ost.g) ost.g.position.set(ost.x, 0, ost.z);
                 c4Shot([pell.x - .6, 1.75, pell.z + 3], [pell.x - .65, 1.55, pell.z + .2], 0)
             }
-            c1Sub('', 'And forty men in tuxedos who all seem to know each other\'s yacht.');
             await c4Wt(2.8);
             c1Sub(null);
             if (pell && ost) await c8Lines([
@@ -1839,7 +1836,6 @@ function c2Eaves()
     {
         try
         {
-            c1Sub('', 'Two alumni are talking low past the corner. Danny stays out of sight and listens.');
             await c1Wait(2.6);
             c1Sub(null);
             await heard(a, '…the Dunmore kid looks strong. Everybody\'s on him. The book has him at two to one.');
@@ -1852,7 +1848,6 @@ function c2Eaves()
             c2GiveFlute(b);
             tone(2600, .12, 'sine', .05);
             tone(3100, .16, 'sine', .04, .05);
-            c1Sub('', 'They clink glasses and head for the bar. Neither of them saw him.');
             const bar = C2.barO ? [C2.barO.x, C2.barO.z] : [ex + 8, ez];
             for (const [n, k] of [
                     [a, -1],
@@ -3352,14 +3347,12 @@ function c2AfterIntro(done)
                     sh.l.set(X(48), 1.2, Z(40))
                 };
                 big('FIGHT NIGHT', 2200);
-                c1Sub('', 'The basement is packed. Cigar smoke hangs under the bare bulbs.');
                 for (const C of [C2.crowdB])
                     if (C) C.data.forEach(q => q.amp = .12);
                 await c1Wait(4.6);
                 // 2) a cage fight
                 const m0 = C2.match && C2.match[0];
                 shot([X(21) + 5.5, 2.5, Z(19.5) + 6.5], [X(21), 1.3, Z(19.5)]);
-                c1Sub('', 'In three of the cages, pledges in propeller hats are already swinging at each other…');
                 if (m0)
                 {
                     say(m0.a, 'OOF!', 1.4);
@@ -3368,7 +3361,6 @@ function c2AfterIntro(done)
                 await c1Wait(3.4);
                 // 3) the alumni betting, shouting numbers
                 shot([X(60) - 6, 2.4, Z(34)], [X(60), 1.6, Z(24)]);
-                c1Sub('', '…while men in tuxedos shout numbers.');
                 say(A('brandt'), 'FIFTY ON THE LEFT ONE!', 2.4);
                 setTimeout(() => say(A('pell'), 'Two to one! Who\'s taking two to one?', 2.6), 800);
                 setTimeout(() => say(A('ostrander'), 'HIT HIM! I HAVE MONEY ON YOU!', 2.4), 1700);
@@ -3379,7 +3371,6 @@ function c2AfterIntro(done)
                 {
                     const [c, v] = cr;
                     shot([c.x + 3.4, 2, c.z + 3], [(c.x + v.x) / 2, 1.4, (c.z + v.z) / 2]);
-                    c1Sub('', 'In the corners, the alumni have found pledges of their own.');
                     say(c, 'Sit with me a while, son. Keep an old man company…', 3);
                     setTimeout(() => say(v, 'I… should really get back to work, sir.', 2.4), 1600);
                     await c1Wait(3.8)
@@ -3389,7 +3380,6 @@ function c2AfterIntro(done)
                 if (H)
                 {
                     shot([H.p.x + 3.6, 2.2, H.p.z + 3.2], [H.p.x, 1.1, H.p.z]);
-                    c1Sub('', 'And the brothers are having fun too.');
                     say(H.br[0], 'DROP AND GIVE ME TWENTY, PLEDGE!', 2.6);
                     setTimeout(() => say(H.p, '…one… two… three…', 2.2), 1300);
                     setTimeout(() => say(H.br[1], 'Count LOUDER!', 1.8), 2600);
@@ -3797,21 +3787,36 @@ function c2End(done)
         S.c2heapDay = S.day;
         c2MornBill(1);
         $('fade').style.opacity = 0;
-        card(
+        nvWakeScene(
         {
-            title: 'The Morning After',
-            sp: '',
-            alert: 1,
-            text: 'You wake up on the couch with your tux in a heap on the floor and one shoe missing. Your hands ache. Your phone has forty texts from numbers you don\'t know, all saying some version of "Congrats, champ."\n\nThe propeller hat is still on your head. Somebody taped a hundred-dollar bill to it.',
-            ch: [
-                ['Peel it off', () =>
+            fall: 0,
+            from: 4,
+            h: 10,
+            inside: 1,
+            place: 'ΑΣΡ living room · the morning after',
+            dy: .5,
+            wake: async () =>
+            {
+                /* forty texts from numbers he doesn't know */
+                for (let i = 0; i < 4; i++)
                 {
-                    c2MornBill(0);
-                    money(100);
-                    sfx('coin');
-                    done()
-                }]
-            ]
+                    tone(1320, .06, 'sine', .05);
+                    tone(1760, .08, 'sine', .04, .07);
+                    await c4Wt(.35)
+                }
+                c4Phone('(513) 555-01' + (10 + (rnd() * 89 | 0)), 'Congrats, champ. 🥊', 2600)
+            },
+            after: async () =>
+            {
+                c4Shot([P.x + .9, P.y + 2.1, P.z + 1], [P.x, P.y + 2, P.z], .8);
+                await c4Wt(1.6)
+            }
+        }, () =>
+        {
+            c2MornBill(0);
+            money(100);
+            sfx('coin');
+            done()
         })
     }, 500)
 }

@@ -4297,7 +4297,11 @@ async function c4CprCine(done)
         t.pup.shake = 0;
         noise(.4, .08, 700);
         c4Shot([trey[0] + 1.2, 1.2, trey[1] + 1.6], [trey[0], .35, trey[1]], 1.4);
-        c1Sub('', 'Trey coughs. A long, ugly breath. Then another one.');
+        t.pup.shake = .7;
+        setTimeout(() =>
+        {
+            if (t.pup) t.pup.shake = 0
+        }, 1900);
         bubble(t, '*gasp*', 2.2);
         await c1Wait(2.6);
         c1Sub(null);
@@ -5049,7 +5053,8 @@ async function c4Drive1(done)
             c4Board(st);
             big(v === 'fail' ? 'TURNOVER' : '', 1400);
             await c4Wt(1.4);
-            c1Sub('', 'The Wolves go three-and-out. The Hawks get it back on their own 25.');
+            big('3 & OUT · HAWKS BALL', 1800);
+            c4Roar(.1, 1.4);
             await c4Wt(2.4);
             c1Sub(null);
             st.los = 25;
@@ -5153,7 +5158,7 @@ async function c4Montage(done)
             c4Board(st);
             const s = shots[i];
             c4ShotF(s[0], s[1], s[2], s[3], s[4], s[5], .5);
-            c1Sub('', t);
+            c1Sub('Stadium announcer', t, 2.8);
             if (i === 1 || i === 3) c4Roar(.12, 1.6);
             if (i === 4)
             {
@@ -5351,7 +5356,6 @@ async function c4FinalCine(done)
             }
             c4Board(st);
             await c1Wait(.8);
-            c1Sub('', 'FLAG ON THE PLAY. Holding, Cedar Valley. Replay the down. Eight seconds.');
             big('FLAG', 1200);
             await c1Wait(2.4);
             c1Sub(null);

@@ -82,7 +82,7 @@ CHSCENE[6] = async function()
         [b, 'Where was ΣΑΕ when Hughes was in OUR basement?', 2.6],
         [c, 'The Pact was for the war. The war\'s over. ΘΧ is out.', 2.6]
     ]);
-    c1Sub('', 'The Greek Alliance lasted eleven days.');
+    nvSign('Day 11', 'The Greek Alliance');
     await c4Wt(2.6);
     c1Sub(null);
     // the Alliance banner comes down off the ΑΣΡ house
@@ -226,7 +226,6 @@ async function c6AnnounceCine(done)
         c4Shot([cx + 5, 1.8, cz + 3], [cx + 3.4, 1.5, cz + 1.2], 1.4);
         c1Say(v, 'NO ONE ABOVE US!', 2.2);
         await c4Wt(2.2);
-        c1Sub('', 'One voice in the crowd is louder than all the others.');
         await c4Wt(2.6);
         c4Shot([cx - 1, 2.2, cz + 4.2], [cx, 2.2, cz - 4], 1.2);
         await c1Line(g, 'Who was that? I like that guy.')
@@ -652,8 +651,43 @@ async function c6DisputeCine(done)
                 ['"Flip a coin."', () => res(2)]
             ]
         }));
-        c1Sub('', ['Neither of them likes the compromise. Both of them start talking at once.', '"The presidents? The presidents can\'t agree on pizza toppings," Eli says. Brett nods. That\'s new.', 'The coin lands in the grass. Both of them claim they won.'][r]);
-        await c4Wt(3);
+        /* V591 their answer, acted instead of narrated */
+        if (r === 0)
+        {
+            c1Sub(a, 'The PREGAME? We are not the pregame house.', 1.6);
+            await c4Wt(1.5);
+            c1Sub(b, 'A ballroom is not a PREGAME—', 1.4);
+            await c4Wt(1.5)
+        }
+        else if (r === 1)
+        {
+            c1Sub(b, 'The presidents? The presidents can\'t agree on pizza toppings.', 2.4);
+            await c4Wt(2.2);
+            nvPose(a, 'down');
+            await c4Wt(.6);
+            nvPose(a, null)
+        }
+        else
+        {
+            nvPose(DANNY, 'snap');
+            tone(2400, .06, 'sine', .05);
+            for (let k = 0; k < 8; k++)
+            {
+                try
+                {
+                    c6Spark(P.x + .2, P.y + 1.6 + Math.sin(k / 7 * PI) * .9, P.z + .3, 0xe2b64c, 2)
+                }
+                catch (e)
+                {}
+                await c4Wt(.08)
+            }
+            nvPose(DANNY, null);
+            tone(1800, .05, 'triangle', .05);
+            c1Sub(a, 'HEADS! Ha!', 1.2);
+            await c4Wt(1.2);
+            c1Sub(b, 'That was TAILS.', 1.2);
+            await c4Wt(1.2)
+        }
         c1Sub(null);
         const v = c6Vin(cx + 5, cz - 4, -PI * .75,
         {
@@ -1073,7 +1107,6 @@ async function c6Confront(done)
         c4Shot([cx + .8, 1.6, cz - .4], [cx, 1.65, cz - 2.2], 1.6);
         await c4Wt(.8);
         c6Glint(v);
-        c1Sub('', 'For half a second, his eyes are purple.');
         await c4Wt(2.4);
         c1Sub(null);
         c4Shot([cx + 2.6, 1.7, cz + 1.6], [cx, 1.5, cz], 1.2);
@@ -1135,7 +1168,6 @@ async function c6UprisingCine(done)
         await c4Wt(1.4);
         c6Glint(v);
         c4Roar(.12, 2.4);
-        c1Sub('', 'He says "hear them out". The crowd surges forward anyway.');
         await c4Wt(2.4);
         c4Shot([72, 3.5, 70], [88, 1.8, 76], 1.2);
         for (const n of [g, d, s])
@@ -1275,7 +1307,8 @@ async function c6EmptyThrone(done)
             [DANNY, '(His phone is on the floor. Next to the throne, a burn mark the size of a manhole cover. It smells like lavender.)', 3.6]
         ]);
         await c4Phone('Vincent Cross', 'Brothers: with all three presidents unavailable, emergency meeting on temporary leadership. Union. 7pm. Every voice matters. 💙💛', 4200);
-        c1Sub('', 'Derek\'s and Silas\'s phones go straight to voicemail.');
+        await nvCall('Derek Vance');
+        await nvCall('Silas Okoro');
         await c4Wt(2.6)
     }, done,
     {
@@ -1493,7 +1526,7 @@ async function c6Deal(done)
         c4Shot([hx - 5.6, 1.2, hz - 6.8], [hx, 1.5, hz + 2], 0);
         $('cineskip').hidden = true;
         await c4Wt(.6);
-        c1Sub('', 'You crouch behind the woodpile and hold your breath.');
+        nvPose(DANNY, 'crouch');
         await c4Wt(2.2);
         c4Shot([hx - 2.6, 1.7, hz - 2.4], [hx - .6, 1.7, hz + 1.4], 1.2);
         await c6Lines([
@@ -1654,7 +1687,8 @@ async function c6Finale(done)
         c4DanAt(I.x0 + 24, I.z0 + 6.4, PI);
         c4Shot([I.x0 + 25.6, 1.5, I.z0 + 7], [I.x0 + 24, 1.05, I.z0 + 3], 0);
         await c4Wt(.8);
-        c1Sub('', 'Danny sets the frog on the throne. The frog adjusts its tie.');
+        nvPose(DANNY, 'give');
+        setTimeout(() => nvPose(DANNY, null), 1400);
         await c4Wt(2.6);
         c6FrogSay(fr, 'Talk.', 1.6);
         await c4Wt(1.6);
@@ -1669,7 +1703,6 @@ async function c6Finale(done)
         await c4DanSay('A fucking wizard.', 2.6);
         c4Shot([I.x0 + 24.4, 1.2, I.z0 + 4.8], [I.x0 + 24, 1.05, I.z0 + 3], 1.8);
         await c4Wt(2.6);
-        c1Sub('', 'Grant stares at him. He blinks one eye, and then the other.');
         await c4Wt(2.8);
         c6FrogSay(fr, '…Ribbit.', 1.6);
         await c4Wt(2);

@@ -652,6 +652,11 @@ function c4CamUpd(dt)
 
 function c4CamOff()
 {
+    if (typeof nvDark === 'function')
+    {
+        nvDark(0, .4); /* V591 a scene's lights-out never outlives the scene */
+        nvDrop(DANNY)
+    }
     C4.cam = null;
     C4.keys = null;
     C4.noskip = 0;

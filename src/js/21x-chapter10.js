@@ -812,7 +812,8 @@ function c10Base()
 
 // ---------------------------------------------------------------- special steps
 // stay inside a circle while a memory plays out (narration); leave and it starts over
-function c10StayStep(label, pf, r, lines, each)
+/* V591 a memory you stand in is acted out (acts[i] runs when line i comes up; acts.reset when Danny steps away, acts.end when it finishes): the lines are no longer shown */
+function c10StayStep(label, pf, r, lines, each, acts)
 {
     each = each || 4;
     return {
@@ -854,6 +855,7 @@ function c10StayStep(label, pf, r, lines, each)
                     T.t = 0;
                     T.i = -1;
                     c1Sub(null);
+                    if (acts && acts.reset) acts.reset();
                     toast('You stepped away. The memory starts over.', 2200)
                 }
                 c1Hud('STAND IN THE MEMORY');
@@ -864,7 +866,14 @@ function c10StayStep(label, pf, r, lines, each)
             if (i !== T.i)
             {
                 T.i = i;
-                c1Sub('', lines[i])
+                try
+                {
+                    if (acts && acts[i]) acts[i]()
+                }
+                catch (e)
+                {
+                    console.warn('c10 memory', e)
+                }
             }
             c1Hud(`STAY WITH IT · ${Math.max(0,Math.ceil(lines.length*each-T.t))}s`);
             if (T.t >= lines.length * each)
@@ -878,6 +887,12 @@ function c10StayStep(label, pf, r, lines, each)
         {
             c1Sub(null);
             c1Hud(null);
+            try
+            {
+                if (acts && acts.end) acts.end()
+            }
+            catch (e)
+            {}
             C10.stay = null
         }
     }

@@ -188,31 +188,29 @@ function robKO(n)
     if (mode !== 'play') return;
     sfx('bad');
     robEnd();
-    card(
+    nvWakeScene(
     {
-        title: 'Mugged',
-        sp: '',
-        text: `The knife catches you and you go down hard. When you come to, the stranger is long gone, and so is every dollar you had on you.\n\nSomeone helped you back to the ΑΣΡ house.`,
-        ch: [
-            ['Get up', () =>
+        h: S.gt != null ? (S.gt + 3) % 24 : 20,
+        place: 'ΑΣΡ house',
+        lost: S.money,
+        move: () => goIn('asr', 10.6, 27)
+    }, () =>
+    {
+        money(-S.money);
+        S.hp = Math.round(S.mhp * .5);
+        S.trouble = 0;
+        P.bike = 0;
+        goIn('asr', 10.6, 27);
+        advance(3);
+        NP.forEach(m =>
+        {
+            m.chase = 0;
+            if (!m.temp)
             {
-                money(-S.money);
-                S.hp = Math.round(S.mhp * .5);
-                S.trouble = 0;
-                P.bike = 0;
-                goIn('asr', 10.6, 27);
-                advance(3);
-                NP.forEach(m =>
-                {
-                    m.chase = 0;
-                    if (!m.temp)
-                    {
-                        m.aggro = 0;
-                        m.tgt = null
-                    }
-                })
-            }]
-        ]
+                m.aggro = 0;
+                m.tgt = null
+            }
+        })
     })
 }
 // ================================================================ FRAT BACKYARDS: beer pong + beer die
