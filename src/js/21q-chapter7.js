@@ -227,12 +227,11 @@ function c7BubUpd(dt)
         }
     }
 }
-// say a line: bubble + subtitle (no card)
+// say a line: the cream speech balloon over the speaker (no card)
 function c7Say(n, t, d = 2.8)
 {
     if (!n) return;
-    c7Bub(n, t, d);
-    c1Sub(n.isP ? 'Danny' : (n.name || ''), t)
+    c1Sub(n, t, d + .3)
 }
 async function c7DanSay(t, d = 2.8)
 {

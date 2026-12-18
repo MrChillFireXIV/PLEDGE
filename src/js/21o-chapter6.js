@@ -566,7 +566,7 @@ function c6FrogSay(n, t, d = 2.4)
     if (!c4Live(n)) return;
     bubble(n, t, d);
     if (n.bub) n.bub.position.y = .9;
-    c1Sub('Grant Ashby', t)
+    c1Sub(n, t, d + .4)
 }
 
 function c6Hut(on)
