@@ -230,7 +230,7 @@ async function c3FrameCine(done)
     await c6Cine(async () =>
     {
         /* 1. the payphone, late at night */
-        c1Sub('', 'That night. A payphone outside Hank\'s Market.');
+        nvSign('11:24 PM', 'Payphone · Hank\'s Market');
         for (let i = 0; i < 7; i++) tone([697, 770, 852, 941][i % 4], .09, 'sine', .05, .6 + i * .16);
         await W(2.2);
         for (let i = 0; i < 3; i++)
@@ -281,7 +281,7 @@ async function c3FrameCine(done)
             }, 120);
             c4Shot([62, 16, 58], [92, 1, 98], 0)
         });
-        c1Sub('', 'A hostage call. Harrowgate PD sends SWAT to all three houses a little after midnight.');
+        nvSign('12:10 AM', 'SWAT · Greek Row');
         c4Shot([66, 10, 74], [92, 1, 100], .5);
         await W(3.2);
         for (const b of HS)
@@ -295,85 +295,88 @@ async function c3FrameCine(done)
             c3Flash();
             await W(.3);
             c3Shut(b.id);
-            c1Sub('',
+            nvSign('',
             {
-                opd: 'Omega Psi Delta.',
-                kan: 'Kappa Alpha Nu.',
-                gwz: 'Gamma Omega Zeta.'
-            } [b.id] + ' No hostages.');
+                opd: 'Omega Psi Delta',
+                kan: 'Kappa Alpha Nu',
+                gwz: 'Gamma Omega Zeta'
+            } [b.id], 1.8);
             await W(1.7)
         }
         c1Sub(null);
         /* 3. the next morning on the ΓΩΖ steps */
         const g = HS[2];
-        await c4Fade(async () =>
+        await nvJump(
         {
-            c4Off('c3fp');
-            c3SirenOverlay(false);
-            clearInterval(blink);
-            blink = null;
-            S.gt = 8.4;
-            ruiz = c4Pup('cops', g.ex - 1.3, g.ez, -PI / 2,
+            h: 8.3,
+            place: 'ΓΩΖ house · the next morning',
+            during: async () =>
             {
-                tag: 'c3fm',
-                int: null,
-                name: 'Detective Alana Ruiz',
-                title: 'Harrowgate PD',
-                fem: true,
-                lvl: 8
-            });
-            const bag = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), SM(
-            {
-                color: 0xf6f6f2,
-                roughness: .4,
-                transparent: true,
-                opacity: .92
-            }));
-            bag.scale.set(1.3, 1, .8);
-            bag.userData.noMerge = 1;
-            if (ruiz.g.P && ruiz.g.P.hL)
-            {
-                ruiz.g.P.hL.add(bag);
-                bag.position.set(0, -.14, .04)
-            }
-            ruiz.pup.post = gg =>
-            {
-                const p = gg.P;
-                if (!p) return;
-                p.aL.rotation.set(-2.75, 0, -.15);
-                p.eL.rotation.set(-.25, 0, 0)
-            };
-            for (let i = 0; i < 4; i++)
-            {
-                const r = c4Pup(i % 2 ? 'activists' : 'studentgov', g.ex - 6.2 + (i % 2) * .6, g.ez - 2.4 + i * 1.6, PI / 2,
+                c4Off('c3fp');
+                c3SirenOverlay(false);
+                clearInterval(blink);
+                blink = null;
+                S.gt = 8.4;
+                ruiz = c4Pup('cops', g.ex - 1.3, g.ez, -PI / 2,
                 {
                     tag: 'c3fm',
                     int: null,
-                    name: 'Reporter',
-                    title: 'Press',
-                    lvl: 3
+                    name: 'Detective Alana Ruiz',
+                    title: 'Harrowgate PD',
+                    fem: true,
+                    lvl: 8
                 });
-                c4Look(r, g.ex - 1.3, g.ez);
-                const cm = new THREE.Mesh(bgeo(.16, .12, .1), mt(0x15161a, .5));
-                cm.userData.noMerge = 1;
-                if (r.g.P && r.g.P.hR)
+                const bag = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), SM(
                 {
-                    r.g.P.hR.add(cm);
-                    cm.position.set(0, -.08, .08)
+                    color: 0xf6f6f2,
+                    roughness: .4,
+                    transparent: true,
+                    opacity: .92
+                }));
+                bag.scale.set(1.3, 1, .8);
+                bag.userData.noMerge = 1;
+                if (ruiz.g.P && ruiz.g.P.hL)
+                {
+                    ruiz.g.P.hL.add(bag);
+                    bag.position.set(0, -.14, .04)
                 }
-                r.pup.post = gg =>
+                ruiz.pup.post = gg =>
                 {
                     const p = gg.P;
                     if (!p) return;
-                    p.aR.rotation.set(-1.6, 0, -.1);
-                    p.eR.rotation.set(-1.1, 0, 0)
+                    p.aL.rotation.set(-2.75, 0, -.15);
+                    p.eL.rotation.set(-.25, 0, 0)
+                };
+                for (let i = 0; i < 4; i++)
+                {
+                    const r = c4Pup(i % 2 ? 'activists' : 'studentgov', g.ex - 6.2 + (i % 2) * .6, g.ez - 2.4 + i * 1.6, PI / 2,
+                    {
+                        tag: 'c3fm',
+                        int: null,
+                        name: 'Reporter',
+                        title: 'Press',
+                        lvl: 3
+                    });
+                    c4Look(r, g.ex - 1.3, g.ez);
+                    const cm = new THREE.Mesh(bgeo(.16, .12, .1), mt(0x15161a, .5));
+                    cm.userData.noMerge = 1;
+                    if (r.g.P && r.g.P.hR)
+                    {
+                        r.g.P.hR.add(cm);
+                        cm.position.set(0, -.08, .08)
+                    }
+                    r.pup.post = gg =>
+                    {
+                        const p = gg.P;
+                        if (!p) return;
+                        p.aR.rotation.set(-1.6, 0, -.1);
+                        p.eR.rotation.set(-1.1, 0, 0)
+                    }
                 }
+                c4Shot([g.ex - 5.4, 1.7, g.ez + .6], [g.ex - 1.3, 2.1, g.ez], 0)
             }
-            c4Shot([g.ex - 5.4, 1.7, g.ez + .6], [g.ex - 1.3, 2.1, g.ez], 0)
         });
-        c1Sub('', 'The next morning.');
-        await W(1.6);
-        c1Sub(null);
+        await W(.6);
         for (let i = 0; i < 3; i++)
         {
             c3Flash();
@@ -702,7 +705,7 @@ async function c3CokeParty(done)
         /* 1. the room */
         c4Shot([I.x0 + MX + 9, 4.2, I.z0 + MZ + 8.5], [I.x0 + MX, 1.2, I.z0 + MZ - 1], 0);
         c4Shot([I.x0 + MX + 7.5, 3.6, I.z0 + MZ + 7.5], [I.x0 + MX, 1.2, I.z0 + MZ - 1], .25);
-        c1Sub('', 'That night the house is shaking. Every face in the room is white to the eyebrows.');
+        nvSign('11:30 PM', 'ΓΩΖ house');
         for (const n of ppl)
             if (n.c3d) hype(n, n.c3d);
         snow.rain = 6;
@@ -737,7 +740,6 @@ async function c3CokeParty(done)
             if (i % 12 === 0) noise(.15, .04, 500);
             await W(.05)
         }
-        c1Sub('', 'Somebody tips a whole duffel bag out onto the living-room floor. It keeps coming.');
         await W(2.4);
         c1Sub(null);
         /* 3. snow angels */
@@ -777,7 +779,6 @@ async function c3CokeParty(done)
             }
             await W(.6)
         }
-        c1Sub('', 'Handfuls of it go up at the ceiling and come down over everybody, like the first snow of the year.');
         await W(3.4);
         c1Sub(null);
         /* 5. Grant up on the coffee table, Danny with his water */
@@ -802,12 +803,14 @@ async function c3CokeParty(done)
             await W(1.2)
         }
         c4Shot([P.x - 1.6, 1.8, P.z + 2.2], [P.x, 1.45, P.z], .8);
-        c1Sub('', 'You hold a glass of water and try not to breathe through your nose.');
+        nvHold(DANNY, 'glass');
+        nvPose(DANNY, 'hold');
         await W(3);
         c1Sub(null)
     }, () =>
     {
         run = 0;
+        nvDrop(DANNY);
         if (done) done()
     },
     {

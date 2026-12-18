@@ -3342,7 +3342,6 @@ async function el2RenCine(done)
         c4DanAt(x - .2, z - 1.6, 0);
         c4Shot([x + .2, y + 1.8, z - 5], [x, y + 1.6, z + 3]);
         await c4Wt(.6);
-        c1Sub('', 'The wind stops. Every bird on the mountain goes quiet at once.');
         await c4Wt(2.4);
         c1Sub(null);
         r = el2Ren(x, z + 5.5, 0);
@@ -3402,7 +3401,6 @@ async function el2RenCine(done)
         ]); /* V514: Danny's answer is the reply button, said once */
         /* he changes: smoke, fire, and something enormous where he stood */
         c4Shot([x + 4.5, y + 2.2, z - 4.5], [x, y + 3, z + 5.5], .5);
-        c1Sub('', 'Ren opens both hands. Black smoke pours out of the mask.');
         for (let i = 0; i < 50; i++)
         {
             dbPart(x + (rnd() - .5) * 1.5, y + .5 + rnd() * 2.5, z + 5.5 + (rnd() - .5) * 1.5,
@@ -3542,7 +3540,7 @@ async function el2Fusion(done)
         C4.dan.look = [cx, czz];
         c4Shot([x + 4, y + 2, z - 6], [cx, y + 2.5, czz]);
         await c8Lines([
-            [null, 'The beast goes down on its front knees. It is still breathing.', 2.6],
+            2.2,
             [s, 'Now, Daniel-san. Together. All four. Open the hand all the way.'],
             [DANNY, 'Together. Got it.']
         ]);

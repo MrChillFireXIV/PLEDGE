@@ -1202,11 +1202,9 @@ function c3BoardCine(done)
             c4Shot([g.x + sx * 5.6 - fx * .25, y + 2.9, g.z + sz * 5.6 - fz * .25], [g.x - sx * .8 + fx * 2.45, y + 1.2, g.z - sz * .8 + fz * 2.45]);
             c4Shot([g.x + sx * 5.2 + fx * .5, y + 2.7, g.z + sz * 5.2 + fz * .5], [g.x - sx * .8 + fx * 2.45, y + 1.2, g.z - sz * .8 + fz * 2.45], .3)
         });
-        c1Sub('', 'Four men in good coats file in and stand in a half-circle around the throne.');
         await c4Wt(2.8);
         c4Shot([g.x + fx * 8.2 + sx * 2.6, y + 3.5, g.z + fz * 8.2 + sz * 2.6], [g.x + fx * 1.9, y + 1.15, g.z + fz * 1.9]);
         c4Shot([g.x + fx * 7.2 + sx * 1.6, y + 3.1, g.z + fz * 7.2 + sz * 1.6], [g.x + fx * 1.9, y + 1.15, g.z + fz * 1.9], .35);
-        c1Sub('', 'Nobody sits. Everybody is looking at the silver tray at Grant\'s feet.');
         await c4Wt(3)
     }, done)
 }
@@ -1708,14 +1706,13 @@ function c3UcPass(n)
         c4PupPlace(n, 0);
         c4Shot([mx + sx * 3.6, y + 1.7, mz + sz * 3.6], [mx, y + 1.2, mz]);
         c4Shot([mx + sx * 3.1, y + 1.6, mz + sz * 3.1], [mx, y + 1.2, mz], .25);
-        c1Sub('', 'Danny puts his hands in his pockets and keeps his mouth shut.');
+        nvPose(DANNY, 'pockets');
         await c4Wt(2.6);
         c1Sub(null);
         c4Shot([P.x - dx * .9 + sx * .75, y + 1.75, P.z - dz * .9 + sz * .75], [n.x, y + 1.45, n.z]);
         await c1Line(n, 'A hundred, kid. One bag. Nobody\'s looking. …Well?');
         SCENE = null;
         c4Shot([n.x + dx * .6 - sx * .7, y + 1.7, n.z + dz * .6 - sz * .7], [P.x, y + 1.5, P.z]);
-        c1Sub('', 'He waits. Danny waits longer.');
         await c4Wt(2.8);
         c1Sub(null);
         /* the act drops: head down, shoulders down, and the badge swings out on its chain */
@@ -1753,7 +1750,7 @@ function c3UcPass(n)
         c4Shot([n.x - dx * 1.05 + sx * .62, y + 1.42, n.z - dz * 1.05 + sz * .62], [n.x, y + 1.28, n.z]);
         c4Shot([n.x - dx * .9 + sx * .5, y + 1.4, n.z - dz * .9 + sz * .5], [n.x, y + 1.26, n.z], .3);
         sfx('ui');
-        c1Sub('', 'His shoulders drop. A silver badge swings out on its chain.');
+        nvPose(DANNY, null);
         await c4Wt(2.4);
         c1Sub(null);
         n.title = 'Harrowgate PD · Narcotics';
@@ -1774,7 +1771,6 @@ function c3UcPass(n)
         n.pup.post = null;
         c4To(n, n.x + Math.sin(wa) * 15, n.z + Math.cos(wa) * 15, 1.9);
         c4Shot([P.x - dx * 2.3 + sx * 1.3, y + 1.9, P.z - dz * 2.3 + sz * 1.3], [n.x + Math.sin(wa) * 5, y + 1.2, n.z + Math.cos(wa) * 5]);
-        c1Sub('', 'He walks away without looking back.');
         await c4Wt(3.6);
         c1Sub(null);
         n.hidden = 1;
@@ -1820,7 +1816,6 @@ function c3UcPass(n)
         }
         bag.visible = false;
         sfx('coin');
-        c1Sub('', 'The last 8 ball goes down a storm drain.');
         await c4Wt(1.2);
         C4.dan.lean = 0;
         C4.dan.arms = null;
@@ -2359,7 +2354,6 @@ async function c3WesBackCine(done)
         c4Shot([wx - 6.2, gy + 2, wz + 1.2], [wx, gy + 1, wz], 1.1);
         bubble(w, 'MMPH! MMMPH!', 2.4);
         await c4Wt(2.2);
-        c1Sub('', 'Behind the Tangeman Center, down by the loading dock: a lawn chair, a roll of duct tape, and one very annoyed treasurer.');
         await c4Wt(3.6);
         c1Sub(null);
         c4Shot([wx - 3.4, gy + 1.7, wz + 2.4], [wx + 1.2, gy + 1.25, wz + .4], 1.4);
@@ -2377,7 +2371,6 @@ async function c3WesBackCine(done)
         c4Shot([wx - 2.5, gy + 1.45, wz + .9], [wx, gy + 1.15, wz], 1.6);
         bubble(w, 'MMMPH!!', 2.2);
         await c4Wt(1.8);
-        c1Sub('', 'Black hoods. No letters. No names.');
         await c4Wt(2.4);
         c1Sub(null);
         await c4Fade(async () =>
@@ -2591,7 +2584,6 @@ async function c3FrameBags(done)
         }
         for (const b of bs) sc.remove(b);
         M_.dispose();
-        c1Sub('', 'Three small bags go into your jacket.');
         await c4Wt(2);
         c1Sub(null)
     }, done,

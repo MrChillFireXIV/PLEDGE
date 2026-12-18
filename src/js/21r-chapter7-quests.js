@@ -308,7 +308,12 @@ async function c7FoundGrant(done)
             [fr, 'Ribbit.', 1.8],
             [DANNY, 'Grant. It\'s me. Blink if it\'s you.', 2.4],
             [fr, 'Ribbit.', 1.8],
-            [null, 'He blinks. Slowly. Like he\'s very, very tired of you.', 3]
+            async () =>
+            {
+                await c4Wt(.6);
+                await nvFrogBlink(fr, 0, 1);
+                await c4Wt(1.2)
+            }
         ])
     }, done)
 }
@@ -327,7 +332,13 @@ async function c7FrogTalk(done)
         if (!c4Live(fr)) fr = c7TopTerr();
         c4DanAt(T.x + .4, T.z + 1.2, PI * 1.05);
         c4Shot([T.x - 1.6, 1.4, T.z + 1.8], [T.x, 1.05, T.z - 1.2], 0);
-        c1Sub('', 'Hours later. The sun goes down. Something in the tank changes.');
+        await nvJump(
+        {
+            from: 15,
+            h: 21.6,
+            inside: 1,
+            place: 'Grant\'s tank · after dark'
+        });
         await c4Wt(2.6);
         c6Spark(fr.x, 1.2, fr.z, 0x7fe07a, 10);
         await c4Wt(.6);
@@ -1094,7 +1105,7 @@ async function c7DerekTalk(done)
         if (C6.leash) C6.leash.line.visible = false;
         c4Shot([x + 2.6, 1.7, z + 1.6], [x, 1.6, z], 0);
         await c4Wt(.6);
-        c1Sub('', 'Behind the VIP tent. The wizard is on the dance floor. His staff is propped on a chair. The leash hangs slack.');
+        nvSign('', 'Behind the VIP tent');
         await c4Wt(3);
         await c7Lines([
             [d, 'Danny. DANNY. Do you know what he makes me do? I hold his HAT. I carry his little purse of newt eyes.'],
@@ -1220,13 +1231,20 @@ async function c7VortexCine(done)
             {
                 noise(.6, .18, 180)
             },
-            [null, 'The music cuts out. Two hundred people turn around.', 2.6],
-            [w, 'You. Little wizard with the fake beard.', 2.4], () =>
-            {
-                c7Costume(0);
-                c6Poof(P.x, 2, P.z, 0xdcdcdc)
-            },
-            [w, 'The pledge from the woods. With MY staff. And my FROG.', 2.8]
+            async () =>
+                {
+                    nvDark(.35, .25);
+                    c4Shot([tx - 6, 2.6, tz + 7], [tx + 1, 1.6, tz + 1], .5);
+                    await c4Wt(1.6);
+                    nvDark(0, .6);
+                    c4Shot([tx + 4.6, 2.1, tz + 4.2], [tx + 1.6, 1.6, tz + 1.6], .6)
+                },
+                [w, 'You. Little wizard with the fake beard.', 2.4], () =>
+                {
+                    c7Costume(0);
+                    c6Poof(P.x, 2, P.z, 0xdcdcdc)
+                },
+                [w, 'The pledge from the woods. With MY staff. And my FROG.', 2.8]
         ]);
         const v = c7Vin(...c7Free(tx + 5.4, tz + 4.4), -PI * .75,
         {
@@ -1651,7 +1669,7 @@ const C7CASE = [
     ['q7h5', 'Explain what happened to the ΓΓΗ president', 'silas', [
         [DANNY, 'Silas Okoro answered a text from Vincent. He went to the woods. He didn\'t come back. Not as Silas.', 3.4],
         ['c', 2, 'He\'s in a jar on our porch, man. A JAR.', 2.6],
-        [null, 'For a long moment, nobody on the lawn says anything at all.', 3]
+        [null, '', 3]
     ]]
 ];
 async function c7CaseScene(k, fin)
@@ -1725,7 +1743,6 @@ async function c7Interrupt(done)
         c4Shot([cx + 1.6, 2, cz + 1], [cx - 1, 1.5, cz + 6.6], 1.2);
         await c4Wt(1);
         c4Roar(.08, 1.6);
-        c1Sub('', 'Two hundred heads turn. Grant Ashby. Derek Vance. Alive. Human.');
         await c4Wt(2.8);
         c1Sub(null);
         c4Shot([cx + 2.2, 2.3, cz + 2.2], [cx, 2.2, cz - 4], 1.2);
@@ -1837,15 +1854,22 @@ async function c7VincentFalls(done)
             {
                 c6Glint(v)
             },
-            [null, 'He snaps his fingers. Nothing happens. His eyes stay brown.', 2.8],
-            [v, '…Fine.', 1.6]
+            async () =>
+                {
+                    nvPose(v, 'snap');
+                    tone(1900, .05, 'square', .05);
+                    await c4Wt(.5);
+                    tone(1900, .05, 'square', .05);
+                    await c4Wt(1.4);
+                    nvPose(v, null)
+                },
+                [v, '…Fine.', 1.6]
         ]);
         c4To(v, cx - 14, cz - 6, 2.2);
         c4Shot([cx + 3, 2.2, cz + 2], [cx - 8, 1.6, cz - 5], 1.4);
         await c4Wt(3);
         for (const n of F)
             if (c4Live(n) && n.pup) n.pup.arms = null;
-        c1Sub('', 'Vincent Cross walks off the lawn. Nobody follows him.');
         await c4Wt(3)
     }, done,
     {
@@ -1897,7 +1921,6 @@ async function c7Ending(done)
         c7SignFall('kto');
         c7S().restored = 1;
         await c4Wt(1.2);
-        c1Sub('', 'The ΔΓΡ letters come down. The banners. The merch. Two hundred navy hoodies in a dumpster.');
         await c4Wt(3.4);
         c1Sub(null);
         // Derek goes home to ΔΤΩ
@@ -1989,7 +2012,6 @@ async function c7Ending(done)
             c4Shot([I.x0 + 14.4, 1.9, I.z0 + 10.6], [I.x0 + 12, 1.4, I.z0 + 8], 0)
         });
         await c4Wt(1.2);
-        c1Sub('', 'Nearly everyone who supported him is gone. Vincent packs alone.');
         await c4Wt(2.8);
         c1Sub(null);
         tone(880, .1, 'sine', .05);
@@ -2021,7 +2043,6 @@ async function c7Ending(done)
             ms: 5600
         });
         c4Shot([C7.ev.x + .3, 1.62, C7.ev.z + .6], [C7.ev.x, 1.6, C7.ev.z], 2);
-        c1Sub('', 'Vincent stares at the screen.');
         await c4Wt(3);
         c1Sub(null);
         // the ΑΣΡ house: the original letters back over the door

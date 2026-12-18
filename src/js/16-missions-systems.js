@@ -1358,74 +1358,101 @@ function knockout()
     const first = !!(AM && AM.m.id === 'c1arrive'),
         fresh = first || (!S.done.c1meet && !P.inside),
         wk = fresh && !P.inside ? nearFree(P.x, P.z, .6) : null;
-    card(
+    nvWakeScene(
     {
-        title: 'Lights Out',
-        sp: '',
-        text: fresh ? `You wake up face-down in the grass. A campus security guard is nudging you with his shoe. "Rough first day, huh? Go find wherever you're supposed to be." Someone went through your pockets: ${money$(lost)} gone.` : `You wake up on the couch at the ΑΣΡ house with a bag of frozen peas on your face. Someone went through your pockets: ${money$(lost)} gone.`,
-        ch: [
-            ['Get up', () =>
+        h: fresh ? (S.gt != null ? (S.gt + 2) % 24 : 14) : 9,
+        place: fresh ? '' : 'ΑΣΡ house',
+        lost,
+        move: () =>
+        {
+            if (!first && AM && (AM.m.id === 'dojo' || AM.m.id === 'dojo2')) return; /* a dojo fight: he wakes where he fell, on the summit */
+            if (fresh && wk) goOut(wk[0], wk[1]);
+            else if (!fresh) goIn('asr', 10.6, 27)
+        },
+        by: () =>
+        {
+            if (!fresh) return null;
+            const g = c4Pup('cops', P.x + 1.1, P.z + .5, -PI / 2,
             {
-                money(-lost);
-                S.hp = Math.round(S.mhp * .6);
-                S.trouble = 0;
-                P.bike = 0; /* V474 knocked out in one of The Open Hand's fights: wake on the summit and the same fight starts over */
-                const dojoF = !first && AM && ((AM.m.id === 'dojo' && curStep() && curStep().t === 'fight') || (AM.m.id === 'dojo2' && curStep() && curStep().cenF));
-                if (dojoF)
-                {}
-                else if (fresh && wk) goOut(wk[0], wk[1]);
-                else if (!fresh) goIn('asr', 10.6, 27);
-                P.vx = P.vz = 0;
-                advance(3);
-                NP.forEach(n =>
-                {
-                    n.chase = 0;
-                    if (!n.temp)
-                    {
-                        n.aggro = 0;
-                        n.tgt = null
-                    }
-                });
-                if (dojoF && AM.m.id === 'dojo2')
-                {
-                    try
-                    {
-                        el2KO()
-                    }
-                    catch (e)
-                    {}
-                }
-                else if (dojoF)
-                {
-                    const st = curStep();
-                    for (const n of st.foes_ || [])
-                    {
-                        despawn(n);
-                        const i = AM.temps.indexOf(n);
-                        if (i >= 0) AM.temps.splice(i, 1)
-                    }
-                    st.foes_ = null;
-                    const [x, z] = dojoAt();
-                    mtnGroup(1);
-                    dojoYard(1);
-                    goOut(x + .6, z + 1.6);
-                    S.hp = S.mhp;
-                    runStep();
-                    toast('Back on your feet. The fight starts over.', 2600)
-                }
-                else if (AM && !first) failMission('You got knocked out.');
-                else if (first)
-                {
-                    try
-                    {
-                        refreshGoal(true);
-                        updObj()
-                    }
-                    catch (e)
-                    {}
-                }
-            }]
-        ]
+                tag: 'nvwake',
+                name: 'Campus security',
+                shirt: 0x2a3a5a,
+                sleeve: 0x2a3a5a,
+                pants: 0x1d2028,
+                int: P.inside || null
+            });
+            c4Look(g, P.x, P.z);
+            return g
+        },
+        wake: async g =>
+        {
+            if (!g) return;
+            nvPose(g, 'give');
+            await c4Wt(.6);
+            c1Sub(g, 'Rough first day, huh? Go find wherever you\'re supposed to be.', 2.8);
+            await c4Wt(2.8);
+            nvPose(g, null)
+        }
+    }, () =>
+    {
+        money(-lost);
+        S.hp = Math.round(S.mhp * .6);
+        S.trouble = 0;
+        P.bike = 0; /* V474 knocked out in one of The Open Hand's fights: wake on the summit and the same fight starts over */
+        const dojoF = !first && AM && ((AM.m.id === 'dojo' && curStep() && curStep().t === 'fight') || (AM.m.id === 'dojo2' && curStep() && curStep().cenF));
+        if (dojoF)
+        {}
+        else if (fresh && wk) goOut(wk[0], wk[1]);
+        else if (!fresh) goIn('asr', 10.6, 27);
+        P.vx = P.vz = 0;
+        advance(3);
+        NP.forEach(n =>
+        {
+            n.chase = 0;
+            if (!n.temp)
+            {
+                n.aggro = 0;
+                n.tgt = null
+            }
+        });
+        if (dojoF && AM.m.id === 'dojo2')
+        {
+            try
+            {
+                el2KO()
+            }
+            catch (e)
+            {}
+        }
+        else if (dojoF)
+        {
+            const st = curStep();
+            for (const n of st.foes_ || [])
+            {
+                despawn(n);
+                const i = AM.temps.indexOf(n);
+                if (i >= 0) AM.temps.splice(i, 1)
+            }
+            st.foes_ = null;
+            const [x, z] = dojoAt();
+            mtnGroup(1);
+            dojoYard(1);
+            goOut(x + .6, z + 1.6);
+            S.hp = S.mhp;
+            runStep();
+            toast('Back on your feet. The fight starts over.', 2600)
+        }
+        else if (AM && !first) failMission('You got knocked out.');
+        else if (first)
+        {
+            try
+            {
+                refreshGoal(true);
+                updObj()
+            }
+            catch (e)
+            {}
+        }
     })
 }
 
@@ -1433,29 +1460,28 @@ function passOut()
 {
     if (P.med) toggleMed();
     const lost = Math.floor(S.money / 2);
-    card(
+    nvWakeScene(
     {
-        title: '2:00 AM',
-        sp: '',
-        text: `You pass out on a bench. You wake up on the ΑΣΡ porch at 8 AM, with no memory of walking there and ${money$(lost)} less in your wallet.`,
-        ch: [
-            ['Ugh', () =>
-            {
-                money(-lost);
-                S.gt = 8;
-                S.hp = S.mhp;
-                S.trouble = 0;
-                P.bike = 0;
-                goOut(SPOT.ASR[0] - 1, SPOT.ASR[1]);
-                NP.forEach(n =>
-                {
-                    n.chase = 0;
-                    n.aggro = 0
-                });
-                if (AM) failMission('You passed out.');
-                newDay()
-            }]
-        ]
+        from: 2,
+        h: 8,
+        place: 'ΑΣΡ porch',
+        lost,
+        move: () => goOut(SPOT.ASR[0] - 1, SPOT.ASR[1])
+    }, () =>
+    {
+        money(-lost);
+        S.gt = 8;
+        S.hp = S.mhp;
+        S.trouble = 0;
+        P.bike = 0;
+        goOut(SPOT.ASR[0] - 1, SPOT.ASR[1]);
+        NP.forEach(n =>
+        {
+            n.chase = 0;
+            n.aggro = 0
+        });
+        if (AM) failMission('You passed out.');
+        newDay()
     })
 }
 

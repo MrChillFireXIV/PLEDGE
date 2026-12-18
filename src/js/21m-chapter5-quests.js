@@ -681,9 +681,33 @@ async function c5Argue(done)
                 ['"Sit down. Both of you. You can hate each other after Hughes."', () => res(2)]
             ]
         }));
-        const rep = ['Derek looks at Grant for a long time. "…Twelve times?" Grant shrugs. "You didn\'t pick up."', 'Derek sits down. Slowly. "Any of us," he says. "Fine. Any of us."', 'Somebody at the end of the table laughs. Then Derek does too, a little, and sits. Grant sits a second later.'][r];
-        c1Sub('', rep);
-        await c1Wait(3.6);
+        /* V591 the room's answer, acted: what used to be told in narration */
+        if (r === 0)
+        {
+            c4Look(d, g.x, g.z);
+            await c1Wait(1);
+            c1Sub(d, '…Twelve times?', 1.8);
+            await c1Wait(1.9);
+            nvPose(g, 'shrug');
+            c1Sub(g, 'You didn\'t pick up.', 1.8);
+            await c1Wait(1.9);
+            nvPose(g, null)
+        }
+        else if (r === 1)
+        {
+            nvPose(d, 'down');
+            c1Sub(d, 'Any of us. …Fine. Any of us.', 2.6);
+            await c1Wait(2.8);
+            nvPose(d, null)
+        }
+        else
+        {
+            noise(.5, .05, 1400);
+            nvPose(d, 'shrug');
+            c1Sub(d, 'Ha. …Okay. Okay.', 2);
+            await c1Wait(2.2);
+            nvPose(d, null)
+        }
         c1Sub(null);
         c4To(d, (d.x + g.x) / 2 + .5, (d.z + g.z) / 2, 1.4);
         c4To(g, (d.x + g.x) / 2 - .5, (d.z + g.z) / 2, 1.4);
@@ -1006,7 +1030,6 @@ async function c5ArmorCine(done)
         $('cineskip').hidden = true;
         c4Shot([cx - 4.4, 1.9, cz + 2.6], [cx, 1.5, cz - 1.6], 1.4);
         await c4Wt(.6);
-        c1Sub('', 'Football helmets. Hockey pads. Trash-can lids. A brother from ΘΧ has a couch cushion duct-taped to his chest. Nobody is laughing.');
         await c1Wait(3.8);
         c1Sub(null);
         await c1Line(d, 'They\'re not wandering anymore. They\'re coming up the Row in groups. Our scouts saw them pointing at houses. Yours was first.');
@@ -1287,7 +1310,25 @@ async function c5RifleCine(done)
         C4.dan.dy = .12;
         c4Shot([hx - 1.5, 1.2, hz + 5], [hx - 4, .4, hz + 2.4], 0);
         $('cineskip').hidden = true;
-        c1Sub('', 'Somebody hits Danny from behind. The grass comes up fast. There are more of them coming up the street than there were a minute ago.');
+        /* V591 the hit and the street filling up, shown: one inmate shoves past him, more come up the street */
+        {
+            const hit = c5Inmate(hx - 3.2, hz + 2.9, -PI / 2,
+            {
+                tag: 'c5rifle',
+                pup: 1
+            });
+            c4To(hit, hx + 6, hz + 5, 4.2);
+            for (let i = 0; i < 5; i++)
+            {
+                const m = c5Inmate(hx - 16 - i * 1.6, hz + 3 + (i % 2) * 2.2, PI / 2,
+                {
+                    tag: 'c5rifle',
+                    pup: 1
+                });
+                c4To(m, hx - 8 - i * .8, hz + 3 + (i % 2) * 2.2, 2.6)
+            }
+            c4Shot([hx - 1.5, 1.2, hz + 5], [hx - 11, .9, hz + 3], 2.2)
+        }
         await c1Wait(3.2);
         c1Sub(null);
         c4Shot([72, 1.6, 86], [73.4, 1, 81.5], 1.4);
@@ -1296,7 +1337,6 @@ async function c5RifleCine(done)
         C4.dan.dy = 0;
         c4DanTo(74.4, 83.2, 2.4);
         await c1Wait(1.6);
-        c1Sub('', 'The cruiser\'s trunk is open. The officer left in a hurry. The rack inside isn\'t empty.');
         await c1Wait(3);
         c1Sub(null);
         c5Gun(1);
@@ -1663,7 +1703,10 @@ async function c5Collapse(done)
         await c4Wt(2.8);
         c4Shot([79, 1.8, 619], [80, 1.6, 616], 1.6);
         await c4Wt(1.2);
-        c1Sub('', 'Grant doesn\'t move. He doesn\'t look at Preston. He looks at the ground.');
+        {
+            const gg = C4.pups.find(n => n.name === 'Grant Ashby' && n.c4tag === 'c5end') || C4.pups.find(n => n.name === 'Grant Ashby');
+            if (gg) nvPose(gg, 'down')
+        }
         await c1Wait(3);
         c1Sub(null);
         c4Shot([70, 2, 620], [pv.x, 1.5, pv.z], 1.4);

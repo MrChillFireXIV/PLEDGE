@@ -153,8 +153,9 @@ CHSCENE[10] = async function()
     big('CHAPTER 10 · RITUAL', 2800);
     await c4Wt(2.4);
     await c8Lines([
-        [null, 'Initiation night. Hell Week is over. The Lantern Walk isn\'t.', 3],
-        [null, 'Black robes and blank masks for the brothers. White cloaks for the pledges.', 3]
+        () => nvSign('Initiation night', 'ΑΣΡ house'),
+        2.6,
+        2
     ]);
     {
         const [a, b] = at(3.2, 0);
@@ -231,7 +232,8 @@ CHSCENE[10] = async function()
     c4To(c10K('marcus'), ...c10X(2.7, 2.8), 1.4);
     c4DanTo(...c10X(0, 3.4), 1.4);
     await c8Lines([
-        [null, 'Fourteen lanterns down Lake Road. Into the trees. To the Lodge.', 3]
+        () => nvSign('', 'Lake Road → the Lodge'),
+        3
     ]);
     c4Shot(c10W(6, 3.2, 13), c10W(-2, 1, 2), 1);
     await c4Wt(4.6);
@@ -293,7 +295,7 @@ CHSCENE[10] = async function()
         [128, .55]
     ]);
     await c8Lines([
-        [null, 'The trees lean in. The Lodge windows glow one at a time. In every one of them, someone small is waiting.', 3.6],
+        3,
         [DANNY, '(…Oh. Oh, here it comes.)']
     ]);
     big('PHASE I · THE SELF', 2600);
@@ -494,7 +496,7 @@ async function c10Q1Open(done)
         c4Shot(c10W(2.4, 1.8, 6.4), c10W(-4, 1, -4), 0);
         await c4Wt(.6);
         await c8Lines([
-            [null, 'Things from home lie in the grass where they can\'t possibly be. A sweatshirt. A helmet. A letter.', 3.4],
+            3,
             [v, 'Danny! DANNY! Come here, I want everybody to see you!'],
             [DANNY, '(…Dad?)']
         ])
@@ -505,7 +507,8 @@ async function c10Q1Open(done)
 }
 const C10MEM = {
     shirt: [
-        [null, 'Age five. The Kowalski living room. Big Ed\'s buddies on the couch.', 2.8], 'ed', [0, 'Look at him! FUTURE ALPHA SIGMA RHO! Class of… whatever year it is when he\'s big!'], () =>
+        () => nvSign('Age 5', 'The Kowalski living room'),
+        2.4, 'ed', [0, 'Look at him! FUTURE ALPHA SIGMA RHO! Class of… whatever year it is when he\'s big!'], () =>
         {
             try
             {
@@ -514,15 +517,17 @@ const C10MEM = {
             catch (e)
             {}
         },
-        [null, 'Everybody clapped. Five-year-old Danny decided that clapping meant you were loved.', 3.6]
+        2
     ],
     helmet: [
-        [null, 'Age nine. A muddy field, a Saturday morning.', 2.6], 'kid', [1, 'Dad, I don\'t want to play anymore.'], 'ed', [0, 'No quitting! Kowalskis don\'t quit!'],
-        [null, 'He played the whole season. He hated every minute of it. His dad never missed a game.', 3.6]
+        () => nvSign('Age 9', 'A muddy field · Saturday'),
+        2.2, 'kid', [1, 'Dad, I don\'t want to play anymore.'], 'ed', [0, 'No quitting! Kowalskis don\'t quit!'],
+        1.6
     ],
     letter: [
-        [null, 'Age seventeen. The driveway. Big Ed reading a letter out loud with his voice cracking.', 3.2], 'ed', [0, 'A FULL SCHOLARSHIP. Harrowgate. My kid.'], 'kid', [1, 'Dad… I\'m not sure I even want to rush.'], 'ed', [0, 'NOT SURE?! Kowalskis are ALWAYS sure!'],
-        [null, 'So Danny made himself sure.', 2.8]
+        () => nvSign('Age 17', 'The driveway'),
+        2.2, 'ed', [0, 'A FULL SCHOLARSHIP. Harrowgate. My kid.'], 'kid', [1, 'Dad… I\'m not sure I even want to rush.'], 'ed', [0, 'NOT SURE?! Kowalskis are ALWAYS sure!'],
+        1.6
     ]
 };
 async function c10Memory(k, done)
@@ -626,7 +631,7 @@ async function c10Q1Order(done)
                         catch (e)
                         {}
                     },
-                    [null, 'The objects shiver and slide back off the table. That isn\'t when it happened.', 2.4]
+                    1.6
                 ]
             ]);
             const c = await c8Choose(null, 'The Boy Before', ['Which memory comes first?', 'Which one comes next?', 'And the last one?'][slot], opts);
@@ -650,7 +655,7 @@ async function c10Q1Order(done)
             await c4Wt(.9)
         }
         await c8Lines([
-            [null, 'Five. Nine. Seventeen. A light comes up from the table, and the memories start to play.', 3]
+            2.4
         ])
     }, done)
 }
@@ -675,7 +680,8 @@ async function c10Q1Project(done)
             [160, .6]
         ]);
         await c8Lines([
-            [null, 'The kitchen table, every night. Big Ed tells the same stories about Alpha Sigma Rho.', 3],
+            () => nvSign('Every night', 'The Kowalski kitchen'),
+            2.4,
             [ed, '…and the whole house is chanting my name, and I\'m standing on the roof with the Dean\'s fountain mower, and THAT\'S when I knew. I belonged.'],
             [ed, 'You\'ll know it too, kid. When they want you. You\'ll feel it.']
         ]);
@@ -688,7 +694,7 @@ async function c10Q1Project(done)
         await c8Lines([
             [kd, 'What if they don\'t want me?'],
             [ed, 'Then you MAKE \'em want you.'],
-            [null, 'He nodded. He spent the next ten years making people want him.', 3.2]
+            1.6
         ]);
         await c8Choose(null, 'The Boy Before', 'What do you see?', [
             ['"Dad did this to me."', 0, [
@@ -709,13 +715,21 @@ async function c10Q1Project(done)
         await c4Wt(1.6);
         c4Shot(c10W(3, 2.4, 8), c10W(-4, 2, -8), 1.2);
         await c8Lines([
-            [null, 'For a few seconds, the clearing is just a clearing. Crickets. The Lodge. Ezra breathing.', 3],
-            [DANNY, '(I wanted to belong long before Alpha Sigma Rho. Long before Grant. Long before any of them.)']
+            async () =>
+                {
+                    for (let i = 0; i < 6; i++)
+                    {
+                        tone(4200, .04, 'sine', .02);
+                        tone(4300, .04, 'sine', .02, .06);
+                        await c4Wt(.4)
+                    }
+                },
+                [DANNY, '(I wanted to belong long before Alpha Sigma Rho. Long before Grant. Long before any of them.)']
         ]);
         C10.trip = .62;
         await c4Wt(1);
         await c8Lines([
-            [null, 'Then the grass starts moving again. New things lie in it: a duffel bag, a prison sign, a five-dollar bill.', 3.2]
+            2.6
         ])
     }, done)
 }
@@ -838,13 +852,14 @@ function c10College(k)
                     abs: 1
                 });
                 await c8Lines([
-                    [null, 'One duffel bag. Everything he owned fit inside it, with room left over for the nerves.', 3.2],
+                    2.4,
                     [t, 'Okay. Okay. You can do this.']
                 ]);
                 c10Fade(t)
             }
             if (k === 'hughes') await c8Lines([
-                [null, 'Move-in day. Big Ed drove six hours on a busted transmission and dropped him off at the front gate of a prison.', 3.4],
+                () => nvSign('Move-in day', 'Hughes Correctional · front gate'),
+                2.8,
                 [DANNY, '(He was so proud he didn\'t even read the sign.)']
             ]);
             if (k === 'five')
@@ -855,7 +870,8 @@ function c10College(k)
                 });
                 await c8Lines([
                     [e, 'Here. Five bucks. Don\'t spend it all in one place.'],
-                    [null, 'He never spent it. It\'s still in his wallet.', 2.6]
+                    () => nvPose(DANNY, 'pockets'),
+                    1.6
                 ]);
                 c10Fade(e)
             }
@@ -938,7 +954,7 @@ async function c10Throne(done)
             [DANNY, 'Yeah.'],
             [g, 'Then you already know what this house is. The question is whether you want it.'],
             [DANNY, '(That was the first time I really wanted it. Not for Dad. For me.)'],
-            [null, 'Things he carried that semester lie in the grass around the throne. Some of them felt like home. Some of them felt like a hand on the back of his neck.', 4]
+            2
         ]);
         c10FrShow(1);
         c10Fade(g)
@@ -1014,7 +1030,7 @@ async function c10Q2End(done)
         c10Chairs(1, 1);
         await c4Wt(1.2);
         await c8Lines([
-            [null, 'The memories sink back into the grass. Where they were, a row of empty chairs is waiting.', 3.2]
+            2.6
         ]);
         big('PHASE II · THE BROTHERHOOD', 2600);
         await c4Wt(1.4)
@@ -1181,7 +1197,7 @@ async function c10Q3Open(done)
         await c4Wt(2);
         c10Chairs(1);
         await c8Lines([
-            [null, 'The chairs slide into a circle beneath the trees. Five of them. Nobody is sitting in any.', 3.2],
+            2.6,
             [DANNY, '(One of these is his. I already know it is.)']
         ])
     }, done)
@@ -1209,11 +1225,11 @@ const C10AO = {
     clip: [1, 'Andre\'s roll-call clipboard', [
         [0, 'Roll call! Six o\'clock! Kowalski!'],
         [DANNY, 'Here.'],
-        [null, 'Every night at six. He never once marked Danny late, even on the nights he was.', 3.2]
+        1.6
     ]],
     pin: [-1, 'His pledge captain pin', [
         [0, 'Pledge captain. It means I take the heat first. That\'s the job.'],
-        [null, 'He took a lot of it. Most of it, nobody saw.', 2.8]
+        1.6
     ]],
     mask: [0, 'A sheep mask in the grass', [
         [0, 'Carter told me to wear the mask. I\'m the pledge captain. You do what the Pledge Master says.'],
@@ -1283,7 +1299,13 @@ async function c10Q3Place(fin)
         catch (e)
         {}
         await c8Lines([
-            [null, 'He sets Andre\'s roll-call whistle on the seat. It looks very small there.', 3]
+            async () =>
+            {
+                nvPose(DANNY, 'give');
+                await c4Wt(1.6);
+                nvPose(DANNY, null);
+                await c4Wt(.8)
+            }
         ])
     }, fin)
 }
@@ -1304,7 +1326,7 @@ async function c10Q3End(done)
             ['"You\'re not here because of what happened in the Haze Room. I\'m not going to pretend you just left."', 1]
         ]);
         await c8Lines([
-            [null, 'Brotherhood isn\'t only the people still in the room. It\'s the ones who got hurt. The ones who didn\'t come back.', 3.8]
+            2
         ]);
         c4Shot(c10W(0, 3, 9), c10W(0, 1, -2), 1.4);
         await c4Wt(.4);
@@ -1341,7 +1363,7 @@ async function c10Q3End(done)
         catch (e)
         {}
         await c8Lines([
-            [null, 'The chairs fade. Smoke comes up out of the grass, and in the smoke, a room he knows: a chalkboard, a clock, a steel door.', 3.6]
+            3
         ])
     }, done)
 }
@@ -1548,22 +1570,25 @@ function c10RmFind(p)
 }
 const C10RMS = {
     bel: [
-        [null, '1971. The basement under the old Kappa house, before anyone called it anything.', 3],
+        () => nvSign('1971', 'Basement · old Kappa house'),
+        2.6,
         [1, 'Pull up a crate! This is OUR room now.'],
         [2, 'Nobody upstairs can hear us down here. Best room in the house.'],
-        [null, 'They\'re laughing. All of them. It\'s just a room where brothers went to be themselves.', 3.4]
+        2
     ],
     pre: [
-        [null, 'Hell Week. The Haze Room, the way Danny knows it.', 2.6],
+        () => nvSign('Hell Week', 'The Haze Room'),
+        2,
         [1, 'DRINK. Until the clock stops.'],
         [2, 'Rule six! The rules change when the Goat decides!'],
-        [null, 'The laughing is gone. Only the shouting is left.', 2.8]
+        1.8
     ],
     sil: [
-        [null, 'After. Andre under a sheet. Everybody standing very still.', 2.8],
+        () => nvSign('After', 'The Haze Room'),
+        2.2,
         [1, 'Nobody says what happened to Andre. Not you, not them, not me. Ever.'],
         [0, '…Agreed.'],
-        [null, 'Then no one says anything at all, for weeks.', 2.8]
+        2
     ]
 };
 
@@ -1706,7 +1731,7 @@ async function c10RmOrder(done)
                         catch (e)
                         {}
                     },
-                    [null, 'The chalk smears and runs. That isn\'t how it happened.', 2.2]
+                    1.6
                 ]
             ]));
             left.splice(left.indexOf(order[s]), 1);
@@ -1718,7 +1743,7 @@ async function c10RmOrder(done)
             {}
         }
         await c8Lines([
-            [null, 'Belonging. Then pressure. Then silence. The room wrote it in that order every single time.', 3.4]
+            2
         ]);
         await c8Choose(null, 'The Room Remembers', 'What does loyalty owe a room like this?', [
             ['"Loyalty means protecting the house, whatever it did."', 0, [
@@ -1730,7 +1755,7 @@ async function c10RmOrder(done)
             ['"Loyalty doesn\'t mean protecting what\'s wrong, or hiding the truth because it hurts."', 1]
         ]);
         await c8Lines([
-            [null, 'The house gave him a place to belong. Then it used that belonging to buy his silence.', 3.4]
+            2
         ]);
         c10Del('rmp');
         c4Shot(c10W(0, 3, 7), c10W(0, 1.2, -4), 1.6);
@@ -1746,7 +1771,7 @@ async function c10RmOrder(done)
         {}
         await c4Wt(.8);
         await c8Lines([
-            [null, 'The smoke changes. The chalkboard becomes an altar. The steel door becomes two pillars. Seven stones rise out of the grass around the clearing.', 4]
+            3.6
         ]);
         big('PHASE III · THE OATH', 2600);
         await c4Wt(1.4)
@@ -1946,7 +1971,7 @@ async function c10ValOath(done)
             ['"I will. All of it."', 1]
         ]);
         await c8Lines([
-            [null, 'All seven stones go dark at once. In the middle of the clearing, the smoke pulls together into one last memory.', 3.4]
+            3
         ]);
         c10Stones(1, 1);
         c10Haze(1, 0)
@@ -1978,7 +2003,8 @@ async function c10ConfMem(done)
         if (ez && ez.pup) ez.pup.lie = 1;
         if (an && an.pup) an.pup.st = 'punch';
         await c8Lines([
-            [null, 'The Washout. Andre has Ezra pinned on the wet concrete.', 3],
+            () => nvSign('', 'The Washout'),
+            2.4,
             [an, 'This is YOUR fault! All of you!'],
             [ez, 'DANNY!']
         ]);
@@ -2007,7 +2033,11 @@ async function c10ConfMem(done)
         if (dn && dn.pup) dn.pup.st = '';
         if (ez && ez.pup) ez.pup.lie = 0;
         await c8Lines([
-            [null, 'Andre doesn\'t get up.', 2.6]
+            async () =>
+            {
+                if (an) c4Shot([an.x + 1.6, 1.1, an.z + 1.4], [an.x, .3, an.z], 1.4);
+                await c4Wt(2.4)
+            }
         ]);
         c10Fade(ez);
         const gm = c10Ghost('grant', ...c10X(-3, -2), PI / 2, 'Grant Ashby', 'a memory',
@@ -2017,7 +2047,7 @@ async function c10ConfMem(done)
         await c8Lines([
             [gm, 'Andre panicked and ran. That\'s the story. From everybody.'],
             [dn, '…Agreed.'],
-            [null, 'And every day since, he has let the whole house believe it.', 3]
+            2
         ]);
         c10Fade(an);
         c10Fade(dn);
@@ -2145,7 +2175,7 @@ async function c10Initiate(done)
         catch (e)
         {}
         await c8Lines([
-            [null, 'Three sets of letters. The circle closes around them.', 2.8]
+            2.4
         ])
     }, done)
 }
@@ -2178,9 +2208,13 @@ async function c10Final(done)
         c10Mask(lo.g, 0);
         await c4Wt(.6);
         await c8Lines([
-            [null, 'The colours drain back out of the world. The Lodge windows are only windows. The trees are only trees.', 3.4],
-            [null, 'The clearing looks exactly the way it did before the ritual. Nothing out here has changed.', 3.2],
-            [null, 'Danny has.', 2.4]
+            async () =>
+            {
+                c4Shot(c10W(9, 5, 12), c10W(0, 1.5, -4), 2.4);
+                await c4Wt(3);
+                c4Shot([P.x + 1.2, P.y + 1.7, P.z + 1.6], [P.x, P.y + 1.55, P.z], 1.6);
+                await c4Wt(2.2)
+            }
         ]);
         // sunrise on the Lodge steps
         await c4Fade(async () =>
@@ -2284,7 +2318,22 @@ async function c10Final(done)
         });
         await c8Lines([
             [c10K('tank'), 'BROTHER DANNY! BROTHER EZRA! BROTHER MARCUS!'],
-            [null, 'They lift him onto their shoulders. Danny has changed. The house around him hasn\'t. Not yet.', 3.6]
+            async () =>
+            {
+                /* they lift him onto their shoulders */
+                if (!C4.dan) c4DanAt(P.x, P.z, P.face);
+                const lift = [c10K('tank'), c10K('grant')].filter(n => n && n.pup);
+                lift.forEach((n, i) => c4To(n, P.x + (i ? .45 : -.45), P.z - .15, 2.4));
+                await c4Wt(.9);
+                nvPose(DANNY, 'cheer');
+                for (let k = 0; k <= 1.001; k += .05)
+                {
+                    C4.dan.dy = .95 * Math.sin(k * PI / 2);
+                    await c4Wt(.03)
+                }
+                c4Shot([P.x + 3.6, P.y + 2.2, P.z + 4], [P.x, P.y + 2, P.z], 1.6);
+                await c4Wt(2.6)
+            }
         ]);
         big('CHAPTER 10 · RITUAL · COMPLETE', 3200);
         await c4Wt(3.4)
@@ -2450,7 +2499,7 @@ const C10M = [
                 x,
                 z
             }
-        }, 2.8, ['Andre running roll call in the rain, clipboard over his head.', 'Andre splitting a sandwich with Ezra at two in the morning, during Hell Week.', 'Andre telling a freshman where the good bathroom is.', 'Andre in a sheep mask, doing what he was told.', 'Andre on the wet concrete, not getting up.'], 4),
+        }, 2.8, ['Andre running roll call in the rain, clipboard over his head.', 'Andre splitting a sandwich with Ezra at two in the morning, during Hell Week.', 'Andre telling a freshman where the good bathroom is.', 'Andre in a sheep mask, doing what he was told.', 'Andre on the wet concrete, not getting up.'], 4, c10AndreActs()),
         c5List('Leave something for Andre', [
         {
             k: 'q10w',
@@ -2563,7 +2612,7 @@ const C10M = [
             t: 'cine',
             run: c10Confess
         },
-        c10StayStep('Stay where you are. Let them answer.', () => c10P(0, -4.4), 1.8, ['Nobody moves.', 'Somebody in the circle swears under his breath.', 'Ezra is crying. Marcus has a hand on his shoulder.', 'The Pig mask turns away. The Goat mask doesn\'t.'], 3),
+        c10StayStep('Stay where you are. Let them answer.', () => c10P(0, -4.4), 1.8, ['Nobody moves.', 'Somebody in the circle swears under his breath.', 'Ezra is crying. Marcus has a hand on his shoulder.', 'The Pig mask turns away. The Goat mask doesn\'t.'], 3, c10ConfActs()),
         {
             t: 'cine',
             run: c10ConfResp
@@ -2594,3 +2643,107 @@ const C10M = [
     {})
 ];
 M.push(...C10M);
+
+/* V591 Andre's memory, acted out by his memory at the chair instead of told */
+function c10AndreActs()
+{
+    let an = null;
+    const mk = () =>
+    {
+        if (an && c4Live(an)) return an;
+        const [x, z] = c10ChairXZ(C10ANDRE);
+        an = c10Ghost('andre', x + .9, z + .4, Math.atan2(C10C.x - x, C10C.z - z), 'Andre Wallace', 'a memory',
+        {
+            abs: 1,
+            tag: 'c10am'
+        });
+        return an
+    };
+    const A = [() =>
+    {
+        const n = mk(); /* roll call in the rain, clipboard held over his head */
+        if (!n) return;
+        n.pup.lie = 0;
+        nvPose(n, 'cheer');
+        for (let i = 0; i < 4; i++) setTimeout(() =>
+        {
+            try
+            {
+                c6Spark(n.x + (rnd() - .5), 2.6, n.z + (rnd() - .5), 0x9cc8ff, 8)
+            }
+            catch (e)
+            {}
+        }, i * 700)
+    }, () =>
+    {
+        const n = mk(),
+            e = c10K('ezra'); /* half a sandwich for Ezra */
+        if (!n) return;
+        if (e) c4Look(n, e.x, e.z);
+        nvPose(n, 'give')
+    }, () =>
+    {
+        const n = mk(); /* pointing a freshman to the good bathroom */
+        if (!n) return;
+        c4Face(n, n.a + 1.2);
+        nvPose(n, 'point')
+    }, () =>
+    {
+        const n = mk(); /* the sheep mask, head down */
+        if (!n) return;
+        c10Mask(n.g, 1, 1);
+        nvPose(n, 'down')
+    }, () =>
+    {
+        const n = mk(); /* on the wet concrete */
+        if (!n) return;
+        nvPose(n, null);
+        c10Mask(n.g, 0, 1);
+        n.pup.lie = 1
+    }];
+    A.reset = () =>
+    {
+        c4Off('c10am');
+        an = null
+    };
+    A.end = () =>
+    {
+        if (an && c4Live(an)) c10Fade(an);
+        an = null
+    };
+    return A
+}
+/* the circle answers Danny's confession without words */
+function c10ConfActs()
+{
+    const A = [() => 0, () =>
+    {
+        const n = c10RingN(3) || c10RingN(1);
+        if (n) c1Sub(n, '…Jesus.', 2)
+    }, () =>
+    {
+        const e = c10K('ezra'),
+            m = c10K('marcus');
+        if (e) nvPose(e, 'cover');
+        if (e && m && m.pup)
+        {
+            c4To(m, e.x + .55, e.z + .2, 1.2);
+            c4Look(m, e.x, e.z);
+            setTimeout(() => nvPose(m, 'give'), 700)
+        }
+    }, () =>
+    {
+        const p = c10K('logan');
+        if (p) c4Face(p, p.a + PI)
+    }];
+    A.reset = () =>
+    {
+        for (const k of ['ezra', 'marcus', 'logan'])
+        {
+            const n = c10K(k);
+            if (n) nvPose(n, null)
+        }
+    };
+    A.end = A.reset;
+    return A
+}

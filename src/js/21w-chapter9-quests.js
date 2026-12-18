@@ -207,7 +207,8 @@ async function c9Escort(n, title, done)
         C4.dan.y = .6;
         c4Shot(c9AW(7.6, 2.2, 9.2), c9AW(2.6, .8, 4.8), 0);
         await c8Lines([
-            [null, 'Lights out. Danny lies awake, waiting for it.', 2.6]
+            () => nvDark(.5, .8),
+            2.4
         ]);
         const a = c9Fig('shade', 9, 10, PI * 1.2, 'A hooded brother',
             {
@@ -253,7 +254,16 @@ async function c9Escort(n, title, done)
         c9Blind(1);
         await c4Wt(.6);
         await c8Lines([
-            [null, 'Down the basement stairs. Danny counts the steps. Twenty-two. Then a door. Then cold air.', 3.4]
+            async () =>
+            {
+                for (let i = 0; i < 22; i++)
+                {
+                    tone(90 + (i % 2) * 14, .07, 'sine', .05);
+                    await c4Wt(.1)
+                }
+                noise(.5, .08, 400);
+                await c4Wt(.8)
+            }
         ]);
         for (let i = 0; i < 4; i++)
         {
@@ -844,8 +854,8 @@ CHSCENE[9] = async function()
     big('CHAPTER 9 · HELL WEEK', 2800);
     await c4Wt(2.4);
     await c8Lines([
-        [null, 'A week after the Haze Room, the house acts like nothing happened.', 3],
-        [null, 'The Haze Room is still there. So are the men who ran it.', 3]
+        () => nvSign('One week later', 'ΑΣΡ house'),
+        3
     ]);
     c4Shot(c9AW(21.4, 1.8, 23.6), c9AW(18.4, 1.65, 21.8), 1.2);
     await c8Lines([
@@ -974,7 +984,7 @@ async function c9N1Open(done)
         const f3 = c9F('f3');
         c4Shot(c9QW(20, 2.6, 22), c9QW(20, 1.8, 8), 1.6);
         await c8Lines([
-            [null, 'Seven doors. Seven robed figures behind them. Seven blank masks, turned toward him.', 3.4],
+            3,
             [f3, 'You don\'t belong here.'],
             [c9F('f0'), 'You were never chosen. You were tolerated.'],
             [c9F('f6'), 'Open the doors, associate. Prove us wrong.']
@@ -1066,7 +1076,7 @@ async function c9N1Final(done)
         c4Shot(c9QW(20, 2.2, 6.6), c9QW(20, 2.3, .4), 1.2);
         await c4Wt(1.4);
         await c8Lines([
-            [null, 'Painted on the wall behind the last door: NOT A BROTHER YET.', 3],
+            3,
             [c9F('f3'), 'Not yet.'],
             [DANNY, '(Not yet. But not never.)']
         ]);
@@ -1372,7 +1382,7 @@ async function c9N2Open(done)
         await c9Unveil(2, 44, 13, PI, [44, 2.2, 16.6], [45, 1.4, 6]);
         c4Shot(c9QW(46, 2.4, 16.4), c9QW(52, 1.2, 4), 1.6);
         await c8Lines([
-            [null, 'The house. His house, almost. The frames hang crooked. The rooms go on longer than they should.', 3.4],
+            3,
             [c9F('w1'), 'Chores, associate. The house is a mess.'],
             [c9F('w2'), 'Put everything back where it belongs.']
         ])
@@ -1457,7 +1467,7 @@ async function c9N2Loop(done)
             c4Shot(c9QW(45, 2, 13), c9QW(42, 1.4, 9), 0)
         });
         await c8Lines([
-            [null, 'Through the exit… and into the first room again. The gavel is back on the TV. The frame is back on the floor. The dust is back.', 3.6],
+            3,
             [DANNY, '(It loops. They built it so it never ends.)']
         ]);
         const w1 = c9F('w1'),
@@ -1485,7 +1495,7 @@ async function c9N2End(done)
         c4Shot(c9QW(46, 2, 14), c9QW(46, 1.5, 4), 0);
         await c4Wt(.6);
         await c8Lines([
-            [null, 'Nobody saw him put it back. Nobody saw him sweep. He did it anyway.', 3.2]
+            2
         ]);
         await c9NightEnd(2, 'Membership is responsibility, not privilege. Service still matters when nobody notices.', 5)
     }, done)
@@ -1587,7 +1597,7 @@ async function c9N3Open(done)
         await c9Unveil(3, 2, 33, 0, [6, 2, 30], [2, 1.4, 38]);
         c4Shot(c9QW(3, 1.8, 34), c9QW(10, 1.4, 40), 1.4);
         await c8Lines([
-            [null, 'A long black corridor. Red lights. Strips of cloth hanging in the dark.', 3]
+            3
         ])
     }, done)
 }
@@ -1635,7 +1645,11 @@ function c9N3Fig(k, x, taunt, opts)
             ]);
             await c8Choose(f, 'Night 3 · The Gauntlet of Fear', 'The mask leans closer.', opts);
             await c8Lines([
-                [null, 'The figure steps back into the dark.', 2]
+                async () =>
+                {
+                    if (f && f.pup) c4To(f, f.x - Math.sin(f.a) * 1.8, f.z - Math.cos(f.a) * 1.8, 1.1);
+                    await c4Wt(1.6)
+                }
             ]);
             if (f)
             {
@@ -1669,7 +1683,13 @@ async function c9N3Grant(done)
             ['"You\'re not Grant. And I\'m not scared of a mask."', 1]
         ]);
         await c8Lines([
-            [null, 'The mask tilts, like it\'s listening. Then the lights die.', 2.6]
+            async () =>
+            {
+                if (g) nvPose(g, 'listen');
+                await c4Wt(1.4);
+                nvDark(1, .15);
+                await c4Wt(1)
+            }
         ]);
         if (g) c9Vis(g, 0);
         try
@@ -1728,7 +1748,8 @@ async function c9D4Open(done)
             ca = c9K('carter'),
             tk = c9K('tank');
         await c8Lines([
-            [null, 'Dusk. The whole house comes out on the lawn to watch.', 2.8],
+            () => nvSign('Dusk', 'ΑΣΡ front lawn'),
+            2.2,
             [gr, 'Every pledge class stands vigil. One candle, one hour. We\'ll call it forty seconds.'],
             [ca, 'Move off the mark, or let the wind take it, and you start over.'],
             [tk, 'DANNY. Danny, look at me. Danny, I\'m doing a bit. Danny.'],
@@ -1878,8 +1899,8 @@ async function c9N4Refuse(done)
             ['"(Point at the board.) Explain how. Then I\'ll take the blame."', 1]
         ]);
         await c8Lines([
-            [j, '…'],
-            [null, 'The Judge doesn\'t have an answer. He never did.', 2.6]
+            [j, '…'], () => nvPose(j, 'down'),
+            2.2
         ]);
         await c9NightEnd(4, 'Accountability matters. But authority without fairness becomes abuse.', 5)
     }, done)
@@ -1922,7 +1943,7 @@ async function c9D5Open(done)
             c4Shot(c9AW(26, 2, 14.4), c9AW(31, .6, 10.4), 0)
         });
         await c8Lines([
-            [null, 'The founders\' trophy, the gold lamp from 1952, lies in pieces under the composites.', 3.2],
+            3,
             [ca, 'Ezra broke it. I saw him. Go tell Grant. That\'s loyalty, Kowalski.'],
             [lo, 'Pretty sure it was Marcus, actually.'],
             [ez, 'I didn\'t touch it, Danny. I swear I didn\'t.'],
@@ -1972,7 +1993,7 @@ async function c9N5Open(done)
         const v = c9F('spk');
         c4Shot(c9QW(58, 2, 15), c9QW(60, 3.6, .8), 1.4);
         await c8Lines([
-            [null, 'A cell. The door is shut. The other two are gone.', 2.8],
+            2.6,
             [v, 'Ezra talked, Kowalski. He says you swung first. He says you wanted to.'],
             [v, 'And Marcus says you\'re going to tell Grant everything and let them take the fall.'],
             [v, 'Sleep tight.']
@@ -2045,7 +2066,7 @@ async function c9N5Lock(done)
                     catch (e)
                     {}
                 },
-                [null, 'The lock buzzes.', 1.6]
+                1.2
             ]],
             ['Star · Lamp · Book', 0, [() =>
                 {
@@ -2056,7 +2077,7 @@ async function c9N5Lock(done)
                     catch (e)
                     {}
                 },
-                [null, 'The lock buzzes.', 1.6]
+                1.2
             ]],
             ['Lamp · Star · Book', 1]
         ]);
@@ -2078,7 +2099,7 @@ async function c9N5Lock(done)
         c4Shot(c9QW(52, 2, 16.6), c9QW(52, 1.4, 12), 1.2);
         await c4Wt(2);
         await c8Lines([
-            [null, 'All three doors open at once. It only ever worked if all three of them told the truth.', 3.2],
+            2.4,
             [c9F('mc'), 'Nobody believe a single thing they say down here. Deal?'],
             [DANNY, 'Deal.']
         ]);
@@ -2168,7 +2189,7 @@ async function c9N6Open(done)
         const j = c9F('judge');
         c4Shot(c9QW(16, 2.6, 22), c9QW(20, 2.4, 3), 1.6);
         await c8Lines([
-            [null, 'A courtroom built out of bedsheets and folding tables. A full gallery. Two masks in the front row he knows: a goat and a pig.', 3.6],
+            3.4,
             [j, 'Take the stand, associate.']
         ])
     }, done)
@@ -2209,7 +2230,8 @@ function c9N6Ex(i)
             c4Shot(c9QW(16.6 + i * .95 + .8, 1.7, 17), c9QW(16.6 + i * .95, .8, 14.6), 0);
             await c4Wt(.4);
             await c8Lines([
-                [null, 'Exhibit ' + t + '. ' + txt, 4]
+                () => nvSign('Exhibit ' + t, txt, 6),
+                2.4
             ]);
             await c8Choose(j, 'Night 6 · Exhibit ' + t, 'The Judge: "Genuine, or fabricated?"', [
                 ['"Genuine."', !!real, [() => c9Wax(-2, 'Wrong call'), [j, 'Look closer.']]],
@@ -2256,10 +2278,12 @@ async function c9N6Verdict(done)
                     catch (e)
                     {}
                 },
-                [null, 'Every light in the room goes out at once.', 2.4],
+                () => nvDark(1, .12),
+                1.6,
                 [gt, '(close, in the dark) Careful, Kowalski. Ezra and Marcus are standing right behind you.']
             ])
         }
+        nvDark(0, .6);
         c4Shot(c9QW(13, 1.75, 12.4), c9QW(14, 1.65, 25.4), 1.2);
         await c8Lines([
             [DANNY, '(Thomas Reyes. The basement stairs. Twelve brothers with one story. They didn\'t write this trial for the values. They wrote it for me.)'],
@@ -2350,7 +2374,7 @@ async function c9N7Open(done)
         const j = c9F('r5');
         c4Shot(c9QW(28, 3.4, 30), c9QW(20, 1.2, 16), 1.8);
         await c8Lines([
-            [null, 'Seven rooms in a ring, built out of every Nightmare of the week. In the middle, a circle of candles. Ezra and Marcus are already there.', 3.6],
+            3.6,
             [j, 'Seven rooms. One last time. Then we\'ll see what you are.']
         ])
     }, done)
@@ -2369,7 +2393,7 @@ const C9R7 = [
             catch (e)
             {}
         },
-        [null, 'He sweeps the spot clean. Nobody claps. That\'s fine.', 2.6]
+        2
     ]],
     ['The Corridor', 'A speaker hisses his own voice at him.', f => [
         [f, '…I didn\'t mean to…'],
@@ -2377,7 +2401,8 @@ const C9R7 = [
     ]],
     ['The Inspection', 'The board of orders, every pair crossed out.', f => [
         [f, 'Satisfy all of them.'],
-        [null, 'He tears the board in half.', 2]
+        () => noise(.4, .25, 3200),
+        1.6
     ]],
     ['The Lock', 'A lamp, a star, a book.', f => [
         [f, 'Ezra says you\'ll break first.'],
@@ -2474,7 +2499,7 @@ async function c9N7Circle(done)
         await c8Lines([
             [ez, 'Showing up when it costs you something.'],
             [mc, 'And still being yourself at the end of it.'],
-            [null, 'The flames in the ring stand straight up. For a second, nobody in a mask says anything.', 3]
+            3
         ]);
         c9S().bia7 = 1;
         await c9NightEnd(7, 'Brotherhood requires loyalty, courage and personal responsibility. It cannot require surrendering your judgment.', 10)
@@ -2503,7 +2528,8 @@ async function c9Ending(done)
         });
         await c4Wt(.8);
         await c8Lines([
-            [null, 'Dawn. They come up out of the basement one at a time. On the table in the chapter room, three candles are still burning.', 3.6]
+            () => nvSign('6:10 AM', 'Chapter room · dawn'),
+            3
         ]);
         const gr = c9K('grant'),
             ca = c9K('carter');
@@ -2542,7 +2568,7 @@ async function c9Ending(done)
             await c4Wt(2.4)
         }
         await c8Lines([
-            [null, 'Hell Week is over. Initiation isn\'t. And Andre is still a secret.', 3.4]
+            2
         ]);
         big('CHAPTER 9 · HELL WEEK · COMPLETE', 3200);
         await c4Wt(3.4)
@@ -3223,7 +3249,7 @@ const C9M = [
                     c4Shot(c9AW(19.2, 1.5, 21.9), c9AW(16.75, 1.1, 20.45), 0);
                     await c8Lines([
                         [ca, 'Shaky hands, Kowalski. Thinking about the basement?'],
-                        [null, 'The flame doesn\'t move.', 2]
+                        2
                     ])
                 }, fin)
             }

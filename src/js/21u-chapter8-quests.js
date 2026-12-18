@@ -244,11 +244,7 @@ CHSCENE[8] = async function()
     big('CHAPTER 8 · INTO THE HAZE ROOM', 2800);
     await c4Wt(2.4);
     await c8Lines([
-        [null, 'After a criminal uprising, a coalition, a wizard and the end of Delta Gamma Rho, Danny Kowalski wants one thing: sleep.', 3.6], () =>
-        {
-            c1Sub('', 'z z z');
-        },
-        1.6
+        () => nvZzz(PM.position.x, PM.position.y + .9, PM.position.z, 3.6)
     ]);
     c1Sub(null);
     // three masked men come in
@@ -379,15 +375,15 @@ CHSCENE[8] = async function()
         s = c8K('sheep'),
         p = c8K('pig');
     await c8Lines([
-        [null, 'Danny wakes up tied to a chair. Three other associates sit beside him, just as confused.', 3.4]
+        3
     ]);
     c4Shot(c8W(3, 2, 9), c8W(.5, 1.4, 5), 1.2);
     await c8Lines([
-        [null, 'A steel door, chained and locked.', 2.4]
+        2.4
     ]);
     c4Shot(c8W(13, 2.6, 7), c8W(13, 3.3, .4), 1.2);
     await c8Lines([
-        [null, 'An old clock ticks above a chalkboard.', 2.6]
+        2.6
     ]);
     c4Shot(c8W(11, 1.6, 14), c8W(12, 1.7, 6.5), 1.4);
     await c4Wt(.6);
@@ -704,11 +700,15 @@ async function c8Death(done)
             {
                 for (const h of C8.hands) h.run = 0
             },
-            [null, 'The clock stops.', 3.2],
-            [DANNY, 'You killed him.'],
-            [g, 'Nobody killed anybody. He drank.'],
-            [s, 'We keep going.'],
-            [null, 'Luke Harmon was nineteen.', 3.4]
+            async () =>
+                {
+                    c4Shot(c8W(13, 2.6, 7), c8W(13, 3.3, .4), .8);
+                    await c4Wt(2.4)
+                },
+                [DANNY, 'You killed him.'],
+                [g, 'Nobody killed anybody. He drank.'],
+                [s, 'We keep going.'],
+                2
         ]);
         c8S().lukeDead = 1;
         if (l) despawn(l);
@@ -894,9 +894,17 @@ async function c8Crawl(done)
             c4Shot(c8W(20, 1.8, 33), c8W(24, 1, 31), 0)
         });
         await c8Lines([
-            [null, 'The vent is tight, filthy and freezing. You come out the other side on your elbows.', 3.2],
-            [e, 'Danny! You came through the WALL.'],
-            [DANNY, 'They\'re lying to all three of us. Come on.']
+            async () =>
+                {
+                    nvPose(DANNY, 'crouch');
+                    C4.dan.lean = .9;
+                    await c4Wt(1.4);
+                    C4.dan.lean = 0;
+                    nvPose(DANNY, null);
+                    await c4Wt(.6)
+                },
+                [e, 'Danny! You came through the WALL.'],
+                [DANNY, 'They\'re lying to all three of us. Come on.']
         ]);
         await c4Fade(async () =>
         {
@@ -922,9 +930,14 @@ async function c8Crawl(done)
             c4Shot(c8W(11, 2, 23), c8W(8, 1.4, 26), 0)
         });
         await c8Lines([
-            [null, 'The bolt on Marcus\'s door slides open from the outside.', 2.4],
-            [m, 'You guys didn\'t leave.'],
-            [DANNY, 'Nobody\'s leaving anybody.']
+            async () =>
+                {
+                    noise(.3, .12, 900);
+                    tone(180, .2, 'square', .04, .15);
+                    await c4Wt(1.6)
+                },
+                [m, 'You guys didn\'t leave.'],
+                [DANNY, 'Nobody\'s leaving anybody.']
         ])
     }, done)
 }
@@ -1086,8 +1099,8 @@ async function c8VPCine(done)
             ['"Tradition? Luke Harmon is DEAD under a sheet. Tell his mom about tradition."', 1]
         ]);
         await c8Lines([
-            [p, '…'],
-            [null, 'Logan Pierce doesn\'t have an answer. He looks at the floor.', 3]
+            [p, '…'], () => nvPose(p, 'down'),
+            2.6
         ])
     }, done)
 }
@@ -1168,10 +1181,14 @@ async function c8AndreScene(done)
         });
         $('fade').style.opacity = 0;
         await c8Lines([
-            [null, 'Danny doesn\'t remember deciding to swing. He remembers the sound.', 3.4],
+            1.6,
             [e, 'Danny… he\'s not moving.'],
             [m, 'Is he—'],
-            [null, 'Andre Wallace doesn\'t get up.', 3]
+            async () =>
+            {
+                c4Shot([a.x + 1.6, 1.1, a.z + 1.4], [a.x, .3, a.z], 1.4);
+                await c4Wt(2.8)
+            }
         ]);
         c8S().andreDead = 1
     }, done,
@@ -1272,7 +1289,13 @@ async function c8GrantSearch(done)
         c4Shot([I.x0 + 19.4, 1.9, I.z0 + 28.4], [I.x0 + 16.8, 1.5, I.z0 + 24.6], 0);
         await c4Wt(.4);
         await c8Lines([
-            [null, '3:12 AM. The ΑΣΡ house.', 2.4],
+            () => nvJump(
+            {
+                from: 23,
+                h: 3.2,
+                inside: 1,
+                place: 'ΑΣΡ house'
+            }),
             [g, 'Tank. Have you seen Danny?'],
             [t, 'Not since he went to bed. Why?'],
             [g, 'His phone\'s been going to voicemail for four hours.']
@@ -1295,7 +1318,7 @@ async function c8GrantSearch(done)
             c4Shot([I.x0 + 6, 1.6, I.z0 + 9], [I.x0 + 3, .6, I.z0 + 5.4], 0)
         });
         await c8Lines([
-            [null, 'Danny\'s bunk is empty. The sheets are on the floor. A trail of red fabric leads out the door.', 3.4],
+            3,
             [g, '…Red felt. Like a Santa sack.'],
             [g, 'Carter\'s been carrying a Santa sack around all week.']
         ]);
@@ -1317,9 +1340,18 @@ async function c8GrantSearch(done)
         });
         await c4Wt(2.2);
         await c8Lines([
-            [null, 'Behind the old Kappa house, under the ivy: a cellar door nobody has opened in years. Fresh scratches around the lock.', 3.6],
+            () => nvSign('', 'Behind the old Kappa house'),
+            2.6,
             [C4.cast['Grant Ashby'], 'HAZE ROOM.'],
-            [null, 'Grant goes down.', 2]
+            async () =>
+            {
+                const gg = C4.cast['Grant Ashby'];
+                if (gg && gg.pup) c4To(gg, gg.x - .4, gg.z - 1.6, 1.6);
+                await c4Wt(1.2);
+                if (gg && gg.g) gg.g.visible = false;
+                noise(.3, .1, 600);
+                await c4Wt(.6)
+            }
         ]);
         // the Haze Room door comes open
         await c4Fade(async () =>
@@ -1350,9 +1382,15 @@ async function c8GrantSearch(done)
         await c4Wt(1.6);
         c4Shot(c8W(8, 1.9, 12), c8W(5, 1.6, 7), 1.2);
         await c8Lines([
-            [null, 'Grant takes it in: the survivors, the dog, a sheet over Luke, another over Andre, Carter and Logan by the Washout.', 3.8],
-            [C8.gr, 'What the hell happened down here?'],
-            [C8.gr, 'Nobody move. Nobody leaves. I\'m in charge now.']
+            async () =>
+                {
+                    c4Shot(c8W(11, 2.2, 15), c8W(8.4, .4, 14.2), 1.6);
+                    await c4Wt(1.8);
+                    c4Shot(c8W(8, 1.9, 12), c8W(5, 1.6, 7), 1.4);
+                    await c4Wt(1.6)
+                },
+                [C8.gr, 'What the hell happened down here?'],
+                [C8.gr, 'Nobody move. Nobody leaves. I\'m in charge now.']
         ])
     }, done,
     {
@@ -1408,7 +1446,14 @@ async function c8Pact(done)
         await c4Wt(1.6);
         c4Shot([P.x + 1.6, 1.5, P.z + 1.2], [P.x + .4, 1.2, P.z - .3], 1.2);
         await c8Lines([
-            [null, 'Danny shakes Carter Vaughn\'s hand. Neither of them looks at the sheets.', 3.2]
+            async () =>
+            {
+                if (g) c4Look(g, P.x, P.z);
+                if (g) nvPose(g, 'hand');
+                nvPose(DANNY, 'hand');
+                await c4Wt(2.6);
+                nvPose(DANNY, null)
+            }
         ])
     }, done)
 }
@@ -1464,7 +1509,9 @@ async function c8Ending(done)
         c4Shot([bx + 5, 2, bz + 6], [bx, 1.2, bz + 2], 0);
         await c4Wt(.8);
         await c8Lines([
-            [null, 'Dawn. Greek Row is quiet. The cellar door closes behind them.', 3],
+            () => nvSign('5:48 AM', 'Greek Row · dawn'),
+            () => noise(.35, .12, 500),
+            2,
             [gr, 'Go home. Sleep. We never talk about tonight.'],
             [e, '…See you around, Danny.']
         ]);
@@ -1490,8 +1537,7 @@ async function c8Ending(done)
         const a = B.find(b => b.id === 'asr');
         await c4Wt(1.4);
         await c8Lines([
-            [null, 'Danny Kowalski goes home with a dog nobody else wanted…', 3],
-            [null, '…and a secret that could destroy what\'s left of Alpha Sigma Rho.', 3.4]
+            2.4
         ]);
         c4DanTo(a.ex, a.ez + .6, 1.4);
         if (C8.dog)
