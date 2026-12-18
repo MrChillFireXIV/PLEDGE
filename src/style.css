@@ -703,6 +703,9 @@ body.mob .lvd.hud{width:24px;height:24px}body.mob #lvhud{top:6px;right:9px}body.
 #c1bal .c1bt{font-size:16px;line-height:1.35}
 #c1bal.dock{left:max(14px,env(safe-area-inset-left,0px))!important;right:max(14px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))!important;transform:none;max-width:none;width:auto;text-align:left}
 #c1bal.dock::after{display:none}
+#c1bal.off{left:50%!important;top:auto!important;bottom:calc(11% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(640px,88vw)}
+#c1bal.off::after{display:none}
+#c1sub{position:fixed;left:50%;bottom:calc(9% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:31;width:max-content;max-width:min(640px,88vw);padding:9px 18px 10px;border-radius:16px;background:#fbf7ec;color:#1d1a16;box-shadow:0 8px 22px rgba(0,0,0,.4);font-size:16px;line-height:1.35;font-style:italic;text-align:center;pointer-events:none}
 /* V378 the Scribe Pledge's minutes, in the pledge job box */
 .scmin{margin-top:8px;border:1px solid #d9cfb6;border-radius:8px;background:#fbf6e8;padding:8px 10px;font-family:Georgia,serif}
 .scmh{font:700 12px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:#2a3a5a;display:flex;justify-content:space-between;border-bottom:1px solid #e3d9bf;padding-bottom:4px;margin-bottom:4px}

@@ -204,7 +204,30 @@ const c1Esc = s => String(s).replace(/[&<>]/g, c => (
     '>': '&gt;'
 })[c]);
 
-function c1Sub(nm, t)
+/* V590 (user rule) no dark subtitle bar anywhere: a named line goes in the cream speech balloon over the speaker's head
+   (nm can be the speaker himself, a name, 'Danny', or someone off screen like a TV anchor or a phone call, who gets the same balloon
+   docked at the bottom); narration with no speaker uses the same cream box at the bottom, in italics. d = seconds (default: until cleared). */
+function c1Speaker(nm)
+{
+    if (nm && typeof nm === 'object') return nm.isP ? DANNY : nm;
+    const s = String(nm);
+    if (s === 'Danny' || s === DANNY.name) return DANNY;
+    const name = s.split(' · ')[0],
+        hit = NP.filter(n => n.name === name && n.g && n.g.visible && (n.int || null) === (P.inside || null));
+    if (hit.length)
+    {
+        hit.sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z));
+        return hit[0]
+    }
+    const k = s.indexOf(' · ');
+    return {
+        name: k < 0 ? s : s.slice(0, k),
+        title: k < 0 ? '' : s.slice(k + 3),
+        off: 1
+    }
+}
+
+function c1Sub(nm, t, d)
 {
     if (!t && C1B) c1Bal(null);
     let e = $('c1sub');
@@ -212,11 +235,18 @@ function c1Sub(nm, t)
     {
         e = document.createElement('div');
         e.id = 'c1sub';
-        e.style.cssText = 'position:fixed;left:50%;bottom:9%;transform:translateX(-50%);z-index:31;max-width:min(760px,88vw);padding:8px 16px;border-radius:10px;background:rgba(10,12,18,.72);color:#f6efe0;font:600 18px Archivo,Arial,sans-serif;text-align:center;pointer-events:none;text-shadow:0 1px 2px #000';
         document.body.appendChild(e)
     }
+    if (t && nm)
+    {
+        e.hidden = true;
+        const n = c1Speaker(nm);
+        if (n.bub) n.bub.visible = false;
+        c1Bal(n, t, d || 999);
+        return
+    }
     e.hidden = !t;
-    if (t) e.innerHTML = (nm ? '<b style="color:#e2b64c">' + c1Esc(nm) + ':</b> ' : '') + c1Esc(t)
+    if (t) e.textContent = t
 }
 /* V368 lines said during scenes without stopping (the Greek Games' relay, tug-of-war and egg toss, cutscene asides) use the same cream speech balloon
    as conversations, over the speaker's head, instead of a small sprite bubble plus a dark subtitle bar. Narration (no speaker) keeps the subtitle bar. */
@@ -253,10 +283,17 @@ function c1BalPos()
     const e = $('c1bal');
     if (!e || e.hidden || !C1B) return;
     const n = C1B.n;
-    if (TT > C1B.until || (!NP.includes(n) && n !== DANNY) || mode === 'wheel' || mode === 'card')
+    if (TT > C1B.until || (!NP.includes(n) && n !== DANNY && !n.off) || mode === 'wheel' || mode === 'card')
     {
         e.hidden = true;
         C1B = null;
+        return
+    }
+    e.classList.toggle('off', !!n.off);
+    if (n.off)
+    {
+        e.classList.remove('dock');
+        e.style.opacity = 1;
         return
     }
     if (innerWidth < 1000 || matchMedia('(pointer:coarse)').matches)

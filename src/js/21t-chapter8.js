@@ -8,7 +8,7 @@
 //  c8wash    The Washout                      c8dark   Alone in the Dark       c8dog    The Dog's Last Test
 //  c8masks   The Masks Come Off               c8nomore No More Games           c8deal   The Unspoken Agreement
 // This file: renumbering, the Haze Room interior, masks, the dog, effects, special steps, hooks. Part 2 (21u): scenes and quests.
-// All dialogue uses the game's conversation box (c1Line / c8Dan); narration is a subtitle.
+// All dialogue uses the game's conversation box (c1Line / c8Dan); narration is the cream narration box.
 const C8 = {
     T: 0,
     lock: null,
